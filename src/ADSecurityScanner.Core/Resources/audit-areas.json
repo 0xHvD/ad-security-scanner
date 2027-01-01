@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "description": "Audit areas of the AD security check. Every check of the registry is listed exactly once under 'checks' (its primary area); 'relatedChecks' adds a check to a further area. 'manualReview' lists what an automated tool cannot decide and the auditor has to confirm. See CHECKS.md.",
+  "areas": [
+    {
+      "id": "PG01",
+      "short": { "de": "Domäne & Trusts", "en": "Domain & trusts" },
+      "title": { "de": "Domänen-, Gesamtstruktur- und Vertrauenskonfiguration", "en": "Domain, forest and trust configuration" },
+      "summary": { "de": "Funktionsebenen sowie Art und Absicherung bestehender Vertrauensstellungen", "en": "Functional levels as well as type and hardening of existing trusts" },
+      "checks": ["AD-0101", "AD-0102", "AD-0103", "AD-0104", "AD-0105", "AD-0106", "AD-0107", "AD-0108", "AD-0109", "AD-0110", "AD-0111", "AD-0112", "AD-0113"],
+      "relatedChecks": ["AD-0601"],
+      "manualReview": [
+        { "de": "Fachliche Notwendigkeit jeder Vertrauensstellung mit dem Verantwortlichen der Gegenseite bestätigen.", "en": "Confirm the business need of every trust with the owner of the other side." },
+        { "de": "Prüfen, ob eine Anhebung der Funktionsebene durch Altsysteme blockiert wird, und einen Termin festlegen.", "en": "Check whether legacy systems block raising the functional level and agree a date." }
+      ]
+    },
+    {
+      "id": "PG02",
+      "short": { "de": "Kennwortrichtlinien", "en": "Password policies" },
+      "title": { "de": "Kennwort-, Konto- und Fine Grained Password Policies", "en": "Password, account and fine-grained password policies" },
+      "summary": { "de": "Richtlinien zu Kennwortqualität und Kontosperrung einschließlich abgestufter Richtlinien für besondere Kontengruppen", "en": "Policies for password quality and account lockout including fine-grained policies for special groups of accounts" },
+      "checks": ["AD-0201", "AD-0202", "AD-0203", "AD-0204", "AD-0205", "AD-0206", "AD-0207", "AD-0208", "AD-0209", "AD-0210", "AD-0211", "AD-0212"],
+      "relatedChecks": ["AD-0314", "AD-1106"],
+      "manualReview": [
+        { "de": "Abgleich der technischen Kennwortrichtlinie mit der schriftlichen Kennwortrichtlinie des Unternehmens.", "en": "Compare the technical password policy with the written password policy of the organisation." },
+        { "de": "Klären, ob eine Prüfung gegen kompromittierte Kennwörter (z. B. Microsoft Entra Password Protection für das lokale AD) eingesetzt wird.", "en": "Clarify whether passwords are checked against breached passwords (for example Entra Password Protection on-premises)." }
+      ]
+    },
+    {
+      "id": "PG03",
+      "short": { "de": "Privilegierte Konten", "en": "Privileged accounts" },
+      "title": { "de": "Privilegierte Konten, Gruppen und administrative Kontentrennung", "en": "Privileged accounts, groups and separation of administrative accounts" },
+      "summary": { "de": "Mitgliedschaften und Verschachtelung hochprivilegierter Gruppen sowie Trennung administrativer und persönlicher Konten", "en": "Membership and nesting of highly privileged groups as well as separation of administrative and personal accounts" },
+      "checks": ["AD-0301", "AD-0302", "AD-0303", "AD-0304", "AD-0305", "AD-0306", "AD-0307", "AD-0308", "AD-0309", "AD-0310", "AD-0311", "AD-0312", "AD-0313", "AD-0314", "AD-0315", "AD-0316", "AD-0317", "AD-0318", "AD-0319", "AD-0320", "AD-0321", "AD-0704"],
+      "manualReview": [
+        { "de": "Jedes Mitglied hochprivilegierter Gruppen einer namentlich bekannten Person und einer dokumentierten Aufgabe zuordnen.", "en": "Assign every member of the highly privileged groups to a named person and a documented task." },
+        { "de": "Prozess für Beantragung, Genehmigung und regelmäßige Rezertifizierung privilegierter Berechtigungen nachweisen lassen.", "en": "Have the process for requesting, approving and regularly recertifying privileged access demonstrated." }
+      ]
+    },
+    {
+      "id": "PG04",
+      "short": { "de": "Inaktive Konten", "en": "Stale accounts" },
+      "title": { "de": "Inaktive und veraltete Benutzer- und Computerkonten", "en": "Inactive and stale user and computer accounts" },
+      "summary": { "de": "Identifikation nicht mehr genutzter Konten als Angriffsfläche", "en": "Identification of accounts no longer in use as attack surface" },
+      "checks": ["AD-0401", "AD-0402", "AD-0403", "AD-0404", "AD-0405", "AD-0406"],
+      "relatedChecks": ["AD-0306"],
+      "manualReview": [
+        { "de": "Joiner-Mover-Leaver-Prozess und die Kopplung an das HR-System nachweisen lassen.", "en": "Have the joiner-mover-leaver process and its link to the HR system demonstrated." }
+      ]
+    },
+    {
+      "id": "PG05",
+      "short": { "de": "Dienstkonten", "en": "Service accounts" },
+      "title": { "de": "Dienstkonten, Service Principal Names und gMSA", "en": "Service accounts, service principal names and gMSA" },
+      "summary": { "de": "Absicherung von Dienstkonten, Kerberoasting-relevante SPNs und Einsatz verwalteter Dienstkonten", "en": "Hardening of service accounts, SPNs relevant to kerberoasting and use of managed service accounts" },
+      "checks": ["AD-0501", "AD-0502", "AD-0503", "AD-0504"],
+      "relatedChecks": ["AD-0808"],
+      "manualReview": [
+        { "de": "Für jedes Dienstkonto mit SPN einen Verantwortlichen und die Anwendung dokumentieren lassen und prüfen, ob eine Umstellung auf gMSA möglich ist.", "en": "Have an owner and the application documented for every service account with an SPN and check whether it can move to a gMSA." }
+      ]
+    },
+    {
+      "id": "PG06",
+      "short": { "de": "Domänencontroller", "en": "Domain controllers" },
+      "title": { "de": "Absicherung, Support- und Patch-Stand der Domänencontroller", "en": "Hardening, support and patch level of the domain controllers" },
+      "summary": { "de": "Betriebssystem- und Update-Stand sowie Grundhärtung der Domänencontroller", "en": "Operating system and update level as well as baseline hardening of the domain controllers" },
+      "checks": ["AD-0601", "AD-0602", "AD-0603", "AD-0604", "AD-0605", "AD-0606", "AD-0607", "AD-0608", "AD-0609", "AD-0610", "AD-0611", "AD-0612", "AD-0613", "AD-0614", "AD-0615", "AD-0616", "AD-0617", "AD-0618", "AD-0619", "AD-0620", "AD-0621", "AD-0622", "AD-0623", "AD-0624", "AD-0625", "AD-0626"],
+      "relatedChecks": [],
+      "manualReview": [
+        { "de": "Installierte Updates der Domänencontroller mit dem aktuellen Patchday abgleichen (WSUS/Intune/ConfigMgr-Bericht), da der Verzeichnisdienst keinen Patch-Stand enthält.", "en": "Compare the installed updates of the domain controllers with the current patch day (WSUS/Intune/ConfigMgr report): the directory holds no patch level." },
+        { "de": "Prüfen, dass auf Domänencontrollern keine fremden Rollen und Anwendungen (Dateiserver, Druckserver, Agenten Dritter) betrieben werden.", "en": "Check that domain controllers run no other roles and applications (file server, print server, third-party agents)." }
+      ]
+    },
+    {
+      "id": "PG07",
+      "short": { "de": "Delegierungen", "en": "Delegation" },
+      "title": { "de": "Kerberos-Delegierungen", "en": "Kerberos delegation" },
+      "summary": { "de": "Unconstrained, constrained und resource based Delegierungen und deren Missbrauchspotenzial", "en": "Unconstrained, constrained and resource-based delegation and its potential for abuse" },
+      "checks": ["AD-0701", "AD-0702", "AD-0703"],
+      "relatedChecks": ["AD-0704"],
+      "manualReview": [
+        { "de": "Für jede Delegierung den fachlichen Zweck und die Zieldienste bestätigen lassen.", "en": "Have the purpose and the target services of every delegation confirmed." }
+      ]
+    },
+    {
+      "id": "PG08",
+      "short": { "de": "Objekt-ACLs", "en": "Object ACLs" },
+      "title": { "de": "Berechtigungen auf kritischen AD-Objekten", "en": "Permissions on critical AD objects" },
+      "summary": { "de": "Berechtigungsstrukturen (ACLs) auf sicherheitskritischen Objekten einschließlich replikationsrelevanter Rechte (u. a. DCSync)", "en": "Permission structures (ACLs) on security-critical objects including replication rights (DCSync among others)" },
+      "checks": ["AD-0801", "AD-0802", "AD-0803", "AD-0804", "AD-0805", "AD-0806", "AD-0807", "AD-0808", "AD-0809", "AD-0810", "AD-0811"],
+      "relatedChecks": [],
+      "manualReview": [
+        { "de": "Delegierte Berechtigungen gegen ein dokumentiertes Delegationsmodell abgleichen.", "en": "Compare delegated permissions with a documented delegation model." }
+      ]
+    },
+    {
+      "id": "PG09",
+      "short": { "de": "Gruppenrichtlinien", "en": "Group Policy" },
+      "title": { "de": "Gruppenrichtlinien", "en": "Group Policy" },
+      "summary": { "de": "Berechtigungen auf Gruppenrichtlinienobjekten, sicherheitskritische Einstellungen und hinterlegte Anmeldedaten", "en": "Permissions on Group Policy objects, security-critical settings and stored credentials" },
+      "checks": ["AD-0901", "AD-0902", "AD-0903", "AD-0904", "AD-0905", "AD-0906", "AD-0907", "AD-0908", "AD-0909", "AD-0910", "AD-0911", "AD-0912", "AD-0913", "AD-0914", "AD-0915", "AD-0916", "AD-0917", "AD-0918", "AD-0919", "AD-0920", "AD-0921", "AD-0922", "AD-0923", "AD-0924", "AD-0925", "AD-0926", "AD-0927", "AD-0928", "AD-0929", "AD-0930", "AD-0931", "AD-0932", "AD-0933", "AD-0934", "AD-0935", "AD-0936"],
+      "relatedChecks": [],
+      "manualReview": [
+        { "de": "Änderungsprozess für Gruppenrichtlinien (Freigabe, Test, Dokumentation) nachweisen lassen.", "en": "Have the change process for Group Policy (approval, test, documentation) demonstrated." }
+      ]
+    },
+    {
+      "id": "PG10",
+      "short": { "de": "AD CS", "en": "AD CS" },
+      "title": { "de": "Active Directory Certificate Services (sofern vorhanden)", "en": "Active Directory Certificate Services (if present)" },
+      "summary": { "de": "Zertifikatvorlagen sowie Registrierungs- und CA-Berechtigungen", "en": "Certificate templates as well as enrollment and CA permissions" },
+      "checks": ["PKI-ESC1", "PKI-ESC2", "PKI-ESC3", "PKI-ESC4", "PKI-ESC5", "PKI-ESC6", "PKI-ESC7", "PKI-ESC8", "PKI-ESC9", "PKI-ESC10", "PKI-ESC11", "PKI-ESC12", "PKI-ESC13", "PKI-ESC14", "PKI-ESC15", "PKI-ESC16", "AD-1001", "AD-1002", "AD-1003", "AD-1004", "AD-1005", "AD-1006"],
+      "relatedChecks": [],
+      "manualReview": [
+        { "de": "Betriebs- und Notfallkonzept der PKI (Offline-Root, Schlüsselsicherung, CRL-Verfügbarkeit) prüfen.", "en": "Review the operating and emergency concept of the PKI (offline root, key backup, CRL availability)." }
+      ]
+    },
+    {
+      "id": "PG11",
+      "short": { "de": "Tiering", "en": "Tiering" },
+      "title": { "de": "Administrationsmodell und Tiering", "en": "Administration model and tiering" },
+      "summary": { "de": "Trennung administrativer Ebenen und Absicherung privilegierter Administrationspfade", "en": "Separation of administrative tiers and protection of privileged administration paths" },
+      "checks": ["AD-1101", "AD-1102", "AD-1103", "AD-1104", "AD-1105", "AD-1106", "AD-1107"],
+      "relatedChecks": [],
+      "manualReview": [
+        { "de": "Vorhandensein und Nutzung von Privileged Access Workstations (PAW) bzw. Jump-Hosts für Tier-0-Administration prüfen.", "en": "Check that privileged access workstations (PAW) or jump hosts exist and are used for Tier 0 administration." },
+        { "de": "Schriftliches Tiering- bzw. Administrationskonzept einsehen und mit den technischen Befunden abgleichen.", "en": "Read the written tiering or administration concept and compare it with the technical findings." },
+        { "de": "Falls Microsoft Configuration Manager (SCCM/MECM) eingesetzt wird: automatische Clientinstallation und Rückfall auf NTLM, Netzwerkzugriffskonto, PXE-Kennwort, Administratorrollen sowie die Verwaltung von Domänencontrollern als Clients prüfen.", "en": "If Microsoft Configuration Manager (SCCM/MECM) is in use: check automatic client push and its fallback to NTLM, the network access account, the PXE password, the administrator roles and whether domain controllers are managed as clients." }
+      ]
+    },
+    {
+      "id": "PG12",
+      "short": { "de": "Wiederherstellung", "en": "Recoverability" },
+      "title": { "de": "Wiederherstellbarkeit und Schutz kritischer AD-Komponenten", "en": "Recoverability and protection of critical AD components" },
+      "summary": { "de": "Sicherungs- und Wiederanlaufkonzept für Domänencontroller und den AD-Datenbestand", "en": "Backup and recovery concept for domain controllers and the AD data" },
+      "checks": ["AD-1201", "AD-1202", "AD-1203", "AD-1204", "AD-1205", "AD-1206", "AD-1207"],
+      "relatedChecks": ["AD-0603"],
+      "manualReview": [
+        { "de": "Schriftliches Wiederanlaufkonzept (Forest Recovery) und das Protokoll des letzten Wiederherstellungstests einsehen.", "en": "Read the written recovery concept (forest recovery) and the record of the last restore test." },
+        { "de": "Prüfen, dass Sicherungen der Domänencontroller offline bzw. unveränderlich und getrennt von der Domäne aufbewahrt werden.", "en": "Check that domain controller backups are kept offline or immutable and separate from the domain." }
+      ]
+    },
+    {
+      "id": "PG13",
+      "short": { "de": "Angriffspfade", "en": "Attack paths" },
+      "title": { "de": "Angriffspfadanalyse", "en": "Attack path analysis" },
+      "summary": { "de": "Werkzeuggestützte Auswertung verketteter Berechtigungen bis hin zu hochprivilegierten Zugriffen", "en": "Tool-based analysis of chained permissions up to highly privileged access" },
+      "checks": ["AD-1301"],
+      "relatedChecks": [],
+      "manualReview": [
+        { "de": "Für eine vollständige Graphanalyse (Sitzungen, lokale Administratoren auf Mitgliedsservern) zusätzlich Sitzungen und lokale Administratoren gesondert erheben und auswerten.", "en": "For a complete graph analysis (sessions, local administrators on member servers) additionally collect and analyse sessions and local administrators separately." }
+      ]
+    }
+  ]
+}

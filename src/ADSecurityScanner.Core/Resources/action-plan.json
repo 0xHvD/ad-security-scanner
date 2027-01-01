@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "description": "Work packages of the action plan: findings with the same root cause, in the order in which they should be worked off. Every check is in exactly one package (ActionPlanTests). phase: 1 = now, 2 = next, 3 = later. effort: quick (hours to days), medium (days to weeks), project (weeks to months). area: the risk area of the report header (areas below). tier: the administrative tier the package mainly concerns (0 identity and AD infrastructure, 1 servers, 2 clients). categoryAreas: the area of a check that no package lists.",
+  "phases": [
+    { "phase": 1, "title": { "en": "Now: close the paths to domain takeover", "de": "Sofort: Wege zur Domänenübernahme schließen" }, "when": { "en": "this week", "de": "diese Woche" } },
+    { "phase": 2, "title": { "en": "Next: shrink the attack surface", "de": "Als Nächstes: Angriffsfläche verkleinern" }, "when": { "en": "next weeks", "de": "kommende Wochen" } },
+    { "phase": 3, "title": { "en": "Then: harden, operate and tidy up", "de": "Danach: härten, betreiben, aufräumen" }, "when": { "en": "this quarter", "de": "dieses Quartal" } }
+  ],
+  "areas": [
+    { "id": "privileged", "title": { "en": "Privileged accounts and Tier 0", "de": "Privilegierte Konten und Tier 0" }, "text": { "en": "Who can become domain administrator: admin groups, delegation, permissions on Tier 0 objects, trusts, local administrators.", "de": "Wer Domänenadministrator werden kann: Admin-Gruppen, Delegierung, Berechtigungen auf Tier-0-Objekte, Vertrauensstellungen, lokale Administratoren." } },
+    { "id": "authentication", "title": { "en": "Kerberos and authentication", "de": "Kerberos und Authentifizierung" }, "text": { "en": "How accounts prove who they are: Kerberos, passwords, stored secrets, legacy protocols such as NTLM, SMB and LDAP without signing.", "de": "Wie sich Konten ausweisen: Kerberos, Kennwörter, gespeicherte Geheimnisse, veraltete Protokolle wie NTLM, SMB und LDAP ohne Signierung." } },
+    { "id": "pki", "title": { "en": "Certificates (PKI)", "de": "Zertifikate (PKI)" }, "text": { "en": "Active Directory Certificate Services: templates, enrollment, CA permissions and keys. A weak CA is a path to domain administrator.", "de": "Active Directory-Zertifikatdienste: Vorlagen, Registrierung, CA-Berechtigungen und Schlüssel. Eine schwache CA ist ein Weg zum Domänenadministrator." } },
+    { "id": "policies", "title": { "en": "Policies and hardening", "de": "Richtlinien und Härtung" }, "text": { "en": "Group Policy, SYSVOL, domain-wide settings and the security baselines for servers and clients.", "de": "Gruppenrichtlinien, SYSVOL, domänenweite Einstellungen und die Sicherheits-Baselines für Server und Clients." } },
+    { "id": "operations", "title": { "en": "Operations and logging", "de": "Betrieb und Protokollierung" }, "text": { "en": "Whether attacks are seen and the directory can be recovered: audit and logging, backups, obsolete systems, replication.", "de": "Ob Angriffe sichtbar sind und das Verzeichnis wiederhergestellt werden kann: Audit und Protokollierung, Sicherungen, veraltete Systeme, Replikation." } }
+  ],
+  "categoryAreas": { "Privileged Access": "privileged", "Trusts": "privileged", "Account Security": "authentication", "Infrastructure Security": "authentication", "Domain Configuration": "policies", "Group Policy": "policies", "PKI": "pki", "Operations": "operations", "Logging": "operations", "Domain Controller Health": "operations", "Vulnerability Assessment": "operations" },
+  "packages": [
+    {
+      "id": "secrets", "phase": 1, "effort": "quick", "area": "authentication", "tier": 0,
+      "owner": { "en": "Active Directory and Group Policy team", "de": "Team Active Directory und Gruppenrichtlinien" },
+      "title": { "en": "Remove stored passwords", "de": "Gespeicherte Kennwörter entfernen" },
+      "goal": { "en": "Passwords in Group Policy preferences, directory attributes and pre-created accounts can be read or guessed by every domain user. Remove them, change the passwords, and stop storing them.", "de": "Kennwörter in Gruppenrichtlinien-Einstellungen, Verzeichnisattributen und vorab angelegten Konten kann jeder Domänenbenutzer lesen oder erraten. Entfernen, die Kennwörter ändern und nicht mehr dort ablegen." },
+      "checks": ["AD-0905", "AD-0210", "AD-0209", "AD-0211", "AD-0205"]
+    },
+    {
+      "id": "sysvol", "phase": 1, "effort": "quick", "area": "policies", "tier": 0,
+      "owner": { "en": "Group Policy team", "de": "Team Gruppenrichtlinien" },
+      "title": { "en": "Lock down SYSVOL and Group Policy content", "de": "SYSVOL und Gruppenrichtlinien-Inhalte absichern" },
+      "goal": { "en": "Whoever can write to SYSVOL, a GPO or a script a GPO runs executes code on every computer the GPO reaches. Remove write access for everyone except the administrators.", "de": "Wer in SYSVOL, ein GPO oder ein von einem GPO ausgeführtes Skript schreiben darf, führt Code auf jedem Computer aus, den das GPO erreicht. Schreibrechte für alle außer den Administratoren entfernen." },
+      "checks": ["AD-0906", "AD-0901", "AD-0919"]
+    },
+    {
+      "id": "tier0-acl", "phase": 1, "effort": "medium", "area": "privileged", "tier": 0,
+      "owner": { "en": "Active Directory team", "de": "Team Active Directory" },
+      "title": { "en": "Remove unexpected control over Tier 0 objects", "de": "Unerwartete Kontrolle über Tier-0-Objekte entfernen" },
+      "goal": { "en": "Permissions on the domain root, AdminSDHolder, domain controllers, OUs and key containers are the shortest path to Domain Admin. Remove every entry that is not an administrator or a system account, and fix the inheritance that brought it back.", "de": "Berechtigungen auf Domänenstamm, AdminSDHolder, Domänencontrollern, OUs und Schlüsselcontainern sind der kürzeste Weg zum Domänenadministrator. Jeden Eintrag entfernen, der kein Administrator oder Systemkonto ist, und die Vererbung korrigieren, die ihn zurückbrachte." },
+      "checks": ["AD-0802", "AD-0803", "AD-0318", "AD-0804", "AD-0801", "AD-0805", "AD-0806", "AD-0808", "AD-0319", "AD-0807", "AD-0811", "AD-1107", "AD-0809", "AD-1301"]
+    },
+    {
+      "id": "pki-templates", "phase": 1, "effort": "medium", "area": "pki", "tier": 0,
+      "owner": { "en": "PKI team", "de": "PKI-Team" },
+      "title": { "en": "Close the certificate service attack paths (ESC)", "de": "Angriffswege über die Zertifikatsdienste schließen (ESC)" },
+      "goal": { "en": "A vulnerable template or certification authority lets a normal user request a certificate as a domain administrator. Fix the templates, the CA flags and the enrollment permissions.", "de": "Eine verwundbare Vorlage oder Zertifizierungsstelle erlaubt es einem normalen Benutzer, ein Zertifikat als Domänenadministrator zu beantragen. Vorlagen, CA-Flags und Registrierungsrechte korrigieren." },
+      "checks": ["PKI-ESC1", "PKI-ESC2", "PKI-ESC3", "PKI-ESC4", "PKI-ESC5", "PKI-ESC6", "PKI-ESC7", "PKI-ESC8", "PKI-ESC9", "PKI-ESC10", "PKI-ESC11", "PKI-ESC12", "PKI-ESC13", "PKI-ESC14", "PKI-ESC15", "PKI-ESC16", "AD-1001", "AD-1005"]
+    },
+    {
+      "id": "admin-membership", "phase": 1, "effort": "quick", "area": "privileged", "tier": 0,
+      "owner": { "en": "Active Directory team", "de": "Team Active Directory" },
+      "title": { "en": "Reduce the members of privileged groups", "de": "Mitglieder privilegierter Gruppen reduzieren" },
+      "goal": { "en": "Every extra member of Domain Admins, the operator groups or a nested group is another account whose theft hands over the domain. Remove stale, disabled, nested and daily-use accounts and keep the groups empty by default.", "de": "Jedes zusätzliche Mitglied von Domänen-Admins, Operatorgruppen oder verschachtelten Gruppen ist ein Konto, dessen Diebstahl die Domäne ausliefert. Veraltete, deaktivierte, verschachtelte und täglich genutzte Konten entfernen und die Gruppen standardmäßig leer halten." },
+      "checks": ["AD-0301", "AD-0302", "AD-0303", "AD-0304", "AD-0305", "AD-0306", "AD-0307", "AD-0308", "AD-0309", "AD-0310", "AD-0311", "AD-0312", "AD-0313"]
+    },
+    {
+      "id": "admin-accounts", "phase": 2, "effort": "medium", "area": "privileged", "tier": 0,
+      "owner": { "en": "Active Directory team", "de": "Team Active Directory" },
+      "title": { "en": "Protect the administrator accounts themselves", "de": "Die Administratorkonten selbst schützen" },
+      "goal": { "en": "Put privileged accounts into Protected Users, mark them as not delegable, give them long rotating passwords or smart cards, and restrict where they can sign in.", "de": "Privilegierte Konten in Protected Users aufnehmen, als nicht delegierbar markieren, mit langen wechselnden Kennwörtern oder Smartcards absichern und die Anmeldeorte beschränken." },
+      "checks": ["AD-0315", "AD-0704", "AD-0314", "AD-0203", "AD-0316", "AD-1102", "AD-1103", "AD-1101", "AD-0317", "AD-0320", "AD-1105", "AD-0321"]
+    },
+    {
+      "id": "kerberos", "phase": 2, "effort": "medium", "area": "authentication", "tier": 0,
+      "owner": { "en": "Active Directory team", "de": "Team Active Directory" },
+      "title": { "en": "Kerberos delegation and roastable accounts", "de": "Kerberos-Delegierung und angreifbare Dienstkonten" },
+      "goal": { "en": "Service accounts with weak passwords, old encryption or broad delegation can be cracked or abused offline. Move them to group managed service accounts, enable AES, narrow delegation and rotate the krbtgt password. Where a finding concerns the Microsoft Entra Kerberos object (AzureADKerberos, cloud Kerberos trust), for example in AD-0703 or AD-0109, the object is expected and is not removed: rotate its key regularly with Set-AzureADKerberosServer -RotateServerKey.", "de": "Dienstkonten mit schwachen Kennwörtern, alter Verschlüsselung oder breiter Delegierung lassen sich offline knacken oder missbrauchen. Auf gruppenverwaltete Dienstkonten umstellen, AES aktivieren, Delegierung eingrenzen und das krbtgt-Kennwort rotieren. Betrifft ein Befund das Objekt von Microsoft Entra Kerberos (AzureADKerberos, Cloud Kerberos Trust), etwa in AD-0703 oder AD-0109, ist das Objekt erwartet und wird nicht entfernt: Seinen Schlüssel regelmäßig mit Set-AzureADKerberosServer -RotateServerKey rotieren." },
+      "checks": ["AD-0501", "AD-0208", "AD-0701", "AD-0702", "AD-0810", "AD-0703", "AD-0502", "AD-0504", "AD-0109"]
+    },
+    {
+      "id": "trusts", "phase": 2, "effort": "medium", "area": "privileged", "tier": 0,
+      "owner": { "en": "Active Directory team", "de": "Team Active Directory" },
+      "title": { "en": "Secure the trusts and migration leftovers", "de": "Vertrauensstellungen und Migrationsreste absichern" },
+      "goal": { "en": "A weak trust or a leftover sIDHistory lets an attacker in another domain act as an administrator here. Enable SID filtering, remove unused trusts and clean up old SIDs. Where a finding concerns the trust to kerberos.microsoftonline.com (Microsoft Entra Kerberos), for example in AD-0102, it is expected and is not removed: rotate the key of Microsoft Entra Kerberos regularly with Set-AzureADKerberosServer -RotateServerKey.", "de": "Eine schwache Vertrauensstellung oder ein übrig gebliebener sIDHistory-Eintrag erlaubt es einem Angreifer aus einer anderen Domäne, hier als Administrator aufzutreten. SID-Filterung aktivieren, ungenutzte Vertrauensstellungen entfernen und alte SIDs bereinigen. Betrifft ein Befund die Vertrauensstellung zu kerberos.microsoftonline.com (Microsoft Entra Kerberos), etwa in AD-0102, ist sie erwartet und wird nicht entfernt: Den Schlüssel von Microsoft Entra Kerberos regelmäßig mit Set-AzureADKerberosServer -RotateServerKey rotieren." },
+      "checks": ["AD-0101", "AD-0102", "AD-0103", "AD-0104", "AD-0105"]
+    },
+    {
+      "id": "legacy-protocols", "phase": 2, "effort": "project", "area": "authentication", "tier": 1,
+      "owner": { "en": "Server and network team", "de": "Server- und Netzwerkteam" },
+      "title": { "en": "Switch off legacy protocols", "de": "Veraltete Protokolle abschalten" },
+      "goal": { "en": "Unsigned LDAP and SMB, NTLM, LLMNR and anonymous access make relay and credential-theft attacks work. Audit first, then enforce signing and restrict NTLM.", "de": "Unsigniertes LDAP und SMB, NTLM, LLMNR und anonymer Zugriff machen Relay- und Credential-Diebstahl-Angriffe möglich. Zuerst überwachen, dann Signierung erzwingen und NTLM einschränken." },
+      "checks": ["AD-0604", "AD-0605", "AD-0606", "AD-0607", "AD-0614", "AD-0613", "AD-0106", "AD-0610", "AD-0903", "AD-0616", "AD-0609", "AD-0615", "AD-0911"]
+    },
+    {
+      "id": "local-admin", "phase": 2, "effort": "medium", "area": "privileged", "tier": 1,
+      "owner": { "en": "Group Policy and Windows team", "de": "Team Gruppenrichtlinien und Windows" },
+      "title": { "en": "Local administrators and logon restrictions", "de": "Lokale Administratoren und Anmeldebeschränkungen" },
+      "goal": { "en": "Shared local administrator passwords and broad logon rights let one compromised computer lead to the next. Roll out LAPS, remove broad groups from local administrators and restrict remote logon.", "de": "Gemeinsame lokale Administratorkennwörter und breite Anmelderechte lassen von einem kompromittierten Computer zum nächsten springen. LAPS einführen, breite Gruppen aus den lokalen Administratoren entfernen und die Remoteanmeldung beschränken." },
+      "checks": ["AD-1106", "AD-0902", "AD-0914", "AD-0913", "AD-0912", "AD-1104", "AD-0910", "AD-0608", "AD-0904"]
+    },
+    {
+      "id": "pki-keys", "phase": 3, "effort": "project", "area": "pki", "tier": 0,
+      "owner": { "en": "PKI team", "de": "PKI-Team" },
+      "title": { "en": "CA keys, certificates and TLS", "de": "CA-Schlüssel, Zertifikate und TLS" },
+      "goal": { "en": "Protect CA signing keys in hardware, renew weak or expiring CA certificates and domain controller certificates, and disable old TLS versions.", "de": "CA-Signaturschlüssel in Hardware schützen, schwache oder ablaufende CA- und Domänencontroller-Zertifikate erneuern und alte TLS-Versionen abschalten." },
+      "checks": ["AD-1002", "AD-1003", "AD-1004", "AD-1006", "AD-0611", "AD-0612"]
+    },
+    {
+      "id": "password-policy", "phase": 3, "effort": "quick", "area": "authentication", "tier": 0,
+      "owner": { "en": "Active Directory team", "de": "Team Active Directory" },
+      "title": { "en": "Password and account hygiene", "de": "Kennwort- und Kontenhygiene" },
+      "goal": { "en": "Align the domain password policy with long passwords (at least 14 characters) without time-based forced changes, and change passwords when there is a reason, for example a suspected compromise. Set the account lockout policy, provide MFA or passwordless sign-in and a password manager for administrators, and clean up accounts that are marked 'password never expires', need no password or are not used.", "de": "Die Kennwortrichtlinie der Domäne auf lange Kennwörter (mindestens 14 Zeichen) ohne zeitgesteuerten Zwangswechsel ausrichten und Kennwörter anlassbezogen wechseln, etwa bei Verdacht auf Kompromittierung. Die Kontosperrungsrichtlinie festlegen, für Administratoren MFA oder kennwortlose Anmeldung und einen Kennwortmanager vorsehen und Konten bereinigen, die als „Kennwort läuft nie ab“ markiert sind, kein Kennwort brauchen oder nicht genutzt werden." },
+      "checks": ["AD-0201", "AD-0202", "AD-0401", "AD-0206", "AD-0207", "AD-0405", "AD-0212", "AD-0204"]
+    },
+    {
+      "id": "domain-settings", "phase": 3, "effort": "quick", "area": "policies", "tier": 0,
+      "owner": { "en": "Active Directory team", "de": "Team Active Directory" },
+      "title": { "en": "Domain-wide settings", "de": "Domänenweite Einstellungen" },
+      "goal": { "en": "Small switches with a large effect: MachineAccountQuota, default containers, Kerberos ticket lifetimes and armoring, time synchronization, Recycle Bin and tombstone lifetime.", "de": "Kleine Schalter mit großer Wirkung: MachineAccountQuota, Standardcontainer, Kerberos-Ticketlebensdauer und -Armoring, Zeitsynchronisierung, Papierkorb und Tombstone-Lebensdauer." },
+      "checks": ["AD-0108", "AD-0107", "AD-0617", "AD-0113", "AD-0112", "AD-0110", "AD-0111", "AD-1203", "AD-1204"]
+    },
+    {
+      "id": "endpoint-hardening", "phase": 3, "effort": "medium", "area": "policies", "tier": 2,
+      "owner": { "en": "Group Policy and Windows team", "de": "Team Gruppenrichtlinien und Windows" },
+      "title": { "en": "Harden clients and servers by policy", "de": "Clients und Server per Richtlinie härten" },
+      "goal": { "en": "Protect LSASS, restrict PowerShell remoting, Windows Installer and script engines, enable attack surface reduction and command-line logging.", "de": "LSASS schützen, PowerShell-Remoting, Windows Installer und Skript-Engines einschränken, Angriffsflächenreduzierung und Befehlszeilenprotokollierung aktivieren." },
+      "checks": ["AD-0618", "AD-0909", "AD-0907", "AD-0908", "AD-0916", "AD-0915"]
+    },
+    {
+      "id": "logging", "phase": 3, "effort": "medium", "area": "operations", "tier": 0,
+      "owner": { "en": "Security operations", "de": "Security Operations" },
+      "title": { "en": "Make attacks visible: audit and logging", "de": "Angriffe sichtbar machen: Überwachung und Protokollierung" },
+      "goal": { "en": "Without audit policy and change auditing on Tier 0 objects and DNS, an attack on the directory leaves no trace to detect. Enable the audit categories and forward the events.", "de": "Ohne Überwachungsrichtlinie und Änderungsüberwachung auf Tier-0-Objekten und DNS hinterlässt ein Angriff auf das Verzeichnis keine erkennbare Spur. Die Überwachungskategorien aktivieren und die Ereignisse weiterleiten." },
+      "checks": ["AD-0619", "AD-0620", "AD-0621", "AD-0622"]
+    },
+    {
+      "id": "legacy-systems", "phase": 3, "effort": "project", "area": "operations", "tier": 1,
+      "owner": { "en": "Server team", "de": "Serverteam" },
+      "title": { "en": "Retire unsupported and unused systems", "de": "Nicht unterstützte und ungenutzte Systeme ablösen" },
+      "goal": { "en": "Unsupported operating systems, missing patches and dormant computer or domain controller accounts are the entry points that are easiest to find. Upgrade or switch them off, then delete the accounts.", "de": "Nicht unterstützte Betriebssysteme, fehlende Patches und ungenutzte Computer- oder Domänencontrollerkonten sind die am leichtesten auffindbaren Einstiegspunkte. Aktualisieren oder abschalten, danach die Konten löschen." },
+      "checks": ["AD-0601", "AD-0406", "AD-0602", "AD-0403", "AD-0402", "AD-1207", "AD-0404"]
+    },
+    {
+      "id": "ad-operations", "phase": 3, "effort": "medium", "area": "operations", "tier": 0,
+      "owner": { "en": "Active Directory team", "de": "Team Active Directory" },
+      "title": { "en": "Recovery and directory operations", "de": "Wiederherstellung und Verzeichnisbetrieb" },
+      "goal": { "en": "Test the forest recovery plan, back up every site, keep replication healthy and remove duplicate objects.", "de": "Den Wiederherstellungsplan für die Gesamtstruktur testen, jeden Standort sichern, die Replikation gesund halten und doppelte Objekte entfernen." },
+      "checks": ["AD-0603", "AD-1201", "AD-1202", "AD-1206", "AD-0503", "AD-1205"]
+    },
+    {
+      "id": "gpo-hygiene", "phase": 3, "effort": "medium", "area": "policies", "tier": 0,
+      "owner": { "en": "Group Policy team", "de": "Team Gruppenrichtlinien" },
+      "title": { "en": "Group Policy hygiene and coverage", "de": "Gruppenrichtlinien-Hygiene und -Abdeckung" },
+      "goal": { "en": "Make sure every system is reached by policy: move computers out of the default container, repair filtered or unreadable GPOs and delete broken or unused ones.", "de": "Sicherstellen, dass jedes System von Richtlinien erreicht wird: Computer aus dem Standardcontainer verschieben, gefilterte oder nicht lesbare GPOs reparieren und defekte oder ungenutzte löschen." },
+      "checks": ["AD-0920", "AD-0917", "AD-0918"]
+    },
+    {
+      "id": "baseline-servers", "phase": 3, "effort": "project", "area": "policies", "tier": 1,
+      "owner": { "en": "Group Policy team", "de": "Team Gruppenrichtlinien" },
+      "title": { "en": "Roll out the security baseline for domain controllers and servers", "de": "Sicherheits-Baseline für Domänencontroller und Server ausrollen" },
+      "goal": { "en": "These findings are one task: import the Microsoft and CIS baseline GPOs, test them on a pilot OU and link them. The individual deviations then disappear together.", "de": "Diese Befunde sind eine Aufgabe: die Baseline-GPOs von Microsoft und CIS importieren, in einer Pilot-OU testen und verknüpfen. Die einzelnen Abweichungen verschwinden dann gemeinsam." },
+      "checks": ["AD-0623", "AD-0624", "AD-0625", "AD-0626", "AD-0921", "AD-0922", "AD-0923", "AD-0924", "AD-0925", "AD-0926", "AD-0927", "AD-0928"]
+    },
+    {
+      "id": "baseline-clients", "phase": 3, "effort": "project", "area": "policies", "tier": 2,
+      "owner": { "en": "Group Policy and Windows team", "de": "Team Gruppenrichtlinien und Windows" },
+      "title": { "en": "Roll out the security baseline for Windows 11 clients", "de": "Sicherheits-Baseline für Windows-11-Clients ausrollen" },
+      "goal": { "en": "Import the CIS Windows 11 baseline GPOs, test them on a pilot group of clients and link them to the client OUs.", "de": "Die CIS-Windows-11-Baseline-GPOs importieren, mit einer Pilotgruppe von Clients testen und mit den Client-OUs verknüpfen." },
+      "checks": ["AD-0929", "AD-0930", "AD-0931", "AD-0932", "AD-0933", "AD-0934", "AD-0935", "AD-0936"]
+    }
+  ]
+}

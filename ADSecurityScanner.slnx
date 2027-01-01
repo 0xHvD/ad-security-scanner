@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ADSecurityScanner/ADSecurityScanner.csproj" />
+    <Project Path="src/ADSecurityScanner.Core/ADSecurityScanner.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ADSecurityScanner.Core.Tests/ADSecurityScanner.Core.Tests.csproj" />
+    <Project Path="tests/ADSecurityScanner.Schema.Tests/ADSecurityScanner.Schema.Tests.csproj" />
+  </Folder>
+</Solution>

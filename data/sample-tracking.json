@@ -1,0 +1,7 @@
+{
+  "findings": [
+    { "id": "AD-0807", "status": "planned", "owner": "Directory team", "due": "2027-03-31", "ticket": "INC-4711", "note": "next maintenance window" },
+    { "id": "AD-0802", "status": "planned", "owner": "Directory team", "due": "2027-02-15", "ticket": "INC-4712" },
+    { "id": "AD-0501", "status": "thirdParty", "owner": "SOC", "note": "The EDR blocks Kerberoasting requests" }
+  ]
+}

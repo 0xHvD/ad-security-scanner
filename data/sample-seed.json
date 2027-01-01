@@ -1,0 +1,354 @@
+{
+  "DomainControllers": [
+    { "Name": "LAB-DC01", "HasReplicationErrors": false, "Detail": null },
+    { "Name": "LAB-DC02", "HasReplicationErrors": false, "Detail": null }
+  ],
+  "Users": [
+    {
+      "SamAccountName": "alice.admin",
+      "Enabled": true,
+      "PasswordNeverExpires": false,
+      "PasswordNotRequired": false,
+      "IsServiceAccount": false,
+      "LastLogon": "2024-05-15T08:30:00Z",
+      "GroupMembership": [ "Domain Users" ]
+    },
+    {
+      "SamAccountName": "svc_sql",
+      "Enabled": true,
+      "PasswordNeverExpires": true,
+      "PasswordNotRequired": false,
+      "IsServiceAccount": true,
+      "LastLogon": "2024-03-10T00:00:00Z",
+      "GroupMembership": [ "Domain Users", "Domain Admins" ],
+      "SidHistory": [ "S-1-5-21-OLDDOMAIN-512" ]
+    },
+    {
+      "SamAccountName": "tier0-admin",
+      "Enabled": true,
+      "PasswordNeverExpires": false,
+      "PasswordNotRequired": false,
+      "IsServiceAccount": false,
+      "LastLogon": "2025-03-01T00:00:00Z",
+      "GroupMembership": [ "Domain Admins", "Enterprise Admins" ],
+      "IsProtectedUser": false,
+      "IsAdminCount": true
+    },
+    {
+      "SamAccountName": "krbtgt",
+      "Enabled": false,
+      "PasswordNeverExpires": true,
+      "PasswordNotRequired": false,
+      "IsServiceAccount": false,
+      "LastLogon": null,
+      "GroupMembership": [ "Domain Users" ],
+      "PasswordLastSet": "2022-01-01T00:00:00Z"
+    },
+    {
+      "SamAccountName": "dave",
+      "Enabled": true,
+      "PasswordNeverExpires": false,
+      "PasswordNotRequired": false,
+      "IsServiceAccount": false,
+      "LastLogon": null,
+      "GroupMembership": [ "Domain Users" ]
+    },
+    {
+      "SamAccountName": "legacyapp",
+      "Enabled": true,
+      "PasswordNeverExpires": true,
+      "PasswordNotRequired": true,
+      "IsServiceAccount": true,
+      "LastLogon": "2023-12-01T00:00:00Z",
+      "GroupMembership": [ "Domain Users" ],
+      "PasswordReversibleEncryption": true
+    }
+  ],
+  "PasswordPolicy": {
+    "MinimumPasswordLength": 10,
+    "PasswordHistory": 12,
+    "MaximumPasswordAge": "90.00:00:00",
+    "MinimumPasswordAge": "00:00:00",
+    "ComplexityEnabled": true,
+    "ReversibleEncryptionEnabled": true
+  },
+  "LdapSecurity": {
+    "LdapSigningRequired": false,
+    "LdapChannelBindingEnabled": false,
+    "Detail": "LDAP signing requirement set to 'None'."
+  },
+  "ProtocolSettings": {
+    "LmHashEnabled": true,
+    "NtlmV1Enabled": true,
+    "Smb1Enabled": true,
+    "Tls10Enabled": true,
+    "Tls11Enabled": false,
+    "AdditionalFindings": [
+      "Netlogon secure channel allows RC4.",
+      "WSUS still forces TLS 1.0."
+    ],
+    "NullSessionAllowed": true,
+    "NullSessionShares": [ "IPC$", "NETLOGON" ]
+  },
+  "AuditPolicy": {
+    "HasData": true,
+    "ForceAdvancedAuditPolicy": false,
+    "DirectoryServiceChangesEnabled": false,
+    "SecurityGroupManagementEnabled": true,
+    "ProcessCreationEnabled": true,
+    "CommandLineLoggingEnabled": false,
+    "ScriptBlockLoggingEnabled": false,
+    "ModuleLoggingEnabled": true,
+    "TranscriptionEnabled": false,
+    "TierZeroSaclCoverage": false,
+    "Detail": "Simulation seed: DCs missing script block logging and directory service change auditing."
+  },
+  "RdpSecurity": {
+    "HasData": true,
+    "TierZeroRdpEnabled": true,
+    "TierOneBroadRdp": true,
+    "NlaRequiredOnTierZero": false,
+    "NlaRequiredEverywhere": false,
+    "EncryptedRpcRequired": false,
+    "PromptForPassword": false,
+    "RemoteCredentialGuardRequired": false,
+    "BroadRdpPrincipals": [ "Domain Users", "Tier2-Helpdesk" ],
+    "Detail": "Simulation seed: RDP broadly enabled without NLA."
+  },
+  "UncHardening": {
+    "HasData": true,
+    "SysvolHardened": false,
+    "NetlogonHardened": false,
+    "ClientSmbSigningRequired": false,
+    "ServerSmbSigningRequired": false,
+    "Detail": "Simulation seed: Hardened UNC paths missing; SMB signing optional."
+  },
+  "Backups": [
+    { "Name": "LAB-DC01", "HasRecentSystemStateBackup": true, "LastBackupTime": "2025-03-05T07:00:00Z", "IsWritable": true, "SiteName": "HQ" },
+    { "Name": "LAB-DC02", "HasRecentSystemStateBackup": false, "LastBackupTime": null, "IsWritable": true, "SiteName": "HQ" },
+    { "Name": "LAB-RODC01", "HasRecentSystemStateBackup": false, "LastBackupTime": null, "IsWritable": false, "SiteName": "Remote01" }
+  ],
+  "Sites": [
+    { "Name": "HQ", "IsCritical": true, "SubnetCount": 3, "WritableDomainControllerCount": 2, "ReadOnlyDomainControllerCount": 0 },
+    { "Name": "Remote01", "IsCritical": true, "SubnetCount": 2, "WritableDomainControllerCount": 0, "ReadOnlyDomainControllerCount": 1 },
+    { "Name": "Remote02", "IsCritical": false, "SubnetCount": 1, "WritableDomainControllerCount": 0, "ReadOnlyDomainControllerCount": 0 }
+  ],
+  "ScriptEngines": {
+    "HasData": true,
+    "TierZeroInternetBlocked": false,
+    "TierOneInternetBlocked": false,
+    "AppControlEnforced": false,
+    "PowerShellLoggingEnabled": false,
+    "ProtectedEventLoggingEnabled": false,
+    "Exceptions": [ "AdminLab" ],
+    "Detail": "Simulation seed: script engines unrestricted; no WDAC/AppLocker."
+  },
+  "NameResolution": {
+    "HasData": true,
+    "LlmnrDisabled": false,
+    "NetbiosDisabled": false,
+    "WpadHardened": false,
+    "NonCompliantScopes": [ "Tier0-Admins", "Remote01" ],
+    "Detail": "Simulation seed: LLMNR/NetBIOS remain enabled across multiple OUs."
+  },
+  "ServiceStatus": [
+    { "Name": "LAB-DC01", "SpoolerEnabled": true, "WebClientEnabled": true },
+    { "Name": "LAB-DC02", "SpoolerEnabled": true, "WebClientEnabled": false },
+    { "Name": "LAB-RODC01", "SpoolerEnabled": false, "WebClientEnabled": true }
+  ],
+  "DnsZones": {
+    "HasData": true,
+    "Zones": [
+      { "ZoneName": "corp.local", "SecureUpdatesOnly": false, "TransfersRestricted": false, "HasBroadWriteAcl": true, "Detail": "Authenticated Users have write permissions." },
+      { "ZoneName": "1.168.192.in-addr.arpa", "SecureUpdatesOnly": true, "TransfersRestricted": true, "HasBroadWriteAcl": false, "Detail": null }
+    ],
+    "Detail": "Simulation seed: corp.local allows non-secure updates and open transfers."
+  },
+  "SmbSigning": {
+    "HasData": true,
+    "ClientSigningRequired": false,
+    "ServerSigningRequired": false,
+    "Detail": "Simulation seed: SMB signing optional for clients and servers."
+  },
+  "SysvolReplication": {
+    "HasData": true,
+    "UsesDfsr": false,
+    "Detail": "Simulation seed: SYSVOL still replicates with FRS."
+  },
+  "LdapDiscovery": {
+    "HasData": true,
+    "UnsignedBinds": [
+      { "Client": "legacyapp01", "Issue": "Unsigned simple bind", "Detail": "EventID 2886" },
+      { "Client": "printer01", "Issue": "Unsigned SASL bind", "Detail": null }
+    ],
+    "MissingChannelBinding": [
+      { "Client": "middleware01", "Issue": "Channel binding not enforced", "Detail": "EventID 3039" }
+    ],
+    "Detail": "Simulation seed: LDAP discovery telemetry captured for several clients."
+  },
+  "Laps": {
+    "HasData": true,
+    "TotalComputers": 50,
+    "LapsManagedComputers": 20,
+    "ComputersWithBroadReadAcl": 5,
+    "LegacyLapsInstalled": true,
+    "WindowsLapsEnabled": false,
+    "Detail": "Simulation seed: 60% of computers lack LAPS; Domain Users can read LAPS passwords."
+  },
+  "DomainSecurity": {
+    "HasData": true,
+    "MachineAccountQuota": 10,
+    "PreWindows2000CompatibleAccessEnabled": true,
+    "PreWindows2000GroupMembers": [ "Authenticated Users", "Everyone" ],
+    "RecycleBinEnabled": false,
+    "DomainFunctionalLevel": 7,
+    "Detail": "Simulation seed: Default MAQ of 10 allows any user to join computers."
+  },
+  "DirectoryReplication": {
+    "HasData": true,
+    "AccountsWithReplicationRights": [ "Domain Controllers", "Enterprise Domain Controllers", "svc_aadconnect", "helpdesk_svc" ],
+    "ExpectedLegitimateAccounts": [ "Domain Controllers", "Enterprise Domain Controllers", "ENTERPRISE DOMAIN CONTROLLERS", "svc_aadconnect" ],
+    "Detail": "Simulation seed: helpdesk_svc has unexpected DCSync rights."
+  },
+  "GppPasswords": {
+    "HasData": true,
+    "CpasswordFound": true,
+    "AffectedGpoNames": [ "Legacy Workstation Support", "Server Build Policy" ],
+    "AffectedFilePaths": [
+      "\\\\lab.local\\SYSVOL\\lab.local\\Policies\\{aaaaaaaa-bbbb-cccc-dddd-eeeeeeee0002}\\Groups.xml",
+      "\\\\lab.local\\SYSVOL\\lab.local\\Policies\\{aaaaaaaa-bbbb-cccc-dddd-eeeeeeee0003}\\Services.xml"
+    ],
+    "Detail": "Simulation seed: cpassword found in 2 GPO files."
+  },
+  "GroupPolicies": [
+    {
+      "Id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeee0001",
+      "Name": "Domain Controllers Policy",
+      "Tier": "Tier0",
+      "LinkedTargets": [ "OU=Domain Controllers,DC=lab,DC=local" ],
+      "DirectoryPermissions": [
+        { "Principal": "Domain Admins", "Permission": "EditSettings" },
+        { "Principal": "Server Operators", "Permission": "EditSettings" }
+      ],
+      "SysvolPermissions": [
+        { "Principal": "Domain Admins", "Permission": "EditSettings" },
+        { "Principal": "Authenticated Users", "Permission": "Read" }
+      ],
+      "LocalGroupActions": []
+    },
+    {
+      "Id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeee0002",
+      "Name": "Legacy Workstation Support",
+      "Tier": "Tier2",
+      "LinkedTargets": [ "OU=Workstations,DC=lab,DC=local" ],
+      "DirectoryPermissions": [
+        { "Principal": "Domain Admins", "Permission": "EditSettings" },
+        { "Principal": "Helpdesk Tier2", "Permission": "EditSettings" }
+      ],
+      "SysvolPermissions": [
+        { "Principal": "Domain Admins", "Permission": "EditSettings" },
+        { "Principal": "Authenticated Users", "Permission": "Apply" }
+      ],
+      "LocalGroupActions": [
+        {
+          "GroupName": "Administrators",
+          "ActionType": "Add",
+          "Members": [ "Domain Users" ],
+          "TargetTier": "Tier2",
+          "Scope": "All workstations"
+        }
+      ]
+    },
+    {
+      "Id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeee0003",
+      "Name": "File Server Management",
+      "Tier": "Tier1",
+      "LinkedTargets": [ "OU=Servers,DC=lab,DC=local" ],
+      "DirectoryPermissions": [
+        { "Principal": "Domain Admins", "Permission": "EditSettings" },
+        { "Principal": "FileOps Team", "Permission": "EditSettings" }
+      ],
+      "SysvolPermissions": [
+        { "Principal": "Domain Admins", "Permission": "EditSettings" },
+        { "Principal": "FileOps Team", "Permission": "EditSettings" }
+      ],
+      "LocalGroupActions": [
+        {
+          "GroupName": "Administrators",
+          "ActionType": "Replace",
+          "Members": [ "FileOps Tier1 Admins" ],
+          "TargetTier": "Tier1",
+          "Scope": "File servers"
+        }
+      ]
+    }
+  ],
+  "Domain": {
+    "HasData": true,
+    "DomainName": "lab.local",
+    "ForestName": "lab.local",
+    "DomainSid": "S-1-5-21-1004336348-1177238915-682003330",
+    "DomainFunctionalLevel": 4,
+    "ForestFunctionalLevel": 4,
+    "SchemaVersion": 87,
+    "KrbtgtPasswordLastSet": "2023-06-01T00:00:00Z",
+    "GuestAccountEnabled": true,
+    "MachineAccountQuota": 10,
+    "RecycleBinEnabled": false,
+    "SchemaAdminMembers": [
+      "CN=Administrator,CN=Users,DC=lab,DC=local"
+    ],
+    "PreWindows2000NonDefaultMembers": [
+      "CN=svc_legacy,CN=Users,DC=lab,DC=local"
+    ],
+    "PreWindows2000AnonymousAccess": true,
+    "PreWindows2000AuthenticatedUsers": true,
+    "DsHeuristics": "0000002",
+    "LapsSchemaInstalled": false
+  },
+  "Computers": [
+    {
+      "Name": "DC01",
+      "OperatingSystem": "Windows Server 2008 R2 Enterprise",
+      "IsDomainController": true,
+      "LastLogon": "2025-01-01T00:00:00Z"
+    },
+    {
+      "Name": "SRV-OLD01",
+      "OperatingSystem": "Windows Server 2003",
+      "TrustedForDelegation": true,
+      "LastLogon": "2999-01-01T00:00:00Z"
+    },
+    {
+      "Name": "WKS-001",
+      "OperatingSystem": "Windows 7 Professional",
+      "LastLogon": "2999-01-01T00:00:00Z"
+    },
+    {
+      "Name": "WKS-002",
+      "OperatingSystem": "Windows 10 Enterprise",
+      "HasLapsPassword": true,
+      "LastLogon": "2999-01-01T00:00:00Z"
+    }
+  ],
+  "Trusts": [
+    {
+      "TargetName": "partner.example",
+      "Direction": "Bidirectional",
+      "Type": "Uplevel",
+      "Attributes": "ForestTransitive, EnableTgtDelegation, TreatAsExternal",
+      "WhenCreated": "2021-01-01T00:00:00Z",
+      "WhenChanged": "2024-01-01T00:00:00Z",
+      "SupportedEncryptionTypes": 0
+    },
+    {
+      "TargetName": "legacy.nt4",
+      "Direction": "Outbound",
+      "Type": "Downlevel",
+      "Attributes": "None",
+      "WhenCreated": "2018-01-01T00:00:00Z",
+      "WhenChanged": "2022-01-01T00:00:00Z",
+      "SupportedEncryptionTypes": 4
+    }
+  ]
+}

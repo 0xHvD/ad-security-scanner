@@ -1,0 +1,17 @@
+{
+  "exceptions": [
+    {
+      "id": "AD-0925",
+      "reason": "The remaining Windows component settings are Level 2 recommendations that the business has decided not to apply on domain controllers.",
+      "owner": "Directory team",
+      "approvedBy": "CISO",
+      "expires": "2027-06-30"
+    },
+    {
+      "settingId": "CIS-18.10.8.3",
+      "reason": "Autoplay is controlled by the endpoint product; the GPO is not needed on servers.",
+      "owner": "Endpoint team",
+      "expires": "2027-03-31"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  // Example for --evidence: what the assessor knows about the forest recovery plan (AD-1202).
+  // Dates are calendar dates. Replace the values with the facts of the assessed environment.
+  "forestRecovery": {
+    "planDocumented": true,
+    "planReviewedOn": "2026-03-01",
+    "lastTabletopExercise": "2026-01-15",
+    "lastTechnicalDrill": "2025-06-10",
+    "coversDcRebuildSequence": true,
+    "coversCredentialRotation": true,
+    "coversGpoSysvolIntegrity": false,
+    "coversHybridDependencies": null,
+    "ownerAssigned": true
+  }
+}

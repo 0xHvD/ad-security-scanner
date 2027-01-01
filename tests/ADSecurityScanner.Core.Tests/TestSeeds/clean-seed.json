@@ -1,0 +1,3003 @@
+{
+ "DomainControllers": [
+  {
+   "Name": "DC01",
+   "HasReplicationErrors": false
+  },
+  {
+   "Name": "DC02",
+   "HasReplicationErrors": false
+  }
+ ],
+ "Users": [
+  {
+   "SamAccountName": "alice",
+   "Enabled": true,
+   "PasswordNeverExpires": false,
+   "PasswordNotRequired": false,
+   "IsServiceAccount": false,
+   "LastLogon": "@-3d",
+   "GroupMembership": [
+    "Domain Users"
+   ],
+   "DoNotRequirePreAuthentication": false,
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SensitiveAndNotDelegated": false,
+   "IsProtectedUser": false,
+   "SupportedEncryptionTypes": 24,
+   "ServicePrincipalNames": [],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "HasShadowCredentials": false,
+   "SidHistory": [],
+   "IsAdminCount": false,
+   "DistinguishedName": "CN=alice,OU=Staff,DC=lab,DC=local",
+   "IsLockedOut": false,
+   "PasswordAttributes": [],
+   "PrimaryGroupId": 0,
+   "SmartCardRequired": false,
+   "UseDesKeyOnly": false,
+   "AltSecurityIdentities": [],
+   "WhenCreated": "@-900d",
+   "PasswordLastSet": "@-30d"
+  },
+  {
+   "SamAccountName": "bob",
+   "Enabled": true,
+   "PasswordNeverExpires": false,
+   "PasswordNotRequired": false,
+   "IsServiceAccount": false,
+   "LastLogon": "@-3d",
+   "GroupMembership": [
+    "Domain Users"
+   ],
+   "DoNotRequirePreAuthentication": false,
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SensitiveAndNotDelegated": false,
+   "IsProtectedUser": false,
+   "SupportedEncryptionTypes": 24,
+   "ServicePrincipalNames": [],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "HasShadowCredentials": false,
+   "SidHistory": [],
+   "IsAdminCount": false,
+   "DistinguishedName": "CN=bob,OU=Staff,DC=lab,DC=local",
+   "IsLockedOut": false,
+   "PasswordAttributes": [],
+   "PrimaryGroupId": 0,
+   "SmartCardRequired": false,
+   "UseDesKeyOnly": false,
+   "AltSecurityIdentities": [],
+   "WhenCreated": "@-900d",
+   "PasswordLastSet": "@-30d"
+  },
+  {
+   "SamAccountName": "carol",
+   "Enabled": false,
+   "PasswordNeverExpires": false,
+   "PasswordNotRequired": false,
+   "IsServiceAccount": false,
+   "LastLogon": "@-200d",
+   "GroupMembership": [
+    "Domain Users"
+   ],
+   "DoNotRequirePreAuthentication": false,
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SensitiveAndNotDelegated": false,
+   "IsProtectedUser": false,
+   "SupportedEncryptionTypes": 24,
+   "ServicePrincipalNames": [],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "HasShadowCredentials": false,
+   "SidHistory": [],
+   "IsAdminCount": false,
+   "DistinguishedName": "CN=carol,OU=Staff,DC=lab,DC=local",
+   "IsLockedOut": false,
+   "PasswordAttributes": [],
+   "PrimaryGroupId": 0,
+   "SmartCardRequired": false,
+   "UseDesKeyOnly": false,
+   "AltSecurityIdentities": [],
+   "WhenCreated": "@-900d",
+   "PasswordLastSet": "@-30d"
+  },
+  {
+   "SamAccountName": "svc_app",
+   "Enabled": true,
+   "PasswordNeverExpires": false,
+   "PasswordNotRequired": false,
+   "IsServiceAccount": true,
+   "LastLogon": "@-3d",
+   "GroupMembership": [
+    "Domain Users"
+   ],
+   "DoNotRequirePreAuthentication": false,
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SensitiveAndNotDelegated": false,
+   "IsProtectedUser": false,
+   "SupportedEncryptionTypes": 24,
+   "ServicePrincipalNames": [
+    "HTTP/app.lab.local"
+   ],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "HasShadowCredentials": false,
+   "SidHistory": [],
+   "IsAdminCount": false,
+   "DistinguishedName": "CN=svc_app,OU=Staff,DC=lab,DC=local",
+   "IsLockedOut": false,
+   "PasswordAttributes": [],
+   "PrimaryGroupId": 0,
+   "SmartCardRequired": false,
+   "UseDesKeyOnly": false,
+   "AltSecurityIdentities": [],
+   "WhenCreated": "@-900d",
+   "PasswordLastSet": "@-100d"
+  },
+  {
+   "SamAccountName": "adm.alice",
+   "Enabled": true,
+   "PasswordNeverExpires": false,
+   "PasswordNotRequired": false,
+   "IsServiceAccount": false,
+   "LastLogon": "@-3d",
+   "GroupMembership": [
+    "Domain Users",
+    "Protected Users",
+    "Enterprise Admins"
+   ],
+   "DoNotRequirePreAuthentication": false,
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SensitiveAndNotDelegated": true,
+   "IsProtectedUser": true,
+   "SupportedEncryptionTypes": 24,
+   "ServicePrincipalNames": [],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "HasShadowCredentials": false,
+   "SidHistory": [],
+   "IsAdminCount": true,
+   "DistinguishedName": "CN=adm.alice,OU=Admins,DC=lab,DC=local",
+   "IsLockedOut": false,
+   "PasswordAttributes": [],
+   "PrimaryGroupId": 0,
+   "SmartCardRequired": true,
+   "UseDesKeyOnly": false,
+   "AltSecurityIdentities": [],
+   "WhenCreated": "@-900d",
+   "PasswordLastSet": "@-30d"
+  }
+ ],
+ "PasswordPolicy": {
+  "MinimumPasswordLength": 14,
+  "PasswordHistory": 24,
+  "MaximumPasswordAge": "00:00:00",
+  "MinimumPasswordAge": "1.00:00:00",
+  "ComplexityEnabled": true,
+  "ReversibleEncryptionEnabled": false,
+  "LockoutThreshold": 10,
+  "LockoutDuration": "00:30:00",
+  "LockoutObservationWindow": "00:30:00"
+ },
+ "LdapSecurity": {
+  "LdapSigningRequired": true,
+  "LdapChannelBindingEnabled": true,
+  "Detail": null,
+  "HasData": true
+ },
+ "GroupPolicies": [
+  {
+   "Id": "31b2f340-016d-11d2-945f-00c04fb984f9",
+   "Tier": "Tier0",
+   "Name": "Default Domain Policy",
+   "LinkedTargets": [
+    "DC=lab,DC=local"
+   ],
+   "DirectoryPermissions": [
+    {
+     "Permission": "EditSettings",
+     "Principal": "Domain Admins",
+     "HasWriteAccess": true
+    },
+    {
+     "Principal": "Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "Permission": "Read",
+     "HasWriteAccess": false
+    },
+    {
+     "Principal": "Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "Permission": "Apply",
+     "HasWriteAccess": false
+    }
+   ],
+   "SysvolPermissions": [
+    {
+     "Permission": "EditSettings",
+     "Principal": "Domain Admins",
+     "HasWriteAccess": true
+    },
+    {
+     "Permission": "Read",
+     "Principal": "Authenticated Users",
+     "HasWriteAccess": false
+    }
+   ],
+   "LocalGroupActions": [],
+   "IsTierZero": true
+  },
+  {
+   "Id": "6ac1786c-016f-11d2-945f-00c04fb984f9",
+   "Tier": "Tier0",
+   "Name": "Default Domain Controllers Policy",
+   "LinkedTargets": [
+    "OU=Domain Controllers,DC=lab,DC=local"
+   ],
+   "DirectoryPermissions": [
+    {
+     "Permission": "EditSettings",
+     "Principal": "Domain Admins",
+     "HasWriteAccess": true
+    },
+    {
+     "Principal": "Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "Permission": "Read",
+     "HasWriteAccess": false
+    },
+    {
+     "Principal": "Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "Permission": "Apply",
+     "HasWriteAccess": false
+    }
+   ],
+   "SysvolPermissions": [
+    {
+     "Permission": "EditSettings",
+     "Principal": "Domain Admins",
+     "HasWriteAccess": true
+    },
+    {
+     "Permission": "Read",
+     "Principal": "Authenticated Users",
+     "HasWriteAccess": false
+    }
+   ],
+   "LocalGroupActions": [],
+   "IsTierZero": true
+  },
+  {
+   "Id": "aaaaaaaa-0000-0000-0000-000000000003",
+   "Tier": "Tier2",
+   "Name": "Workstation Hardening",
+   "LinkedTargets": [
+    "OU=Workstations,DC=lab,DC=local"
+   ],
+   "DirectoryPermissions": [
+    {
+     "Permission": "EditSettings",
+     "Principal": "Domain Admins",
+     "HasWriteAccess": true
+    },
+    {
+     "Principal": "Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "Permission": "Read",
+     "HasWriteAccess": false
+    },
+    {
+     "Principal": "Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "Permission": "Apply",
+     "HasWriteAccess": false
+    }
+   ],
+   "SysvolPermissions": [
+    {
+     "Permission": "EditSettings",
+     "Principal": "Domain Admins",
+     "HasWriteAccess": true
+    },
+    {
+     "Permission": "Read",
+     "Principal": "Authenticated Users",
+     "HasWriteAccess": false
+    }
+   ],
+   "LocalGroupActions": [],
+   "IsTierZero": false
+  },
+  {
+   "Id": "aaaaaaaa-0000-0000-0000-000000000010",
+   "Tier": "Tier1",
+   "Name": "Tier Separation",
+   "LinkedTargets": [
+    "OU=Servers,DC=lab,DC=local"
+   ],
+   "DirectoryPermissions": [
+    {
+     "Permission": "EditSettings",
+     "Principal": "Domain Admins",
+     "HasWriteAccess": true
+    },
+    {
+     "Principal": "Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "Permission": "Read",
+     "HasWriteAccess": false
+    },
+    {
+     "Principal": "Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "Permission": "Apply",
+     "HasWriteAccess": false
+    }
+   ],
+   "SysvolPermissions": [
+    {
+     "Permission": "EditSettings",
+     "Principal": "Domain Admins",
+     "HasWriteAccess": true
+    },
+    {
+     "Permission": "Read",
+     "Principal": "Authenticated Users",
+     "HasWriteAccess": false
+    }
+   ],
+   "LocalGroupActions": [],
+   "IsTierZero": false
+  }
+ ],
+ "Backups": [
+  {
+   "Name": "DC01",
+   "HasRecentSystemStateBackup": true,
+   "LastBackupTime": "@-1d",
+   "IsWritable": true,
+   "SiteName": "HQ",
+   "IsKnown": true
+  },
+  {
+   "Name": "DC02",
+   "HasRecentSystemStateBackup": true,
+   "LastBackupTime": "@-1d",
+   "IsWritable": true,
+   "SiteName": "HQ",
+   "IsKnown": true
+  }
+ ],
+ "Sites": [
+  {
+   "Name": "HQ",
+   "IsCritical": true,
+   "SubnetCount": 3,
+   "WritableDomainControllerCount": 2,
+   "ReadOnlyDomainControllerCount": 0
+  }
+ ],
+ "ServiceStatus": [
+  {
+   "Name": "DC01",
+   "SpoolerEnabled": false,
+   "WebClientEnabled": false
+  },
+  {
+   "Name": "DC02",
+   "SpoolerEnabled": false,
+   "WebClientEnabled": false
+  }
+ ],
+ "DnsZones": {
+  "HasData": true,
+  "Zones": [
+   {
+    "ZoneName": "lab.local",
+    "SecureUpdatesOnly": true,
+    "TransfersRestricted": true,
+    "HasBroadWriteAcl": false
+   }
+  ]
+ },
+ "SmbSigning": {
+  "HasData": true,
+  "ClientSigningRequired": true,
+  "ServerSigningRequired": true
+ },
+ "SysvolReplication": {
+  "HasData": true,
+  "UsesDfsr": true
+ },
+ "LdapDiscovery": {
+  "HasData": true,
+  "UnsignedBinds": [],
+  "MissingChannelBinding": []
+ },
+ "Domain": {
+  "HasData": true,
+  "DomainName": "lab.local",
+  "NetBiosName": "LAB",
+  "CreatedAt": "@-3100d",
+  "ForestName": "lab.local",
+  "ForestDomains": [
+   "lab.local"
+  ],
+  "DomainSid": "S-1-5-21-1004336348-1177238915-682003330",
+  "ForestRootSid": "",
+  "DomainFunctionalLevel": 7,
+  "ForestFunctionalLevel": 7,
+  "SchemaVersion": 88,
+  "KrbtgtPasswordLastSet": "@-60d",
+  "GuestAccountEnabled": false,
+  "MachineAccountQuota": 0,
+  "RecycleBinEnabled": true,
+  "TombstoneLifetimeDays": 180,
+  "SchemaAdminMembers": [],
+  "PreWindows2000NonDefaultMembers": [],
+  "PreWindows2000AnonymousAccess": false,
+  "PreWindows2000AuthenticatedUsers": false,
+  "DsHeuristics": "",
+  "LapsSchemaInstalled": true,
+  "AdministratorName": "Administrator",
+  "AdministratorEnabled": true,
+  "AdministratorLastLogon": "@-400d",
+  "AdministratorPasswordLastSet": "@-100d",
+  "DefaultComputersContainer": "OU=Workstations,DC=lab,DC=local",
+  "DefaultUsersContainer": "OU=Staff,DC=lab,DC=local",
+  "UnreadableParts": [],
+  "SchemaGuids": {
+   "ms-Mcs-AdmPwd": "e48d0154-bcf8-11d1-8702-00c04fb96050",
+   "msLAPS-Password": "b9b6b3c4-8b0e-4c1f-a8d2-5f1d6a4c9e11",
+   "msDS-DelegatedManagedServiceAccount": "0e1b47d7-40a3-4b48-8d1b-4cac0c1cdf21"
+  }
+ },
+ "Computers": [
+  {
+   "Name": "DC01",
+   "OperatingSystem": "Windows Server 2022 Standard",
+   "Enabled": true,
+   "IsDomainController": true,
+   "IsReadOnlyDomainController": false,
+   "LastLogon": "@-1d",
+   "PasswordLastSet": "@-20d",
+   "WhenCreated": "@-900d",
+   "DistinguishedName": "CN=DC01,OU=Domain Controllers,DC=lab,DC=local",
+   "OperatingSystemVersion": "10.0 (20348)",
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SupportedEncryptionTypes": 24,
+   "HasLapsPassword": false,
+   "SidHistory": [],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "PrimaryGroupId": 516,
+   "ServicePrincipalNames": [],
+   "IsReplicationConflict": false
+  },
+  {
+   "Name": "DC02",
+   "OperatingSystem": "Windows Server 2022 Standard",
+   "Enabled": true,
+   "IsDomainController": true,
+   "IsReadOnlyDomainController": false,
+   "LastLogon": "@-1d",
+   "PasswordLastSet": "@-20d",
+   "WhenCreated": "@-900d",
+   "DistinguishedName": "CN=DC02,OU=Domain Controllers,DC=lab,DC=local",
+   "OperatingSystemVersion": "10.0 (20348)",
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SupportedEncryptionTypes": 24,
+   "HasLapsPassword": false,
+   "SidHistory": [],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "PrimaryGroupId": 516,
+   "ServicePrincipalNames": [],
+   "IsReplicationConflict": false
+  },
+  {
+   "Name": "SRV-FILE01",
+   "OperatingSystem": "Windows Server 2022 Standard",
+   "Enabled": true,
+   "IsDomainController": false,
+   "IsReadOnlyDomainController": false,
+   "LastLogon": "@-1d",
+   "PasswordLastSet": "@-20d",
+   "WhenCreated": "@-900d",
+   "DistinguishedName": "CN=SRV-FILE01,OU=Servers,DC=lab,DC=local",
+   "OperatingSystemVersion": "10.0 (20348)",
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SupportedEncryptionTypes": 24,
+   "HasLapsPassword": true,
+   "SidHistory": [],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "PrimaryGroupId": 515,
+   "ServicePrincipalNames": [],
+   "IsReplicationConflict": false
+  },
+  {
+   "Name": "WKS-001",
+   "OperatingSystem": "Windows 11 Enterprise",
+   "Enabled": true,
+   "IsDomainController": false,
+   "IsReadOnlyDomainController": false,
+   "LastLogon": "@-1d",
+   "PasswordLastSet": "@-20d",
+   "WhenCreated": "@-900d",
+   "DistinguishedName": "CN=WKS-001,OU=Workstations,DC=lab,DC=local",
+   "OperatingSystemVersion": "10.0 (26100)",
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SupportedEncryptionTypes": 24,
+   "HasLapsPassword": true,
+   "SidHistory": [],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "PrimaryGroupId": 515,
+   "ServicePrincipalNames": [],
+   "IsReplicationConflict": false
+  },
+  {
+   "Name": "WKS-002",
+   "OperatingSystem": "Windows 11 Enterprise",
+   "Enabled": true,
+   "IsDomainController": false,
+   "IsReadOnlyDomainController": false,
+   "LastLogon": "@-1d",
+   "PasswordLastSet": "@-20d",
+   "WhenCreated": "@-900d",
+   "DistinguishedName": "CN=WKS-002,OU=Workstations,DC=lab,DC=local",
+   "OperatingSystemVersion": "10.0 (26100)",
+   "PasswordReversibleEncryption": false,
+   "TrustedForDelegation": false,
+   "TrustedToAuthForDelegation": false,
+   "SupportedEncryptionTypes": 24,
+   "HasLapsPassword": true,
+   "SidHistory": [],
+   "DelegationTargets": [],
+   "HasResourceBasedDelegation": false,
+   "PrimaryGroupId": 515,
+   "ServicePrincipalNames": [],
+   "IsReplicationConflict": false
+  }
+ ],
+ "Trusts": [],
+ "PrivilegedGroups": [
+  {
+   "Name": "Domain Admins",
+   "DirectMembers": [
+    "Administrator"
+   ],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Enterprise Admins",
+   "DirectMembers": [
+    "adm.alice"
+   ],
+   "NestedGroups": [],
+   "EffectiveUsers": [
+    {
+     "SamAccountName": "adm.alice",
+     "Enabled": true,
+     "LastLogon": "@-3d",
+     "PasswordLastSet": "@-30d",
+     "IsServiceAccount": false,
+     "PasswordNeverExpires": false,
+     "SmartCardRequired": true,
+     "CanBeDelegated": false,
+     "IsProtectedUser": true,
+     "DistinguishedName": "CN=adm.alice,OU=Admins,DC=lab,DC=local"
+    }
+   ],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Schema Admins",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Administrators",
+   "DirectMembers": [
+    "Domain Admins",
+    "Enterprise Admins",
+    "Administrator"
+   ],
+   "NestedGroups": [
+    "Domain Admins",
+    "Enterprise Admins"
+   ],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Server Operators",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Account Operators",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Print Operators",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Backup Operators",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "DnsAdmins",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Cert Publishers",
+   "DirectMembers": [
+    "CA01$"
+   ],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": true,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": [
+    "CA01$"
+   ]
+  }
+ ],
+ "PasswordSettings": [],
+ "DirectoryAcls": [
+  {
+   "DistinguishedName": "DC=lab,DC=local",
+   "Kind": "DomainRoot",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "BUILTIN\\Administrators",
+     "PrincipalSid": "S-1-5-32-544",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\ENTERPRISE DOMAIN CONTROLLERS",
+     "PrincipalSid": "S-1-5-9",
+     "IsAllow": true,
+     "Rights": "ExtendedRight",
+     "ObjectType": "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "LAB\\Domain Controllers",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-516",
+     "IsAllow": true,
+     "Rights": "ExtendedRight",
+     "ObjectType": "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": true,
+   "AuditEntries": [
+    {
+     "Principal": "Everyone",
+     "PrincipalSid": "S-1-1-0",
+     "Success": true,
+     "Failure": false,
+     "Rights": "WriteProperty, WriteDacl, WriteOwner"
+    }
+   ]
+  },
+  {
+   "DistinguishedName": "CN=AdminSDHolder,CN=System,DC=lab,DC=local",
+   "Kind": "AdminSdHolder",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "BUILTIN\\Administrators",
+     "PrincipalSid": "S-1-5-32-544",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "IsAllow": true,
+     "Rights": "GenericRead",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": true,
+   "AuditEntries": [
+    {
+     "Principal": "Everyone",
+     "PrincipalSid": "S-1-1-0",
+     "Success": true,
+     "Failure": false,
+     "Rights": "WriteProperty, WriteDacl, WriteOwner"
+    }
+   ]
+  },
+  {
+   "DistinguishedName": "OU=Domain Controllers,DC=lab,DC=local",
+   "Kind": "DomainControllersOu",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "BUILTIN\\Administrators",
+     "PrincipalSid": "S-1-5-32-544",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": true,
+   "AuditEntries": [
+    {
+     "Principal": "Everyone",
+     "PrincipalSid": "S-1-1-0",
+     "Success": true,
+     "Failure": false,
+     "Rights": "WriteProperty, WriteDacl, WriteOwner"
+    }
+   ]
+  },
+  {
+   "DistinguishedName": "CN=Policies,CN=System,DC=lab,DC=local",
+   "Kind": "GroupPolicyContainer",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "BUILTIN\\Administrators",
+     "PrincipalSid": "S-1-5-32-544",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "LAB\\Group Policy Creator Owners",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-520",
+     "IsAllow": true,
+     "Rights": "CreateChild",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": false,
+   "AuditEntries": []
+  },
+  {
+   "DistinguishedName": "CN=Domain Admins,CN=Users,DC=lab,DC=local",
+   "Kind": "PrivilegedGroup",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "BUILTIN\\Administrators",
+     "PrincipalSid": "S-1-5-32-544",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": true,
+   "AuditEntries": [
+    {
+     "Principal": "Everyone",
+     "PrincipalSid": "S-1-1-0",
+     "Success": true,
+     "Failure": false,
+     "Rights": "WriteProperty, WriteDacl, WriteOwner"
+    }
+   ]
+  },
+  {
+   "DistinguishedName": "OU=Workstations,DC=lab,DC=local",
+   "Kind": "OrganizationalUnit",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "Everyone",
+     "PrincipalSid": "S-1-1-0",
+     "IsAllow": false,
+     "Rights": "DeleteTree, Delete",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": false,
+   "AuditEntries": []
+  },
+  {
+   "DistinguishedName": "OU=Staff,DC=lab,DC=local",
+   "Kind": "OrganizationalUnit",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "Everyone",
+     "PrincipalSid": "S-1-1-0",
+     "IsAllow": false,
+     "Rights": "DeleteTree, Delete",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": false,
+   "AuditEntries": []
+  },
+  {
+   "DistinguishedName": "CN=DC01,OU=Domain Controllers,DC=lab,DC=local",
+   "Kind": "DomainControllerObject",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": false,
+   "AuditEntries": []
+  },
+  {
+   "DistinguishedName": "CN=DC02,OU=Domain Controllers,DC=lab,DC=local",
+   "Kind": "DomainControllerObject",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": false,
+   "AuditEntries": []
+  },
+  {
+   "DistinguishedName": "OU=Servers,DC=lab,DC=local",
+   "Kind": "OrganizationalUnit",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": true,
+   "Entries": [
+    {
+     "Principal": "Everyone",
+     "PrincipalSid": "S-1-1-0",
+     "IsAllow": false,
+     "Rights": "DeleteTree, Delete",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": false,
+   "AuditEntries": []
+  },
+  {
+   "DistinguishedName": "DC=lab.local,CN=MicrosoftDNS,DC=DomainDnsZones,DC=lab,DC=local",
+   "Kind": "DnsZone",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": true,
+   "AuditEntries": [
+    {
+     "Principal": "Everyone",
+     "PrincipalSid": "S-1-1-0",
+     "Success": true,
+     "Failure": false,
+     "Rights": "WriteProperty, WriteDacl, WriteOwner"
+    }
+   ]
+  },
+  {
+   "DistinguishedName": "CN=ADFS,CN=Microsoft,CN=Program Data,DC=lab,DC=local",
+   "Kind": "FederationKey",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": false,
+   "AuditEntries": []
+  },
+  {
+   "DistinguishedName": "CN=a1b2c3d4-0000-4000-8000-1234567890ab,CN=ADFS,CN=Microsoft,CN=Program Data,DC=lab,DC=local",
+   "Kind": "FederationKey",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "OwnerName": "LAB\\Domain Admins",
+   "ContainsProtectedObjects": false,
+   "Entries": [
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    },
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "Rights": "GenericAll",
+     "IsInherited": false,
+     "InheritOnly": false
+    }
+   ],
+   "AuditCollected": false,
+   "AuditEntries": []
+  }
+ ],
+ "SysvolAcls": [
+  {
+   "Path": "\\\\lab.local\\SYSVOL\\lab.local\\Policies",
+   "Entries": [
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "CanWrite": true,
+     "Rights": "FullControl"
+    },
+    {
+     "Principal": "BUILTIN\\Administrators",
+     "PrincipalSid": "S-1-5-32-544",
+     "IsAllow": true,
+     "CanWrite": true,
+     "Rights": "FullControl"
+    },
+    {
+     "Principal": "NT AUTHORITY\\Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "IsAllow": true,
+     "CanWrite": false,
+     "Rights": "ReadAndExecute"
+    }
+   ]
+  },
+  {
+   "Path": "\\\\lab.local\\NETLOGON",
+   "Entries": [
+    {
+     "Principal": "NT AUTHORITY\\SYSTEM",
+     "PrincipalSid": "S-1-5-18",
+     "IsAllow": true,
+     "CanWrite": true,
+     "Rights": "FullControl"
+    },
+    {
+     "Principal": "BUILTIN\\Administrators",
+     "PrincipalSid": "S-1-5-32-544",
+     "IsAllow": true,
+     "CanWrite": true,
+     "Rights": "FullControl"
+    },
+    {
+     "Principal": "NT AUTHORITY\\Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "IsAllow": true,
+     "CanWrite": false,
+     "Rights": "ReadAndExecute"
+    }
+   ]
+  }
+ ],
+ "PolicySettings": {
+  "HasData": true,
+  "Detail": "Simulated Group Policy settings.",
+  "UnreadableGpoCount": 0,
+  "Truncated": false,
+  "DomainDn": "DC=lab,DC=local",
+  "DomainControllersOuDn": "OU=Domain Controllers,DC=lab,DC=local",
+  "Gpos": [
+   {
+    "Id": "31b2f340-016d-11d2-945f-00c04fb984f9",
+    "Name": "Default Domain Policy",
+    "ComputerConfigurationEnabled": true,
+    "UserConfigurationEnabled": true,
+    "Values": [
+     {
+      "Hive": "Machine",
+      "Key": "kerberos",
+      "Name": "maxticketage",
+      "Deleted": false,
+      "Number": 10
+     },
+     {
+      "Hive": "Machine",
+      "Key": "kerberos",
+      "Name": "maxrenewage",
+      "Deleted": false,
+      "Number": 7
+     },
+     {
+      "Hive": "Machine",
+      "Key": "kerberos",
+      "Name": "maxserviceage",
+      "Deleted": false,
+      "Number": 600
+     },
+     {
+      "Hive": "Machine",
+      "Key": "kerberos",
+      "Name": "maxclockskew",
+      "Deleted": false,
+      "Number": 5
+     },
+     {
+      "Hive": "Machine",
+      "Key": "kerberos",
+      "Name": "ticketvalidateclient",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "systemaccess",
+      "Name": "minimumpasswordlength",
+      "Deleted": false,
+      "Number": 14
+     },
+     {
+      "Hive": "Machine",
+      "Key": "systemaccess",
+      "Name": "passwordcomplexity",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "systemaccess",
+      "Name": "passwordhistorysize",
+      "Deleted": false,
+      "Number": 24
+     },
+     {
+      "Hive": "Machine",
+      "Key": "systemaccess",
+      "Name": "lockoutbadcount",
+      "Deleted": false,
+      "Number": 10
+     },
+     {
+      "Hive": "Machine",
+      "Key": "systemaccess",
+      "Name": "cleartextpassword",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\lsa",
+      "Name": "lmcompatibilitylevel",
+      "Deleted": false,
+      "Number": 5
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\lsa",
+      "Name": "nolmhash",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\lsa",
+      "Name": "limitblankpassworduse",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\lsa",
+      "Name": "restrictanonymoussam",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\lsa",
+      "Name": "restrictanonymous",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\lsa",
+      "Name": "everyoneincludesanonymous",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\lsa",
+      "Name": "scenoapplylegacyauditpolicy",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\services\\lanmanworkstation\\parameters",
+      "Name": "requiresecuritysignature",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\services\\lanmanserver\\parameters",
+      "Name": "requiresecuritysignature",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\services\\lanmanserver\\parameters",
+      "Name": "restrictnullsessaccess",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\services\\netlogon\\parameters",
+      "Name": "requiresignorseal",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\services\\netlogon\\parameters",
+      "Name": "requirestrongkey",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\services\\netlogon\\parameters",
+      "Name": "sealsecurechannel",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\services\\netlogon\\parameters",
+      "Name": "signsecurechannel",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\services\\netlogon\\parameters",
+      "Name": "disablepasswordchange",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\services\\netlogon\\parameters",
+      "Name": "maximumpasswordage",
+      "Deleted": false,
+      "Number": 30
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows nt\\terminal services",
+      "Name": "fdenytsconnections",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows nt\\terminal services",
+      "Name": "userauthentication",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows nt\\terminal services",
+      "Name": "securitylayer",
+      "Deleted": false,
+      "Number": 2
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows nt\\terminal services",
+      "Name": "minencryptionlevel",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows nt\\terminal services",
+      "Name": "fencryptrpctraffic",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows nt\\terminal services",
+      "Name": "fpromptforpassword",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\credentialsdelegation",
+      "Name": "restrictedremoteadministration",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\networkprovider\\hardenedpaths",
+      "Name": "\\\\*\\sysvol",
+      "Deleted": false,
+      "Text": "RequireMutualAuthentication=1,RequireIntegrity=1,RequirePrivacy=1"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\networkprovider\\hardenedpaths",
+      "Name": "\\\\*\\netlogon",
+      "Deleted": false,
+      "Text": "RequireMutualAuthentication=1,RequireIntegrity=1,RequirePrivacy=1"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows nt\\dnsclient",
+      "Name": "enablemulticast",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\winrm\\service",
+      "Name": "allowautoconfig",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\winrm\\service",
+      "Name": "ipv4filter",
+      "Deleted": false,
+      "Text": "10.0.0.0/24"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\winrm\\service",
+      "Name": "allowunencryptedtraffic",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\winrm\\service",
+      "Name": "allowbasic",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\winrm\\client",
+      "Name": "allowunencryptedtraffic",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\winrm\\client",
+      "Name": "allowbasic",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\system",
+      "Name": "runasppl",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\deviceguard",
+      "Name": "enablevirtualizationbasedsecurity",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\deviceguard",
+      "Name": "lsacfgflags",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\securityproviders\\wdigest",
+      "Name": "uselogoncredential",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows defender\\windows defender exploit guard\\asr",
+      "Name": "exploitguard_asr_rules",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows defender\\windows defender exploit guard\\asr\\rules",
+      "Name": "9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2",
+      "Deleted": false,
+      "Text": "1"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows defender\\windows defender exploit guard\\asr\\rules",
+      "Name": "d1e49aac-8f56-4280-b9ba-993a6d77406c",
+      "Deleted": false,
+      "Text": "1"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows defender\\windows defender exploit guard\\asr\\rules",
+      "Name": "56a863a9-875e-4185-98a7-b882c64b5ce5",
+      "Deleted": false,
+      "Text": "1"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\microsoft\\windows\\currentversion\\policies\\system\\kerberos\\parameters",
+      "Name": "enablecbacandarmor",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\powershell\\scriptblocklogging",
+      "Name": "enablescriptblocklogging",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\powershell\\modulelogging",
+      "Name": "enablemodulelogging",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\powershell\\transcription",
+      "Name": "enabletranscripting",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\microsoft\\windows\\currentversion\\policies\\system\\audit",
+      "Name": "processcreationincludecmdline_enabled",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\eventlog\\protectedeventlogging",
+      "Name": "enableprotectedeventlogging",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\w32time\\parameters",
+      "Name": "type",
+      "Deleted": false,
+      "Text": "NT5DS"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\w32time\\config",
+      "Name": "maxposphasecorrection",
+      "Deleted": false,
+      "Number": 54000
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\w32time\\config",
+      "Name": "maxnegphasecorrection",
+      "Deleted": false,
+      "Number": 54000
+     }
+    ]
+   },
+   {
+    "Id": "6ac1786c-016f-11d2-945f-00c04fb984f9",
+    "Name": "Default Domain Controllers Policy",
+    "ComputerConfigurationEnabled": true,
+    "UserConfigurationEnabled": true,
+    "Values": [
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\lsa\\msv1_0",
+      "Name": "auditreceivingntlmtraffic",
+      "Deleted": false,
+      "Number": 2
+     },
+     {
+      "Hive": "Machine",
+      "Key": "system\\currentcontrolset\\control\\lsa\\msv1_0",
+      "Name": "restrictreceivingntlmtraffic",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\microsoft\\windows\\currentversion\\policies\\system\\kdc\\parameters",
+      "Name": "enablecbacandarmor",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\microsoft\\windows\\currentversion\\policies\\system\\kdc\\parameters",
+      "Name": "cbacandarmorlevel",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\w32time\\parameters",
+      "Name": "type",
+      "Deleted": false,
+      "Text": "NTP"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\w32time\\parameters",
+      "Name": "ntpserver",
+      "Deleted": false,
+      "Text": "0.pool.ntp.org,0x9 1.pool.ntp.org,0x9"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\windowsupdate",
+      "Name": "wuserver",
+      "Deleted": false,
+      "Text": "https://wsus.lab.local:8531"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\windowsupdate\\au",
+      "Name": "usewuserver",
+      "Deleted": false,
+      "Number": 1
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\windowsupdate\\au",
+      "Name": "noautoupdate",
+      "Deleted": false,
+      "Number": 0
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\windowsupdate\\au",
+      "Name": "auoptions",
+      "Deleted": false,
+      "Number": 4
+     },
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\eventlog\\security",
+      "Name": "maxsize",
+      "Deleted": false,
+      "Number": 1048576
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce923c-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce9237-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce9235-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce9236-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce9242-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce9240-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce923f-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce9215-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce922f-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     },
+     {
+      "Hive": "Machine",
+      "Key": "audit\\advanced",
+      "Name": "0cce922b-69ae-11d9-bed3-505054503030",
+      "Deleted": false,
+      "Number": 3
+     }
+    ]
+   },
+   {
+    "Id": "aaaaaaaa-0000-0000-0000-000000000003",
+    "Name": "Workstation Hardening",
+    "ComputerConfigurationEnabled": true,
+    "UserConfigurationEnabled": true,
+    "Values": [
+     {
+      "Hive": "Machine",
+      "Key": "software\\policies\\microsoft\\windows\\system",
+      "Name": "runasppl",
+      "Deleted": false,
+      "Number": 1
+     }
+    ]
+   },
+   {
+    "Id": "aaaaaaaa-0000-0000-0000-000000000010",
+    "Name": "Tier Separation",
+    "ComputerConfigurationEnabled": true,
+    "UserConfigurationEnabled": true,
+    "Values": [
+     {
+      "Hive": "Machine",
+      "Key": "rights",
+      "Name": "sedenyinteractivelogonright",
+      "Deleted": false,
+      "Text": "S-1-5-21-1004336348-1177238915-682003330-512|S-1-5-21-1004336348-1177238915-682003330-519"
+     },
+     {
+      "Hive": "Machine",
+      "Key": "rights",
+      "Name": "sedenyremoteinteractivelogonright",
+      "Deleted": false,
+      "Text": "S-1-5-21-1004336348-1177238915-682003330-512|S-1-5-21-1004336348-1177238915-682003330-519"
+     }
+    ]
+   }
+  ],
+  "Containers": [
+   {
+    "DistinguishedName": "DC=lab,DC=local",
+    "BlocksInheritance": false,
+    "Links": [
+     {
+      "GpoId": "31b2f340-016d-11d2-945f-00c04fb984f9",
+      "Enabled": true,
+      "Enforced": false
+     }
+    ]
+   },
+   {
+    "DistinguishedName": "OU=Domain Controllers,DC=lab,DC=local",
+    "BlocksInheritance": false,
+    "Links": [
+     {
+      "GpoId": "6ac1786c-016f-11d2-945f-00c04fb984f9",
+      "Enabled": true,
+      "Enforced": false
+     }
+    ]
+   },
+   {
+    "DistinguishedName": "OU=Workstations,DC=lab,DC=local",
+    "BlocksInheritance": false,
+    "Links": [
+     {
+      "GpoId": "aaaaaaaa-0000-0000-0000-000000000003",
+      "Enabled": true,
+      "Enforced": false
+     }
+    ]
+   },
+   {
+    "DistinguishedName": "OU=Servers,DC=lab,DC=local",
+    "BlocksInheritance": false,
+    "Links": [
+     {
+      "GpoId": "aaaaaaaa-0000-0000-0000-000000000010",
+      "Enabled": true,
+      "Enforced": false
+     }
+    ]
+   }
+  ],
+  "DomainControllerChain": [
+   "DC=lab,DC=local",
+   "OU=Domain Controllers,DC=lab,DC=local"
+  ]
+ },
+ "GppCredentials": {
+  "HasData": true,
+  "Detail": null,
+  "FilesScanned": 14,
+  "Findings": []
+ },
+ "CertificateServices": {
+  "HasData": true,
+  "Templates": [
+   {
+    "Name": "User",
+    "DisplayName": "User",
+    "DistinguishedName": "CN=User,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "SchemaVersion": 1,
+    "NameFlags": 1107296258,
+    "EnrollmentFlags": 0,
+    "PrivateKeyFlags": 0,
+    "RaSignatureCount": 0,
+    "MinimalKeySize": 3072,
+    "ValidityPeriod": "365.00:00:00",
+    "ExtendedKeyUsages": [
+     "1.3.6.1.5.5.7.3.2",
+     "1.3.6.1.4.1.311.10.3.4",
+     "1.3.6.1.5.5.7.3.4"
+    ],
+    "PublishedOn": [
+     "LAB-CA01"
+    ],
+    "IssuancePolicies": [],
+    "Acl": {
+     "DistinguishedName": "CN=User,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+     "Kind": "CertificateTemplate",
+     "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+     "OwnerName": "LAB\\Enterprise Admins",
+     "ContainsProtectedObjects": false,
+     "Entries": [
+      {
+       "Principal": "LAB\\Enterprise Admins",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+       "IsAllow": true,
+       "Rights": "GenericAll",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "LAB\\Domain Admins",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+       "IsAllow": true,
+       "Rights": "GenericAll",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "NT AUTHORITY\\Authenticated Users",
+       "PrincipalSid": "S-1-5-11",
+       "IsAllow": true,
+       "Rights": "GenericRead",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "LAB\\Domain Users",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-513",
+       "IsAllow": true,
+       "Rights": "ExtendedRight",
+       "ObjectType": "0e10c968-78fb-11d2-90d4-00c04f79dc55",
+       "IsInherited": false,
+       "InheritOnly": false
+      }
+     ],
+     "AuditCollected": false,
+     "AuditEntries": []
+    }
+   },
+   {
+    "Name": "Machine",
+    "DisplayName": "Computer",
+    "DistinguishedName": "CN=Machine,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "SchemaVersion": 1,
+    "NameFlags": 402653184,
+    "EnrollmentFlags": 0,
+    "PrivateKeyFlags": 0,
+    "RaSignatureCount": 0,
+    "MinimalKeySize": 3072,
+    "ValidityPeriod": "365.00:00:00",
+    "ExtendedKeyUsages": [
+     "1.3.6.1.5.5.7.3.2",
+     "1.3.6.1.5.5.7.3.1"
+    ],
+    "PublishedOn": [
+     "LAB-CA01"
+    ],
+    "IssuancePolicies": [],
+    "Acl": {
+     "DistinguishedName": "CN=Machine,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+     "Kind": "CertificateTemplate",
+     "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+     "OwnerName": "LAB\\Enterprise Admins",
+     "ContainsProtectedObjects": false,
+     "Entries": [
+      {
+       "Principal": "LAB\\Enterprise Admins",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+       "IsAllow": true,
+       "Rights": "GenericAll",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "LAB\\Domain Admins",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+       "IsAllow": true,
+       "Rights": "GenericAll",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "NT AUTHORITY\\Authenticated Users",
+       "PrincipalSid": "S-1-5-11",
+       "IsAllow": true,
+       "Rights": "GenericRead",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "LAB\\Domain Computers",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-515",
+       "IsAllow": true,
+       "Rights": "ExtendedRight",
+       "ObjectType": "0e10c968-78fb-11d2-90d4-00c04f79dc55",
+       "IsInherited": false,
+       "InheritOnly": false
+      }
+     ],
+     "AuditCollected": false,
+     "AuditEntries": []
+    }
+   },
+   {
+    "Name": "CorpWebServer",
+    "DisplayName": "Corporate Web Server",
+    "DistinguishedName": "CN=CorpWebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "SchemaVersion": 2,
+    "NameFlags": 1,
+    "EnrollmentFlags": 0,
+    "PrivateKeyFlags": 0,
+    "RaSignatureCount": 0,
+    "MinimalKeySize": 3072,
+    "ValidityPeriod": "365.00:00:00",
+    "ExtendedKeyUsages": [
+     "1.3.6.1.5.5.7.3.1"
+    ],
+    "PublishedOn": [
+     "LAB-CA01"
+    ],
+    "IssuancePolicies": [],
+    "Acl": {
+     "DistinguishedName": "CN=CorpWebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+     "Kind": "CertificateTemplate",
+     "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+     "OwnerName": "LAB\\Enterprise Admins",
+     "ContainsProtectedObjects": false,
+     "Entries": [
+      {
+       "Principal": "LAB\\Enterprise Admins",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+       "IsAllow": true,
+       "Rights": "GenericAll",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "LAB\\Domain Admins",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+       "IsAllow": true,
+       "Rights": "GenericAll",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "NT AUTHORITY\\Authenticated Users",
+       "PrincipalSid": "S-1-5-11",
+       "IsAllow": true,
+       "Rights": "GenericRead",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "LAB\\Web Admins",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-1210",
+       "IsAllow": true,
+       "Rights": "ExtendedRight",
+       "ObjectType": "0e10c968-78fb-11d2-90d4-00c04f79dc55",
+       "IsInherited": false,
+       "InheritOnly": false
+      }
+     ],
+     "AuditCollected": false,
+     "AuditEntries": []
+    }
+   }
+  ],
+  "Authorities": [
+   {
+    "Name": "LAB-CA01",
+    "DnsHostName": "ca01.lab.local",
+    "DistinguishedName": "CN=LAB-CA01,CN=Enrollment Services,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "Templates": [
+     "User",
+     "Machine",
+     "CorpWebServer"
+    ],
+    "Acl": {
+     "DistinguishedName": "CN=LAB-CA01,CN=Enrollment Services,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+     "Kind": "PublicKeyInfrastructure",
+     "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+     "OwnerName": "LAB\\Enterprise Admins",
+     "ContainsProtectedObjects": false,
+     "Entries": [
+      {
+       "Principal": "LAB\\Enterprise Admins",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+       "IsAllow": true,
+       "Rights": "GenericAll",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "BUILTIN\\Administrators",
+       "PrincipalSid": "S-1-5-32-544",
+       "IsAllow": true,
+       "Rights": "GenericAll",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "LAB\\Cert Publishers",
+       "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-517",
+       "IsAllow": true,
+       "Rights": "GenericWrite",
+       "IsInherited": false,
+       "InheritOnly": false
+      },
+      {
+       "Principal": "NT AUTHORITY\\Authenticated Users",
+       "PrincipalSid": "S-1-5-11",
+       "IsAllow": true,
+       "Rights": "GenericRead",
+       "IsInherited": false,
+       "InheritOnly": false
+      }
+     ],
+     "AuditCollected": false,
+     "AuditEntries": []
+    }
+   }
+  ],
+  "IssuancePolicies": [],
+  "ContainerAcls": [
+   {
+    "DistinguishedName": "CN=Configuration,DC=lab,DC=local",
+    "Kind": "PublicKeyInfrastructure",
+    "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+    "OwnerName": "LAB\\Enterprise Admins",
+    "ContainsProtectedObjects": false,
+    "Entries": [
+     {
+      "Principal": "LAB\\Enterprise Admins",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "BUILTIN\\Administrators",
+      "PrincipalSid": "S-1-5-32-544",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "LAB\\Cert Publishers",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-517",
+      "IsAllow": true,
+      "Rights": "GenericWrite",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "NT AUTHORITY\\Authenticated Users",
+      "PrincipalSid": "S-1-5-11",
+      "IsAllow": true,
+      "Rights": "GenericRead",
+      "IsInherited": false,
+      "InheritOnly": false
+     }
+    ],
+    "AuditCollected": false,
+    "AuditEntries": []
+   },
+   {
+    "DistinguishedName": "CN=Services,CN=Configuration,DC=lab,DC=local",
+    "Kind": "PublicKeyInfrastructure",
+    "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+    "OwnerName": "LAB\\Enterprise Admins",
+    "ContainsProtectedObjects": false,
+    "Entries": [
+     {
+      "Principal": "LAB\\Enterprise Admins",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "BUILTIN\\Administrators",
+      "PrincipalSid": "S-1-5-32-544",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "LAB\\Cert Publishers",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-517",
+      "IsAllow": true,
+      "Rights": "GenericWrite",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "NT AUTHORITY\\Authenticated Users",
+      "PrincipalSid": "S-1-5-11",
+      "IsAllow": true,
+      "Rights": "GenericRead",
+      "IsInherited": false,
+      "InheritOnly": false
+     }
+    ],
+    "AuditCollected": false,
+    "AuditEntries": []
+   },
+   {
+    "DistinguishedName": "CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "Kind": "PublicKeyInfrastructure",
+    "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+    "OwnerName": "LAB\\Enterprise Admins",
+    "ContainsProtectedObjects": false,
+    "Entries": [
+     {
+      "Principal": "LAB\\Enterprise Admins",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "BUILTIN\\Administrators",
+      "PrincipalSid": "S-1-5-32-544",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "LAB\\Cert Publishers",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-517",
+      "IsAllow": true,
+      "Rights": "GenericWrite",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "NT AUTHORITY\\Authenticated Users",
+      "PrincipalSid": "S-1-5-11",
+      "IsAllow": true,
+      "Rights": "GenericRead",
+      "IsInherited": false,
+      "InheritOnly": false
+     }
+    ],
+    "AuditCollected": false,
+    "AuditEntries": []
+   },
+   {
+    "DistinguishedName": "CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "Kind": "PublicKeyInfrastructure",
+    "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+    "OwnerName": "LAB\\Enterprise Admins",
+    "ContainsProtectedObjects": false,
+    "Entries": [
+     {
+      "Principal": "LAB\\Enterprise Admins",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "BUILTIN\\Administrators",
+      "PrincipalSid": "S-1-5-32-544",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "LAB\\Cert Publishers",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-517",
+      "IsAllow": true,
+      "Rights": "GenericWrite",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "NT AUTHORITY\\Authenticated Users",
+      "PrincipalSid": "S-1-5-11",
+      "IsAllow": true,
+      "Rights": "GenericRead",
+      "IsInherited": false,
+      "InheritOnly": false
+     }
+    ],
+    "AuditCollected": false,
+    "AuditEntries": []
+   },
+   {
+    "DistinguishedName": "CN=Enrollment Services,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "Kind": "PublicKeyInfrastructure",
+    "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+    "OwnerName": "LAB\\Enterprise Admins",
+    "ContainsProtectedObjects": false,
+    "Entries": [
+     {
+      "Principal": "LAB\\Enterprise Admins",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "BUILTIN\\Administrators",
+      "PrincipalSid": "S-1-5-32-544",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "LAB\\Cert Publishers",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-517",
+      "IsAllow": true,
+      "Rights": "GenericWrite",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "NT AUTHORITY\\Authenticated Users",
+      "PrincipalSid": "S-1-5-11",
+      "IsAllow": true,
+      "Rights": "GenericRead",
+      "IsInherited": false,
+      "InheritOnly": false
+     }
+    ],
+    "AuditCollected": false,
+    "AuditEntries": []
+   },
+   {
+    "DistinguishedName": "CN=NTAuthCertificates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local",
+    "Kind": "PublicKeyInfrastructure",
+    "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+    "OwnerName": "LAB\\Enterprise Admins",
+    "ContainsProtectedObjects": false,
+    "Entries": [
+     {
+      "Principal": "LAB\\Enterprise Admins",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "BUILTIN\\Administrators",
+      "PrincipalSid": "S-1-5-32-544",
+      "IsAllow": true,
+      "Rights": "GenericAll",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "LAB\\Cert Publishers",
+      "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-517",
+      "IsAllow": true,
+      "Rights": "GenericWrite",
+      "IsInherited": false,
+      "InheritOnly": false
+     },
+     {
+      "Principal": "NT AUTHORITY\\Authenticated Users",
+      "PrincipalSid": "S-1-5-11",
+      "IsAllow": true,
+      "Rights": "GenericRead",
+      "IsInherited": false,
+      "InheritOnly": false
+     }
+    ],
+    "AuditCollected": false,
+    "AuditEntries": []
+   }
+  ],
+  "Detail": "Simulated AD CS."
+ },
+ "Rodcs": [],
+ "CaCertificates": [
+  {
+   "Store": "Certification Authorities",
+   "Subject": "CN=LAB-ROOT-CA",
+   "Issuer": "CN=LAB-ROOT-CA",
+   "Thumbprint": "A1B2C3D4E5F60718293A4B5C6D7E8F9012345678",
+   "NotBefore": "@-1000d",
+   "NotAfter": "@2600d",
+   "KeyAlgorithm": "RSA",
+   "KeySize": 4096,
+   "RsaExponent": 65537,
+   "SignatureHash": "sha256",
+   "IsSelfSigned": true
+  },
+  {
+   "Store": "AIA",
+   "Subject": "CN=LAB-CA01",
+   "Issuer": "CN=LAB-ROOT-CA",
+   "Thumbprint": "0F1E2D3C4B5A69788796A5B4C3D2E1F001122334",
+   "NotBefore": "@-900d",
+   "NotAfter": "@1400d",
+   "KeyAlgorithm": "RSA",
+   "KeySize": 4096,
+   "RsaExponent": 65537,
+   "SignatureHash": "sha256",
+   "IsSelfSigned": false
+  },
+  {
+   "Store": "NTAuthCertificates",
+   "Subject": "CN=LAB-CA01",
+   "Issuer": "CN=LAB-ROOT-CA",
+   "Thumbprint": "0F1E2D3C4B5A69788796A5B4C3D2E1F001122334",
+   "NotBefore": "@-900d",
+   "NotAfter": "@1400d",
+   "KeyAlgorithm": "RSA",
+   "KeySize": 4096,
+   "RsaExponent": 65537,
+   "SignatureHash": "sha256",
+   "IsSelfSigned": false
+  }
+ ],
+ "TlsEndpoints": [
+  {
+   "Host": "dc01.lab.local",
+   "Port": 636,
+   "Role": "LDAPS",
+   "Reachable": true,
+   "Protocols": [
+    {
+     "Protocol": "TLS 1.0",
+     "Result": "NotAccepted"
+    },
+    {
+     "Protocol": "TLS 1.1",
+     "Result": "NotAccepted"
+    },
+    {
+     "Protocol": "TLS 1.2",
+     "Result": "Accepted"
+    },
+    {
+     "Protocol": "TLS 1.3",
+     "Result": "Accepted"
+    }
+   ],
+   "Certificate": {
+    "Store": "TLS endpoint",
+    "Subject": "CN=dc01.lab.local",
+    "Issuer": "CN=LAB-CA01",
+    "Thumbprint": "22BB33CC44DD55EE66FF77889900AABBCCDDEEFF",
+    "NotBefore": "@-100d",
+    "NotAfter": "@400d",
+    "KeyAlgorithm": "RSA",
+    "KeySize": 3072,
+    "RsaExponent": 65537,
+    "SignatureHash": "sha256",
+    "IsSelfSigned": false
+   },
+   "DnsNames": [
+    "dc01.lab.local",
+    "lab.local"
+   ],
+   "HostNameMatches": true,
+   "ChainTrusted": true
+  },
+  {
+   "Host": "dc02.lab.local",
+   "Port": 636,
+   "Role": "LDAPS",
+   "Reachable": true,
+   "Protocols": [
+    {
+     "Protocol": "TLS 1.0",
+     "Result": "NotAccepted"
+    },
+    {
+     "Protocol": "TLS 1.1",
+     "Result": "NotAccepted"
+    },
+    {
+     "Protocol": "TLS 1.2",
+     "Result": "Accepted"
+    },
+    {
+     "Protocol": "TLS 1.3",
+     "Result": "Accepted"
+    }
+   ],
+   "Certificate": {
+    "Store": "TLS endpoint",
+    "Subject": "CN=dc02.lab.local",
+    "Issuer": "CN=LAB-CA01",
+    "Thumbprint": "33CC44DD55EE66FF77889900AABBCCDDEEFF0011",
+    "NotBefore": "@-100d",
+    "NotAfter": "@400d",
+    "KeyAlgorithm": "RSA",
+    "KeySize": 3072,
+    "RsaExponent": 65537,
+    "SignatureHash": "sha256",
+    "IsSelfSigned": false
+   },
+   "DnsNames": [
+    "dc02.lab.local",
+    "lab.local"
+   ],
+   "HostNameMatches": true,
+   "ChainTrusted": true
+  }
+ ],
+ "CaHosts": [
+  {
+   "Name": "LAB-CA01",
+   "Host": "ca01.lab.local",
+   "IsDomainController": false,
+   "HasRegistryData": true,
+   "EditFlags": 1050112,
+   "InterfaceFlags": 577,
+   "AuditFilter": 127,
+   "SignatureHash": "sha256",
+   "DisabledExtensions": [],
+   "KeyProvider": "Microsoft Platform Crypto Provider",
+   "Permissions": [
+    {
+     "Principal": "BUILTIN\\Administrators",
+     "PrincipalSid": "S-1-5-32-544",
+     "IsAllow": true,
+     "Rights": "ManageCa, ManageCertificates, Read, Enroll"
+    },
+    {
+     "Principal": "LAB\\Domain Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+     "IsAllow": true,
+     "Rights": "ManageCa, ManageCertificates, Read, Enroll"
+    },
+    {
+     "Principal": "LAB\\Enterprise Admins",
+     "PrincipalSid": "S-1-5-21-1004336348-1177238915-682003330-519",
+     "IsAllow": true,
+     "Rights": "ManageCa, ManageCertificates, Read, Enroll"
+    },
+    {
+     "Principal": "NT AUTHORITY\\Authenticated Users",
+     "PrincipalSid": "S-1-5-11",
+     "IsAllow": true,
+     "Rights": "Read, Enroll"
+    }
+   ],
+   "WebEnrollment": {
+    "HttpAvailable": false,
+    "HttpAuthSchemes": [],
+    "HttpRedirectsToHttps": false,
+    "HttpsAvailable": false,
+    "HttpsAuthSchemes": [],
+    "AllowsAnonymous": false,
+    "IsInstalled": false
+   }
+  }
+ ],
+ "DomainControllerDetails": [
+  {
+   "Name": "DC01",
+   "DnsHostName": "dc01.lab.local",
+   "OperatingSystem": "Windows Server 2022 Standard",
+   "OperatingSystemVersion": "10.0 (20348)",
+   "SiteName": "HQ",
+   "IsReadOnly": false,
+   "IsGlobalCatalog": true,
+   "FsmoRoles": [
+    "PDC emulator",
+    "RID master",
+    "Infrastructure master",
+    "Schema master",
+    "Domain naming master"
+   ],
+   "WhenCreated": "@-900d",
+   "LastLogon": "@-1d",
+   "PasswordLastSet": "@-20d",
+   "Owner": "LAB\\Domain Admins",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "Enabled": true,
+   "DistinguishedName": "CN=DC01,OU=Domain Controllers,DC=lab,DC=local"
+  },
+  {
+   "Name": "DC02",
+   "DnsHostName": "dc02.lab.local",
+   "OperatingSystem": "Windows Server 2022 Standard",
+   "OperatingSystemVersion": "10.0 (20348)",
+   "SiteName": "HQ",
+   "IsReadOnly": false,
+   "IsGlobalCatalog": true,
+   "FsmoRoles": [],
+   "WhenCreated": "@-880d",
+   "LastLogon": "@-1d",
+   "PasswordLastSet": "@-20d",
+   "Owner": "LAB\\Domain Admins",
+   "OwnerSid": "S-1-5-21-1004336348-1177238915-682003330-512",
+   "Enabled": true,
+   "DistinguishedName": "CN=DC02,OU=Domain Controllers,DC=lab,DC=local"
+  }
+ ],
+ "WellKnownAccounts": [
+  {
+   "Rid": 500,
+   "Role": "Built-in Administrator",
+   "SamAccountName": "Administrator",
+   "Enabled": true,
+   "LastLogon": "@-400d",
+   "PasswordLastSet": "@-100d",
+   "WhenCreated": "@-3100d",
+   "PasswordNeverExpires": false,
+   "SmartCardRequired": false,
+   "CanBeDelegated": false,
+   "IsProtectedUser": false,
+   "DistinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
+  },
+  {
+   "Rid": 501,
+   "Role": "Built-in Guest",
+   "SamAccountName": "Guest",
+   "Enabled": false,
+   "PasswordLastSet": "@-3100d",
+   "WhenCreated": "@-3100d",
+   "PasswordNeverExpires": true,
+   "SmartCardRequired": false,
+   "CanBeDelegated": true,
+   "IsProtectedUser": false,
+   "DistinguishedName": "CN=Guest,CN=Users,DC=lab,DC=local"
+  },
+  {
+   "Rid": 502,
+   "Role": "Key Distribution Center service account",
+   "SamAccountName": "krbtgt",
+   "Enabled": false,
+   "PasswordLastSet": "@-60d",
+   "WhenCreated": "@-3100d",
+   "PasswordNeverExpires": false,
+   "SmartCardRequired": false,
+   "CanBeDelegated": true,
+   "IsProtectedUser": false,
+   "DistinguishedName": "CN=krbtgt,CN=Users,DC=lab,DC=local"
+  },
+  {
+   "Rid": 503,
+   "Role": "Built-in DefaultAccount",
+   "SamAccountName": "DefaultAccount",
+   "Enabled": false,
+   "WhenCreated": "@-1400d",
+   "PasswordNeverExpires": true,
+   "SmartCardRequired": false,
+   "CanBeDelegated": true,
+   "IsProtectedUser": false,
+   "DistinguishedName": "CN=DefaultAccount,CN=Users,DC=lab,DC=local"
+  }
+ ],
+ "Extended": {
+  "HasData": true,
+  "OrganizationalUnits": [
+   {
+    "Name": "Domain Controllers",
+    "DistinguishedName": "OU=Domain Controllers,DC=lab,DC=local",
+    "LinkedGpoCount": 2,
+    "BlocksInheritance": false,
+    "WhenCreated": "@-3100d"
+   },
+   {
+    "Name": "Servers",
+    "DistinguishedName": "OU=Servers,DC=lab,DC=local",
+    "LinkedGpoCount": 0,
+    "BlocksInheritance": false,
+    "WhenCreated": "@-2800d"
+   },
+   {
+    "Name": "Workstations",
+    "DistinguishedName": "OU=Workstations,DC=lab,DC=local",
+    "LinkedGpoCount": 1,
+    "BlocksInheritance": false,
+    "WhenCreated": "@-2800d"
+   },
+   {
+    "Name": "Staff",
+    "DistinguishedName": "OU=Staff,DC=lab,DC=local",
+    "LinkedGpoCount": 0,
+    "BlocksInheritance": false,
+    "WhenCreated": "@-2800d"
+   }
+  ],
+  "Groups": [
+   {
+    "Name": "Domain Admins",
+    "Scope": "Global",
+    "IsSecurity": true,
+    "MemberCount": 1,
+    "IsAdminCount": true,
+    "DistinguishedName": "CN=Domain Admins,CN=Users,DC=lab,DC=local",
+    "Sid": "S-1-5-21-1004336348-1177238915-682003330-512",
+    "MembersViaPrimaryGroup": false,
+    "IsWellKnown": true
+   },
+   {
+    "Name": "Domain Users",
+    "Scope": "Global",
+    "IsSecurity": true,
+    "MemberCount": 0,
+    "IsAdminCount": false,
+    "DistinguishedName": "CN=Domain Users,CN=Users,DC=lab,DC=local",
+    "Sid": "S-1-5-21-1004336348-1177238915-682003330-513",
+    "MembersViaPrimaryGroup": true,
+    "IsWellKnown": true
+   },
+   {
+    "Name": "IT-Helpdesk",
+    "Scope": "Global",
+    "IsSecurity": true,
+    "MemberCount": 14,
+    "IsAdminCount": false,
+    "DistinguishedName": "CN=IT-Helpdesk,OU=Groups,DC=lab,DC=local",
+    "Sid": "",
+    "MembersViaPrimaryGroup": false,
+    "IsWellKnown": false
+   },
+   {
+    "Name": "SQL-Admins",
+    "Scope": "Domain local",
+    "IsSecurity": true,
+    "MemberCount": 3,
+    "IsAdminCount": false,
+    "DistinguishedName": "CN=SQL-Admins,OU=Groups,DC=lab,DC=local",
+    "Sid": "",
+    "MembersViaPrimaryGroup": false,
+    "IsWellKnown": false
+   },
+   {
+    "Name": "Project-Alpha (old)",
+    "Scope": "Universal",
+    "IsSecurity": true,
+    "MemberCount": 0,
+    "IsAdminCount": false,
+    "DistinguishedName": "CN=Project-Alpha (old),OU=Groups,DC=lab,DC=local",
+    "Sid": "",
+    "MembersViaPrimaryGroup": false,
+    "IsWellKnown": false
+   },
+   {
+    "Name": "Sales-Mail",
+    "Scope": "Universal",
+    "IsSecurity": false,
+    "MemberCount": 40,
+    "IsAdminCount": false,
+    "DistinguishedName": "CN=Sales-Mail,OU=Groups,DC=lab,DC=local",
+    "Sid": "",
+    "MembersViaPrimaryGroup": false,
+    "IsWellKnown": false
+   }
+  ],
+  "SchemaObjects": [
+   {
+    "Name": "user",
+    "ObjectClass": "classSchema",
+    "WhenCreated": "@-3100d",
+    "WhenChanged": "@-1200d"
+   },
+   {
+    "Name": "ms-Mcs-AdmPwd",
+    "ObjectClass": "attributeSchema",
+    "WhenCreated": "@-2000d",
+    "WhenChanged": "@-2000d"
+   },
+   {
+    "Name": "ms-Mcs-AdmPwdExpirationTime",
+    "ObjectClass": "attributeSchema",
+    "WhenCreated": "@-2000d",
+    "WhenChanged": "@-2000d"
+   },
+   {
+    "Name": "msExchMailboxGuid",
+    "ObjectClass": "attributeSchema",
+    "WhenCreated": "@-1700d",
+    "WhenChanged": "@-1700d"
+   },
+   {
+    "Name": "msLAPS-Password",
+    "ObjectClass": "attributeSchema",
+    "WhenCreated": "@-400d",
+    "WhenChanged": "@-400d"
+   },
+   {
+    "Name": "computer",
+    "ObjectClass": "classSchema",
+    "WhenCreated": "@-3100d",
+    "WhenChanged": "@-400d"
+   }
+  ],
+  "DnsRecords": [
+   {
+    "Zone": "lab.local",
+    "Name": "dc01",
+    "Type": "A",
+    "Data": "10.0.0.10",
+    "Tombstoned": false
+   },
+   {
+    "Zone": "lab.local",
+    "Name": "dc02",
+    "Type": "A",
+    "Data": "10.0.0.11",
+    "Tombstoned": false
+   },
+   {
+    "Zone": "lab.local",
+    "Name": "ca01",
+    "Type": "A",
+    "Data": "10.0.0.20",
+    "Tombstoned": false
+   },
+   {
+    "Zone": "lab.local",
+    "Name": "fileserver",
+    "Type": "A",
+    "Data": "10.0.1.5",
+    "Tombstoned": false
+   },
+   {
+    "Zone": "lab.local",
+    "Name": "oldapp",
+    "Type": "CNAME",
+    "Tombstoned": false
+   },
+   {
+    "Zone": "lab.local",
+    "Name": "_ldap._tcp",
+    "Type": "SRV",
+    "Tombstoned": false
+   },
+   {
+    "Zone": "_msdcs.lab.local",
+    "Name": "@",
+    "Type": "NS",
+    "Tombstoned": false
+   },
+   {
+    "Zone": "lab.local",
+    "Name": "wpad",
+    "Type": "A",
+    "Data": "127.0.0.1",
+    "Tombstoned": false
+   },
+   {
+    "Zone": "lab.local",
+    "Name": "isatap",
+    "Type": "A",
+    "Data": "127.0.0.1",
+    "Tombstoned": false
+   }
+  ],
+  "Printers": [
+   {
+    "Name": "Floor1-HP",
+    "Server": "print01.lab.local",
+    "ShareName": "Floor1-HP",
+    "DriverName": "HP Universal Printing PCL 6",
+    "Location": "HQ/Floor 1"
+   },
+   {
+    "Name": "Accounting-Xerox",
+    "Server": "print01.lab.local",
+    "ShareName": "Acc-Xerox",
+    "DriverName": "Xerox Global Print Driver",
+    "Location": "HQ/Floor 2"
+   }
+  ],
+  "BitLockerKeys": [
+   {
+    "ComputerName": "WKS-001",
+    "KeyCount": 1,
+    "LastBackup": "@-60d"
+   },
+   {
+    "ComputerName": "WKS-002",
+    "KeyCount": 1,
+    "LastBackup": "@-20d"
+   }
+  ],
+  "SiteLinks": [
+   {
+    "Name": "DEFAULTIPSITELINK",
+    "Cost": 100,
+    "IntervalMinutes": 180,
+    "Sites": [
+     "HQ"
+    ],
+    "ChangeNotification": false
+   }
+  ],
+  "AuthenticationSilos": [
+   {
+    "Name": "Tier0-Silo",
+    "Enforced": true,
+    "Members": [
+     "CN=adm.alice,OU=Admins,DC=lab,DC=local"
+    ]
+   }
+  ],
+  "AuthenticationPolicies": [
+   {
+    "Name": "Tier0-Policy",
+    "Enforced": true,
+    "UserTgtLifetimeMinutes": 240
+   }
+  ],
+  "Unreadable": []
+ },
+ "CertificateMappings": [
+  {
+   "DomainController": "dc01.lab.local",
+   "HasData": true,
+   "StrongCertificateBindingEnforcement": 2,
+   "SchannelMappingMethods": 24
+  },
+  {
+   "DomainController": "dc02.lab.local",
+   "HasData": true,
+   "StrongCertificateBindingEnforcement": 2,
+   "SchannelMappingMethods": 24
+  }
+ ],
+ "NetlogonEnforcement": [
+  {
+   "DomainController": "dc01.lab.local",
+   "HasData": true,
+   "FullSecureChannelProtection": 1
+  },
+  {
+   "DomainController": "dc02.lab.local",
+   "HasData": true,
+   "FullSecureChannelProtection": 1
+  }
+ ],
+ "ManagedAccounts": {
+  "HasData": true,
+  "Detail": "No managed service accounts.",
+  "Accounts": []
+ },
+ "GpoContent": {
+  "HasData": true,
+  "Detail": "Clean SYSVOL.",
+  "FilesScanned": 4,
+  "Gpos": [
+   {
+    "Id": "31b2f340-016d-11d2-945f-00c04fb984f9",
+    "Name": "Default Domain Policy",
+    "AdVersion": 65537,
+    "SysvolVersion": 65537,
+    "FolderExists": true,
+    "HasSettings": true,
+    "Unreadable": false
+   },
+   {
+    "Id": "6ac1786c-016f-11d2-945f-00c04fb984f9",
+    "Name": "Default Domain Controllers Policy",
+    "AdVersion": 65537,
+    "SysvolVersion": 65537,
+    "FolderExists": true,
+    "HasSettings": true,
+    "Unreadable": false
+   },
+   {
+    "Id": "aaaaaaaa-0000-0000-0000-000000000003",
+    "Name": "Workstation Hardening",
+    "AdVersion": 65537,
+    "SysvolVersion": 65537,
+    "FolderExists": true,
+    "HasSettings": true,
+    "Unreadable": false
+   },
+   {
+    "Id": "aaaaaaaa-0000-0000-0000-000000000010",
+    "Name": "Tier Separation",
+    "AdVersion": 65537,
+    "SysvolVersion": 65537,
+    "FolderExists": true,
+    "HasSettings": true,
+    "Unreadable": false
+   }
+  ],
+  "Items": [],
+  "MorphedItems": [],
+  "OrphanedFolders": []
+ },
+ "FilterMembership": {
+  "HasData": true,
+  "Detail": "No security filter groups.",
+  "ComputersByGroup": {}
+ }
+}
