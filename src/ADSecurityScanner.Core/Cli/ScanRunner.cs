@@ -11,8 +11,7 @@ using ADSecurityScanner.Core.Reporting;
 namespace ADSecurityScanner.Core.Cli;
 
 /// <summary>
-/// The command-line front end of the ad-security-scanner. A run writes the findings JSON and, from it, the report, the technical appendix and
-/// the dashboard.
+/// The command-line front end of the ad-security-scanner. A run writes the findings JSON and, from it, the dashboard.
 /// </summary>
 public sealed class ScanRunner
 {

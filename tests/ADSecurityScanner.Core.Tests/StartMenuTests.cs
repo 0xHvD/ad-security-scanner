@@ -13,7 +13,7 @@ public sealed class StartMenuTests : IDisposable
 
     public void Dispose() => Directory.Delete(_folder, recursive: true);
 
-    private const string FindingsJson = """{"metadata":{"domain":"corp.example.com","completedAt":"2026-09-01T10:00:00+00:00"},"findings":[{"id":"AD-0501","category":"Accounts","severity":"High","outcome":"Pass"}]}""";
+    private const string FindingsJson = """{"metadata":{"documentKind":"findings","tool":{"name":"ad-security-scanner"},"target":{"name":"corp.example.com"},"completedAt":"2026-09-01T10:00:00+00:00"},"items":[{"id":"AD-0501","severity":"High","status":"Pass","check":{"category":"Accounts","postureWeight":7.5}}]}""";
 
     private (StartSelection? Selection, string Output) Run(string input, string? detected = "corp.example.com") =>
         RunWithLanguage("en", input, detected);

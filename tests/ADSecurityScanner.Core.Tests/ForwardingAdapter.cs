@@ -60,6 +60,8 @@ internal class ForwardingAdapter : IActiveDirectoryAdapter
     public virtual Task<IReadOnlyDictionary<string, PrincipalKind>> GetPrincipalKindsAsync(IReadOnlyCollection<string> sids, CancellationToken cancellationToken = default) => _inner.GetPrincipalKindsAsync(sids, cancellationToken);
     public virtual Task<GpoContentScanResult> GetGpoContentAsync(CancellationToken cancellationToken = default) => _inner.GetGpoContentAsync(cancellationToken);
     public virtual Task<ExtendedDirectoryInfo> GetExtendedDirectoryInfoAsync(CancellationToken cancellationToken = default) => _inner.GetExtendedDirectoryInfoAsync(cancellationToken);
+    public virtual Task<DomainServicesInfo> GetDomainServicesAsync(CancellationToken cancellationToken = default) => _inner.GetDomainServicesAsync(cancellationToken);
+    public virtual Task<IReadOnlyCollection<DomainControllerMaintenance>> GetDomainControllerMaintenanceAsync(CancellationToken cancellationToken = default) => _inner.GetDomainControllerMaintenanceAsync(cancellationToken);
     public virtual Task<IReadOnlyCollection<CaHostInfo>> GetCaHostsAsync(CancellationToken cancellationToken = default) => _inner.GetCaHostsAsync(cancellationToken);
 }
 

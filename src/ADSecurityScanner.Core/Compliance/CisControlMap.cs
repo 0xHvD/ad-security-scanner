@@ -88,13 +88,14 @@ public static class CisControlMap
         ["AD-0904"] = new[] { "3.11", "4.1" },
 
         // Infrastructure and protocols
-        ["AD-0605"] = new[] { "4.1", "4.8", "3.10" },
+        ["AD-0605"] = new[] { "4.1", "4.8" },
         ["AD-0606"] = new[] { "4.8", "4.1" },
         ["AD-0906"] = new[] { "3.3", "6.8" },
         ["AD-0613"] = new[] { "3.3", "4.1" },
         ["AD-0604"] = new[] { "3.10", "4.1" },
         ["AD-0615"] = new[] { "4.1", "3.3" },
         ["AD-0607"] = new[] { "3.10", "4.1" },
+        ["AD-0629"] = new[] { "2.2", "4.1" },
         ["AD-0614"] = new[] { "4.8", "4.1" },
         ["AD-0610"] = new[] { "4.8", "4.1", "3.10" },
 
@@ -117,6 +118,7 @@ public static class CisControlMap
         ["AD-1201"] = new[] { "11.2", "11.3" },
         ["AD-1202"] = new[] { "11.1", "11.5" },
         ["AD-0601"] = new[] { "2.2" },
+        ["AD-0630"] = new[] { "4.1" },
         ["AD-0602"] = new[] { "7.3", "7.7" },
         ["AD-0620"] = new[] { "8.2", "8.5" },
         ["AD-0916"] = new[] { "4.8" },
@@ -167,9 +169,12 @@ public static class CisControlMap
         ["AD-0110"] = new[] { "4.1", "5.4" },
         ["AD-1204"] = new[] { "11.2", "11.3" },
         ["AD-1206"] = new[] { "4.1" },
+        ["AD-1209"] = new[] { "4.1" },
         ["AD-1102"] = new[] { "5.4", "6.8" },
         ["AD-0310"] = new[] { "5.4", "6.8" },
         ["AD-0609"] = new[] { "7.3", "4.1" },
+        ["AD-0627"] = new[] { "7.3" },
+        ["AD-0628"] = new[] { "7.3" },
         ["AD-0314"] = new[] { "5.2", "5.4" },
         ["AD-0309"] = new[] { "5.1", "5.4" },
         ["AD-0112"] = new[] { "4.1", "1.1" },
@@ -204,6 +209,9 @@ public static class CisControlMap
         "AD-0603",
         // Duplicate SPNs break Kerberos authentication; they are a reliability issue, not an inventory one.
         "AD-0503",
+        // Duplicate computer objects and the number of domain controllers concern reliability in the same way.
+        "AD-0505",
+        "AD-1208",
         // CIS v8.1 has no safeguard for the lockout policy of domain accounts (4.10 covers portable end-user devices only).
         "AD-0202"
     };

@@ -252,14 +252,11 @@ public class TimelineTests : IDisposable
         return path;
     }
 
-    private static object Doc(string domain, DateTimeOffset at, bool? simulation, params (string Id, string Outcome)[] findings) => new
-    {
-        metadata = simulation is null ? (object)new { domain, completedAt = at } : new { domain, completedAt = at, simulation },
-        findings = findings.Select(f => new { id = f.Id, category = "Operations", severity = "High", outcome = f.Outcome, postureWeight = 7.5 })
-    };
+    private static object Doc(string domain, DateTimeOffset at, bool simulation, params (string Id, string Outcome)[] findings) =>
+        Doc(domain, at, simulation, 71, ToolInfo.AdName, findings);
 
-    /// <summary>A findings file of format 4.0 written by <paramref name="tool"/>: the checks in <c>items[]</c> with category and weight under <c>check</c>.</summary>
-    private static object Doc4(string domain, DateTimeOffset at, bool simulation, int? score, string tool, params (string Id, string Outcome)[] findings) => new
+    /// <summary>A findings file written by <paramref name="tool"/>: the checks in <c>items[]</c> with category and weight under <c>check</c>.</summary>
+    private static object Doc(string domain, DateTimeOffset at, bool simulation, int? score, string tool, params (string Id, string Outcome)[] findings) => new
     {
         metadata = new
         {
@@ -275,12 +272,10 @@ public class TimelineTests : IDisposable
         scannerData = new { posture = new { scoringModel = 2 } }
     };
 
-    [Theory]
-    [InlineData("ad-security-scanner")]
-    [InlineData("AD-Security Scanner")]   // the name of the tool in files of earlier versions
-    public void A_findings_file_of_format_4_is_read_back_with_what_the_timeline_needs(string toolName)
+    [Fact]
+    public void A_findings_file_is_read_back_with_what_the_timeline_needs()
     {
-        var path = Write("a4.json", Doc4("lab.local", Now.AddDays(-3), true, 71, toolName, ("A", "Fail"), ("B", "Pass")));
+        var path = Write("a4.json", Doc("lab.local", Now.AddDays(-3), true, 71, ToolInfo.AdName, ("A", "Fail"), ("B", "Pass")));
 
         var run = RunSnapshot.FromFile(path);
 
@@ -295,55 +290,18 @@ public class TimelineTests : IDisposable
     }
 
     [Fact]
-    public void A_findings_file_of_format_4_of_another_scanner_is_refused()
+    public void A_findings_file_of_another_scanner_is_refused()
     {
-        var path = Write("b4.json", Doc4("lab.local", Now.AddDays(-3), true, 71, ToolInfo.BaselineName, ("A", "Fail")));
+        var path = Write("b4.json", Doc("lab.local", Now.AddDays(-3), true, 71, ToolInfo.BaselineName, ("A", "Fail")));
 
         Assert.Throws<InvalidDataException>(() => RunSnapshot.FromFile(path));
-    }
-
-    [Fact]
-    public void Files_of_format_4_and_of_the_layouts_before_it_are_part_of_one_timeline()
-    {
-        Write("1.json", Doc("lab.local", Now.AddDays(-20), true, ("A", "Fail")));
-        Write("2.json", Doc4("lab.local", Now.AddDays(-10), true, 60, ToolInfo.AdName, ("A", "Pass")));
-
-        var load = RunHistory.Load(_directory, Run(0, F("A", CheckOutcome.Fail)));
-
-        Assert.Equal(new[] { "1.json", "2.json" }, load.Runs.Select(r => r.Source));
-        Assert.Empty(load.Notes);
-    }
-
-    [Fact]
-    public void A_findings_file_of_layout_3_is_read_back_with_what_the_timeline_needs()
-    {
-        var path = Write("a.json", Doc("lab.local", Now.AddDays(-3), true, ("A", "Fail"), ("B", "Pass")));
-
-        var run = RunSnapshot.FromFile(path);
-
-        Assert.Equal("lab.local", run.Domain);
-        Assert.Equal(Now.AddDays(-3), run.At);
-        Assert.True(run.Simulation);
-        Assert.Equal(new[] { CheckOutcome.Fail, CheckOutcome.Pass }, run.Findings.Select(f => f.Outcome));
-        Assert.Equal(7.5m, run.Findings[0].Weight);
-    }
-
-    [Fact]
-    public void An_older_file_without_weight_or_mode_is_still_read()
-    {
-        var path = Path.Combine(_directory, "old.json");
-        File.WriteAllText(path, """{ "metadata": { "domain": "lab.local", "completedAt": "2026-09-01T10:00:00+00:00" }, "findings": [ { "id": "A", "category": "X", "severity": "Critical", "outcome": "Fail" } ] }""");
-
-        var run = RunSnapshot.FromFile(path);
-
-        Assert.Null(run.Simulation);
-        Assert.Equal(9.0m, run.Findings.Single().Weight);   // the weight of the severity when the file has none
     }
 
     [Theory]
     [InlineData("not json")]
     [InlineData("{ \"metadata\": {} }")]
     [InlineData("[1,2]")]
+    [InlineData("""{ "metadata": { "domain": "lab.local", "completedAt": "2026-09-01T10:00:00+00:00" }, "findings": [ { "id": "A", "outcome": "Fail" } ] }""")]
     public void A_file_that_is_not_a_findings_file_is_refused(string content)
     {
         var path = Path.Combine(_directory, "x.json");
@@ -399,11 +357,7 @@ public class TimelineTests : IDisposable
         {
             File.WriteAllText(
                 Path.Combine(_directory, $"run-{language}.json"),
-                System.Text.Json.JsonSerializer.Serialize(new
-                {
-                    metadata = new { domain = "lab.local", completedAt = Now.AddDays(-20), simulation = true, language },
-                    findings = new[] { new { id = "A", category = "Operations", severity = "High", outcome = "Fail", postureWeight = 7.5 } }
-                }));
+                JsonSerializer.Serialize(Doc("lab.local", Now.AddDays(-20), true, ("A", "Fail"))));
         }
 
         var load = RunHistory.Load(_directory, Run(0, F("A", CheckOutcome.Fail)));

@@ -30,8 +30,6 @@ dotnet run --project src/ADSecurityScanner -- --exceptions data/sample-exception
 | `owner`, `approvedBy` | who owns the risk and who approved the exception. |
 | `expires` | end date `yyyy-MM-dd`. Without it the report warns that the exception has no review date. |
 
-Ids from before the numbering by audit area (for example `PC-TRUST-001`, now `AD-0101`) still work.
-
 Exactly one of `id` and `settingId` per entry; an id may appear only once; unknown fields are refused.
 
 ## What the report says
@@ -39,8 +37,6 @@ Exactly one of `id` and `settingId` per entry; an id may appear only once; unkno
 * Accepted checks have the outcome **Accepted risk**; the finding shows the original outcome, reason, owner, approver and end date.
 * Accepted baseline settings are not listed as findings of their check; the summary of the check counts them ("1 accepted as a risk").
 * The collection warnings list exceptions that **expired**, that name an **unknown id** and that have **no end date**.
-* They also list exceptions for a CIS setting whose number now belongs to **another setting**. CIS renumbered 63 settings of Windows Server 2022
-  (v3.0.0 to v5.1.0) and 106 of Windows 11 (v4.0.0 to v5.1.1). The ids are in `Execution/ReusedSettingIds.cs`. Check these entries once.
 * The JSON export has the outcome `Accepted` in `items[].status`, the display status `accepted` and an `acceptedRisk` object in `items[].check`.
 
 ## Good practice

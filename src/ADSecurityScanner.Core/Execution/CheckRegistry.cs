@@ -42,7 +42,9 @@ public static class CheckRegistry
             new LegacyCredentialStorageCheck(),
             new LlmnrNbnsHardeningCheck(),
             new DnsZoneSecurityCheck(),
-            new SmbSigningAndSysvolCheck(),
+            new SmbSigningCheck(),
+            new SysvolReplicationModeCheck(),
+            new DomainControllerBackupCheck(),
             new DomainControllerRedundancyCheck(),
             new ForestRecoveryPlanCheck(),
             new ScriptEngineInternetExposureCheck(),
@@ -62,6 +64,7 @@ public static class CheckRegistry
             new DsHeuristicsCheck(),
             new LapsCoverageCheck(),
             new ObsoleteDomainControllerCheck(),
+            new FunctionalLevelCheck(),
             new ObsoleteOperatingSystemsCheck(),
             new SchemaAdminsCheck(),
             new ProtectedUsersCheck(),
@@ -92,7 +95,7 @@ public static class CheckRegistry
             new SysvolWritePermissionsCheck(),
 
             // Registry / GPO policy checks
-            new NtlmAndSmbSigningPostureCheck(),
+            new LmAuthenticationLevelCheck(),
             new NtlmRestrictionProgramCheck(),
             new AnonymousAccessPolicyCheck(),
             new LsassProtectionPolicyCheck(),
@@ -103,6 +106,7 @@ public static class CheckRegistry
             new GppPasswordsCheck(),
             new PasswordRetrievalExposureCheck(),
             new DuplicateSpnCheck(),
+            new DuplicateComputerObjectsCheck(),
 
             // Update management and audit readiness
             new UpdateManagementCheck(),
@@ -179,9 +183,12 @@ public static class CheckRegistry
             new GpoWin11AuditPolicyBaselineCheck(),
             new TombstoneLifetimeCheck(),
             new SiteLinkTopologyCheck(),
+            new SiteLinkIntervalCheck(),
             new AuthenticationSiloCoverageCheck(),
             new ForeignPrincipalsInPrivilegedGroupsCheck(),
             new NetlogonEnforcementCheck(),
+            new DcRestartCheck(),
+            new DcUpdateCheck(),
             new EmptyAdminCountGroupsCheck(),
             new ComputersInDefaultContainerCheck(),
             new BitLockerKeyCoverageCheck(),

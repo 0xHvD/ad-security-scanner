@@ -24,6 +24,7 @@ yet been verified on a live domain, so run `--diagnostics` first and compare.
 | LAPS state | LDAP, existence of the password attribute | the password itself is never read | yes |
 | Replication status | RPC to every domain controller | an account that may query replication state; verify with `--diagnostics` | **no** |
 | Service start type, Netlogon and certificate mapping values | remote registry on every domain controller | local administrator (or a delegated `winreg` right) and the Remote Registry service | **no** |
+| Last restart and installed updates of the domain controllers | WMI (DCOM, TCP 135 and dynamic RPC ports) on every domain controller | local administrator (or delegated WMI and DCOM rights) | **no** |
 | CA configuration and permissions | remote registry on the certification authority | local administrator on the CA host and the Remote Registry service | **no** |
 | TLS endpoints (LDAPS, CA web enrollment) | TCP 636 / 443 handshakes | network access to the ports | **no** |
 | CA web enrollment | HTTP requests to the CA host | network access | **no** |
@@ -54,6 +55,6 @@ report list what could not be read. Check `--diagnostics` and the warnings after
 ## What the assessment leaves behind
 
 * One unsigned LDAP bind per domain controller (not passive), TLS handshakes with several protocol versions against the
-  domain controllers and CA web enrollment, HTTP requests to the CA web enrollment pages and remote registry connections. Security
+  domain controllers and CA web enrollment, HTTP requests to the CA web enrollment pages, remote registry and WMI connections. Security
   monitoring may log them: tell the SOC before a live run, or use `--passive`.
 * The report and the JSON in the output folder (restricted to the current user), and nothing else.

@@ -1,6 +1,6 @@
 # ad-security-scanner
 
-**Read-only security assessment of Active Directory: 170 checks, one run, one dashboard.**
+**Read-only security assessment of Active Directory: 177 checks, one run, one dashboard.**
 
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/download)
 ![Platform: Windows (live), any (simulation)](https://img.shields.io/badge/platform-Windows%20%28live%29%20%7C%20any%20%28simulation%29-lightgrey)
@@ -41,7 +41,7 @@ ad-security-scanner  ──►  *.json  ──►  *.html   dashboard: filter, s
 
 ## Features
 
-- **170 checks in 13 audit areas**: accounts, privileged access, Kerberos, delegation, ACLs, Group Policy, certificate services, Configuration Manager, trusts,
+- **177 checks in 13 audit areas**: accounts, privileged access, Kerberos, delegation, ACLs, Group Policy, certificate services, Configuration Manager, trusts,
   logging and more.
 - **Attack path explorer**: an interactive graph from ordinary accounts to domain takeover with ten ready-made queries, a path finder between two objects and the choke
   points where one fix closes several paths ([how to use it](docs/ATTACK-PATHS.md)).

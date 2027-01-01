@@ -16,16 +16,26 @@ public class PolicyCheckTests
     }
 
     [Fact]
-    public async Task Ntlm_and_smb_posture_distinguishes_domain_controllers_from_members()
+    public async Task Ntlm_level_distinguishes_domain_controllers_from_members()
     {
         var result = await RunAsync("AD-0605");
 
         Assert.Equal(CheckOutcome.Fail, result.Outcome);
         Assert.Contains(result.FindingDetails, d => d.StartsWith("Domain controllers: LmCompatibilityLevel = 3") && d.Contains("set 5"));
         Assert.Contains(result.FindingDetails, d => d.StartsWith("Domain members: LmCompatibilityLevel = 2"));
-        Assert.Contains(result.FindingDetails, d => d.StartsWith("SMB server signing on domain controllers") && d.Contains("explicitly not required"));
-        Assert.Contains(result.FindingDetails, d => d.StartsWith("SMB client signing") && d.Contains("explicitly not required"));
+        Assert.DoesNotContain(result.FindingDetails, d => d.Contains("SMB"));
+    }
+
+    [Fact]
+    public async Task Smb_signing_is_a_check_of_its_own_and_includes_the_server_side_of_domain_members()
+    {
+        var result = await RunAsync("AD-0607");
+
+        Assert.Equal(CheckOutcome.Fail, result.Outcome);
+        Assert.Contains("SMB server signing is not required on DCs.", result.FindingDetails);
+        Assert.Contains("SMB client signing is not required for domain members.", result.FindingDetails);
         Assert.Contains(result.FindingDetails, d => d.StartsWith("SMB server signing on domain members") && d.Contains("not required by Group Policy"));
+        Assert.DoesNotContain(result.FindingDetails, d => d.Contains("SYSVOL") || d.Contains("LmCompatibilityLevel"));
     }
 
     [Fact]
@@ -95,7 +105,7 @@ public class PolicyCheckTests
         var engine = new AssessmentEngine(
             new Core.Abstractions.IHealthCheck[]
             {
-                new Core.Checks.GroupPolicy.NtlmAndSmbSigningPostureCheck(),
+                new Core.Checks.GroupPolicy.LmAuthenticationLevelCheck(),
                 new Core.Checks.GroupPolicy.NtlmRestrictionProgramCheck(),
                 new Core.Checks.GroupPolicy.AnonymousAccessPolicyCheck(),
                 new Core.Checks.GroupPolicy.LsassProtectionPolicyCheck(),

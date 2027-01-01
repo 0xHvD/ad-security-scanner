@@ -4,6 +4,58 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 
 ## Unreleased
 
+### No leftovers of earlier versions
+
+- The scanner reads only its own current files. Removed: former check ids, the note on renumbered CIS settings, the findings layouts 3.x and 1.x with their schema,
+  the former tool names, the profiles Basic and Advanced in the schema and the older storage keys of the dashboard.
+- The narratives of the checks are stored under the ids of the checks. 22 texts that no check used are removed.
+
+### Support dates of Windows 10 LTSC
+
+- `AD-0406`, `AD-0601` and the list of computer accounts tell the LTSC releases apart by their build. Before, every LTSC computer counted as unsupported
+  since 2026-10-13, also LTSC 2019 (supported until 2029-01-09) and LTSC 2021 (until 2027-01-12).
+- Windows Server 2016, Windows 10 LTSB 2016 and LTSC 2021 are marked as systems with paid extended updates.
+
+### Simulation data
+
+- The page "Domain information" and the findings of a simulation now show the same accounts and servers.
+- `tools/make_demo_seed.py` writes `data/demo-seed.json` completely again; `--check` reports a file that was edited by hand.
+
+### Combined checks are split
+
+Each of these findings is now about one subject. The old id keeps the first part. Exceptions and tracking entries for an old id do not apply to the new one.
+
+| Id | Now checks | Moved to |
+| --- | --- | --- |
+| `AD-0605` | LM and NTLMv1 | SMB signing: `AD-0607` |
+| `AD-0607` | SMB signing (domain controllers, members, clients) | SYSVOL replication with DFSR: `AD-0629` |
+| `AD-0601` | operating systems of the domain controllers | functional levels: `AD-0630` |
+| `AD-0503` | duplicate SPNs | duplicate computer objects: `AD-0505` |
+| `AD-1201` | backups of the domain controllers | redundancy and site coverage: `AD-1208` |
+| `AD-1206` | sites without a site link | replication interval: `AD-1209` |
+
+### New checks for domain controllers
+
+- `AD-0627`: domain controllers that were not restarted for more than 45 days (warning) or 100 days (finding). Microsoft names no maximum uptime; the limits follow the
+  monthly release cycle and the quarterly restart of hotpatching.
+- `AD-0628`: domain controllers on which nothing was installed since a monthly release day that is at least 14 days ago. One missed release is a warning, two are a finding.
+- Both read over WMI and do not run with `--passive`. **Not tested on a live domain yet**.
+
+### Domain information
+
+- New page "Domain information" above "Method & info" with one tab each for domain, forest, trusts, domain controllers (RWDC and RODC), backup, DNS, DHCP, AD CS,
+  Entra Connect, AD FS, Exchange, SCCM/MECM, WSUS and Windows Event Forwarding. A tab without data is grey and says whether nothing was found or the data was not readable.
+- The scanner reads DHCP, Exchange, Configuration Manager, AD FS and Entra Connect from their objects in the directory; it opens no connection to these servers. WSUS and
+  Event Forwarding come from the Group Policies. The tab "Domain controllers" also shows the last restart and the last installed updates with their KB numbers. These are
+  read over WMI (TCP 135 and dynamic RPC ports, local administrator), not with `--passive`. The data is in `scannerData.domainInformation`. **Not tested on a live domain yet**.
+
+### New look of the dashboard
+
+- Fir green, yellow and light blue surfaces with rounded corners replace the violet and magenta look, the black frames and the colour bar at the top.
+- Severity has its own scale: critical (crimson), high (red), medium (orange), low (blue). Red and orange are only used for ratings.
+- The ring of the index has the colour of the grade. Status marks are round. DM Mono is only used for ids and technical values.
+- The objects of the attack path explorer have new colours, and no object is red any more. The index dashboard has the same look.
+
 ### Index dashboard
 
 - From the second scan of a domain on, the scanner writes an index dashboard (`<name>-index.html`, `.json`, `.md`) with the measured index of every scan. It finds the
@@ -83,9 +135,8 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 
 ### New ids for the checks
 
-- 152 checks have a new id: `AD-` with two digits for the audit area and two for the running number, for example `PC-TRUST-001` is `AD-0101` now. The ids of the
-  baseline settings (`CIS-…`, `CISW11-…`, `CISDEF-…`) and `PKI-ESC1` to `PKI-ESC16` stay. The whole list is in `Execution/FormerCheckIds.cs`.
-- Former ids still work in the exceptions file, the tracking file and the timeline over earlier findings files. Before, an entry with a renamed id had no effect.
+- The id of a check is `AD-` with two digits for the audit area and two for the running number. The ids of the baseline settings (`CIS-…`, `CISW11-…`, `CISDEF-…`)
+  and `PKI-ESC1` to `PKI-ESC16` stay.
 
 ### Dashboard on narrow screens
 
@@ -132,16 +183,12 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
   **The report (`-Report.html`) and the technical appendix (`-Appendix.html`, `-Anhang.html`) are removed.** The findings file keeps its format.
 - `--customer` and `--author` are shown in the dashboard. `--no-report` writes the findings file only, as before.
 - **New file names:** `ad-security_<domain>_<yyyyMMdd-HHmm>` with `.json`, `.html` and `.md`, in local time. `--output name` writes `name.json`, `name.html` and `name.md`.
-  `--history` still reads the files of earlier versions (`*-Findings.json`).
 - A run refuses an `--output` that would overwrite one of its input files.
 
 ### Certificate services: one check per technique
 
 - The checks of the audit area AD CS are named and listed by technique: `PKI-ESC1` to `PKI-ESC16`, then `PKI-DETECT`, the cryptography and the keys.
   Report, appendix and dashboard keep this order in the area, whatever the severity is.
-- Former ids: `CP-AD-061` is now `PKI-ESC1` to `PKI-ESC3`, `AE010` is `PKI-ESC4` and `PKI-ESC5`, `CP-AD-123` is `PKI-ESC6` and `PKI-ESC11`, `CP-AD-124` is
-  `PKI-ESC7`, `CP-AD-125` is `PKI-ESC8`. **Change these ids in your exceptions and tracking files**: an entry with a former id has no effect, and the run names
-  the new id. The timeline continues for `PKI-ESC7` and `PKI-ESC8`; a check that was split starts anew.
 - New `PKI-ESC9` (templates without the security extension, before a part of `PC-ADCS-001`) and `PKI-DETECT` (audit filter of the CA).
 - New `PKI-HASH`: MD5 and SHA-1 in CA certificates, and the hash a CA signs new certificates with. SHA-1 now fails; on a root certificate it warns.
 - New `PKI-KEYLENGTH`, after BSI TR-02102-1 (2026-01): RSA with 2048 to 2999 bits fails when the certificate is valid beyond 2030 and warns otherwise. It covers
@@ -164,7 +211,7 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 ### New name: ad-security-scanner
 
 - The scanner is now called `ad-security-scanner` (before: AD-Security Scanner): the program, the file names, `metadata.tool.name` and `reportContent.filePrefix`.
-  `metadata.tool.product` is now `Security Scanner`. The schema still accepts the former names, and `--history` still reads files with them.
+  `metadata.tool.product` is now `Security Scanner`.
 - The report, the appendix and the dashboard have no logo, company or contact data any more. The namespace of the XML exports starts with `urn:ad-security-scanner:`.
 
 ### One AD-Security Scanner
@@ -172,7 +219,7 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 - There is only one program, `AD-Security-Scanner`. It runs all 160 checks of all 13 audit areas, as `AD-Security-Scanner.Advanced` did.
   `AD-Security-Scanner.Basic`, the profiles and the option `--profile` are removed.
 - The files are named `AD-Security-Scanner-<time>-…`. The findings file has `metadata.profile` = `ad`, the title "AD Security Check" and no
-  `areas[].profiles`. The schema still accepts files of earlier versions, and `--history` still reads them.
+  `areas[].profiles`.
 
 ### Report, appendix and dashboard; a scanner of its own
 
@@ -471,10 +518,8 @@ Scanner). The format is described in [`docs/schema/FORMAT-4.0.md`](docs/schema/F
   before and after each package. A package of a Group Policy object names it in `gpo { name, id, link }`.
 - Scores may be `null` when nothing could be rated.
 - The rating models do not change: the posture index and the weighted conformity are computed as before.
-- `--history` reads findings files of format 4.0 and of layout 3.x.
 - A new test project `tests/ADSecurityScanner.Schema.Tests` checks every file the scanners write against the schema. Its validator and the
   report renderer's validator are tested against the same cases in `docs/schema/examples/validator-cases.json`.
-- Layouts 3.x and 1.x are described by `docs/schema/findings-legacy.schema.json`. The report renderer still reads them.
 
 ### Tests
 

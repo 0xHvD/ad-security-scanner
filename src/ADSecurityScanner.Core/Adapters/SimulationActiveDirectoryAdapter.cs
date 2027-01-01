@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using ADSecurityScanner.Core.Abstractions;
 using ADSecurityScanner.Core.Adapters.Helpers;
+using ADSecurityScanner.Core.Checks.Support;
 using ADSecurityScanner.Core.Models;
 
 namespace ADSecurityScanner.Core.Adapters;
@@ -116,6 +117,45 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
     public Task<ExtendedDirectoryInfo> GetExtendedDirectoryInfoAsync(CancellationToken cancellationToken = default)
         => Task.FromResult(_data.Extended);
 
+    public Task<DomainServicesInfo> GetDomainServicesAsync(CancellationToken cancellationToken = default)
+        => Task.FromResult(WithSimulatedObjects(_data.DomainServices));
+
+    /// <summary>The Entra accounts and the Configuration Manager servers come from the simulated objects, so that this page and the findings show the same data for every seed.</summary>
+    private DomainServicesInfo WithSimulatedObjects(DomainServicesInfo services)
+    {
+        var accounts = _data.Users.Where(u => EntraObjects.IsEntraConnectAccount(u.SamAccountName)).Select(u => (Name: u.SamAccountName, u.WhenCreated, u.PasswordLastSet))
+            .Concat(_data.Computers.Where(c => c.Name.TrimEnd('$').ToUpperInvariant() is "AZUREADSSOACC" or "AZUREADKERBEROS")
+                .Select(c => (Name: c.Name.TrimEnd('$') + "$", c.WhenCreated, c.PasswordLastSet)))
+            .Select(a =>
+            {
+                var known = services.EntraObjects.FirstOrDefault(o => o.Name.Equals(a.Name, StringComparison.OrdinalIgnoreCase));
+                return new EntraSyncObject { Name = a.Name, Description = known?.Description, WhenCreated = a.WhenCreated ?? known?.WhenCreated, PasswordLastSet = a.PasswordLastSet };
+            }).ToList();
+        // only servers with a computer account: a seed with its own computers must not show servers that it does not have
+        bool Exists(string? host) => _data.Computers.Any(c => c.Name.Equals(host?.Split('.')[0], StringComparison.OrdinalIgnoreCase));
+        var exchange = services.ExchangeServers.Where(s => Exists(s.Name)).ToList();
+        services = services with
+        {
+            DhcpServers = services.DhcpServers.Where(s => Exists(s.Name)).ToList(),
+            ExchangeServers = exchange,
+            ExchangeOrganization = exchange.Count > 0 ? services.ExchangeOrganization : null
+        };
+
+        // the same servers that the Configuration Manager checks find
+        var servers = ConfigurationManager.Servers(ConfigurationManager.Objects(_data.DirectoryAcls));
+        services = services with
+        {
+            ManagementPoints = services.ManagementPoints.Take(1).SelectMany(p => servers.Select(s => p with { Name = s.Contains('.') ? s : $"{s}.{_data.Domain.DomainName}" })).ToList(),
+            ConfigurationManagerSites = servers.Count > 0 ? services.ConfigurationManagerSites : Array.Empty<RegisteredServer>()
+        };
+        return accounts.Count > 0
+            ? services with { EntraObjects = accounts }
+            : services with { EntraObjects = accounts, EntraTenantName = null, EntraTenantId = null };
+    }
+
+    public Task<IReadOnlyCollection<DomainControllerMaintenance>> GetDomainControllerMaintenanceAsync(CancellationToken cancellationToken = default)
+        => Task.FromResult<IReadOnlyCollection<DomainControllerMaintenance>>(_data.Maintenance);
+
     public Task<IReadOnlyCollection<CaHostInfo>> GetCaHostsAsync(CancellationToken cancellationToken = default)
         => Task.FromResult<IReadOnlyCollection<CaHostInfo>>(_data.CaHosts);
 
@@ -208,6 +248,8 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
         List<DomainControllerInfo> DomainControllerDetails,
         List<WellKnownAccountInfo> WellKnownAccounts,
         ExtendedDirectoryInfo Extended = null!,
+        DomainServicesInfo DomainServices = null!,
+        List<DomainControllerMaintenance> Maintenance = null!,
         List<CertificateMappingStatus> CertificateMappings = null!,
         List<NetlogonEnforcementStatus> NetlogonEnforcement = null!,
         ManagedServiceAccountScan ManagedAccounts = null!,
@@ -256,6 +298,8 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
                 DomainControllerDetails = DomainControllerDetails ?? defaults.DomainControllerDetails,
                 WellKnownAccounts = WellKnownAccounts ?? defaults.WellKnownAccounts,
                 Extended = Extended ?? defaults.Extended,
+                DomainServices = DomainServices ?? defaults.DomainServices,
+                Maintenance = Maintenance ?? defaults.Maintenance,
                 CertificateMappings = CertificateMappings ?? defaults.CertificateMappings,
                 NetlogonEnforcement = NetlogonEnforcement ?? defaults.NetlogonEnforcement,
                 ManagedAccounts = ManagedAccounts ?? defaults.ManagedAccounts,
@@ -1215,6 +1259,9 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
                     new() { Name = "WKS-002", DistinguishedName = "CN=WKS-002,OU=Workstations,DC=lab,DC=local", OperatingSystem = "Windows 10 Enterprise", LastLogon = now.AddDays(-1), PasswordLastSet = now.AddDays(-20), HasLapsPassword = true },
                     new() { Name = "WKS-001\nCNF:0f1e2d3c", DnsHostName = "wks-001.lab.local", Enabled = false, OperatingSystem = "Windows 7 Professional", LastLogon = now.AddDays(-300) },
                     new() { Name = "AZUREADSSOACC", OperatingSystem = null, LastLogon = null, PasswordLastSet = now.AddDays(-400) },
+                    new() { Name = "CA01", DistinguishedName = "CN=CA01,OU=Servers,DC=lab,DC=local", DnsHostName = "ca01.lab.local", OperatingSystem = "Windows Server 2022 Standard", OperatingSystemVersion = "10.0 (20348)", LastLogon = now.AddDays(-1), PasswordLastSet = now.AddDays(-12) },
+                    new() { Name = "EX01", DistinguishedName = "CN=EX01,OU=Servers,DC=lab,DC=local", DnsHostName = "ex01.lab.local", OperatingSystem = "Windows Server 2022 Standard", OperatingSystemVersion = "10.0 (20348)", LastLogon = now.AddDays(-1), PasswordLastSet = now.AddDays(-12) },
+                    new() { Name = "SRV-SYNC01", DistinguishedName = "CN=SRV-SYNC01,OU=Servers,DC=lab,DC=local", DnsHostName = "srv-sync01.lab.local", OperatingSystem = "Windows Server 2022 Standard", OperatingSystemVersion = "10.0 (20348)", LastLogon = now.AddDays(-1), PasswordLastSet = now.AddDays(-12) },
                     new() { Name = "WKS-003", OperatingSystem = "Windows 11 Enterprise", PrimaryGroupId = 1107, LastLogon = now.AddDays(-1), PasswordLastSet = now.AddDays(-18) },
                     new() { Name = "WKS-OLD07", DistinguishedName = "CN=WKS-OLD07,CN=Computers,DC=lab,DC=local", OperatingSystem = "Windows 11 Enterprise", LastLogon = now.AddDays(-210), PasswordLastSet = now.AddDays(-215) },
                     new() { Name = "WKS-W11-001", DistinguishedName = "CN=WKS-W11-001,OU=Workstations,DC=lab,DC=local", OperatingSystem = "Windows 11 Enterprise", OperatingSystemVersion = "10.0 (22621)", LastLogon = now.AddDays(-1), PasswordLastSet = now.AddDays(-12), HasLapsPassword = true },
@@ -1430,6 +1477,12 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
                     }
                 },
                 Extended: CreateSimulatedExtended(now),
+                DomainServices: CreateSimulatedDomainServices(now),
+                Maintenance: new List<DomainControllerMaintenance>
+                {
+                    new() { Name = "DC01", LastRestart = now.AddDays(-10), LastUpdate = DateOnly.FromDateTime(now.AddDays(-10).Date), Updates = new[] { "KB5000001", "KB5000002" } },
+                    new() { Name = "DC02", LastRestart = now.AddDays(-142), LastUpdate = DateOnly.FromDateTime(now.AddDays(-143).Date), Updates = new[] { "KB5000000" } }
+                },
                 CertificateMappings: new List<CertificateMappingStatus>
                 {
                     new() { DomainController = "dc01.lab.local", HasData = true, StrongCertificateBindingEnforcement = 2, SchannelMappingMethods = 0x18 },
@@ -1766,6 +1819,27 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
                 },
                 DnsNames = new[] { "ca01" },
                 HostNameMatches = false
+            }
+        };
+
+        private static DomainServicesInfo CreateSimulatedDomainServices(DateTimeOffset now) => new()
+        {
+            UpnSuffixes = new[] { "example.com" },
+            DhcpServers = new[] { new RegisteredServer { Name = "dc01.lab.local", WhenCreated = now.AddDays(-1650) }, new RegisteredServer { Name = "dc02.lab.local", WhenCreated = now.AddDays(-700) } },
+            ExchangeOrganization = "LAB", ExchangeOrganizationCreated = now.AddDays(-1700), ExchangeOrganizationVersion = 16763, ExchangeSchemaVersion = 17003,
+            ExchangeServers = new[] { new RegisteredServer { Name = "EX01", Version = "Version 15.2 (Build 31748.10)", WhenCreated = now.AddDays(-900) } },
+            ConfigurationManagerSites = new[] { new RegisteredServer { Name = "SMS-Site-P01", SiteCode = "P01", WhenCreated = now.AddDays(-1200) } },
+            ManagementPoints = new[] { new RegisteredServer { Name = "sccm01.lab.local", SiteCode = "P01", Version = "5.00.9128.1000", WhenCreated = now.AddDays(-1200) } },
+            FederationFarms = new[] { new RegisteredServer { Name = "a1b2c3d4-0000-4000-8000-1234567890ab", WhenCreated = now.AddDays(-1400) } },
+            EntraTenantName = "example.onmicrosoft.com", EntraTenantId = "00000000-0000-4000-8000-000000000001",
+            EntraObjects = new[]
+            {
+                new EntraSyncObject
+                {
+                    Name = "MSOL_4f2a91c3", WhenCreated = now.AddDays(-1100),
+                    Description = "Account created by Microsoft Azure Active Directory Connect with installation identifier '4f2a91c3' running on computer 'SRV-SYNC01' configured to synchronize to tenant 'example.onmicrosoft.com'."
+                },
+                new EntraSyncObject { Name = "AZUREADSSOACC$", WhenCreated = now.AddDays(-1100) }
             }
         };
 

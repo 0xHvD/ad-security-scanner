@@ -363,6 +363,14 @@
    "IsTierZero": false
   }
  ],
+ "Maintenance": [
+  {
+   "Name": "DC01",
+   "LastRestart": "@-3d",
+   "LastUpdate": "@-3date",
+   "Updates": ["KB5000001"]
+  }
+ ],
  "Backups": [
   {
    "Name": "DC01",

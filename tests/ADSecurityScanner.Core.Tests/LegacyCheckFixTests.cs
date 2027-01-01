@@ -98,7 +98,7 @@ public class LegacyCheckFixTests
     [Fact]
     public async Task Known_stale_backups_still_fail_while_unknown_ones_are_left_out()
     {
-        var result = await RunAsync(new DomainControllerRedundancyCheck(), new StubAdapter
+        var result = await RunAsync(new DomainControllerBackupCheck(), new StubAdapter
         {
             Backups = new[] { Dc("DC1", known: true, recent: true, ageDays: 40), Dc("DC2", known: false) },
             Sites = HealthySites
@@ -121,7 +121,7 @@ public class LegacyCheckFixTests
     [Fact]
     public async Task Current_known_backups_pass()
     {
-        var result = await RunAsync(new DomainControllerRedundancyCheck(), new StubAdapter
+        var result = await RunAsync(new DomainControllerBackupCheck(), new StubAdapter
         {
             Backups = new[] { Dc("DC1", true, true, 1), Dc("DC2", true, true, 2) },
             Sites = HealthySites

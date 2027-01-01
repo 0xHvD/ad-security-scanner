@@ -58,4 +58,6 @@ public sealed class PassiveActiveDirectoryAdapter : IActiveDirectoryAdapter
     public Task<IReadOnlyDictionary<string, PrincipalKind>> GetPrincipalKindsAsync(IReadOnlyCollection<string> sids, CancellationToken cancellationToken = default) => _inner.GetPrincipalKindsAsync(sids, cancellationToken);
     public Task<GpoContentScanResult> GetGpoContentAsync(CancellationToken cancellationToken = default) => _inner.GetGpoContentAsync(cancellationToken);
     public Task<ExtendedDirectoryInfo> GetExtendedDirectoryInfoAsync(CancellationToken cancellationToken = default) => _inner.GetExtendedDirectoryInfoAsync(cancellationToken);
+    public Task<DomainServicesInfo> GetDomainServicesAsync(CancellationToken cancellationToken = default) => _inner.GetDomainServicesAsync(cancellationToken);
+    public Task<IReadOnlyCollection<DomainControllerMaintenance>> GetDomainControllerMaintenanceAsync(CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyCollection<DomainControllerMaintenance>>(Array.Empty<DomainControllerMaintenance>());
 }

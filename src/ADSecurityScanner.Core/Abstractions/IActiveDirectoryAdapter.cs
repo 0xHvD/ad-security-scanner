@@ -139,6 +139,12 @@ public interface IActiveDirectoryAdapter
     /// </summary>
     Task<ExtendedDirectoryInfo> GetExtendedDirectoryInfoAsync(CancellationToken cancellationToken = default);
 
+    /// <summary>Services that register themselves in the directory (DHCP, Exchange, Configuration Manager, AD FS, Entra Connect).</summary>
+    Task<DomainServicesInfo> GetDomainServicesAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Last restart and last updates, asked from every domain controller over WMI; empty in passive mode.</summary>
+    Task<IReadOnlyCollection<DomainControllerMaintenance>> GetDomainControllerMaintenanceAsync(CancellationToken cancellationToken = default);
+
     /// <summary>
     /// Group and delegated managed service accounts with the principals that may retrieve their passwords.
     /// </summary>

@@ -28,6 +28,9 @@ public sealed class AssessmentReport
     /// <summary>The certificate templates that a CA publishes.</summary>
     public ADSecurityScanner.Core.Reporting.CertificateTemplateList? CertificateTemplates { get; set; }
 
+    /// <summary>The facts about the domain, the forest and their services.</summary>
+    public ADSecurityScanner.Core.Reporting.DomainInformation? DomainInformation { get; set; }
+
     /// <summary>
     /// Name of the assessed domain as reported by the directory (<c>null</c> when it could not be read).
     /// </summary>

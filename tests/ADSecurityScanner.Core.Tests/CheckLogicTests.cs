@@ -31,6 +31,7 @@ public class CheckLogicTests
         public UncHardeningStatus? Unc { get; init; }
         public InfrastructureProtocolSettings? Protocols { get; init; }
         public SmbSigningStatus? Smb { get; init; }
+        public PolicySettingsSnapshot? Settings { get; init; }
         public SysvolReplicationStatus? Sysvol { get; init; }
         public DnsZoneSecurityStatus? Dns { get; init; }
         public IReadOnlyCollection<DomainControllerServiceStatus>? Services { get; init; }
@@ -45,6 +46,7 @@ public class CheckLogicTests
         public override Task<RdpSecurityStatus> GetRdpSecurityStatusAsync(CancellationToken cancellationToken = default) => Rdp is null ? base.GetRdpSecurityStatusAsync(cancellationToken) : Task.FromResult(Rdp);
         public override Task<UncHardeningStatus> GetUncHardeningStatusAsync(CancellationToken cancellationToken = default) => Unc is null ? base.GetUncHardeningStatusAsync(cancellationToken) : Task.FromResult(Unc);
         public override Task<InfrastructureProtocolSettings> GetInfrastructureProtocolsAsync(CancellationToken cancellationToken = default) => Protocols is null ? base.GetInfrastructureProtocolsAsync(cancellationToken) : Task.FromResult(Protocols);
+        public override Task<PolicySettingsSnapshot> GetPolicySettingsAsync(CancellationToken cancellationToken = default) => Settings is null ? base.GetPolicySettingsAsync(cancellationToken) : Task.FromResult(Settings);
         public override Task<SmbSigningStatus> GetSmbSigningStatusAsync(CancellationToken cancellationToken = default) => Smb is null ? base.GetSmbSigningStatusAsync(cancellationToken) : Task.FromResult(Smb);
         public override Task<SysvolReplicationStatus> GetSysvolReplicationStatusAsync(CancellationToken cancellationToken = default) => Sysvol is null ? base.GetSysvolReplicationStatusAsync(cancellationToken) : Task.FromResult(Sysvol);
         public override Task<DnsZoneSecurityStatus> GetDnsZoneSecurityStatusAsync(CancellationToken cancellationToken = default) => Dns is null ? base.GetDnsZoneSecurityStatusAsync(cancellationToken) : Task.FromResult(Dns);
@@ -428,21 +430,17 @@ public class CheckLogicTests
         var unknownSmb = new SmbSigningStatus(false, false, false);
         var unknownSysvol = new SysvolReplicationStatus(false, false);
 
-        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new SmbSigningAndSysvolCheck(), new StubAdapter { Smb = good, Sysvol = dfsr })).Outcome);
-
-        var partial = await RunAsync(new SmbSigningAndSysvolCheck(), new StubAdapter { Smb = good, Sysvol = unknownSysvol });
-        Assert.Equal(CheckOutcome.Pass, partial.Outcome);
-        Assert.Contains(partial.FindingDetails, d => d.StartsWith("Not assessed") && d.Contains("SYSVOL"));
-
-        Assert.Equal(CheckOutcome.NotApplicable, (await RunAsync(new SmbSigningAndSysvolCheck(), new StubAdapter { Smb = unknownSmb, Sysvol = unknownSysvol })).Outcome);
-
-        var frs = await RunAsync(new SmbSigningAndSysvolCheck(), new StubAdapter { Smb = good, Sysvol = new SysvolReplicationStatus(true, false) });
-        Assert.Equal(CheckOutcome.Fail, frs.Outcome);
-        Assert.Contains(frs.FindingDetails, d => d.Contains("FRS"));
-
-        var unsigned = await RunAsync(new SmbSigningAndSysvolCheck(), new StubAdapter { Smb = new SmbSigningStatus(true, false, true), Sysvol = unknownSysvol });
+        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new SmbSigningCheck(), new StubAdapter { Smb = good, Settings = new PolicySettingsSnapshot() })).Outcome);
+        Assert.Equal(CheckOutcome.NotApplicable, (await RunAsync(new SmbSigningCheck(), new StubAdapter { Smb = unknownSmb })).Outcome);
+        var unsigned = await RunAsync(new SmbSigningCheck(), new StubAdapter { Smb = new SmbSigningStatus(true, false, true) });
         Assert.Equal(CheckOutcome.Fail, unsigned.Outcome);
         Assert.Contains(unsigned.FindingDetails, d => d.Contains("client signing is not required"));
+
+        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new SysvolReplicationModeCheck(), new StubAdapter { Sysvol = dfsr })).Outcome);
+        Assert.Equal(CheckOutcome.NotApplicable, (await RunAsync(new SysvolReplicationModeCheck(), new StubAdapter { Sysvol = unknownSysvol })).Outcome);
+        var frs = await RunAsync(new SysvolReplicationModeCheck(), new StubAdapter { Sysvol = new SysvolReplicationStatus(true, false) });
+        Assert.Equal(CheckOutcome.Fail, frs.Outcome);
+        Assert.Contains(frs.FindingDetails, d => d.Contains("FRS"));
     }
 
     [Fact]
@@ -509,15 +507,17 @@ public class CheckLogicTests
         Assert.Equal(CheckOutcome.Fail, old.Outcome);
         Assert.Contains(old.FindingDetails, d => d.StartsWith("DC0: Windows Server 2008"));
 
-        var level = await RunAsync(new ObsoleteDomainControllerCheck(), new StubAdapter { Domain = domain with { DomainFunctionalLevel = DomainInfo.FunctionalLevels.Windows2003 }, Computers = current });
+        var level = await RunAsync(new FunctionalLevelCheck(), new StubAdapter { Domain = domain with { DomainFunctionalLevel = DomainInfo.FunctionalLevels.Windows2003 } });
         Assert.Equal(CheckOutcome.Fail, level.Outcome);
         Assert.Contains(level.FindingDetails, d => d.StartsWith("Domain functional level"));
 
-        var aging = await RunAsync(new ObsoleteDomainControllerCheck(), new StubAdapter { Domain = domain with { ForestFunctionalLevel = DomainInfo.FunctionalLevels.Windows2012 }, Computers = current });
+        var aging = await RunAsync(new FunctionalLevelCheck(), new StubAdapter { Domain = domain with { ForestFunctionalLevel = DomainInfo.FunctionalLevels.Windows2012 } });
         Assert.Equal(CheckOutcome.Warning, aging.Outcome);
 
-        var none = await RunAsync(new ObsoleteDomainControllerCheck(), new StubAdapter { Domain = new DomainInfo { HasData = false }, Computers = Array.Empty<ComputerAccountInfo>() });
+        var none = await RunAsync(new FunctionalLevelCheck(), new StubAdapter { Domain = new DomainInfo { HasData = false } });
         Assert.Equal(CheckOutcome.NotApplicable, none.Outcome);
+        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new FunctionalLevelCheck(), new StubAdapter { Domain = domain })).Outcome);
+        Assert.Equal(CheckOutcome.NotApplicable, (await RunAsync(new ObsoleteDomainControllerCheck(), new StubAdapter { Computers = Array.Empty<ComputerAccountInfo>() })).Outcome);
     }
 
     // ================= privileged accounts and groups =================
@@ -763,12 +763,12 @@ public class CheckLogicTests
         Assert.Equal(CheckOutcome.Fail, fail.Outcome);
         Assert.Contains(fail.FindingDetails, d => d.StartsWith("SPN HTTP/web is registered on a, b"));
         Assert.DoesNotContain(fail.FindingDetails, d => d.Contains("MSSQL/db"));           // the conflict object does not count as an owner
-        Assert.Contains(fail.FindingDetails, d => d.StartsWith("DNS host name pc1.x.y is used by 2 computer objects"));
-        Assert.Contains(fail.FindingDetails, d => d.StartsWith("Replication conflict object: PC2 CNF:1234"));
+        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new DuplicateSpnCheck(), new StubAdapter { Users = users.Take(1).ToArray(), Computers = computers })).Outcome);
 
-        var warn = await RunAsync(new DuplicateSpnCheck(), new StubAdapter { Users = new[] { User("a", spns: new[] { "HTTP/web" }) }, Computers = computers });
+        var warn = await RunAsync(new DuplicateComputerObjectsCheck(), new StubAdapter { Computers = computers });
         Assert.Equal(CheckOutcome.Warning, warn.Outcome);
-
-        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new DuplicateSpnCheck(), new StubAdapter { Users = users.Take(1).ToArray(), Computers = computers.Take(1).ToArray() })).Outcome);
+        Assert.Contains(warn.FindingDetails, d => d.StartsWith("DNS host name pc1.x.y is used by 2 computer objects"));
+        Assert.Contains(warn.FindingDetails, d => d.StartsWith("Replication conflict object: PC2 CNF:1234"));
+        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new DuplicateComputerObjectsCheck(), new StubAdapter { Computers = computers.Take(1).ToArray() })).Outcome);
     }
 }

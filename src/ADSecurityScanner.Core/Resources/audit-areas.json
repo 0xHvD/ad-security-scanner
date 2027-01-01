@@ -53,7 +53,7 @@
       "short": { "de": "Dienstkonten", "en": "Service accounts" },
       "title": { "de": "Dienstkonten, Service Principal Names und gMSA", "en": "Service accounts, service principal names and gMSA" },
       "summary": { "de": "Absicherung von Dienstkonten, Kerberoasting-relevante SPNs und Einsatz verwalteter Dienstkonten", "en": "Hardening of service accounts, SPNs relevant to kerberoasting and use of managed service accounts" },
-      "checks": ["AD-0501", "AD-0502", "AD-0503", "AD-0504"],
+      "checks": ["AD-0501", "AD-0502", "AD-0503", "AD-0504", "AD-0505"],
       "relatedChecks": ["AD-0808"],
       "manualReview": [
         { "de": "Für jedes Dienstkonto mit SPN einen Verantwortlichen und die Anwendung dokumentieren lassen und prüfen, ob eine Umstellung auf gMSA möglich ist.", "en": "Have an owner and the application documented for every service account with an SPN and check whether it can move to a gMSA." }
@@ -64,7 +64,7 @@
       "short": { "de": "Domänencontroller", "en": "Domain controllers" },
       "title": { "de": "Absicherung, Support- und Patch-Stand der Domänencontroller", "en": "Hardening, support and patch level of the domain controllers" },
       "summary": { "de": "Betriebssystem- und Update-Stand sowie Grundhärtung der Domänencontroller", "en": "Operating system and update level as well as baseline hardening of the domain controllers" },
-      "checks": ["AD-0601", "AD-0602", "AD-0603", "AD-0604", "AD-0605", "AD-0606", "AD-0607", "AD-0608", "AD-0609", "AD-0610", "AD-0611", "AD-0612", "AD-0613", "AD-0614", "AD-0615", "AD-0616", "AD-0617", "AD-0618", "AD-0619", "AD-0620", "AD-0621", "AD-0622", "AD-0623", "AD-0624", "AD-0625", "AD-0626"],
+      "checks": ["AD-0601", "AD-0602", "AD-0603", "AD-0604", "AD-0605", "AD-0606", "AD-0607", "AD-0608", "AD-0609", "AD-0610", "AD-0611", "AD-0612", "AD-0613", "AD-0614", "AD-0615", "AD-0616", "AD-0617", "AD-0618", "AD-0619", "AD-0620", "AD-0621", "AD-0622", "AD-0623", "AD-0624", "AD-0625", "AD-0626", "AD-0627", "AD-0628", "AD-0629", "AD-0630"],
       "relatedChecks": [],
       "manualReview": [
         { "de": "Installierte Updates der Domänencontroller mit dem aktuellen Patchday abgleichen (WSUS/Intune/ConfigMgr-Bericht), da der Verzeichnisdienst keinen Patch-Stand enthält.", "en": "Compare the installed updates of the domain controllers with the current patch day (WSUS/Intune/ConfigMgr report): the directory holds no patch level." },
@@ -133,7 +133,7 @@
       "short": { "de": "Wiederherstellung", "en": "Recoverability" },
       "title": { "de": "Wiederherstellbarkeit und Schutz kritischer AD-Komponenten", "en": "Recoverability and protection of critical AD components" },
       "summary": { "de": "Sicherungs- und Wiederanlaufkonzept für Domänencontroller und den AD-Datenbestand", "en": "Backup and recovery concept for domain controllers and the AD data" },
-      "checks": ["AD-1201", "AD-1202", "AD-1203", "AD-1204", "AD-1205", "AD-1206", "AD-1207"],
+      "checks": ["AD-1201", "AD-1202", "AD-1203", "AD-1204", "AD-1205", "AD-1206", "AD-1207", "AD-1208", "AD-1209"],
       "relatedChecks": ["AD-0603"],
       "manualReview": [
         { "de": "Schriftliches Wiederanlaufkonzept (Forest Recovery) und das Protokoll des letzten Wiederherstellungstests einsehen.", "en": "Read the written recovery concept (forest recovery) and the record of the last restore test." },

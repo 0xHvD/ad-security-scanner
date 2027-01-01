@@ -81,8 +81,8 @@ public class CleanSeedTests
             .Select(r => $"{r.Definition.Id} {r.Outcome}: {r.Summary} {string.Join(" ;; ", r.FindingDetails.Take(3))}")
             .OrderBy(x => x, StringComparer.Ordinal);
 
-    private static bool Family(string id, char digit) =>
-        Execution.FormerCheckIds.FormerOf(id)?.StartsWith("PC-GPB-" + digit, StringComparison.Ordinal) == true;
+    private static bool InRange(string id, string first, string last) =>
+        string.CompareOrdinal(id, first) >= 0 && string.CompareOrdinal(id, last) <= 0;
 
     [Fact]
     public async Task A_healthy_environment_that_meets_the_cis_baseline_raises_no_finding()
@@ -93,7 +93,7 @@ public class CleanSeedTests
 
         Assert.Empty(baseline.Conflicts);
         // AD-0623 to AD-0626 compare with the Microsoft baseline, which asks for other values than CIS in several places: both cannot be met at once
-        var problems = Problems(results, id => Family(id, '1')).ToList();
+        var problems = Problems(results, id => InRange(id, "AD-0623", "AD-0626")).ToList();
         Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
 
         // what the Microsoft baseline reports here is the consequence of following CIS, and the finding says so
@@ -109,7 +109,7 @@ public class CleanSeedTests
 
         Assert.Empty(baseline.Conflicts);
         // AD-0921 to AD-0928 compare with the CIS server baseline, which this variant does not meet
-        var problems = Problems(results, id => Family(id, '2') || id == "AD-0620").ToList();
+        var problems = Problems(results, id => InRange(id, "AD-0921", "AD-0928") || id == "AD-0620").ToList();
         Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
 
         // the Microsoft baseline of the domain controllers audits Kerberos service ticket operations and credential validation for failure only;

@@ -1,4 +1,3 @@
-using ADSecurityScanner.Core.Execution;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -99,8 +98,6 @@ public sealed class FindingTracking
                 throw new InvalidDataException($"{where}: \"id\" (the id of a check) is required.");
             }
 
-            entry = entries[i] = entry with { Id = FormerCheckIds.Current(entry.Id) };
-
             if (string.Equals(entry.Status, "accepted", StringComparison.OrdinalIgnoreCase))
             {
                 throw new InvalidDataException($"{where} ({entry.Id}): an accepted risk is not recorded here. Put it into the exceptions file (--exceptions, see docs/EXCEPTIONS.md); that file also takes the finding out of the posture index.");
@@ -139,9 +136,7 @@ public sealed class FindingTracking
         {
             if (!known.Contains(entry.Id))
             {
-                notes.Add(FormerCheckIds.ReplacedBy(entry.Id) is { } now
-                    ? $"{entry.Id}: the check has a new id: {now}. The entry has no effect until you change it."
-                    : $"{entry.Id}: no check with this id exists; the entry has no effect.");
+                notes.Add($"{entry.Id}: no check with this id exists; the entry has no effect.");
             }
             else if (!open.Contains(entry.Id))
             {

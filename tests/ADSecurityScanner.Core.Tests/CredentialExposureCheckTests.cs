@@ -90,12 +90,14 @@ public class CredentialExposureCheckTests
     }
 
     [Fact]
-    public async Task Duplicate_spn_check_finds_the_shared_spn_the_shared_host_name_and_the_conflict_object()
+    public async Task Duplicate_spns_and_duplicate_computer_objects_are_separate_findings()
     {
         var result = await RunAsync("AD-0503");
 
         Assert.Equal(CheckOutcome.Fail, result.Outcome);
         Assert.Contains(result.FindingDetails, d => d.StartsWith("SPN HTTP/legacy.lab.local is registered on legacyapp, SRV-OLD01$"));
+        result = await RunAsync("AD-0505");
+        Assert.Equal(CheckOutcome.Warning, result.Outcome);
         // the conflict object carries the winner's host name: it is reported as a conflict, not additionally as a duplicate host
         Assert.DoesNotContain(result.FindingDetails, d => d.StartsWith("DNS host name wks-001.lab.local"));
         Assert.Contains(result.FindingDetails, d => d.StartsWith("Replication conflict object: WKS-001 CNF:"));

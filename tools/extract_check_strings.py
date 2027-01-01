@@ -23,7 +23,7 @@ TEMPLATES = os.path.join(ROOT, "src", "ADSecurityScanner.Core", "Resources", "te
 
 # arguments that are metadata of a check (translated through checks-de.json) or not shown
 SKIP_PREFIX = re.compile(
-    r"(Id|Title|Description|Category|NarrativeId|ExtendedDescription|MitigationGuidance|TierImpact|CvssVector|ReferenceUrl|DetectionGuidance|RiskAndImpact|ValidationSteps)\s*:\s*$")
+    r"(Id|Title|Description|Category|ExtendedDescription|MitigationGuidance|TierImpact|CvssVector|ReferenceUrl|DetectionGuidance|RiskAndImpact|ValidationSteps)\s*:\s*$")
 SKIP_LINE = re.compile(r"Console\.Error|throw new|Debug\.|Trace\.|\[SupportedOSPlatform|nameof\(|DebuggerDisplay|Assert\.")
 
 

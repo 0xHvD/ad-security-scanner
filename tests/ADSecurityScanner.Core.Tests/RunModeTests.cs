@@ -131,7 +131,7 @@ public class RunModeTests : IDisposable
 
         Assert.Contains("reason", Assert.Throws<InvalidDataException>(() => RiskExceptionList.Load(Write("a.json", """{ "exceptions": [ { "id": "AD-0501" } ] }"""))).Message);
         Assert.Contains("exactly one", Assert.Throws<InvalidDataException>(() => RiskExceptionList.Load(Write("b.json", """{ "exceptions": [ { "id": "AD-0501", "settingId": "x", "reason": "r" } ] }"""))).Message);
-        Assert.Contains("more than once", Assert.Throws<InvalidDataException>(() => RiskExceptionList.Load(Write("c.json", """{ "exceptions": [ { "id": "AD-0501", "reason": "r" }, { "id": "ae001", "reason": "r" } ] }"""))).Message);
+        Assert.Contains("more than once", Assert.Throws<InvalidDataException>(() => RiskExceptionList.Load(Write("c.json", """{ "exceptions": [ { "id": "AD-0501", "reason": "r" }, { "id": "ad-0501", "reason": "r" } ] }"""))).Message);
         Assert.Throws<InvalidDataException>(() => RiskExceptionList.Load(Write("d.json", """{ "exceptions": [ { "id": "AD-0501", "reason": "r", "expires": "31.12.2099" } ] }""")));
         Assert.Throws<InvalidDataException>(() => RiskExceptionList.Load(Write("e.json", """{ "exceptions": [ { "id": "AD-0501", "reason": "r", "colour": "red" } ] }""")));
         Assert.Throws<FileNotFoundException>(() => RiskExceptionList.Load(Path.Combine(_directory, "missing.json")));
@@ -188,17 +188,6 @@ public class RunModeTests : IDisposable
         Assert.Equal(plain.AffectedCount - 1, accepted.AffectedCount);
         Assert.Contains("1 accepted as a risk", accepted.Summary);
         Assert.DoesNotContain(accepted.FindingDetails, d => d.Contains(settingId + " "));
-    }
-
-    [Fact]
-    public void An_exception_for_a_setting_id_that_cis_gave_to_another_setting_is_reported()
-    {
-        var ids = BaselineCatalog.Benchmarks.SelectMany(b => b.Settings).Select(s => s.Id).ToList();
-        RiskException Entry(string id) => new() { SettingId = id, Reason = "x", Expires = new DateOnly(2099, 1, 1) };
-
-        var notes = new RiskExceptionList(new[] { Entry("CIS-18.4.4"), Entry("CIS-2.3.11.7") }).Review(new DateOnly(2027, 1, 1), Array.Empty<string>(), ids);
-
-        Assert.Contains("CIS-18.4.4: CIS gave this number to another setting", Assert.Single(notes));
     }
 
     // ---------------------------------------------------------------- anonymization and output protection

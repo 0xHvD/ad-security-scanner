@@ -15,8 +15,7 @@ public sealed class JsonFindingsExporter
     /// Version of the file layout: format 4.0, the one layout of every scanner (<c>docs/schema/findings.schema.json</c>). A findings document
     /// (<c>metadata.documentKind</c> <c>findings</c>) of the ad-security-scanner: the core (metadata, managementSummary, rating, collection,
     /// reportContent, areas, actionPlan, notes, items) and the data of this scanner (<c>scannerData</c>, <c>items[].check</c>). Every entry has a
-    /// display status (<see cref="DisplayStatus"/>): a check is met or not met; a warning is not met. The layouts before it (3.x) are described in
-    /// docs/schema/findings-legacy.schema.json; <see cref="History.RunSnapshot"/> still reads them.
+    /// display status (<see cref="DisplayStatus"/>): a check is met or not met; a warning is not met.
     /// </summary>
     public const string SchemaVersion = FindingsDocument.SchemaVersion;
 
@@ -217,6 +216,7 @@ public sealed class JsonFindingsExporter
                 averageRiskScore = report.AverageRiskScore(),
                 accounts = report.Accounts?.ToFindings(report.Context.Anonymize),
                 certificateTemplates = report.CertificateTemplates?.ToFindings(report.Context.Anonymize),
+                domainInformation = report.DomainInformation?.ToFindings(report.Context.Anonymize),
                 posture = new
                 {
                     rawIndex = rated ? posture.RawIndex : (int?)null,

@@ -4,17 +4,22 @@
 The built-in simulation triggers nearly every check. This environment starts from the healthy one of the tests and adds the weaknesses that are
 common in practice. All names are invented.
 
-    python3 tools/make_demo_seed.py
+The script is the only source of the file: never edit data/demo-seed.json by hand.
+
+    python3 tools/make_demo_seed.py            # write the file
+    python3 tools/make_demo_seed.py --check    # exit code 1 when the file is not the output of this script
     dotnet run --project src/ADSecurityScanner -- --simulate --data-seed data/demo-seed.json
 """
 import copy
 import json
 import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 seed = json.loads((ROOT / "tests/ADSecurityScanner.Core.Tests/TestSeeds/clean-seed.json").read_text(encoding="utf-8"))
 SID = seed["Domain"]["DomainSid"]
 DN = "DC=lab,DC=local"
+del seed["Maintenance"]  # the restarts and updates of the built-in simulation have an outdated domain controller to show
 
 
 def ace(name, rid, rights, object_type=None):
@@ -49,12 +54,21 @@ def add_member(group_name, name, **changes):
     group["EffectiveUsers"].append(member)
 
 
+# the other built-in groups, without members
+seed["PrivilegedGroups"][:0] = [
+    {"Name": name, "DirectMembers": [], "NestedGroups": [], "EffectiveUsers": [], "IsInformational": informational, "ExternalMemberCount": 0, "ComputerMembers": []}
+    for name, informational in (("Group Policy Creator Owners", False), ("Replicator", True), ("Read-only Domain Controllers", True),
+                                ("Enterprise Read-only Domain Controllers", True), ("Key Admins", False), ("Enterprise Key Admins", False))]
+next(g for g in seed["PrivilegedGroups"] if g["Name"] == "Domain Admins")["EffectiveUsers"].insert(0, {
+    "SamAccountName": "Administrator", "Enabled": True, "LastLogon": "@-20d", "PasswordLastSet": "@-120d", "IsServiceAccount": False, "PasswordNeverExpires": False,
+    "SmartCardRequired": False, "CanBeDelegated": False, "IsProtectedUser": False, "WhenCreated": "@-900d", "DistinguishedName": f"CN=Administrator,CN=Users,{DN}"})
+
 # staff and computers without findings, so that the numbers look like a small company
 for n in ("d.weber", "e.schulz", "f.koch", "g.bauer", "h.wolf", "i.neumann", "j.krause", "k.vogel", "l.frank", "m.berger", "n.roth", "o.winter"):
     user(n)
 for n in range(3, 25):
     computer(f"WKS-{n:03}", "Windows 11 Enterprise", "10.0 (26100)", "Workstations")
-for n in ("SRV-SQL01", "SRV-WEB01", "SRV-CM01", "SRV-PRINT01"):
+for n in ("SRV-SQL01", "SRV-WEB01", "SRV-CM01", "SRV-PRINT01", "CA01", "EX01", "SRV-SYNC01"):
     computer(n, "Windows Server 2022 Standard", "10.0 (20348)", "Servers")
 
 # accounts that nobody uses any more
@@ -129,4 +143,19 @@ seed["Backups"][1].update(HasRecentSystemStateBackup=False, LastBackupTime="@-45
 seed["Trusts"].append({"TargetName": "partner.example", "Direction": "Bidirectional", "Type": "Uplevel", "Attributes": "ForestTransitive", "WhenCreated": "@-1200d",
                        "WhenChanged": "@-20d", "SupportedEncryptionTypes": 24})
 
-(ROOT / "data/demo-seed.json").write_text(json.dumps(seed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+# a managed service account for the web server
+seed["ManagedAccounts"].update(Detail="1 managed service account.", Accounts=[{
+    "Name": "gmsa_web$", "Kind": "Group", "DistinguishedName": f"CN=gmsa_web,CN=Managed Service Accounts,{DN}", "Enabled": True,
+    "PasswordReaders": [{"Name": "SRV-WEB01$", "Sid": "S-1-5-21-1111111111-2222222222-3333333333-1601"}], "PasswordReadersCollected": True}])
+
+# Entra Connect: the synchronization account is in order, the key of seamless single sign-on was never rolled over
+user("MSOL_4f2a91c3", IsServiceAccount=True, LastLogon="@-1d", PasswordLastSet="@-300d", WhenCreated="@-900d", DistinguishedName=f"CN=MSOL_4f2a91c3,CN=Users,{DN}")
+computer("AZUREADSSOACC", None, None, "Servers", LastLogon=None, PasswordLastSet="@-420d", WhenCreated="@-900d", HasLapsPassword=False)
+
+target = ROOT / "data/demo-seed.json"
+text = json.dumps(seed, ensure_ascii=False, indent=1) + "\n"
+if "--check" in sys.argv[1:]:
+    if target.read_text(encoding="utf-8") != text:
+        sys.exit("data/demo-seed.json is not the output of tools/make_demo_seed.py. Change the script and run it, do not edit the file.")
+else:
+    target.write_text(text, encoding="utf-8")

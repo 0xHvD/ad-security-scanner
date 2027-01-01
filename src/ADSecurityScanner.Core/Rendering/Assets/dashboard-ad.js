@@ -143,7 +143,7 @@ ADSSDashboardModules.push(function (api) {
     if (!list.length) { return '<p class="empty">' + esc(L.noPlan) + '</p>'; }
     return '<ol class="todo">' + list.slice(0, 5).map(function (x) {
       var p = x.p;
-      return '<li><a href="#/plan"><span class="no">' + esc(p.no) + '</span><span class="what"><b>' + esc(p.title) + '</b><span>' +
+      return '<li><a href="#/plan"><span class="no' + (/^1\b/.test(p.no) ? ' now' : '') + '">' + esc(p.no) + '</span><span class="what"><b>' + esc(p.title) + '</b><span>' +
         [x.when, cnt(p.fail, 'nFindings'), p.effort].filter(Boolean).map(esc).join(' · ') + '</span></span></a></li>';
     }).join('') + '</ol>';
   }
@@ -182,7 +182,7 @@ ADSSDashboardModules.push(function (api) {
       '<section class="panel span-12"><div class="hero"><div class="donut-wrap">' + api.donut(api.P.index, api.P.grade, 190) + '<div class="cap">' + esc(L.overallIndex) + '</div></div>' +
       '<div><p class="summary-text">' + esc(D.summary) + '</p><div class="kpis">' + D.kpis.map(function (k) { return kpi(k.label, num(k.value), k.crit, k.href); }).join('') + '</div></div></div></section>' +
       panel('span-7', L.startFirst, L.startFirstSub, '#/plan', firstPackages()) +
-      panel('span-5', L.openBySeverity, cnt(api.P.fail, 'nFindings'), api.itemsHref({ status: 'fail' }), '<div class="chart">' + api.severityBars() + '</div><div class="sub-head">' + esc(L.statusSplit) + '</div>' +
+      panel('sky span-5', L.openBySeverity, cnt(api.P.fail, 'nFindings'), api.itemsHref({ status: 'fail' }), '<div class="chart">' + api.severityBars() + '</div><div class="sub-head">' + esc(L.statusSplit) + '</div>' +
         '<table class="data-table">' + D.statusShown.map(function (k) {
           return '<tr class="click" tabindex="0" data-href="' + esc(api.itemsHref({ status: k })) + '"><td><span class="status-chip">' + api.sq(k, true) + esc(api.SL[k]) + '</span></td><td class="num">' + num(api.P[k] || 0) + '</td></tr>';
         }).join('') + '</table>') +
@@ -284,6 +284,25 @@ ADSSDashboardModules.push(function (api) {
       var v = o[k], type = SAFE[k] !== undefined ? 'flag' : k === 'created' || k === 'lastLogon' || k === 'passwordLastSet' ? 'date' : 'text';
       return '<div><dt>' + esc(L['pg_' + k]) + '</dt><dd class="' + type + (type === 'flag' ? flagClass(k, v) : k === 'minimalKeySize' && shortKey(v) ? ' bad' : '') + '">' + (Array.isArray(v) ? v.map(esc).join('<br>') || '–' : esc(cellText(type, v))) + '</dd></div>';
     }).join('') + '</dl>';
+  }
+
+  /* facts about the domain and its services: one tab per subject; a tab without data is grey and cannot be opened */
+  function viewDomain(params) {
+    var I = D.domainInformation;
+    if (!I) { api.go('overview'); return; }
+    var open = I.tabs.filter(function (t) { return t.available; });
+    var t = open.filter(function (x) { return x.id === params.get('tab'); })[0] || open[0];
+    var table = function (x) {
+      return '<h3 class="di-title">' + esc(x.title) + '</h3><div class="grid-scroll"><table class="data-table"><thead><tr>' + x.columns.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        x.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    };
+    api.main().innerHTML = api.head(M.profileTitle, L.navDomain, api.metaRight()) + '<p class="lead">' + esc(I.lead) + '</p><nav class="di-tabs" aria-label="' + esc(L.navDomain) + '">' +
+      I.tabs.map(function (x) {
+        return x.available ? '<a href="#/domain?tab=' + encodeURIComponent(x.id) + '"' + (x === t ? ' aria-current="page"' : '') + '>' + esc(x.title) + '</a>'
+          : '<span class="off" aria-disabled="true" title="' + esc(x.title + ': ' + x.note) + '">' + esc(x.title) + '<span class="sr"> (' + esc(x.note) + ')</span></span>';
+      }).join('') + '</nav>' +
+      (t ? '<section class="panel"><div class="panel-head"><h2>' + esc(t.title) + '</h2></div>' + (t.facts.length ? '<dl class="pg-facts">' + t.facts.map(function (f) { return '<div><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>'; }).join('') + '</dl>' : '') +
+        t.tables.map(table).join('') + '</section>' : '');
   }
 
   /* the active certificate templates at the end of the area AD CS */
@@ -472,17 +491,18 @@ ADSSDashboardModules.push(function (api) {
   // ------------------------------------------------------------ hooks
 
   return {
-    icons: { privileged: '<path d="M10 2.5l6 2.3v4.4c0 4-2.5 6.8-6 8.3-3.5-1.500-6-4.300-6-8.300V4.800z"/><path d="M7.500 10l1.800 1.800 3.400-3.600"/>', users: '<circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c.6-3.4 3-5 6.5-5s5.9 1.6 6.5 5"/>', computers: '<path d="M3 4h14v9H3zM7 17h6M10 13v4"/>', paths: '<circle cx="4" cy="15" r="2"/><circle cx="16" cy="5" r="2"/><path d="M5.5 13.5L9 10h2l3.5-3.5"/>' },
+    icons: { domain: '<path d="M10 2.500l6 3.500v8l-6 3.500-6-3.500V6z"/><path d="M4 6l6 3.500L16 6M10 9.500v8"/>', privileged: '<path d="M10 2.5l6 2.3v4.4c0 4-2.5 6.8-6 8.3-3.5-1.500-6-4.300-6-8.300V4.800z"/><path d="M7.500 10l1.800 1.800 3.400-3.600"/>', users: '<circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c.6-3.4 3-5 6.5-5s5.9 1.6 6.5 5"/>', computers: '<path d="M3 4h14v9H3zM7 17h6M10 13v4"/>', paths: '<circle cx="4" cy="15" r="2"/><circle cx="16" cy="5" r="2"/><path d="M5.5 13.5L9 10h2l3.5-3.5"/>' },
+    navEnd: function () { return D.domainInformation ? api.navItem('domain', 'domain', L.navDomain) : ''; },
     nav: function () {
       return (ACC ? api.navItem('users', 'users', L.navUsers, num(ACC.users.total)) + api.navItem('computers', 'computers', L.navComputers, num(ACC.computers.total)) : '') +
         (ACC && ACC.groups ? api.navItem('privileged', 'privileged', L.navPrivileged, num(allMembers(ACC.groups.groups).length)) : '') + (AD.pathCheck ? api.navItem('paths', 'paths', L.navPaths, '') : '');
     },
-    views: { paths: viewPaths, privileged: viewPrivileged, users: viewAccounts('users', L.navUsers, ['enabled', 'disabled', 'active', 'inactive', 'accessDenied', 'lockedOut', 'passwordNeverExpires', 'sidHistory', 'badPrimaryGroup', 'passwordNotRequired', 'desEnabled', 'unconstrainedDelegation', 'unconstrainedDelegationDisabled', 'reversibleEncryption']),
+    views: { domain: viewDomain, paths: viewPaths, privileged: viewPrivileged, users: viewAccounts('users', L.navUsers, ['enabled', 'disabled', 'active', 'inactive', 'accessDenied', 'lockedOut', 'passwordNeverExpires', 'sidHistory', 'badPrimaryGroup', 'passwordNotRequired', 'desEnabled', 'unconstrainedDelegation', 'unconstrainedDelegationDisabled', 'reversibleEncryption']),
       computers: viewAccounts('computers', L.navComputers, ['enabled', 'disabled', 'active', 'inactive', 'accessDenied', 'sidHistory', 'badPrimaryGroup', 'unconstrainedDelegation', 'unconstrainedDelegationDisabled', 'reversibleEncryption']) },
     overview: viewStart,
     areaExtra: areaPaths,
     areaEnd: areaTemplates,
-    titles: { paths: L.navPaths, privileged: L.navPrivileged, users: L.navUsers, computers: L.navComputers },
+    titles: { domain: L.navDomain, paths: L.navPaths, privileged: L.navPrivileged, users: L.navUsers, computers: L.navComputers },
     planKpi: function () {
       return AD.pathCheck ? '<a class="kpi" href="#/paths"><div class="k">' + esc(L.navPaths) + '</div><div class="v' + (PATHS.length ? ' crit' : '') + '">' + PATHS.length + '</div></a>' : '';
     },

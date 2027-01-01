@@ -9,7 +9,7 @@ using Xunit;
 
 namespace ADSecurityScanner.Core.Tests;
 
-/// <summary>The management summary and the title of the report are written by the scanner into the findings file; the report renderer only shows them.</summary>
+/// <summary>The management summary and the title of the report are written by the scanner into the findings file; the dashboard only shows them.</summary>
 public sealed class ManagementSummaryTests : IDisposable
 {
     private readonly string _directory = Directory.CreateTempSubdirectory("adsecscan-summary-").FullName;

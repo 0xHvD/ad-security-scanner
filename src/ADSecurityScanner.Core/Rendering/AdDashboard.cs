@@ -52,7 +52,6 @@ internal sealed class AdDashboard : DashboardRenderer
 
     protected override void AddArea(Dictionary<string, object?> model, Area area)
     {
-        model["basic"] = Doc.Profile.Equals("advanced", StringComparison.OrdinalIgnoreCase) && area.Json.Strings("profiles").Contains("basic");
         model["keepOrder"] = ListedByTechnique(area);
         model["review"] = Array.Empty<string>();
     }
@@ -226,6 +225,12 @@ internal sealed class AdDashboard : DashboardRenderer
             model["certificateTemplates"] = new { lead = templates.Text("lead"), note = templates.Text("note"), templates = templates.Objs("templates") };
         }
 
+        var domain = Doc.ScannerData.Obj("domainInformation");
+        if (domain.ValueKind == JsonValueKind.Object)
+        {
+            model["domainInformation"] = domain;
+        }
+
         var accounts = Doc.ScannerData.Obj("accounts");
         if (accounts.ValueKind == JsonValueKind.Object)
         {
@@ -290,6 +295,7 @@ internal sealed class AdDashboard : DashboardRenderer
         labels["navPaths"] = L("Angriffspfade", "Attack paths");
         labels["navUsers"] = L("Benutzerkonten", "User accounts");
         labels["navComputers"] = L("Computerkonten", "Computer accounts");
+        labels["navDomain"] = L("Domain-Informationen", "Domain information");
         labels["navPrivileged"] = L("Privilegierte Konten", "Privileged accounts");
         labels["yes"] = L("JA", "YES");
         labels["no"] = L("NEIN", "NO");

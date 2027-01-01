@@ -72,7 +72,7 @@ public class AccountInventoryTests : IDisposable
         var run = await RunAsync("--language", "en", "--no-report", "--data-seed", TestData.Path("demo-seed.json"));
         var accounts = run.GetProperty("scannerData").GetProperty("accounts").GetProperty("serviceAccounts").GetProperty("accounts").EnumerateArray().ToList();
 
-        Assert.Equal(new[] { "gmsa_web$: Managed service account", "scan.copier: Name", "svc_app: SPN", "svc_backup: SPN", "svc_sql: SPN" },
+        Assert.Equal(new[] { "gmsa_web$: Managed service account", "MSOL_4f2a91c3: Name", "scan.copier: Name", "svc_app: SPN", "svc_backup: SPN", "svc_sql: SPN" },
             accounts.Select(a => $"{a.GetProperty("name").GetString()}: {a.GetProperty("recognizedBy").GetString()}"));
         var backup = accounts.Single(a => a.GetProperty("name").GetString() == "svc_backup");
         Assert.True(backup.GetProperty("privileged").GetBoolean());

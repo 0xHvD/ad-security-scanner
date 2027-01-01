@@ -1,7 +1,7 @@
 namespace ADSecurityScanner.Core.Models;
 
 /// <summary>
-/// How completely a check could be assessed. It does not change the outcome (and therefore not the index); the report renderer uses it
+/// How completely a check could be assessed. It does not change the outcome (and therefore not the index); the dashboard uses it
 /// to show "Teilweise bewertet", "Nicht bewertbar" and "Nicht zutreffend" instead of mixing them with the outcome.
 /// </summary>
 public enum CheckAssessment

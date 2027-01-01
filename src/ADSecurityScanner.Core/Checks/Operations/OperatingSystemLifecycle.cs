@@ -29,17 +29,15 @@ internal static class OperatingSystemLifecycle
         (new[] { "windows 8.1" }, new("Windows 8.1", new DateTime(2023, 1, 10), false)),
         (new[] { "windows 8" }, new("Windows 8", new DateTime(2016, 1, 12), false)),
         (new[] { "server", "2012" }, new("Windows Server 2012 / 2012 R2", new DateTime(2023, 10, 10), true)),
-        // the attribute does not name the LTSC/LTSB release (2015 ... 2021); 2026-10-13 is the earliest end that is still ahead
-        (new[] { "windows 10", "ltsc" }, new("Windows 10 LTSC/LTSB (release not distinguishable)", new DateTime(2026, 10, 13), false)),
-        (new[] { "windows 10", "ltsb" }, new("Windows 10 LTSC/LTSB (release not distinguishable)", new DateTime(2026, 10, 13), false)),
         (new[] { "windows 10" }, new("Windows 10", new DateTime(2025, 10, 14), true)),
-        (new[] { "server", "2016" }, new("Windows Server 2016", new DateTime(2027, 1, 12), false))
+        (new[] { "server", "2016" }, new("Windows Server 2016", new DateTime(2027, 1, 12), true))
     };
 
     /// <summary>
     /// Returns the lifecycle entry for the operating system, or <c>null</c> when it is not a known Windows family.
+    /// <paramref name="version"/> is operatingSystemVersion, for example <c>10.0 (17763)</c>: only its build tells the LTSC releases of Windows 10 apart.
     /// </summary>
-    public static OperatingSystemLifecycleEntry? Find(string? operatingSystem)
+    public static OperatingSystemLifecycleEntry? Find(string? operatingSystem, string? version)
     {
         if (string.IsNullOrWhiteSpace(operatingSystem))
         {
@@ -47,6 +45,11 @@ internal static class OperatingSystemLifecycle
         }
 
         var text = operatingSystem.Replace(' ', ' ').ToLowerInvariant();
+        if (text.Contains("windows 10") && (text.Contains("ltsc") || text.Contains("ltsb")))
+        {
+            return Ltsc(version ?? string.Empty, text.Contains("iot"));
+        }
+
         foreach (var (needles, entry) in Rules)
         {
             if (needles.All(text.Contains))
@@ -57,6 +60,15 @@ internal static class OperatingSystemLifecycle
 
         return null;
     }
+
+    /// <summary>The LTSC release of a build; <c>null</c> when the build is unknown, because the end of support differs by years.</summary>
+    private static OperatingSystemLifecycleEntry? Ltsc(string version, bool iot) =>
+        version.Contains("10240") ? new("Windows 10 LTSB 2015", new DateTime(2025, 10, 14), false)
+        : version.Contains("14393") ? new("Windows 10 LTSB 2016", new DateTime(2026, 10, 13), true)
+        : version.Contains("17763") ? new("Windows 10 LTSC 2019", new DateTime(2029, 1, 9), false)
+        : !version.Contains("19044") ? null
+        : iot ? new("Windows 10 IoT Enterprise LTSC 2021", new DateTime(2032, 1, 13), false)
+        : new("Windows 10 LTSC 2021", new DateTime(2027, 1, 12), true);
 
     /// <summary>
     /// Support state of an entry at the given point in time.

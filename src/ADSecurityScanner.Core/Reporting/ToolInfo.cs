@@ -15,9 +15,6 @@ public static class ToolInfo
     /// <summary>The name of the tool for Active Directory (<c>metadata.tool.name</c> of its findings files).</summary>
     public const string AdName = "ad-security-scanner";
 
-    /// <summary>The name of the same tool in findings files of earlier versions; <c>--history</c> still reads them.</summary>
-    public const string FormerAdName = "AD-Security Scanner";
-
     /// <summary>The name of the tool for the local computer (<c>metadata.tool.name</c> of its findings files).</summary>
     public const string BaselineName = "security-baseline-scanner";
 

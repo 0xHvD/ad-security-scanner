@@ -29,6 +29,4 @@ public sealed record CheckNarrative
     public IReadOnlyList<string> References { get; init; } = Array.Empty<string>();
 
     public IReadOnlyList<string> MitreTechniques { get; init; } = Array.Empty<string>();
-
-    public string SourceFile { get; init; } = string.Empty;
 }

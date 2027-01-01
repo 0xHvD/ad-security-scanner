@@ -197,12 +197,16 @@
   },
   "AD-0605": {
    "titlePassed": {
-    "en": "NTLMv2 enforced and SMB signing required",
-    "de": "NTLMv2 erzwungen und SMB-Signierung erforderlich"
+    "en": "NTLMv2 Enforced",
+    "de": "NTLMv2 erzwungen"
    },
    "seeAlso": {
-    "en": "See also AD-0607 (SMB signing and SYSVOL replication (DFSR)), AD-0903 (hardened UNC paths for SYSVOL and NETLOGON), AD-0606 (NTLM restriction programme (auditing and restriction)), AD-0610 (Group Policies that enable legacy protocols).",
-    "de": "Siehe auch AD-0607 (SMB-Signierung und SYSVOL-Replikation (DFSR)), AD-0903 (gehärtete UNC-Pfade für SYSVOL und NETLOGON), AD-0606 (NTLM-Einschränkungsprogramm (Überwachung und Einschränkung)), AD-0610 (Gruppenrichtlinien, die veraltete Protokolle aktivieren)."
+    "en": "See also AD-0607 (SMB signing), AD-0903 (hardened UNC paths for SYSVOL and NETLOGON), AD-0606 (NTLM restriction programme (auditing and restriction)), AD-0610 (Group Policies that enable legacy protocols).",
+    "de": "Siehe auch AD-0607 (SMB-Signierung), AD-0903 (gehärtete UNC-Pfade für SYSVOL und NETLOGON), AD-0606 (NTLM-Einschränkungsprogramm (Überwachung und Einschränkung)), AD-0610 (Gruppenrichtlinien, die veraltete Protokolle aktivieren)."
+   },
+   "riskAndImpact": {
+    "en": "An attacker who records an LM or NTLMv1 logon can calculate the password hash from it and log on as this user. If domain controllers still accept these versions, an attacker can also force a system to use them.",
+    "de": "Wer eine LM- oder NTLMv1-Anmeldung mitschneidet, kann daraus den Kennworthash berechnen und sich als dieser Benutzer anmelden. Nehmen Domänencontroller diese Versionen noch an, kann ein Angreifer ein System außerdem dazu bringen, sie zu verwenden."
    }
   },
   "AD-0802": {
@@ -221,8 +225,8 @@
     "de": "NTLM ist ein veraltetes Authentifizierungsverfahren, das sich weiterleiten (NTLM-Relay) und per Pass-the-Hash missbrauchen lässt. Ohne Überwachung und Einschränkung ist unbekannt, welche Systeme NTLM nutzen. Angreifer können Anmeldungen privilegierter Konten abfangen und weiterleiten. Das kann bis zur Kompromittierung der Gesamtstruktur führen und die Ausbreitung von Ransomware erleichtern."
    },
    "seeAlso": {
-    "en": "See also AD-0605 (LAN Manager authentication level and SMB signing), AD-0610 (Group Policies that enable legacy protocols).",
-    "de": "Siehe auch AD-0605 (LAN-Manager-Authentifizierungsebene und SMB-Signierung), AD-0610 (Gruppenrichtlinien, die veraltete Protokolle aktivieren)."
+    "en": "See also AD-0605 (LAN Manager authentication level), AD-0610 (Group Policies that enable legacy protocols).",
+    "de": "Siehe auch AD-0605 (LAN-Manager-Authentifizierungsebene), AD-0610 (Gruppenrichtlinien, die veraltete Protokolle aktivieren)."
    }
   },
   "AD-0504": {
@@ -1763,8 +1767,8 @@
     "de": "Gehärtete UNC-Pfade (Hardened UNC Paths) erzwingen bei Zugriffen auf SYSVOL und NETLOGON gegenseitige Authentifizierung und Integritätsschutz. Ohne sie können Clients auf gefälschte Server umgeleitet werden, z. B. durch Namensauflösungs-Spoofing, die manipulierte Richtlinien oder Anmeldeskripte ausliefern. Die Folge ist Codeausführung auf Domänenmitgliedern und im ungünstigen Fall domänenweite Persistenz."
    },
    "seeAlso": {
-    "en": "See also AD-0605 (LAN Manager authentication level and SMB signing), AD-0607 (SMB signing and SYSVOL replication (DFSR)).",
-    "de": "Siehe auch AD-0605 (LAN-Manager-Authentifizierungsebene und SMB-Signierung), AD-0607 (SMB-Signierung und SYSVOL-Replikation (DFSR))."
+    "en": "See also AD-0605 (LAN Manager authentication level), AD-0607 (SMB signing).",
+    "de": "Siehe auch AD-0605 (LAN-Manager-Authentifizierungsebene), AD-0607 (SMB-Signierung)."
    }
   },
   "AD-0904": {
@@ -1785,8 +1789,16 @@
   },
   "AD-0607": {
    "seeAlso": {
-    "en": "See also AD-0605 (LAN Manager authentication level and SMB signing), AD-0903 (hardened UNC paths for SYSVOL and NETLOGON).",
-    "de": "Siehe auch AD-0605 (LAN-Manager-Authentifizierungsebene und SMB-Signierung), AD-0903 (gehärtete UNC-Pfade für SYSVOL und NETLOGON)."
+    "en": "See also AD-0605 (LAN Manager authentication level), AD-0903 (hardened UNC paths for SYSVOL and NETLOGON).",
+    "de": "Siehe auch AD-0605 (LAN-Manager-Authentifizierungsebene), AD-0903 (gehärtete UNC-Pfade für SYSVOL und NETLOGON)."
+   },
+   "titlePassed": {
+    "en": "SMB Signing Required",
+    "de": "SMB-Signierung erforderlich"
+   },
+   "riskAndImpact": {
+    "en": "An attacker in the network can relay the logon of a user or computer to another system and act there with its rights (NTLM relay), or change files and policies in transit. With the logon of an administrator this leads to the takeover of servers.",
+    "de": "Ein Angreifer im Netzwerk kann die Anmeldung eines Benutzers oder Computers an ein anderes System weiterleiten und dort mit dessen Rechten handeln (NTLM-Relay) oder Dateien und Richtlinien bei der Übertragung verändern. Mit der Anmeldung eines Administrators führt das zur Übernahme von Servern."
    }
   },
   "AD-0614": {
@@ -1861,8 +1873,16 @@
   },
   "AD-0601": {
    "titlePassed": {
-    "en": "Supported DC operating systems and current functional levels",
-    "de": "Unterstützte DC-Betriebssysteme und aktuelle Funktionsebenen"
+    "en": "Domain Controllers Run Supported Operating Systems",
+    "de": "Unterstützte Betriebssysteme auf den Domänencontrollern"
+   },
+   "riskAndImpact": {
+    "en": "Attackers can use known vulnerabilities reliably, because no update closes them. A compromised domain controller means the compromise of the whole domain.",
+    "de": "Angreifer können bekannte Schwachstellen zuverlässig ausnutzen, weil kein Update sie schließt. Ein kompromittierter Domänencontroller bedeutet die Kompromittierung der gesamten Domäne."
+   },
+   "seeAlso": {
+    "en": "See also AD-0630 (functional levels).",
+    "de": "Siehe auch AD-0630 (Funktionsebenen)."
    }
   },
   "AD-0602": {
@@ -1883,8 +1903,16 @@
   },
   "AD-0503": {
    "titlePassed": {
-    "en": "No duplicate SPNs and no duplicate computer objects",
-    "de": "Keine doppelten SPNs und doppelten Computerobjekte"
+    "en": "No Duplicate SPNs",
+    "de": "Keine doppelten SPNs"
+   },
+   "riskAndImpact": {
+    "en": "Kerberos cannot decide which key belongs to a duplicate SPN. Logons to the service fail or fall back to the weaker NTLM. An attacker who can write SPNs can use the same effect to disturb a service on purpose.",
+    "de": "Kerberos kann bei einem doppelten SPN nicht entscheiden, welcher Schlüssel gilt. Anmeldungen am Dienst schlagen fehl oder fallen auf das schwächere NTLM zurück. Ein Angreifer mit Schreibrecht auf SPNs kann denselben Effekt nutzen, um einen Dienst gezielt zu stören."
+   },
+   "seeAlso": {
+    "en": "See also AD-0505 (duplicate computer objects).",
+    "de": "Siehe auch AD-0505 (doppelte Computerobjekte)."
    }
   },
   "AD-0916": {
@@ -1915,16 +1943,20 @@
   },
   "AD-1206": {
    "riskAndImpact": {
-    "en": "A site link connects AD sites for the replication between them. It defines cost and replication interval and is stored in the container “Inter-Site Transports” of the configuration partition. A site without a site link is cut off from replication. A very long interval delays the propagation of changes. The domain controllers of this site then work with outdated data: disabled accounts, revoked rights and password changes take effect late, and an outage longer than the tombstone lifetime risks lingering objects (see AD-1204).",
-    "de": "Eine Standortverknüpfung (Site Link) verbindet AD-Standorte für die Replikation zwischen ihnen. Sie legt Kosten und Replikationsintervall fest und wird im Container „Inter-Site Transports“ der Konfigurationspartition gespeichert. Ein Standort ohne Standortverknüpfung ist von der Replikation abgeschnitten. Ein sehr langes Intervall verzögert die Weitergabe von Änderungen. Die Domänencontroller dieses Standorts arbeiten dann mit veralteten Daten: Deaktivierungen, entzogene Rechte und Kennwortänderungen wirken verspätet, und bei einem Ausfall länger als die Tombstone-Lebensdauer drohen Lingering Objects (siehe AD-1204)."
+    "en": "A site without a site link is cut off from replication. Its domain controllers work with outdated data: disabled accounts, revoked rights and password changes do not arrive. After an outage longer than the tombstone lifetime, lingering objects are possible (see AD-1204).",
+    "de": "Ein Standort ohne Standortverknüpfung ist von der Replikation abgeschnitten. Seine Domänencontroller arbeiten mit veralteten Daten: Deaktivierungen, entzogene Rechte und Kennwortänderungen kommen nicht an. Nach einem Ausfall länger als die Tombstone-Lebensdauer sind Lingering Objects möglich (siehe AD-1204)."
    },
    "collectionNote": {
     "en": "The site links are read from the container Inter-Site Transports and compared with the site names of the site topology. Sites that are not listed there cannot be assessed.",
     "de": "Die Standortverknüpfungen werden aus dem Container Inter-Site Transports gelesen und mit den Standortnamen der Standorttopologie verglichen. Standorte, die dort nicht aufgeführt sind, können nicht bewertet werden."
    },
    "titlePassed": {
-    "en": "Sites connected, replication interval at most 180 minutes",
-    "de": "Standorte verbunden, Replikationsintervall höchstens 180 Minuten"
+    "en": "All Sites Connected",
+    "de": "Alle Standorte verbunden"
+   },
+   "seeAlso": {
+    "en": "See also AD-1209 (replication interval).",
+    "de": "Siehe auch AD-1209 (Replikationsintervall)."
    }
   },
   "AD-1103": {
@@ -2297,8 +2329,132 @@
     "de": "Schwache Authentifizierungsprotokolle deaktiviert"
    },
    "seeAlso": {
-    "en": "See also AD-0605 (LAN Manager authentication level and SMB signing), AD-0606 (NTLM restriction programme (auditing and restriction)), AD-0612 (TLS versions of the LDAPS and CA endpoints in the test).",
-    "de": "Siehe auch AD-0605 (LAN-Manager-Authentifizierungsebene und SMB-Signierung), AD-0606 (NTLM-Einschränkungsprogramm (Überwachung und Einschränkung)), AD-0612 (TLS-Versionen der LDAPS- und CA-Endpunkte im Test)."
+    "en": "See also AD-0605 (LAN Manager authentication level), AD-0606 (NTLM restriction programme (auditing and restriction)), AD-0612 (TLS versions of the LDAPS and CA endpoints in the test).",
+    "de": "Siehe auch AD-0605 (LAN-Manager-Authentifizierungsebene), AD-0606 (NTLM-Einschränkungsprogramm (Überwachung und Einschränkung)), AD-0612 (TLS-Versionen der LDAPS- und CA-Endpunkte im Test)."
+   }
+  },
+  "AD-0627": {
+   "titlePassed": {
+    "en": "Domain Controllers Are Restarted Regularly",
+    "de": "Domänencontroller werden regelmäßig neu gestartet"
+   },
+   "riskAndImpact": {
+    "en": "Security updates take effect only after a restart. Until then, a domain controller runs with the known vulnerabilities, although the update may already count as installed. A controller that runs for months also carries the risk that it does not start correctly when a restart is forced, for example after a failure.",
+    "de": "Sicherheitsupdates wirken erst nach einem Neustart. Bis dahin läuft ein Domänencontroller mit den bekannten Schwachstellen weiter, obwohl das Update möglicherweise schon als installiert gilt. Bei einem Controller, der monatelang läuft, besteht außerdem das Risiko, dass er bei einem erzwungenen Neustart, zum Beispiel nach einer Störung, nicht richtig startet."
+   },
+   "collectionNote": {
+    "en": "Microsoft does not name a maximum uptime. The limits are derived from the release cycle: 45 days are one monthly cycle and about ten days to install the update, 100 days are one quarter and about ten days. Servers with hotpatching (Windows Server 2025 with Azure Arc) plan a restart only every three months; for them a warning up to 100 days is expected.",
+    "de": "Microsoft nennt keine maximale Laufzeit. Die Grenzen sind aus dem Veröffentlichungszyklus abgeleitet: 45 Tage sind ein Monatszyklus und rund zehn Tage für die Installation, 100 Tage sind ein Quartal und rund zehn Tage. Server mit Hotpatching (Windows Server 2025 mit Azure Arc) planen nur alle drei Monate einen Neustart; bei ihnen ist eine Warnung bis 100 Tage zu erwarten."
+   },
+   "seeAlso": {
+    "en": "See also AD-0628 (current updates on the domain controllers).",
+    "de": "Siehe auch AD-0628 (aktuelle Updates auf den Domänencontrollern)."
+   }
+  },
+  "AD-0628": {
+   "titlePassed": {
+    "en": "Domain Controllers Receive the Monthly Updates",
+    "de": "Domänencontroller erhalten die monatlichen Updates"
+   },
+   "riskAndImpact": {
+    "en": "The vulnerabilities that an update closes are public from its release day on. An attacker in the network can use them against a domain controller without the update, take it over and with it the whole domain.",
+    "de": "Die Schwachstellen, die ein Update schließt, sind ab dem Veröffentlichungstag öffentlich bekannt. Ein Angreifer im Netzwerk kann sie gegen einen Domänencontroller ohne dieses Update ausnutzen und mit ihm die gesamte Domäne übernehmen."
+   },
+   "collectionNote": {
+    "en": "The check looks at the day of the last installation, not at the content of the update: an installation of another Windows update, for example for .NET, also counts. A controller without a finding can therefore still lack the cumulative update. Compare the KB numbers with the Microsoft update history in case of doubt.",
+    "de": "Die Prüfung betrachtet den Tag der letzten Installation, nicht den Inhalt des Updates: Auch die Installation eines anderen Windows-Updates, zum Beispiel für .NET, zählt. Auf einem Controller ohne Befund kann das kumulative Update deshalb trotzdem fehlen. Im Zweifel die KB-Nummern mit dem Updateverlauf von Microsoft vergleichen."
+   },
+   "seeAlso": {
+    "en": "See also AD-0627 (last restart of the domain controllers).",
+    "de": "Siehe auch AD-0627 (letzter Neustart der Domänencontroller)."
+   }
+  },
+  "AD-0505": {
+   "titlePassed": {
+    "en": "No Duplicate Computer Objects",
+    "de": "Keine doppelten Computerobjekte"
+   },
+   "riskAndImpact": {
+    "en": "Old computer objects stay usable accounts of the domain with their rights and group memberships. They make it harder to assign logons to a device, and two accounts for one host name lead to logon and DNS errors.",
+    "de": "Alte Computerobjekte bleiben nutzbare Konten der Domäne mit ihren Rechten und Gruppenmitgliedschaften. Sie erschweren es, Anmeldungen einem Gerät zuzuordnen, und zwei Konten für einen Hostnamen führen zu Anmelde- und DNS-Fehlern."
+   },
+   "seeAlso": {
+    "en": "See also AD-0503 (duplicate SPNs).",
+    "de": "Siehe auch AD-0503 (doppelte SPNs)."
+   }
+  },
+  "AD-0630": {
+   "titlePassed": {
+    "en": "Current Functional Levels",
+    "de": "Aktuelle Funktionsebenen"
+   },
+   "riskAndImpact": {
+    "en": "Protective features are missing as long as the level is too low, for example the Protected Users group and authentication policies. Stolen credentials of administrators are then easier to use.",
+    "de": "Solange die Ebene zu niedrig ist, fehlen Schutzfunktionen, zum Beispiel die Gruppe Protected Users und Authentifizierungsrichtlinien. Gestohlene Anmeldeinformationen von Administratoren lassen sich dann leichter nutzen."
+   },
+   "seeAlso": {
+    "en": "See also AD-0601 (operating systems of the domain controllers).",
+    "de": "Siehe auch AD-0601 (Betriebssysteme der Domänencontroller)."
+   }
+  },
+  "AD-0629": {
+   "titlePassed": {
+    "en": "SYSVOL Replicates with DFSR",
+    "de": "SYSVOL repliziert über DFSR"
+   },
+   "riskAndImpact": {
+    "en": "When the old replication fails, the domain controllers distribute different versions of the Group Policies, and security settings do not reach all computers. New domain controllers with a current Windows Server version cannot be added until the migration is complete.",
+    "de": "Fällt die alte Replikation aus, verteilen die Domänencontroller unterschiedliche Stände der Gruppenrichtlinien, und Sicherheitseinstellungen erreichen nicht alle Computer. Neue Domänencontroller mit aktueller Windows-Server-Version lassen sich bis zum Abschluss der Migration nicht hinzufügen."
+   },
+   "seeAlso": {
+    "en": "See also AD-0603 (replication health).",
+    "de": "Siehe auch AD-0603 (Zustand der Replikation)."
+   }
+  },
+  "AD-1201": {
+   "titlePassed": {
+    "en": "Domain Controller Backups Are Current",
+    "de": "Sicherungen der Domänencontroller sind aktuell"
+   },
+   "riskAndImpact": {
+    "en": "After ransomware, a compromise or a deletion by mistake, the domain can be restored only from a usable backup. Without one, a long outage and a complete rebuild of the directory are to be expected.",
+    "de": "Nach Ransomware, einer Kompromittierung oder einer versehentlichen Löschung lässt sich die Domäne nur aus einer brauchbaren Sicherung wiederherstellen. Ohne sie sind ein langer Ausfall und ein vollständiger Neuaufbau des Verzeichnisses zu erwarten."
+   },
+   "seeAlso": {
+    "en": "See also AD-1208 (redundancy and site coverage).",
+    "de": "Siehe auch AD-1208 (Redundanz und Standortabdeckung)."
+   }
+  },
+  "AD-1208": {
+   "titlePassed": {
+    "en": "Redundant Domain Controllers and Covered Sites",
+    "de": "Redundante Domänencontroller und abgedeckte Standorte"
+   },
+   "riskAndImpact": {
+    "en": "When the only writable domain controller fails, logons and changes in the domain stop, and the recovery depends on the backup alone. Sites without a writable controller cannot change passwords or lock accounts during a network failure.",
+    "de": "Fällt der einzige schreibbare Domänencontroller aus, sind Anmeldungen und Änderungen in der Domäne nicht mehr möglich, und die Wiederherstellung hängt allein von der Sicherung ab. Standorte ohne schreibbaren Controller können bei einem Netzwerkausfall keine Kennwörter ändern und keine Konten sperren."
+   },
+   "seeAlso": {
+    "en": "See also AD-1201 (backups of the domain controllers).",
+    "de": "Siehe auch AD-1201 (Sicherungen der Domänencontroller)."
+   }
+  },
+  "AD-1209": {
+   "titlePassed": {
+    "en": "Replication Interval at Most 180 Minutes",
+    "de": "Replikationsintervall höchstens 180 Minuten"
+   },
+   "riskAndImpact": {
+    "en": "Disabled accounts, revoked rights and password changes take effect late at the other site. An attacker can use a blocked account there until the next replication.",
+    "de": "Deaktivierungen, entzogene Rechte und Kennwortänderungen wirken am anderen Standort verspätet. Ein Angreifer kann dort ein gesperrtes Konto bis zur nächsten Replikation weiter nutzen."
+   },
+   "seeAlso": {
+    "en": "See also AD-1206 (sites without a site link).",
+    "de": "Siehe auch AD-1206 (Standorte ohne Standortverknüpfung)."
+   },
+   "collectionNote": {
+    "en": "The interval is read from the site links in the container Inter-Site Transports.",
+    "de": "Das Intervall wird aus den Standortverknüpfungen im Container Inter-Site Transports gelesen."
    }
   }
  }

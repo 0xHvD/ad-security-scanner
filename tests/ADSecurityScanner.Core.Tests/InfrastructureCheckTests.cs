@@ -187,7 +187,7 @@ public class InfrastructureCheckTests
         Assert.Equal(CheckOutcome.NotApplicable, result.Outcome);
     }
 
-    // ---- backups and site coverage (AD-1201) ----
+    // ---- backups and site coverage (AD-1201, AD-1208) ----
 
     private static DomainControllerBackupStatus Backup(string name, bool recent, int? ageDays = 1, bool writable = true) =>
         new(name, recent, ageDays is null ? null : DateTimeOffset.UtcNow.AddDays(-ageDays.Value), writable, "Default-First-Site-Name");
@@ -195,7 +195,7 @@ public class InfrastructureCheckTests
     [Fact]
     public async Task Current_backups_on_two_controllers_pass()
     {
-        var result = await RunAsync(new DomainControllerRedundancyCheck(), new StubAdapter
+        var result = await RunAsync(new DomainControllerBackupCheck(), new StubAdapter
         {
             Backups = new[] { Backup("DC1", true), Backup("DC2", true) },
             Sites = Array.Empty<ActiveDirectorySiteInfo>()
@@ -211,7 +211,7 @@ public class InfrastructureCheckTests
         {
             Backups = new[] { Backup("DC1", true) }, Sites = Array.Empty<ActiveDirectorySiteInfo>()
         });
-        var stale = await RunAsync(new DomainControllerRedundancyCheck(), new StubAdapter
+        var stale = await RunAsync(new DomainControllerBackupCheck(), new StubAdapter
         {
             Backups = new[] { Backup("DC1", true), Backup("DC2", false, ageDays: 400) }, Sites = Array.Empty<ActiveDirectorySiteInfo>()
         });
@@ -224,7 +224,7 @@ public class InfrastructureCheckTests
     [Fact]
     public async Task A_stale_backup_of_a_read_only_controller_only_warns_while_a_critical_site_without_writable_dc_fails()
     {
-        var readOnly = await RunAsync(new DomainControllerRedundancyCheck(), new StubAdapter
+        var readOnly = await RunAsync(new DomainControllerBackupCheck(), new StubAdapter
         {
             Backups = new[] { Backup("DC1", true), Backup("DC2", true), Backup("RODC1", false, ageDays: 400, writable: false) },
             Sites = Array.Empty<ActiveDirectorySiteInfo>()

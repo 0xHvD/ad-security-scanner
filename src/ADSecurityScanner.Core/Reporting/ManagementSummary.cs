@@ -30,7 +30,7 @@ public sealed record ManagementSummaryText(string Grade, string Text);
 /// Writes the management summary of the report: a text that follows the rating. The wording is graded by the grade of the posture index (A very good,
 /// B good, C mostly protected with gaps, D only partly protected, F insufficient, N/A not rated), followed by what the numbers say (audit areas with
 /// unmet requirements, critical findings, the weakest areas, attack paths, checks that could not be fully assessed). The scanner writes it into the
-/// findings file (<c>managementSummary.text</c>) in the language of the file; the report renderer only shows it.
+/// findings file (<c>managementSummary.text</c>) in the language of the file; the dashboard only shows it.
 /// </summary>
 public static class ManagementSummary
 {

@@ -14,13 +14,13 @@ customer: "Example Ltd"
 domain: "lab.local"
 context: "lab.local"
 contextLine: "Domain: lab.local"
-date: "1 January 2027, 17:56"
+date: "1 January 2027, 21:11"
 mode: "Simulation"
 version: "ad-security-scanner v1.0.0"
 language: "en"
 simulated: true
 anonymized: false
-completedAt: "2027-01-01T16:56:45.940015+00:00"
+completedAt: "2027-01-01T20:11:12.299413+00:00"
 kind: "findings"
 ---
 
@@ -30,26 +30,26 @@ kind: "findings"
 
 - index: 49
 - grade: F
-- total: 178
-- assessed: 171
-- pass: 103
-- fail: 68
+- total: 185
+- assessed: 180
+- pass: 109
+- fail: 71
 - accepted: 0
 - manual: 0
-- notAssessable: 6
-- notApplicable: 1
-- other: 7
+- notAssessable: 5
+- notApplicable: 0
+- other: 5
 - failBySeverity:
   - critical: 19
-  - high: 23
-  - medium: 21
+  - high: 25
+  - medium: 22
   - low: 5
   - info: 0
-- objects: 1196
+- objects: 1203
 
 ## summary
 
-- summary: The Active Directory environment is insufficiently protected. Urgent action is required. There are weaknesses through which an attacker who controls the entry account of an attack path or a privileged account can take over the domain. 13 of 13 audit areas contain unmet requirements; 19 findings are critical. Weakest: Attack paths (0) and Service accounts (49). The attack path analysis shows 9 paths to domain takeover, none of them open to every account of the domain. The measures of the first phase of the action plan should be implemented immediately. 2 checks were only partly assessed. 6 checks could not be assessed (data not readable or not collected). 1 check concerns a component that is not present in the environment.
+- summary: The Active Directory environment is insufficiently protected. Urgent action is required. There are weaknesses through which an attacker who controls the entry account of an attack path or a privileged account can take over the domain. 13 of 13 audit areas contain unmet requirements; 19 findings are critical. Weakest: Attack paths (0) and Object ACLs (49). The attack path analysis shows 9 paths to domain takeover, none of them open to every account of the domain. The measures of the first phase of the action plan should be implemented immediately. 2 checks were only partly assessed. 5 checks could not be assessed (data not readable or not collected).
 
 ## statusLabels
 
@@ -70,11 +70,11 @@ kind: "findings"
 | label | value |
 | --- | --- |
 | Audit areas | 13 |
-| Checks | 170 |
-| Assessed | 163 |
-| Findings | 68 |
+| Checks | 177 |
+| Assessed | 172 |
+| Findings | 71 |
 | Critical findings | 19 |
-| Affected objects | 1196 |
+| Affected objects | 1203 |
 
 
 ## areas
@@ -88,17 +88,17 @@ kind: "findings"
 - short: Domain &amp; trusts
 - summary: Functional levels as well as type and hardening of existing trusts
 - status: fail
-- index: 77
+- index: 71
 - grade: C
 - total: 14
-- assessed: 13
+- assessed: 14
 - pass: 10
-- fail: 3
+- fail: 4
 - accepted: 0
 - manual: 0
 - notAssessable: 0
-- notApplicable: 1
-- other: 1
+- notApplicable: 0
+- other: 0
 - itemIds:
   - AD-0101
   - AD-0102
@@ -114,7 +114,6 @@ kind: "findings"
   - AD-0112
   - AD-0113
   - AD-0601
-- basic: false
 
 ### PG02
 
@@ -150,7 +149,6 @@ kind: "findings"
   - AD-0212
   - AD-0314
   - AD-1106
-- basic: false
 
 ### PG03
 
@@ -163,14 +161,14 @@ kind: "findings"
 - index: 69
 - grade: D
 - total: 22
-- assessed: 20
-- pass: 14
+- assessed: 21
+- pass: 15
 - fail: 6
 - accepted: 0
 - manual: 0
-- notAssessable: 2
+- notAssessable: 1
 - notApplicable: 0
-- other: 2
+- other: 1
 - itemIds:
   - AD-0301
   - AD-0302
@@ -194,7 +192,6 @@ kind: "findings"
   - AD-0320
   - AD-0321
   - AD-0704
-- basic: false
 
 ### PG04
 
@@ -223,7 +220,6 @@ kind: "findings"
   - AD-0405
   - AD-0406
   - AD-0306
-- basic: false
 
 ### PG05
 
@@ -233,11 +229,11 @@ kind: "findings"
 - short: Service accounts
 - summary: Hardening of service accounts, SPNs relevant to kerberoasting and use of managed service accounts
 - status: fail
-- index: 49
-- grade: F
-- total: 5
-- assessed: 5
-- pass: 2
+- index: 53
+- grade: D
+- total: 6
+- assessed: 6
+- pass: 3
 - fail: 3
 - accepted: 0
 - manual: 0
@@ -249,8 +245,8 @@ kind: "findings"
   - AD-0502
   - AD-0503
   - AD-0504
+  - AD-0505
   - AD-0808
-- basic: false
 
 ### PG06
 
@@ -262,10 +258,10 @@ kind: "findings"
 - status: fail
 - index: 69
 - grade: D
-- total: 26
-- assessed: 26
-- pass: 20
-- fail: 6
+- total: 30
+- assessed: 30
+- pass: 22
+- fail: 8
 - accepted: 0
 - manual: 0
 - notAssessable: 0
@@ -298,7 +294,10 @@ kind: "findings"
   - AD-0624
   - AD-0625
   - AD-0626
-- basic: false
+  - AD-0627
+  - AD-0628
+  - AD-0629
+  - AD-0630
 
 ### PG07
 
@@ -324,7 +323,6 @@ kind: "findings"
   - AD-0702
   - AD-0703
   - AD-0704
-- basic: false
 
 ### PG08
 
@@ -357,7 +355,6 @@ kind: "findings"
   - AD-0809
   - AD-0810
   - AD-0811
-- basic: false
 
 ### PG09
 
@@ -415,7 +412,6 @@ kind: "findings"
   - AD-0934
   - AD-0935
   - AD-0936
-- basic: false
 
 ### PG10
 
@@ -459,7 +455,6 @@ kind: "findings"
   - AD-1004
   - AD-1005
   - AD-1006
-- basic: false
 
 ### PG11
 
@@ -488,7 +483,6 @@ kind: "findings"
   - AD-1105
   - AD-1106
   - AD-1107
-- basic: false
 
 ### PG12
 
@@ -498,11 +492,11 @@ kind: "findings"
 - short: Recoverability
 - summary: Backup and recovery concept for domain controllers and the AD data
 - status: fail
-- index: 76
-- grade: C
-- total: 8
-- assessed: 7
-- pass: 5
+- index: 81
+- grade: B
+- total: 10
+- assessed: 9
+- pass: 7
 - fail: 2
 - accepted: 0
 - manual: 0
@@ -517,8 +511,9 @@ kind: "findings"
   - AD-1205
   - AD-1206
   - AD-1207
+  - AD-1208
+  - AD-1209
   - AD-0603
-- basic: false
 
 ### PG13
 
@@ -549,7 +544,6 @@ kind: "findings"
   - AD-1301.7
   - AD-1301.8
   - AD-1301.9
-- basic: false
 
 ## items
 
@@ -1037,7 +1031,7 @@ kind: "findings"
 - label: Not met
 - severity: critical
 - severityRank: 4
-- summary: LAPS manages 83% of 30 active member computers (signed in within the last 90 days, domain controllers excluded).
+- summary: LAPS manages 84% of 33 active member computers (signed in within the last 90 days, domain controllers excluded).
 - cvss: 9.6
 - affected: 5
 - details:
@@ -1517,6 +1511,70 @@ kind: "findings"
 
 - more: 0
 
+### AD-0103
+
+- id: AD-0103
+- title: Entra Seamless SSO Account Key Not Rotated
+- area: PG01
+- areas:
+  - PG01
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: high
+- severityRank: 3
+- summary: The AZUREADSSOACC key is 420 days old (expected: at most 30 days).
+- cvss: 8.0
+- affected: 1
+- details:
+  - AZUREADSSOACC password last set 2025-11-07 20:11:11Z (420 days ago).
+- moreDetails: 0
+- risk: The computer account AZUREADSSOACC provides the Kerberos key for Seamless SSO in the domain. If this key is not renewed regularly, a key that was stolen once stays usable for good: an attacker can forge Kerberos tickets for Entra ID sign-ins of synchronised users with it, for privileged accounts also for administrators. The risk does not exist as long as Seamless SSO is not set up.
+- mitigation:
+  > Step 1 — Implement a formal rotation schedule
+  > - Define an explicit rotation policy for AZUREADSSOACC:
+  > - Frequency aligned to organizational credential rotation standards.
+  > - Implement an automated or operationally repeatable rotation using supported tooling.
+  > Step 2 — Rotate the AZUREADSSOACC password using Microsoft Entra Connect procedures
+  > - On the Microsoft Entra Connect server (or designated management host):
+  > - Use the Seamless SSO PowerShell module and run the supported rotation command for each configured forest.
+  > - Ensure the operator performing the rotation:
+  > - Uses a Tier 0 administrative context and a secured admin workstation.
+  > - Rollout sequence:
+  > - Rotate in a maintenance window for large environments.
+  > - Validate SSO behavior immediately after rotation (pilot user sign-in tests).
+  > Step 3 — Protect the AZUREADSSOACC object
+  > - Place the account in a controlled OU (if feasible) with:
+  > - Strict delegation model
+  > - Limited administrative write access
+  > - Remove any broad delegated permissions that allow:
+  > - GenericWrite/GenericAll
+  > - WriteDACL/WriteOwner
+  > - Ensure directory change auditing covers this object for:
+  > - Attribute changes
+  > - ACL changes
+  > - Disable/enable events
+  > Step 4 — Monitor and alert
+  > - Alert on:
+  > - AZUREADSSOACC disabled
+  > - Unexpected password changes outside the approved rotation process
+  > - ACL changes on the object
+- remediation: Roll over the Kerberos decryption key with the Entra Connect cmdlet Update-AzureADSSOForest (or the Seamless SSO documentation for your version) at least every 30 days and automate the task.
+- references:
+  - https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sso-faq
+  - https://learn.microsoft.com/azure/active-directory/hybrid/how-to-connect-sso-faq
+  - https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sso
+- category: Trusts
+- postureWeight: 8.0
+
+#### table
+
+| Object | Finding |
+| --- | --- |
+| AZUREADSSOACC | password last set 2025-11-07 20:11:11Z (420 days ago). |
+
+- more: 0
+
 ### AD-0108
 
 - id: AD-0108
@@ -1577,7 +1635,7 @@ kind: "findings"
 - cvss: 8.0
 - affected: 1
 - details:
-  - krbtgt password last set 2023-06-11 16:56:45Z (1300 days ago).
+  - krbtgt password last set 2023-06-11 20:11:11Z (1300 days ago).
 - moreDetails: 0
 - risk:
   > The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.
@@ -1611,7 +1669,7 @@ kind: "findings"
 
 | Finding |
 | --- |
-| krbtgt password last set 2023-06-11 16:56:45Z (1300 days ago). |
+| krbtgt password last set 2023-06-11 20:11:11Z (1300 days ago). |
 
 - more: 0
 
@@ -2042,9 +2100,9 @@ kind: "findings"
 - cvss: 8.7
 - affected: 3
 - details:
-  - extern.meyer last logon: 2025-09-08 16:56:45Z
-  - q.seidel last logon: 2026-01-26 16:56:45Z
-  - p.lang last logon: 2026-06-05 16:56:45Z
+  - extern.meyer last logon: 2025-09-08 20:11:11Z
+  - q.seidel last logon: 2026-01-26 20:11:11Z
+  - p.lang last logon: 2026-06-05 20:11:11Z
 - moreDetails: 0
 - risk: Inactive accounts are no longer maintained and monitored. An attacker can take them over unnoticed, for example by password spraying, and keeps access for good. Orphaned privileged accounts can lead directly to the compromise of the forest; server and administrator accounts enable lateral movement up to Tier 0. Unmanaged identities increase the damage of a breach and endanger traceability.
 - mitigation:
@@ -2085,9 +2143,9 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| extern.meyer | last logon: 2025-09-08 16:56:45Z |
-| q.seidel | last logon: 2026-01-26 16:56:45Z |
-| p.lang | last logon: 2026-06-05 16:56:45Z |
+| extern.meyer | last logon: 2025-09-08 20:11:11Z |
+| q.seidel | last logon: 2026-01-26 20:11:11Z |
+| p.lang | last logon: 2026-06-05 20:11:11Z |
 
 - more: 0
 
@@ -2108,7 +2166,7 @@ kind: "findings"
 - affected: 2
 - details:
   - Windows Server 2012 / 2012 R2: 1 computer (SRV-ERP01) - support ended 2023-10-10; paid extended security updates exist
-  - Windows Server 2016: 1 computer (SRV-SCAN01) - support ends 2027-01-12
+  - Windows Server 2016: 1 computer (SRV-SCAN01) - support ends 2027-01-12; paid extended security updates exist
 - moreDetails: 0
 - risk: No regular security updates are released any more for Windows versions that are no longer supported. Known vulnerabilities stay open for good. Such systems are the usual first entry point of a breach, and the credentials of every administrator who signs in to them can be harvested.
 - mitigation:
@@ -2127,7 +2185,7 @@ kind: "findings"
 | Object | Finding |
 | --- | --- |
 | Windows Server 2012 / 2012 R2 | 1 computer (SRV-ERP01) - support ended 2023-10-10; paid extended security updates exist |
-| Windows Server 2016 | 1 computer (SRV-SCAN01) - support ends 2027-01-12 |
+| Windows Server 2016 | 1 computer (SRV-SCAN01) - support ends 2027-01-12; paid extended security updates exist |
 
 - more: 0
 
@@ -2320,6 +2378,46 @@ kind: "findings"
 | --- | --- |
 | svc_backup | service account without AES encryption types |
 | svc_sql | service account without AES encryption types |
+
+- more: 0
+
+### AD-0628
+
+- id: AD-0628
+- title: Current Updates Missing on Domain Controllers
+- area: PG06
+- areas:
+  - PG06
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: high
+- severityRank: 3
+- summary: Domain controllers without current updates: 1; not readable: 0.
+- cvss: 8.1
+- affected: 1
+- details:
+  - DC02: last update on 2026-08-11 (KB5000000), monthly releases missed since then: 4
+- moreDetails: 0
+- risk: The vulnerabilities that an update closes are public from its release day on. An attacker in the network can use them against a domain controller without the update, take it over and with it the whole domain.
+- mitigation: Install the monthly cumulative update on all domain controllers within 14 days after its release, first on one controller and then on the others. Monitor the installation centrally and restart the controllers afterwards.
+- remediation:
+  > Install the current cumulative update on the listed domain controllers, restart them and find out why the update process did not reach them.
+  > See also AD-0627 (last restart of the domain controllers).
+- collectionNote: The check looks at the day of the last installation, not at the content of the update: an installation of another Windows update, for example for .NET, also counts. A controller without a finding can therefore still lack the cumulative update. Compare the KB numbers with the Microsoft update history in case of doubt.
+- references:
+  - https://learn.microsoft.com/windows/deployment/update/release-cycle
+- mitre:
+  - T1210
+  - T1068
+- category: Domain Controller Health
+- postureWeight: 8.1
+
+#### table
+
+| Object | Finding |
+| --- | --- |
+| DC02 | last update on 2026-08-11 (KB5000000), monthly releases missed since then: 4 |
 
 - more: 0
 
@@ -2642,10 +2740,11 @@ kind: "findings"
 - label: Not met
 - severity: medium
 - severityRank: 2
-- summary: 1 of 31 computer accounts (3%) has not signed in for more than 90 days (WKS-023, since 2026-06-25). No further account has a machine password older than 90 days.
+- summary: 2 of 35 computer accounts (6%) have not signed in for more than 90 days; no further account has a machine password older than 90 days.
 - cvss: 5.4
-- affected: 1
+- affected: 2
 - details:
+  - AZUREADSSOACC: no logon since 2025-11-07 (420 days)
   - WKS-023: no logon since 2026-06-25 (190 days)
 - moreDetails: 0
 - risk: Computer accounts that have not signed in for a long time or whose password is not rotated (default: every 30 days) usually belong to decommissioned systems. As trusted accounts they remain usable: an attacker can take over their password or abuse the account for resource-based delegation. A stolen machine password stays valid for good.
@@ -2664,6 +2763,7 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
+| AZUREADSSOACC | no logon since 2025-11-07 (420 days) |
 | WKS-023 | no logon since 2026-06-25 (190 days) |
 
 - more: 0
@@ -2932,6 +3032,46 @@ kind: "findings"
 
 - more: 0
 
+### AD-0627
+
+- id: AD-0627
+- title: Domain Controllers Not Restarted for a Long Time
+- area: PG06
+- areas:
+  - PG06
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: medium
+- severityRank: 2
+- summary: Domain controllers without a restart for more than 45 days: 1; not readable: 0.
+- cvss: 5.3
+- affected: 1
+- details:
+  - DC02: last restart on 2026-08-12, 142 days ago
+- moreDetails: 0
+- risk: Security updates take effect only after a restart. Until then, a domain controller runs with the known vulnerabilities, although the update may already count as installed. A controller that runs for months also carries the risk that it does not start correctly when a restart is forced, for example after a failure.
+- mitigation: Set up a monthly maintenance window for the domain controllers after the Microsoft release day. Restart them one after the other, and check replication and the logon services before the next one.
+- remediation:
+  > Restart the listed domain controllers one after the other in a maintenance window and include the restart in the monthly update process.
+  > See also AD-0628 (current updates on the domain controllers).
+- collectionNote: Microsoft does not name a maximum uptime. The limits are derived from the release cycle: 45 days are one monthly cycle and about ten days to install the update, 100 days are one quarter and about ten days. Servers with hotpatching (Windows Server 2025 with Azure Arc) plan a restart only every three months; for them a warning up to 100 days is expected.
+- references:
+  - https://learn.microsoft.com/windows-server/get-started/hotpatch
+- mitre:
+  - T1210
+  - T1068
+- category: Domain Controller Health
+- postureWeight: 5.3
+
+#### table
+
+| Object | Finding |
+| --- | --- |
+| DC02 | last restart on 2026-08-12, 142 days ago |
+
+- more: 0
+
 ### AD-0920
 
 - id: AD-0920
@@ -2944,12 +3084,12 @@ kind: "findings"
 - label: Not met
 - severity: medium
 - severityRank: 2
-- summary: Computers with gaps in their policy coverage: 31 of 33 (enabled computer accounts including domain controllers); gaps: 0 critical, 2 to review.
+- summary: Computers with gaps in their policy coverage: 34 of 36 (enabled computer accounts including domain controllers); gaps: 0 critical, 2 to review.
 - cvss: 6.5
-- affected: 31
+- affected: 34
 - details:
   - Workstations (Windows 11 computers, 24 systems): Only 42 of 541 settings of the CIS Microsoft Windows 11 Enterprise Benchmark v5.1.1 (7 %) are configured by a GPO that applies.
-  - Servers (Member servers, 7 systems): Only 39 of 347 settings of the CIS Microsoft Windows Server 2022 Benchmark v5.1.0 (11 %) are configured by a GPO that applies.
+  - Servers (Member servers, 10 systems): Only 39 of 347 settings of the CIS Microsoft Windows Server 2022 Benchmark v5.1.0 (11 %) are configured by a GPO that applies.
 - moreDetails: 0
 - risk: Computers that no baseline GPO applies to stay unhardened: security settings, logging, firewall and Defender are not set. Reasons are for example the default container “Computers”, blocked inheritance or security filters that are too narrow. Such systems are the weakest link: an attacker uses them as an entry point and for lateral movement.
 - mitigation:
@@ -2975,7 +3115,7 @@ kind: "findings"
 | Object | Finding |
 | --- | --- |
 | Workstations (Windows 11 computers, 24 systems) | Only 42 of 541 settings of the CIS Microsoft Windows 11 Enterprise Benchmark v5.1.1 (7 %) are configured by a GPO that applies. |
-| Servers (Member servers, 7 systems) | Only 39 of 347 settings of the CIS Microsoft Windows Server 2022 Benchmark v5.1.0 (11 %) are configured by a GPO that applies. |
+| Servers (Member servers, 10 systems) | Only 39 of 347 settings of the CIS Microsoft Windows Server 2022 Benchmark v5.1.0 (11 %) are configured by a GPO that applies. |
 
 - more: 0
 
@@ -3017,12 +3157,15 @@ kind: "findings"
 - label: Servers
 - kind: Member servers
 - names:
+  - CA01
+  - EX01
   - SRV-CM01
   - SRV-ERP01
   - SRV-FILE01
   - SRV-PRINT01
   - SRV-SCAN01
   - SRV-SQL01
+  - SRV-SYNC01
   - SRV-WEB01
 
 ### AD-0921
@@ -3907,8 +4050,8 @@ kind: "findings"
 - cvss: 6.4
 - affected: 2
 - details:
-  - adm.weber (groups: Domain Admins; last logon 2026-12-29 16:56:45Z)
-  - e.schulz (groups: Backup Operators; last logon 2026-12-29 16:56:45Z)
+  - adm.weber (groups: Domain Admins; last logon 2026-12-29 20:11:11Z)
+  - e.schulz (groups: Backup Operators; last logon 2026-12-29 20:11:11Z)
 - moreDetails: 0
 - risk:
   > - Tier 0 impact: Permanent Tier 0 membership turns any credential compromise into forest compromise potential.
@@ -3984,15 +4127,15 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| adm.weber | groups: Domain Admins; last logon 2026-12-29 16:56:45Z |
-| e.schulz | groups: Backup Operators; last logon 2026-12-29 16:56:45Z |
+| adm.weber | groups: Domain Admins; last logon 2026-12-29 20:11:11Z |
+| e.schulz | groups: Backup Operators; last logon 2026-12-29 20:11:11Z |
 
 - more: 0
 
 ### AD-1201
 
 - id: AD-1201
-- title: Domain Controller Backups &amp; Site Coverage
+- title: Domain Controller Backups Missing or Outdated
 - area: PG12
 - areas:
   - PG12
@@ -4001,16 +4144,13 @@ kind: "findings"
 - label: Not met
 - severity: medium
 - severityRank: 2
-- summary: Backup or site-coverage gaps jeopardize AD recovery.
+- summary: Domain controllers without a current backup: 1.
 - cvss: 5.9
 - affected: 1
 - details:
   - DC02: 45 days old (site: HQ)
 - moreDetails: 0
-- risk:
-  > - Security impact: Inability to recover AD reliably after compromise; increased likelihood of extended outage or forced rebuild without trustworthy directory state.
-  > - Tier implications: AD DS is Tier 0; backup gaps represent Tier 0 resilience failure.
-  > - Business impact: Prolonged authentication outage, inability to validate identities, loss of authorization integrity, and high-cost recovery.
+- risk: After ransomware, a compromise or a deletion by mistake, the domain can be restored only from a usable backup. Without one, a long outage and a complete rebuild of the directory are to be expected.
 - mitigation:
   > - Define the recovery objective and minimum backup baseline
   > - Establish RPO/RTO for AD DS and authentication services.
@@ -4045,7 +4185,9 @@ kind: "findings"
   > - Backup job failures.
   > - Backups older than defined threshold (e.g., >7 days for Tier 0).
   > - Missing backups for newly promoted DCs.
-- remediation: Ensure every writable DC has a recent system state backup stored off-host, maintain ≥2 DCs per domain, and provide writable DC coverage for critical sites or document read-only design.
+- remediation:
+  > Ensure every writable DC has a recent system state backup stored off-host and test the restore regularly.
+  > See also AD-1208 (redundancy and site coverage).
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/ad-forest-recovery
   - https://learn.microsoft.com/windows-server/administration/windows-commands/wbadmin-start-systemstatebackup
@@ -4480,39 +4622,6 @@ kind: "findings"
 - category: Privileged Access
 - postureWeight: 9.0
 
-### AD-0320
-
-- id: AD-0320
-- title: Entra Connect Synchronisation Accounts Over-Privileged or Unmanaged
-- area: PG03
-- areas:
-  - PG03
-- status: notAssessable
-- raw: NotApplicable
-- label: Not assessable
-- severity: high
-- severityRank: 3
-- summary: No Entra Connect synchronisation account was found.
-- cvss: 8.5
-- affected: 0
-- moreDetails: 0
-- risk: The account MSOL_… synchronises identities between Active Directory and Entra ID. It holds far-reaching rights in the domain (replication, password and attribute write rights). Whoever takes over the account or the Connect server can read password hashes, change accounts and, through the synchronisation, also control Entra ID. A password unchanged for a long time extends the window for abuse.
-- mitigation:
-  > - Treat the sync server as privileged infrastructure:
-  > - Place it in an appropriate tier (commonly Tier 0/1) with strict admin access from hardened admin endpoints only.
-  > - Enforce least privilege for connector accounts:
-  > - Ensure the AD connector has only the rights required for directory synchronization (avoid broad or full admin rights).
-  > - Hardening and monitoring:
-  > - Apply server hardening baselines, strong EDR, and credential theft mitigations.
-  > - Monitor configuration changes to sync rules and connectors as privileged changes.
-  > - Operational resilience:
-  > - Use staging mode for redundancy and controlled failover.
-  > - Document recovery procedures and secure backups of configuration.
-- references:
-  - https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-accounts-permissions
-- category: Privileged Access
-- postureWeight: 8.5
-
 ### AD-1105
 
 - id: AD-1105
@@ -4637,59 +4746,6 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/ad-forest-recovery-guide
 - category: Operations
 - postureWeight: 5.0
-
-### AD-0103
-
-- id: AD-0103
-- title: Entra Seamless SSO Account Key Not Rotated
-- area: PG01
-- areas:
-  - PG01
-- status: notApplicable
-- raw: NotApplicable
-- label: Not applicable
-- severity: high
-- severityRank: 3
-- summary: No AZUREADSSOACC account exists; Seamless SSO is not configured.
-- cvss: 8.0
-- affected: 0
-- moreDetails: 0
-- risk: The computer account AZUREADSSOACC provides the Kerberos key for Seamless SSO in the domain. If this key is not renewed regularly, a key that was stolen once stays usable for good: an attacker can forge Kerberos tickets for Entra ID sign-ins of synchronised users with it, for privileged accounts also for administrators. The risk does not exist as long as Seamless SSO is not set up.
-- mitigation:
-  > Step 1 — Implement a formal rotation schedule
-  > - Define an explicit rotation policy for AZUREADSSOACC:
-  > - Frequency aligned to organizational credential rotation standards.
-  > - Implement an automated or operationally repeatable rotation using supported tooling.
-  > Step 2 — Rotate the AZUREADSSOACC password using Microsoft Entra Connect procedures
-  > - On the Microsoft Entra Connect server (or designated management host):
-  > - Use the Seamless SSO PowerShell module and run the supported rotation command for each configured forest.
-  > - Ensure the operator performing the rotation:
-  > - Uses a Tier 0 administrative context and a secured admin workstation.
-  > - Rollout sequence:
-  > - Rotate in a maintenance window for large environments.
-  > - Validate SSO behavior immediately after rotation (pilot user sign-in tests).
-  > Step 3 — Protect the AZUREADSSOACC object
-  > - Place the account in a controlled OU (if feasible) with:
-  > - Strict delegation model
-  > - Limited administrative write access
-  > - Remove any broad delegated permissions that allow:
-  > - GenericWrite/GenericAll
-  > - WriteDACL/WriteOwner
-  > - Ensure directory change auditing covers this object for:
-  > - Attribute changes
-  > - ACL changes
-  > - Disable/enable events
-  > Step 4 — Monitor and alert
-  > - Alert on:
-  > - AZUREADSSOACC disabled
-  > - Unexpected password changes outside the approved rotation process
-  > - ACL changes on the object
-- references:
-  - https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sso-faq
-  - https://learn.microsoft.com/azure/active-directory/hybrid/how-to-connect-sso-faq
-  - https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sso
-- category: Trusts
-- postureWeight: 8.0
 
 ### AD-0104
 
@@ -4965,7 +5021,7 @@ kind: "findings"
 ### AD-0601
 
 - id: AD-0601
-- title: Supported DC operating systems and current functional levels
+- title: Domain Controllers Run Supported Operating Systems
 - area: PG06
 - areas:
   - PG06
@@ -4975,42 +5031,18 @@ kind: "findings"
 - label: Met
 - severity: critical
 - severityRank: 4
-- summary: Domain controllers run supported systems and the functional levels are current.
+- summary: Domain controllers run supported operating systems.
 - cvss: 9.8
 - affected: 0
 - moreDetails: 0
-- risk:
-  > - Security impact: Larger attack surface due to unsupported platforms and unavailable security features; increased probability of DC compromise.
-  > - Tier 0 impact: DC compromise enables full domain/forest compromise.
-  > - Business impact: Increased likelihood of disruptive incidents and constrained ability to modernize security posture.
-- mitigation:
-  > - Build a DC modernization plan
-  > - Inventory all DCs, their roles (GC, FSMO, DNS), and site placement.
-  > - Define target OS and target domain/forest functional level based on organizational standards.
-  > - Upgrade or replace obsolete DCs
-  > - Prefer new DC build and migration over in-place upgrades for Tier 0 systems:
-  > - Introduce new DCs on supported OS.
-  > - Transfer FSMO roles.
-  > - Validate replication and DNS.
-  > - Demote and remove legacy DCs cleanly.
-  > - Raise functional levels when prerequisites are met
-  > - Once all DCs in scope meet the required OS level, raise:
-  > - Domain functional level.
-  > - Forest functional level.
-  > - Treat as a controlled change with backout planning (functional level changes are not trivially reversible).
-  > - Enable modern security features that were previously blocked
-  > - After modernization, proceed to enforce:
-  > - Stronger Kerberos encryption defaults (AES).
-  > - Restrictive NTLM policies (where compatible).
-  > - Additional credential protections for privileged accounts.
-  > - Tiering and exposure reduction
-  > - Ensure DCs are isolated in Tier 0, with strict administrative paths.
-  > - Remove all non-essential software/services from DCs, and limit inbound management channels to PAWs and admin networks.
+- risk: Attackers can use known vulnerabilities reliably, because no update closes them. A compromised domain controller means the compromise of the whole domain.
+- mitigation: Set up a new domain controller on a supported version instead of an in-place upgrade. Move the FSMO roles, check replication and DNS, then demote the old controller and remove it.
 - remediation:
   > Keep this state and monitor changes.
-  > If it deviates: Build new domain controllers on a supported Windows Server version, move the FSMO roles, demote the old controllers and then raise the domain and forest functional levels.
+  > If it deviates: Build new domain controllers on a supported Windows Server version, move the FSMO roles and demote the old controllers.
+  > See also AD-0630 (functional levels).
 - references:
-  - https://learn.microsoft.com/windows-server/identity/ad-ds/active-directory-functional-levels
+  - https://learn.microsoft.com/windows-server/get-started/windows-server-release-info
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/active-directory-functional-levels
 - category: Operations
 - postureWeight: 9.8
@@ -5018,7 +5050,7 @@ kind: "findings"
 ### AD-0605
 
 - id: AD-0605
-- title: NTLMv2 enforced and SMB signing required
+- title: NTLMv2 Enforced
 - area: PG06
 - areas:
   - PG06
@@ -5027,38 +5059,16 @@ kind: "findings"
 - label: Met
 - severity: critical
 - severityRank: 4
-- summary: Only NTLMv2 is used, and SMB signing is enforced.
+- summary: Domain controllers refuse LM and NTLMv1, and no policy lets domain members send them.
 - cvss: 9.3
 - affected: 0
 - moreDetails: 0
-- risk:
-  > - Security impact: Credential relay, MITM tampering, lateral movement acceleration, exposure of authentication flows.
-  > - Tier implications:
-  > - Tier 0: NTLM and unsigned SMB in Tier 0 paths increase chance of credential interception/relay impacting privileged identities.
-  > - Tier 1/2: Primary impact; frequently used for spread and credential abuse.
-  > - Business impact: Increased ransomware blast radius, unauthorized access, data tampering, service compromise.
-- mitigation:
-  > - Phase NTLM restrictions (audit → enforce)
-  > - Start with auditing:
-  > - Configure NTLM restriction policies in audit modes where available.
-  > - Collect logs to identify remaining dependencies.
-  > - Move to enforcement:
-  > - Set inbound NTLM restrictions (deny where feasible).
-  > - Restrict outgoing NTLM to remote servers and explicitly whitelist only where unavoidable.
-  > - Enforce NTLMv2-only
-  > - Set Network security: LAN Manager authentication level to Send NTLMv2 response only. Refuse LM &amp; NTLM (or stronger where validated).
-  > - Require SMB signing (client and server)
-  > - Enforce SMB signing requirements via GPO/SMB configuration.
-  > - For environments with non-Microsoft SMB stacks, validate compatibility and apply compensating controls if signing cannot be enforced universally.
-  > - Tier boundary enforcement
-  > - Prohibit privileged/Tier 0 authentication on untrusted networks and Tier 2 endpoints.
-  > - Use PAWs and dedicated admin workstations with hardened policy.
-  > - Monitoring
-  > - Monitor SMB signing audit logs (where enabled) and NTLM authentication events for attempted usage after enforcement.
+- risk: An attacker who records an LM or NTLMv1 logon can calculate the password hash from it and log on as this user. If domain controllers still accept these versions, an attacker can also force a system to use them.
+- mitigation: Find the systems that still use NTLMv1 in the logon events (4624, package name NTLM V1) and update them. Then set level 5 by Group Policy, first on a pilot group and then on all systems.
 - remediation:
   > Keep this state and monitor changes.
-  > If it deviates: Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM &amp; NTLM' (5) on domain controllers and at least level 3 everywhere, and require SMB signing ('Microsoft network server/client: Digitally sign communications (always)') on all domain controllers, servers and clients. Roll out in audit mode first.
-  > See also AD-0607 (SMB signing and SYSVOL replication (DFSR)), AD-0903 (hardened UNC paths for SYSVOL and NETLOGON), AD-0606 (NTLM restriction programme (auditing and restriction)), AD-0610 (Group Policies that enable legacy protocols).
+  > If it deviates: Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM &amp; NTLM' (5) on domain controllers and at least level 3 everywhere. Check the use of NTLMv1 in the logon events (4624) first.
+  > See also AD-0607 (SMB signing), AD-0903 (hardened UNC paths for SYSVOL and NETLOGON), AD-0606 (NTLM restriction programme (auditing and restriction)), AD-0610 (Group Policies that enable legacy protocols).
 - references:
   - https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/network-security-lan-manager-authentication-level
   - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/network-security-lan-manager-authentication-level
@@ -5075,7 +5085,7 @@ kind: "findings"
 ### AD-0607
 
 - id: AD-0607
-- title: SMB Signing &amp; SYSVOL DFSR
+- title: SMB Signing Required
 - area: PG06
 - areas:
   - PG06
@@ -5084,47 +5094,16 @@ kind: "findings"
 - label: Met
 - severity: critical
 - severityRank: 4
-- summary: SMB signing enforced and SYSVOL replicates via DFSR.
+- summary: SMB signing is required on the assessed systems.
 - cvss: 9.6
 - affected: 0
 - moreDetails: 0
-- risk:
-  > - Tier 0 impact: Weak SMB posture on DCs undermines integrity of SYSVOL/NETLOGON access and increases relay/interception risk. Legacy SYSVOL replication increases operational fragility and can complicate recovery scenarios.
-  > - Tier 1/2 impact: Inconsistent SMB signing increases lateral movement viability and data tampering risk across file shares and management channels.
-  > - Business impact: Increased probability of domain-wide compromise routes, GPO reliability issues, and elevated outage risk during incidents or replication failures.
-- mitigation:
-  > Step 1 — Enforce SMB signing as a baseline control
-  > - On Domain Controllers:
-  > - Enable “Microsoft network server: Digitally sign communications (always)”.
-  > - On domain members:
-  > - Enable “Microsoft network client: Digitally sign communications (always)”.
-  > - Rollout sequencing:
-  > - Pilot on representative clients and file servers.
-  > - Identify non-compliant third-party SMB implementations (legacy NAS, old Linux SMB stacks).
-  > - For non-compliant endpoints:
-  > - Upgrade/replace them, or
-  > - Isolate them in a restricted network where they cannot reach critical shares (especially SYSVOL/NETLOGON).
-  > Step 2 — Plan SYSVOL migration from FRS to DFSR (if still on FRS)
-  > - Pre-checks:
-  > - Confirm replication health and absence of lingering objects.
-  > - Ensure all DCs are supported for DFSR SYSVOL migration.
-  > - Follow Microsoft’s step-by-step DFSRMIG migration process:
-  > - Start (0) → Prepared (1) → Redirected (2) → Eliminated (3)
-  > - Operational discipline:
-  > - Perform in change windows.
-  > - Validate each stage completion across all DCs before proceeding.
-  > - Ensure rollback planning for operational issues (note: migration is one-way; rollback is not supported once eliminated).
-  > Step 3 — Validate DFSR health post-migration
-  > - Confirm SYSVOL share is present and policy replication is consistent.
-  > - Monitor DFSR event logs for replication errors.
-  > - Confirm NTFRS service is stopped/disabled after elimination (as appropriate per Microsoft guidance and OS behavior).
-  > Step 4 — Reduce additional SMB attack surface on DCs (where feasible)
-  > - Review unnecessary services and features on DCs.
-  > - Where not required, disable optional client components that introduce additional network attack surface, following Microsoft service security guidance and operational requirements.
+- risk: An attacker in the network can relay the logon of a user or computer to another system and act there with its rights (NTLM relay), or change files and policies in transit. With the logon of an administrator this leads to the takeover of servers.
+- mitigation: Require signing on the domain controllers first, then on servers and clients. Look for devices without SMB signing (older NAS devices, scanners) with a pilot group, and update, replace or isolate them.
 - remediation:
   > Keep this state and monitor changes.
-  > If it deviates: Set 'Microsoft network server/client: Digitally sign communications (always)' and migrate SYSVOL to DFSR (dfsrmig state Eliminated).
-  > See also AD-0605 (LAN Manager authentication level and SMB signing), AD-0903 (hardened UNC paths for SYSVOL and NETLOGON).
+  > If it deviates: Set 'Microsoft network server/client: Digitally sign communications (always)' for domain controllers, servers and clients. Test with older NAS devices and SMB clients first.
+  > See also AD-0605 (LAN Manager authentication level), AD-0903 (hardened UNC paths for SYSVOL and NETLOGON).
 - references:
   - https://learn.microsoft.com/windows-server/storage/file-server/smb-signing-overview
   - https://learn.microsoft.com/windows-server/storage/file-server/smb-signing
@@ -5227,7 +5206,7 @@ kind: "findings"
 - remediation:
   > Keep this state and monitor changes.
   > If it deviates: Disable legacy protocols (LM hash, NTLMv1, SMBv1, TLS 1.0/1.1) and ensure only modern alternatives remain enabled.
-  > See also AD-0605 (LAN Manager authentication level and SMB signing), AD-0606 (NTLM restriction programme (auditing and restriction)), AD-0612 (TLS versions of the LDAPS and CA endpoints in the test).
+  > See also AD-0605 (LAN Manager authentication level), AD-0606 (NTLM restriction programme (auditing and restriction)), AD-0612 (TLS versions of the LDAPS and CA endpoints in the test).
 - collectionNote: Gap in the assessment: The scope of this finding is not conclusively defined. Only whether Group Policy explicitly enables legacy protocols (LM hash, NTLMv1, SMBv1, TLS 1.0/1.1) is assessed; the effective state on domain controllers, servers and clients is not checked. The previous finding therefore only said that the protocols “appear disabled”. Whether TLS 1.0 and 1.1 are actually accepted is shown by AD-0612 at the LDAPS and CA endpoints; NTLM and the LAN Manager authentication level are assessed by AD-0605 and AD-0606. The result therefore applies only to the assessed part.
 - references:
   - https://learn.microsoft.com/windows/security/threat-protection/windows-defender-advanced-threat-protection/reduce-attack-surface
@@ -5745,7 +5724,7 @@ kind: "findings"
 - remediation:
   > Keep this state and monitor changes.
   > If it deviates: Configure Hardened UNC Paths for \\*\SYSVOL and \\*\NETLOGON with mutual auth/integrity, and require SMB signing on both DCs and domain members.
-  > See also AD-0605 (LAN Manager authentication level and SMB signing), AD-0607 (SMB signing and SYSVOL replication (DFSR)).
+  > See also AD-0605 (LAN Manager authentication level), AD-0607 (SMB signing).
 - references:
   - https://learn.microsoft.com/troubleshoot/windows-server/networking/overview-server-message-block-signing
   - https://learn.microsoft.com/security-updates/securitybulletins/2015/ms15-011
@@ -6711,6 +6690,42 @@ kind: "findings"
 - category: Domain Configuration
 - postureWeight: 7.2
 
+### AD-0320
+
+- id: AD-0320
+- title: Entra Connect Synchronisation Accounts Over-Privileged or Unmanaged
+- area: PG03
+- areas:
+  - PG03
+- status: pass
+- raw: Pass
+- label: Met
+- severity: high
+- severityRank: 3
+- summary: The synchronisation account holds no privileged group membership and no rights beyond directory synchronisation.
+- cvss: 8.5
+- affected: 0
+- moreDetails: 0
+- risk: The account MSOL_… synchronises identities between Active Directory and Entra ID. It holds far-reaching rights in the domain (replication, password and attribute write rights). Whoever takes over the account or the Connect server can read password hashes, change accounts and, through the synchronisation, also control Entra ID. A password unchanged for a long time extends the window for abuse.
+- mitigation:
+  > - Treat the sync server as privileged infrastructure:
+  > - Place it in an appropriate tier (commonly Tier 0/1) with strict admin access from hardened admin endpoints only.
+  > - Enforce least privilege for connector accounts:
+  > - Ensure the AD connector has only the rights required for directory synchronization (avoid broad or full admin rights).
+  > - Hardening and monitoring:
+  > - Apply server hardening baselines, strong EDR, and credential theft mitigations.
+  > - Monitor configuration changes to sync rules and connectors as privileged changes.
+  > - Operational resilience:
+  > - Use staging mode for redundancy and controlled failover.
+  > - Document recovery procedures and secure backups of configuration.
+- remediation:
+  > Keep this state and monitor changes.
+  > If it deviates: Treat the account and the Connect server like Tier 0: (1) Remove the account from privileged groups and restrict its rights to what is needed (directory replication and the password and attribute write rights of the enabled features). (2) Rotate the connector password with the Entra Connect cmdlets. (3) Delete accounts of decommissioned Connect servers. (4) Restrict the sign-in locations and monitor the usage.
+- references:
+  - https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-accounts-permissions
+- category: Privileged Access
+- postureWeight: 8.5
+
 ### AD-0403
 
 - id: AD-0403
@@ -6744,7 +6759,7 @@ kind: "findings"
 ### AD-0503
 
 - id: AD-0503
-- title: No duplicate SPNs and no duplicate computer objects
+- title: No Duplicate SPNs
 - area: PG05
 - areas:
   - PG05
@@ -6753,44 +6768,19 @@ kind: "findings"
 - label: Met
 - severity: high
 - severityRank: 3
-- summary: No duplicate SPNs, duplicate host names or conflict objects found.
+- summary: No duplicate SPNs found.
 - cvss: 7.7
 - affected: 0
 - moreDetails: 0
-- risk:
-  > - Security impact: Kerberos failures and NTLM fallback increase credential replay risk; stale identities increase takeover risk.
-  > - Tier impact: For Tier 0/1 services, SPN conflicts can break secure service auth or enable misbinding scenarios.
-  > - Business impact: Authentication outages, service disruption, and increased exposure to credential-based attacks.
-- mitigation:
-  > - Stabilize replication first
-  > - If replication is unhealthy, correct it before object cleanup to avoid reintroducing duplicates.
-  > - Identify authoritative computer account
-  > - Determine which computer object corresponds to the active machine:
-  > - Check last logon timestamps, OU placement, and associated DNS records.
-  > - Validate machine secure channel status from the host.
-  > - Remove stale duplicates safely
-  > - For stale computer objects:
-  > - Disable the object first.
-  > - Validate no dependent services rely on it (SPNs, certificates, scheduled tasks).
-  > - Delete only after validation and change control approval.
-  > - Remediate duplicate/conflicting SPNs
-  > - Use SetSPN to locate all objects holding the duplicate SPN.
-  > - Correct by:
-  > - Removing the SPN from the incorrect object (SetSPN -D).
-  > - Re-registering on the correct service account using duplicate-safe switches (SetSPN -S).
-  > - Ensure applications/services run under the correct identity (prefer managed service accounts where supported).
-  > - Prevent recurrence
-  > - Enforce standardized reimage/join procedures:
-  > - Pre-stage or reset accounts appropriately.
-  > - Avoid cloning domain-joined systems without sysprep/identity reset.
-  > - Restrict who can join machines to the domain (related to provisioning hardening checks).
+- risk: Kerberos cannot decide which key belongs to a duplicate SPN. Logons to the service fail or fall back to the weaker NTLM. An attacker who can write SPNs can use the same effect to disturb a service on purpose.
+- mitigation: Find out which account runs the service, remove the SPN from all other accounts (setspn -D) and register new SPNs only with setspn -S, which refuses duplicates.
 - remediation:
   > Keep this state and monitor changes.
-  > If it deviates: Remove the SPN from every account except the one that runs the service (setspn -D), delete stale and conflict computer objects after verifying replication health, and clean up computer accounts when systems are reimaged or decommissioned.
+  > If it deviates: Remove the SPN from every account except the one that runs the service (setspn -D) and register new SPNs with the duplicate check (setspn -S).
+  > See also AD-0505 (duplicate computer objects).
 - references:
-  - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/ad-ds-duplicate-spn
-  - https://learn.microsoft.com/windows-server/administration/windows-commands/setspn
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/component-updates/spn-and-upn-uniqueness
+  - https://learn.microsoft.com/windows-server/administration/windows-commands/setspn
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/how-to-configure-spn
 - category: Operations
 - postureWeight: 7.7
@@ -6897,7 +6887,7 @@ kind: "findings"
 - remediation:
   > Keep this state and monitor changes.
   > If it deviates: Phase 1: enable 'Restrict NTLM: Audit incoming NTLM traffic' and 'Audit NTLM authentication in this domain' on the domain controllers and review the NTLM operational log. Phase 2: add exceptions for the remaining dependencies. Phase 3: set 'Restrict NTLM: Incoming NTLM traffic' to deny (domain accounts first, then all) and restrict outgoing NTLM.
-  > See also AD-0605 (LAN Manager authentication level and SMB signing), AD-0610 (Group Policies that enable legacy protocols).
+  > See also AD-0605 (LAN Manager authentication level), AD-0610 (Group Policies that enable legacy protocols).
 - references:
   - https://learn.microsoft.com/windows-server/security/kerberos/ntlm-overview
   - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-incoming-ntlm-traffic
@@ -7829,7 +7819,7 @@ kind: "findings"
 - label: Met
 - severity: medium
 - severityRank: 2
-- summary: None of the 31 enabled member computers is in the default Computers container.
+- summary: None of the 35 enabled member computers is in the default Computers container.
 - cvss: 5.3
 - affected: 0
 - moreDetails: 0
@@ -7996,6 +7986,33 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/understand-default-user-accounts
 - category: Domain Configuration
 - postureWeight: 5.3
+
+### AD-0505
+
+- id: AD-0505
+- title: No Duplicate Computer Objects
+- area: PG05
+- areas:
+  - PG05
+- status: pass
+- raw: Pass
+- label: Met
+- severity: medium
+- severityRank: 2
+- summary: No duplicate host names or conflict objects found.
+- cvss: 4.3
+- affected: 0
+- moreDetails: 0
+- risk: Old computer objects stay usable accounts of the domain with their rights and group memberships. They make it harder to assign logons to a device, and two accounts for one host name lead to logon and DNS errors.
+- mitigation: Find out which object belongs to the running computer (last logon, DNS record). Disable the other one first and delete it after a waiting period. Correct replication errors before the cleanup.
+- remediation:
+  > Keep this state and monitor changes.
+  > If it deviates: Delete stale and conflict computer objects after verifying replication health, and clean up computer accounts when systems are reimaged or decommissioned.
+  > See also AD-0503 (duplicate SPNs).
+- references:
+  - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/component-updates/spn-and-upn-uniqueness
+- category: Operations
+- postureWeight: 4.3
 
 ### AD-0603
 
@@ -8429,6 +8446,60 @@ kind: "findings"
 - category: Logging
 - postureWeight: 5.9
 
+### AD-0629
+
+- id: AD-0629
+- title: SYSVOL Replicates with DFSR
+- area: PG06
+- areas:
+  - PG06
+- status: pass
+- raw: Pass
+- label: Met
+- severity: medium
+- severityRank: 2
+- summary: SYSVOL replicates via DFSR.
+- cvss: 5.3
+- affected: 0
+- moreDetails: 0
+- risk: When the old replication fails, the domain controllers distribute different versions of the Group Policies, and security settings do not reach all computers. New domain controllers with a current Windows Server version cannot be added until the migration is complete.
+- mitigation: Check the replication, then migrate with dfsrmig step by step through the states Prepared, Redirected and Eliminated. Wait in each state until all domain controllers have reached it. After Eliminated there is no way back.
+- remediation:
+  > Keep this state and monitor changes.
+  > If it deviates: Migrate SYSVOL to DFSR (dfsrmig state Eliminated).
+  > See also AD-0603 (replication health).
+- references:
+  - https://learn.microsoft.com/windows-server/storage/dfs-replication/migrate-sysvol-to-dfsr
+- category: Infrastructure Security
+- postureWeight: 5.3
+
+### AD-0630
+
+- id: AD-0630
+- title: Current Functional Levels
+- area: PG06
+- areas:
+  - PG06
+- status: pass
+- raw: Pass
+- label: Met
+- severity: medium
+- severityRank: 2
+- summary: The domain and forest functional levels are current.
+- cvss: 6.5
+- affected: 0
+- moreDetails: 0
+- risk: Protective features are missing as long as the level is too low, for example the Protected Users group and authentication policies. Stolen credentials of administrators are then easier to use.
+- mitigation: Check that all domain controllers run a suitable Windows Server version and that the replication works. Raise the domain functional level first and then the forest functional level.
+- remediation:
+  > Keep this state and monitor changes.
+  > If it deviates: Replace domain controllers that block a higher level, then raise the domain functional level and the forest functional level.
+  > See also AD-0601 (operating systems of the domain controllers).
+- references:
+  - https://learn.microsoft.com/windows-server/identity/ad-ds/active-directory-functional-levels
+- category: Operations
+- postureWeight: 6.5
+
 ### AD-0904
 
 - id: AD-0904
@@ -8752,6 +8823,33 @@ kind: "findings"
 - category: Domain Configuration
 - postureWeight: 6.5
 
+### AD-1208
+
+- id: AD-1208
+- title: Redundant Domain Controllers and Covered Sites
+- area: PG12
+- areas:
+  - PG12
+- status: pass
+- raw: Pass
+- label: Met
+- severity: medium
+- severityRank: 2
+- summary: There are at least two writable domain controllers, and critical sites have writable coverage.
+- cvss: 5.9
+- affected: 0
+- moreDetails: 0
+- risk: When the only writable domain controller fails, logons and changes in the domain stop, and the recovery depends on the backup alone. Sites without a writable controller cannot change passwords or lock accounts during a network failure.
+- mitigation: Run at least two writable domain controllers per domain on separate hardware. Place a writable domain controller in every critical site, or document why a read-only one is enough there.
+- remediation:
+  > Keep this state and monitor changes.
+  > If it deviates: Maintain at least two writable DCs per domain, and provide writable DC coverage for critical sites or document the read-only design.
+  > See also AD-1201 (backups of the domain controllers).
+- references:
+  - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/planning-domain-controller-placement
+- category: Operations
+- postureWeight: 5.9
+
 ### PKI-ESC12
 
 - id: PKI-ESC12
@@ -8905,7 +9003,7 @@ kind: "findings"
 ### AD-1206
 
 - id: AD-1206
-- title: Sites connected, replication interval at most 180 minutes
+- title: All Sites Connected
 - area: PG12
 - areas:
   - PG12
@@ -8914,16 +9012,47 @@ kind: "findings"
 - label: Met
 - severity: low
 - severityRank: 1
-- summary: The only site is connected and no site link replicates less often than every 180 minutes.
+- summary: There is only one site, it needs no site link.
 - cvss: 3.1
 - affected: 0
 - moreDetails: 0
-- risk: A site link connects AD sites for the replication between them. It defines cost and replication interval and is stored in the container “Inter-Site Transports” of the configuration partition. A site without a site link is cut off from replication. A very long interval delays the propagation of changes. The domain controllers of this site then work with outdated data: disabled accounts, revoked rights and password changes take effect late, and an outage longer than the tombstone lifetime risks lingering objects (see AD-1204).
-- mitigation: Add every site to a site link, keep the default interval of 180 minutes or less for sites that host domain controllers, enable change notification on links between well-connected sites and review the replication topology with repadmin /showrepl.
+- risk: A site without a site link is cut off from replication. Its domain controllers work with outdated data: disabled accounts, revoked rights and password changes do not arrive. After an outage longer than the tombstone lifetime, lingering objects are possible (see AD-1204).
+- mitigation: Add every site to a site link and review the replication topology with repadmin /showrepl.
 - remediation:
   > Keep this state and monitor changes.
-  > If it deviates: Connect every site through a site link and reduce replication intervals above 180 minutes.
+  > If it deviates: Connect every site through a site link.
+  > See also AD-1209 (replication interval).
 - collectionNote: The site links are read from the container Inter-Site Transports and compared with the site names of the site topology. Sites that are not listed there cannot be assessed.
+- references:
+  - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/designing-the-site-topology
+- mitre:
+  - T1562
+- category: Operations
+- postureWeight: 3.1
+
+### AD-1209
+
+- id: AD-1209
+- title: Replication Interval at Most 180 Minutes
+- area: PG12
+- areas:
+  - PG12
+- status: pass
+- raw: Pass
+- label: Met
+- severity: low
+- severityRank: 1
+- summary: No site link replicates less often than every 180 minutes.
+- cvss: 3.1
+- affected: 0
+- moreDetails: 0
+- risk: Disabled accounts, revoked rights and password changes take effect late at the other site. An attacker can use a blocked account there until the next replication.
+- mitigation: Keep the default interval of 180 minutes or less for sites that host domain controllers and enable change notification on links between well-connected sites.
+- remediation:
+  > Keep this state and monitor changes.
+  > If it deviates: Reduce replication intervals above 180 minutes.
+  > See also AD-1206 (sites without a site link).
+- collectionNote: The interval is read from the site links in the container Inter-Site Transports.
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/designing-the-site-topology
 - mitre:
@@ -9057,9 +9186,10 @@ kind: "findings"
 - goal: A weak trust or a leftover sIDHistory lets an attacker in another domain act as an administrator here. Enable SID filtering, remove unused trusts and clean up old SIDs. Where a finding concerns the trust to kerberos.microsoftonline.com (Microsoft Entra Kerberos), for example in AD-0102, it is expected and is not removed: rotate the key of Microsoft Entra Kerberos regularly with Set-AzureADKerberosServer -RotateServerKey.
 - owner: Active Directory team
 - effort: Medium (days–weeks)
-- fail: 1
-- objects: 1
+- fail: 2
+- objects: 2
 - items:
+  - AD-0103
   - AD-0101
 
 ###### legacy-protocols
@@ -9149,9 +9279,11 @@ kind: "findings"
 - goal: Unsupported operating systems, missing patches and dormant computer or domain controller accounts are the entry points that are easiest to find. Upgrade or switch them off, then delete the accounts.
 - owner: Server team
 - effort: Project (weeks–months)
-- fail: 3
-- objects: 24
+- fail: 5
+- objects: 27
 - items:
+  - AD-0628
+  - AD-0627
   - AD-0406
   - AD-0402
   - AD-1207
@@ -9178,7 +9310,7 @@ kind: "findings"
 - owner: Group Policy team
 - effort: Medium (days–weeks)
 - fail: 1
-- objects: 31
+- objects: 34
 - items:
   - AD-0920
 
@@ -9256,7 +9388,7 @@ kind: "findings"
 | --- | --- |
 | Preparation | Domain and reading account agreed; SOC informed |
 | Collection | Read-only access to LDAP and SYSVOL, optionally the registry of DCs and CAs |
-| Analysis | 170 automated checks in 13 audit areas |
+| Analysis | 177 automated checks in 13 audit areas |
 | Rating | CVSS weighted index per audit area and overall, attack paths to domain takeover |
 | Report | Findings and action plan |
 
@@ -9287,9 +9419,9 @@ kind: "findings"
 | --- | --- |
 | Customer | Example Ltd |
 | Domain | lab.local |
-| Date | 1 January 2027, 17:56 |
+| Date | 1 January 2027, 21:11 |
 | Profile | AD Security Check |
-| Checks | 170 |
+| Checks | 177 |
 | Mode | Simulation |
 | Product | Security Scanner |
 | Version | ad-security-scanner v1.0.0 |
@@ -9904,22 +10036,363 @@ kind: "findings"
 - owner: LAB\Enterprise Admins
 - distinguishedName: CN=VPN-Client,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local
 
+## domainInformation
+
+- lead: Facts about the domain, the forest and their services. They are not part of the rating. For a grey tab nothing was found, or the data was not readable.
+
+### tabs
+
+
+#### domain
+
+- id: domain
+- title: Domain
+- available: true
+
+##### facts
+
+| label | value |
+| --- | --- |
+| Domain name | lab.local |
+| NetBIOS name | LAB |
+| Domain SID | S-1-5-21-1004336348-1177238915-682003330 |
+| Created on | 2018-07-07 (8 years) |
+| Domain functional level | Windows 2016 |
+| Schema version | 88 (Windows Server 2019/2022) |
+| KRBTGT password changed | 2023-06-11 (3 years) |
+| Account RID 500 | Administrator |
+| Computer accounts per user (ms-DS-MachineAccountQuota) | 10 |
+
+
+#### forest
+
+- id: forest
+- title: Forest
+- available: true
+
+##### facts
+
+| label | value |
+| --- | --- |
+| Forest name | lab.local |
+| Forest functional level | Windows 2016 |
+| Domains | lab.local |
+| Additional UPN suffixes | example.com |
+| AD Recycle Bin | Enabled |
+| Tombstone lifetime | 180 days |
+
+
+##### tables
+
+
+###### 1
+
+| Role | Domain controller |
+| --- | --- |
+| Domain naming master | DC01 |
+| Infrastructure master | DC01 |
+| PDC emulator | DC01 |
+| RID master | DC01 |
+| Schema master | DC01 |
+
+- title: FSMO roles
+
+###### 2
+
+| Site | Subnets | RWDC | RODC |
+| --- | --- | --- | --- |
+| HQ | 3 | 2 | 0 |
+
+- title: Sites
+
+#### trusts
+
+- id: trusts
+- title: Trusts
+- available: true
+
+##### tables
+
+
+###### 1
+
+| Target | Direction | Type | Forest transitive | SID filtering (quarantine) | Selective authentication | Created | Changed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| partner.example | Bidirectional | Active Directory | Yes | No | No | 2023-09-19 | 2026-12-12 |
+
+- title: Trusts
+
+#### controllers
+
+- id: controllers
+- title: Domain controllers
+- available: true
+
+##### facts
+
+| label | value |
+| --- | --- |
+| Writable (RWDC) | 2 |
+| Read-only (RODC) | 0 |
+
+
+##### tables
+
+
+###### 1
+
+| Name | Operating system | Site | Global catalog | FSMO roles | Created | Last logon |
+| --- | --- | --- | --- | --- | --- | --- |
+| DC01 | Windows Server 2022 Standard 10.0 (20348) | HQ | Yes | PDC emulator, RID master, Infrastructure master, Schema master, Domain naming master | 2024-07-15 | 2026-12-31 |
+| DC02 | Windows Server 2022 Standard 10.0 (20348) | HQ | Yes | – | 2024-08-04 | 2026-12-31 |
+
+- title: Writable domain controllers (RWDC)
+
+###### 2
+
+| Name | Last restart | Last update installation | KB number |
+| --- | --- | --- | --- |
+| DC01 | 2026-12-22 (10 days) | 2026-12-22 (10 days) | KB5000001, KB5000002 |
+| DC02 | 2026-08-12 (142 days) | 2026-08-11 (143 days) | KB5000000 |
+
+- title: Restart and updates
+
+#### backup
+
+- id: backup
+- title: Backup
+- available: true
+
+##### facts
+
+| label | value |
+| --- | --- |
+| Last backup of a domain controller | 2026-12-31 (1 day) |
+
+
+##### tables
+
+
+###### 1
+
+| Domain controller | Type | Last backup |
+| --- | --- | --- |
+| DC01 | RWDC | 2026-12-31 (1 day) |
+| DC02 | RWDC | 2026-11-17 (45 days) |
+
+- title: Backup per domain controller
+
+#### dns
+
+- id: dns
+- title: DNS
+- available: true
+
+##### facts
+
+| label | value |
+| --- | --- |
+| Zones in the directory | 1 |
+
+
+##### tables
+
+
+###### 1
+
+| Zone | Secure updates only | Zone transfer restricted |
+| --- | --- | --- |
+| lab.local | Yes | Yes |
+
+- title: DNS zones
+
+#### dhcp
+
+- id: dhcp
+- title: DHCP
+- available: true
+
+##### tables
+
+
+###### 1
+
+| Name | Authorized on |
+| --- | --- |
+| dc01.lab.local | 2022-06-26 (4 years) |
+| dc02.lab.local | 2025-01-31 (700 days) |
+
+- title: Authorized DHCP servers
+
+#### adcs
+
+- id: adcs
+- title: AD CS
+- available: true
+
+##### facts
+
+| label | value |
+| --- | --- |
+| Published certificate templates | 4 |
+
+
+##### tables
+
+
+###### 1
+
+| Name | Server | Templates |
+| --- | --- | --- |
+| LAB-CA01 | ca01.lab.local | 3 |
+
+- title: Certification authorities
+
+###### 2
+
+| Subject | Key | Valid from | Valid until |
+| --- | --- | --- | --- |
+| CN=LAB-CA01 | RSA 4096 | 2024-07-15 | 2030-11-01 |
+| CN=LAB-ROOT-CA | RSA 4096 | 2024-04-06 | 2034-02-13 |
+
+- title: CA certificates in the directory
+
+#### entra
+
+- id: entra
+- title: Entra Connect
+- available: true
+
+##### facts
+
+| label | value |
+| --- | --- |
+| Tenant | example.onmicrosoft.com |
+| Tenant ID | 00000000-0000-4000-8000-000000000001 |
+| Server from the account description | SRV-SYNC01 |
+
+
+##### tables
+
+
+###### 1
+
+| Name | Purpose | Created | Password changed |
+| --- | --- | --- | --- |
+| AZUREADSSOACC$ | Seamless single sign-on | 2024-07-15 | 2025-11-07 (420 days) |
+| MSOL_4f2a91c3 | Synchronization | 2024-07-15 | 2026-03-07 (300 days) |
+
+- title: Accounts
+
+#### adfs
+
+- id: adfs
+- title: AD FS
+- available: true
+
+##### tables
+
+
+###### 1
+
+| Name | Created |
+| --- | --- |
+| a1b2c3d4-0000-4000-8000-1234567890ab | 2023-03-03 (3 years) |
+
+- title: Farms (key containers in the directory)
+
+#### exchange
+
+- id: exchange
+- title: Exchange
+- available: true
+
+##### facts
+
+| label | value |
+| --- | --- |
+| Organization | LAB |
+| Created on | 2022-05-07 (4 years) |
+| Version of the organization (objectVersion) | 16763 |
+| Exchange schema (rangeUpper) | 17003 |
+
+
+##### tables
+
+
+###### 1
+
+| Name | Product | Build | Created |
+| --- | --- | --- | --- |
+| EX01 | Exchange Server 2019 | 15.2.1748.10 | 2024-07-15 |
+
+- title: Server
+
+#### sccm
+
+- id: sccm
+- title: SCCM/MECM
+- available: true
+
+##### tables
+
+
+###### 1
+
+| Name | Site code | Published on |
+| --- | --- | --- |
+| SMS-Site-P01 | P01 | 2023-09-19 |
+
+- title: Sites
+
+###### 2
+
+| Server | Site code | Version | Published on |
+| --- | --- | --- | --- |
+| SRV-CM01.lab.local | P01 | 5.00.9128.1000 | 2023-09-19 |
+
+- title: Management points
+
+#### wsus
+
+- id: wsus
+- title: WSUS
+- available: true
+
+##### tables
+
+
+###### 1
+
+| Server | Statistics server | Target group | Group Policy | Linked and active |
+| --- | --- | --- | --- | --- |
+| https://wsus.lab.local:8531 | – | – | Default Domain Controllers Policy | Yes |
+
+- title: WSUS servers from Group Policies
+
+#### wef
+
+- id: wef
+- title: Event Forwarding
+- available: false
+- note: not found
+
 ## accounts
 
 
 ### users
 
 - lead: All user accounts of the domain. A click on a value shows its users. The last logon (lastLogonTimestamp) is accurate to about 14 days.
-- total: 27
-- enabled: 24
+- total: 28
+- enabled: 25
 
 #### flags
 
 | key | label | text | risk | checkId | count |
 | --- | --- | --- | --- | --- | --- |
-| enabled | Enabled | The account is enabled. | false |  | 24 |
+| enabled | Enabled | The account is enabled. | false |  | 25 |
 | disabled | Disabled | The account is disabled. Only unconstrained delegation and the primary group are marked for it. | false |  | 3 |
-| active | Active | Enabled and not inactive. | false |  | 21 |
+| active | Active | Enabled and not inactive. | false |  | 22 |
 | inactive | Inactive | No logon for more than 90 days. For an account without a logon, the creation date counts. | true | AD-0401 | 3 |
 | accessDenied | Access denied | The account was found, but the scan account could not read its state. It counts neither as enabled nor as disabled. Objects that the scan account cannot see at all are missing from the list. | true |  | 0 |
 | lockedOut | Locked out | The account was locked out after failed logons at the time of the scan. | false |  | 0 |
@@ -9961,6 +10434,7 @@ kind: "findings"
 | kiosk.lobby | 2026-12-29 | 2025-11-07 | 2024-07-15 | OU=Staff | enabled active passwordNotRequired passwordOld |
 | l.frank | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
 | m.berger | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| MSOL_4f2a91c3 | 2026-12-31 | 2026-03-07 | 2024-07-15 | CN=Users | enabled active |
 | n.roth | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
 | o.winter | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
 | p.lang | 2026-06-05 | 2026-04-06 | 2024-07-15 | OU=Staff | enabled inactive |
@@ -9975,21 +10449,21 @@ kind: "findings"
 ### computers
 
 - lead: All computer accounts of the domain. A click on a value shows its computers. The last logon (lastLogonTimestamp) is accurate to about 14 days.
-- total: 34
-- enabled: 33
+- total: 38
+- enabled: 37
 
 #### flags
 
 | key | label | text | risk | checkId | count |
 | --- | --- | --- | --- | --- | --- |
-| enabled | Enabled | The account is enabled. | false |  | 33 |
+| enabled | Enabled | The account is enabled. | false |  | 37 |
 | disabled | Disabled | The account is disabled. Inactivity, an old password and missing LAPS are not marked for it. | false |  | 1 |
-| active | Active | Enabled and not inactive. Domain controllers always count as active while they are enabled. | false |  | 32 |
-| inactive | Inactive | No logon for more than 90 days, without domain controllers. For an account without a logon, the last password change counts. | true | AD-0402 | 1 |
+| active | Active | Enabled and not inactive. Domain controllers always count as active while they are enabled. | false |  | 35 |
+| inactive | Inactive | No logon for more than 90 days, without domain controllers. For an account without a logon, the last password change counts. | true | AD-0402 | 2 |
 | accessDenied | Access denied | The account was found, but the scan account could not read its state. It counts neither as enabled nor as disabled. Objects that the scan account cannot see at all are missing from the list. | true |  | 0 |
-| neverLoggedOn | Never logged on | The directory holds no logon for this account. | false |  | 0 |
+| neverLoggedOn | Never logged on | The directory holds no logon for this account. | false |  | 1 |
 | passwordNotRequired | Password may be empty | The flag PASSWD_NOTREQD is set: the password can be empty or the computer name. The directory does not show whether it is. | true | AD-0211 | 0 |
-| passwordOld | Machine password older than 90 days | Windows changes the password every 30 days. An old one means that the computer is gone or cannot change it. | true | AD-0402 | 1 |
+| passwordOld | Machine password older than 90 days | Windows changes the password every 30 days. An old one means that the computer is gone or cannot change it. | true | AD-0402 | 2 |
 | unsupportedSystem | Unsupported operating system | Active computer with an operating system that gets no security updates any more. | true | AD-0406 | 1 |
 | noLaps | Without LAPS | Active computer without a LAPS password for its local administrator in the directory. | true | AD-1106 | 5 |
 | unconstrainedDelegation | Unconstrained delegation (enabled) | The computer can act as every user who logs on to it. This is normal for domain controllers, which are not marked. | true | AD-0703 | 1 |
@@ -10004,14 +10478,18 @@ kind: "findings"
 
 | name | operatingSystem | lastLogon | passwordLastSet | created | location | flags |
 | --- | --- | --- | --- | --- | --- | --- |
+| AZUREADSSOACC |  |  | 2025-11-07 | 2024-07-15 | OU=Servers | enabled inactive neverLoggedOn passwordOld |
+| CA01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
 | DC01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Domain Controllers | enabled active domainController |
 | DC02 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Domain Controllers | enabled active domainController |
+| EX01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
 | SRV-CM01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
 | SRV-ERP01 | Windows Server 2012 R2 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active unsupportedSystem noLaps unconstrainedDelegation |
 | SRV-FILE01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
 | SRV-PRINT01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
 | SRV-SCAN01 | Windows Server 2016 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active noLaps |
 | SRV-SQL01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
+| SRV-SYNC01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
 | SRV-WEB01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
 | WKS-001 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
 | WKS-002 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
@@ -10199,6 +10677,26 @@ kind: "findings"
 
 ##### 2
 
+- name: MSOL_4f2a91c3
+- type: User
+- recognizedBy: Name
+- enabled: true
+- active: true
+- privileged: false
+- passwordNeverExpires: false
+- passwordLastSet: 2026-03-07
+- lastLogon: 2026-12-31
+- encryption: AES
+- delegation: None
+- noPreAuthentication: false
+- reversibleEncryption: false
+- cannotBeDelegated: false
+- lockedOut: false
+- created: 2024-07-15
+- distinguishedName: CN=MSOL_4f2a91c3,CN=Users,DC=lab,DC=local
+
+##### 3
+
 - name: scan.copier
 - type: User
 - recognizedBy: Name
@@ -10217,7 +10715,7 @@ kind: "findings"
 - created: 2024-07-15
 - distinguishedName: CN=scan.copier,OU=Service,DC=lab,DC=local
 
-##### 3
+##### 4
 
 - name: svc_app
 - type: User
@@ -10239,7 +10737,7 @@ kind: "findings"
 - created: 2024-07-15
 - distinguishedName: CN=svc_app,OU=Staff,DC=lab,DC=local
 
-##### 4
+##### 5
 
 - name: svc_backup
 - type: User
@@ -10264,7 +10762,7 @@ kind: "findings"
 - created: 2024-07-15
 - distinguishedName: CN=svc_backup,OU=Service,DC=lab,DC=local
 
-##### 5
+##### 6
 
 - name: svc_sql
 - type: User

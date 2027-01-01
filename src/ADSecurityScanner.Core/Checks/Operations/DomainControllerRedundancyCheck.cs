@@ -1,118 +1,65 @@
 using ADSecurityScanner.Core.Abstractions;
+using ADSecurityScanner.Core.Checks.Support;
 using ADSecurityScanner.Core.Models;
 
 namespace ADSecurityScanner.Core.Checks.Operations;
 
-/// <summary>
-/// AD-1201 — evaluates DC backup coverage and site redundancy.
-/// </summary>
+/// <summary>AD-1208 – redundancy of the writable domain controllers and coverage of the critical sites.</summary>
 public sealed class DomainControllerRedundancyCheck : IHealthCheck
 {
-    private static readonly TimeSpan MaxBackupAge = TimeSpan.FromDays(7);
-
     public CheckDefinition Definition { get; } = new(
-        Id: "AD-1201",
-        Title: "Domain Controller Backups & Site Coverage",
+        Id: "AD-1208",
+        Title: "Domain Controller Redundancy and Site Coverage",
         Category: "Operations",
-        Description: "Verifies recent system state backups exist for DCs and critical sites have writable coverage per AD Sites & Services.",
-        Severity: CheckSeverity.Medium); 
+        Description: "Verifies that the domain has at least two writable domain controllers and that critical sites have a writable one.",
+        Severity: CheckSeverity.Medium)
+    {
+        CvssScore = 5.9m,
+        ExtendedDescription = "A domain with a single writable domain controller stops when this controller fails. A critical site without a writable domain controller depends on the network connection for password changes and other write access.",
+        MitigationGuidance = "Run at least two writable domain controllers per domain on separate hardware. Place a writable domain controller in every critical site, or document why a read-only one is enough there."
+    };
 
     public async Task<CheckResult> ExecuteAsync(AssessmentContext context, IActiveDirectoryAdapter adapter, CancellationToken cancellationToken = default)
     {
-        var backups = await adapter.GetDomainControllerBackupsAsync(cancellationToken);
+        var controllers = await adapter.GetDomainControllerBackupsAsync(cancellationToken);
         var sites = await adapter.GetActiveDirectorySitesAsync(cancellationToken);
-
         var result = new CheckResult(Definition)
         {
-            Remediation = "Ensure every writable DC has a recent system state backup stored off-host, maintain ≥2 DCs per domain, and provide writable DC coverage for critical sites or document read-only design.",
-            TechnicalBackground = "Without fresh system state backups and proper site coverage, AD recovery and continuity are at risk; isolated sites without writable DCs delay policy and security updates.",
-            BestPracticeReference = "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/ad-forest-recovery"
+            Remediation = "Maintain at least two writable DCs per domain, and provide writable DC coverage for critical sites or document the read-only design.",
+            TechnicalBackground = "Without redundancy and proper site coverage, continuity is at risk; isolated sites without writable DCs delay policy and security updates.",
+            BestPracticeReference = "https://learn.microsoft.com/windows-server/identity/ad-ds/plan/planning-domain-controller-placement"
         };
 
-        if (backups.Count == 0)
+        if (controllers.Count == 0)
         {
             result.Outcome = CheckOutcome.NotApplicable;
             result.Summary = "No domain controllers were returned by the adapter.";
             return result;
         }
 
-        var now = DateTimeOffset.UtcNow;
-        var issues = new List<string>();
-
-        // read-only controllers cannot take writes or hold the FSMO roles: they are no redundancy for the writable ones
-        var writableCount = backups.Count(dc => dc.IsWritable);
+        var failures = new List<string>();
+        var writableCount = controllers.Count(dc => dc.IsWritable);
         if (writableCount < 2)
         {
-            issues.Add(writableCount == backups.Count
+            failures.Add(writableCount == controllers.Count
                 ? "Fewer than two domain controllers detected; no redundancy if a DC is lost."
-                : $"Fewer than two writable domain controllers detected ({writableCount} writable, {backups.Count - writableCount} read-only); no write redundancy if the writable DC is lost.");
+                : $"Fewer than two writable domain controllers detected ({writableCount} writable, {controllers.Count - writableCount} read-only); no write redundancy if the writable DC is lost.");
         }
 
-        var known = backups.Where(dc => dc.IsKnown).ToList();
-        var staleBackups = known
-            .Where(dc => !dc.HasRecentSystemStateBackup || (dc.LastBackupTime.HasValue && now - dc.LastBackupTime > MaxBackupAge))
-            .ToList();
-
-        foreach (var dc in staleBackups.Take(10))
-        {
-            var age = dc.LastBackupTime.HasValue ? $"{(now - dc.LastBackupTime.Value).TotalDays:0} days old" : "never backed up";
-            result.AddFindingDetail($"{dc.Name}: {age} (site: {dc.SiteName ?? "unknown"})");
-        }
-
-        if (staleBackups.Count > 10)
-        {
-            result.AddFindingDetail($"... {staleBackups.Count - 10} additional DCs lacking backups");
-        }
-
-        var underServedSites = sites
+        failures.AddRange(sites
             .Where(site => site.IsCritical && site.WritableDomainControllerCount == 0)
-            .ToList();
-
-        foreach (var site in underServedSites)
-        {
-            issues.Add($"Critical site '{site.Name}' has no writable domain controller (RODCs: {site.ReadOnlyDomainControllerCount}).");
-        }
+            .Select(site => $"Critical site '{site.Name}' has no writable domain controller (RODCs: {site.ReadOnlyDomainControllerCount})."));
 
         if (sites.Count == 0)
         {
             result.AddFindingDetail("Site topology data unavailable; unable to validate AD Sites & Services coverage.");
+            result.Assessment = CheckAssessment.Partial;
         }
 
-        if (known.Count == 0)
-        {
-            result.AddFindingDetail("The backup state of the domain controllers cannot be read from the directory; it is not assessed.");
-        }
-
-        if (issues.Count == 0 && staleBackups.Count == 0 && underServedSites.Count == 0 && known.Count == 0)
-        {
-            result.Outcome = CheckOutcome.NotApplicable;
-            result.Summary = "The backup status of the domain controllers cannot be read from the directory and was not assessed. Redundancy and site coverage are in order.";
-            return result;
-        }
-
-        if (issues.Count == 0 && staleBackups.Count == 0 && underServedSites.Count == 0)
-        {
-            result.Outcome = CheckOutcome.Pass;
-            result.RiskScore = 0;
-            result.Summary = sites.Count == 0
-                ? "DC backups are current; the site topology could not be read, so site coverage was not assessed."
-                : "DC backups are current and critical sites have writable coverage.";
-            return result;
-        }
-
-        foreach (var issue in issues)
-        {
-            result.AddFindingDetail(issue);
-        }
-
-        var critical = writableCount < 2 || staleBackups.Any(dc => dc.IsWritable) || underServedSites.Any();
-        result.Outcome = critical ? CheckOutcome.Fail : CheckOutcome.Warning;
-        result.RiskScore = critical ? 75 : 55;
-        result.Summary = critical
-            ? "Backup or site-coverage gaps jeopardize AD recovery."
-            : "Backup/site redundancy deviations detected.";
-
-        return result;
+        return result.Conclude(failures, Array.Empty<string>(),
+            sites.Count == 0
+                ? "There are at least two writable domain controllers; the site topology could not be read, so site coverage was not assessed."
+                : "There are at least two writable domain controllers, and critical sites have writable coverage.",
+            (f, _) => $"Gaps in redundancy or site coverage: {f}.");
     }
 }
-

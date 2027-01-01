@@ -30,8 +30,8 @@ internal static class TestData
         var moment = now ?? DateTimeOffset.UtcNow;
         var text = System.Text.RegularExpressions.Regex.Replace(
             File.ReadAllText(templatePath),
-            "\"@(-?\\d+)d\"",
-            m => "\"" + moment.AddDays(int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture)).ToString("o", System.Globalization.CultureInfo.InvariantCulture) + "\"");
+            "\"@(-?\\d+)d(ate)?\"",
+            m => "\"" + moment.AddDays(int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture)).ToString(m.Groups[2].Success ? "yyyy-MM-dd" : "o", System.Globalization.CultureInfo.InvariantCulture) + "\"");
         var path = System.IO.Path.Combine(MaterializedFolder.Value, System.IO.Path.GetFileNameWithoutExtension(templatePath) + "-" + Guid.NewGuid().ToString("N") + ".json");
         File.WriteAllText(path, text);
         return path;

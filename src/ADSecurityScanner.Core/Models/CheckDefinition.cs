@@ -60,8 +60,4 @@ public sealed record CheckDefinition(
     /// </summary>
     public string TierImpact { get; init; } = string.Empty;
 
-    /// <summary>
-    /// Id of the risk-pack narrative describing this check when it differs from <see cref="Id"/>.
-    /// </summary>
-    public string NarrativeId { get; init; } = string.Empty;
 };

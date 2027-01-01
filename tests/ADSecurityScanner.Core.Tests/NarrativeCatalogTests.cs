@@ -7,10 +7,11 @@ namespace ADSecurityScanner.Core.Tests;
 public class NarrativeCatalogTests
 {
     [Fact]
-    public void Narrative_catalog_contains_every_risk_pack_entry()
+    public void Every_narrative_belongs_to_a_check()
     {
-        Assert.True(NarrativeCatalog.Count >= 99, $"only {NarrativeCatalog.Count} narratives loaded");
-        Assert.True(NarrativeCatalog.TryGet("AE005", out var narrative));
+        Assert.Equal(77, NarrativeCatalog.Count);
+        Assert.Equal(77, Execution.CheckRegistry.CreateDefaultChecks().Count(c => NarrativeCatalog.TryGet(c.Definition.Id, out _)));
+        Assert.True(NarrativeCatalog.TryGet("AD-0810", out var narrative));
         Assert.Equal(9.9m, narrative.CvssScore);
         Assert.False(string.IsNullOrWhiteSpace(narrative.Mitigation));
         Assert.False(string.IsNullOrWhiteSpace(narrative.Validation));
@@ -18,7 +19,7 @@ public class NarrativeCatalogTests
     }
 
     [Fact]
-    public void Legacy_check_ids_resolve_to_the_risk_pack_narrative()
+    public void A_check_without_texts_of_its_own_gets_the_narrative()
     {
         var enriched = NarrativeCatalog.Enrich(new CheckDefinition("AD-0206", "x", "x", "x", CheckSeverity.Low));
 

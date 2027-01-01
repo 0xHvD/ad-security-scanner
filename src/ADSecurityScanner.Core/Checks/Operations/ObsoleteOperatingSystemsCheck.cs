@@ -50,7 +50,7 @@ public sealed class ObsoleteOperatingSystemsCheck : IHealthCheck
 
         foreach (var computer in computers.Where(c => c.Enabled && !c.IsDomainController && c.LastLogon is not null && c.LastLogon >= cutoff))
         {
-            var entry = OperatingSystemLifecycle.Find(computer.OperatingSystem);
+            var entry = OperatingSystemLifecycle.Find(computer.OperatingSystem, computer.OperatingSystemVersion);
             if (entry is null)
             {
                 continue;

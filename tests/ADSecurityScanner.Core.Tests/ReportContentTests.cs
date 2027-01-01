@@ -8,7 +8,7 @@ using Xunit;
 
 namespace ADSecurityScanner.Core.Tests;
 
-/// <summary>The scanner-specific texts of the report (cover, closing line, method chapter, collective notes, plan note) are written by the scanner into the findings file; the report renderer only shows them.</summary>
+/// <summary>The scanner-specific texts of the report (cover, closing line, method chapter, collective notes, plan note) are written by the scanner into the findings file; the dashboard only shows them.</summary>
 public sealed class ReportContentTests : IDisposable
 {
     private readonly string _directory = Directory.CreateTempSubdirectory("adsecscan-content-").FullName;

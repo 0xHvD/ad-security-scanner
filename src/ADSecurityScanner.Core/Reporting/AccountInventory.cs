@@ -380,7 +380,7 @@ public sealed class AccountInventory
             ("neverLoggedOn", computer.LastLogon is null),
             ("passwordNotRequired", member && computer.PasswordNotRequired),
             ("passwordOld", member && IsOlder(computer.PasswordLastSet, MachinePasswordOldAfterDays, now)),
-            ("unsupportedSystem", active && OperatingSystemLifecycle.Find(computer.OperatingSystem) is { } entry
+            ("unsupportedSystem", active && OperatingSystemLifecycle.Find(computer.OperatingSystem, computer.OperatingSystemVersion) is { } entry
                 && OperatingSystemLifecycle.StateAt(entry, now.UtcDateTime) == SupportState.Unsupported),
             ("noLaps", active && !computer.HasLapsPassword && !LapsCoverageCheck.IsServiceObject(computer)),
             ("unconstrainedDelegation", member && computer.TrustedForDelegation),

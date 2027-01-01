@@ -103,7 +103,7 @@ public sealed record ReportAttackPaths(string Title, string Lead, string Target,
 /// for the same reason, the note under the action plan, the names of the profile, the mode and the file prefix, the leads and titles of the area
 /// overview, the action plan and the manual review items, the texts of an empty list and of a check that is not rated, the note on a partly
 /// assessable check, the limitations of the run and the texts of the attack paths. The scanner writes them into the findings file (format 4.0:
-/// <c>reportContent</c>, <c>notes</c>, <c>actionPlan.note</c>, <c>collection.limitations</c>) in the language of the file; the report renderer
+/// <c>reportContent</c>, <c>notes</c>, <c>actionPlan.note</c>, <c>collection.limitations</c>) in the language of the file; the dashboard
 /// only shows them. The attack paths are named only when the run contains AD-1301 and the identifier table lists only the families of the
 /// checks of the run.
 /// </summary>
@@ -281,7 +281,7 @@ public static class ReportContent
         [DisplayStatus.NotApplicable] = T("Die geprüfte Komponente ist in der Umgebung nicht vorhanden.", "The checked component is not present in the environment.")
     };
 
-    /// <summary>The notes on interpretation. The renderer adds its own notes (technical appendix, confidentiality); they are not written here.</summary>
+    /// <summary>The notes on interpretation. The dashboard adds its own note on confidentiality.</summary>
     private static List<string> Notes(ReportContentInput input)
     {
         var notes = new List<string>
@@ -468,7 +468,7 @@ public static class ReportContent
             var b = Parts.Split(y ?? string.Empty);
             for (var i = 0; i < Math.Min(a.Length, b.Length); i++)
             {
-                // Regex.Split with a capturing group alternates text (even index) and digits (odd index), as re.split in the renderer
+                // Regex.Split with a capturing group alternates text (even index) and digits (odd index)
                 var c = i % 2 == 1
                     ? System.Numerics.BigInteger.Parse(a[i], System.Globalization.CultureInfo.InvariantCulture).CompareTo(System.Numerics.BigInteger.Parse(b[i], System.Globalization.CultureInfo.InvariantCulture))
                     : string.Compare(a[i].ToUpperInvariant(), b[i].ToUpperInvariant(), StringComparison.Ordinal);

@@ -1,4 +1,3 @@
-using ADSecurityScanner.Core.Execution;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using ADSecurityScanner.Core.Models;
@@ -96,7 +95,7 @@ public sealed class RiskExceptionList
             // "" means "not given", as in the check below
             entry = entries[i] = entry with
             {
-                Id = string.IsNullOrWhiteSpace(entry.Id) ? null : FormerCheckIds.Current(entry.Id),
+                Id = string.IsNullOrWhiteSpace(entry.Id) ? null : entry.Id,
                 SettingId = string.IsNullOrWhiteSpace(entry.SettingId) ? null : entry.SettingId
             };
             if (string.IsNullOrWhiteSpace(entry.Id) == string.IsNullOrWhiteSpace(entry.SettingId))
@@ -119,7 +118,7 @@ public sealed class RiskExceptionList
         return new RiskExceptionList(entries);
     }
 
-    /// <summary>Notes for the report: exceptions without an end date, expired ones, ones that match nothing and ones whose setting id changed its meaning.</summary>
+    /// <summary>Notes for the report: exceptions without an end date, expired ones and ones that match nothing.</summary>
     public IReadOnlyList<string> Review(DateOnly today, IEnumerable<string> knownCheckIds, IEnumerable<string> knownSettingIds)
     {
         var checks = knownCheckIds.ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -127,16 +126,9 @@ public sealed class RiskExceptionList
         var notes = new List<string>();
         foreach (var entry in Entries)
         {
-            if (entry.SettingId is not null && ReusedSettingIds.Contains(entry.SettingId) && !entry.IsExpired(today))
-            {
-                notes.Add($"[Exceptions] {entry.SettingId}: CIS gave this number to another setting in the current benchmark version. Check that the entry still accepts the intended setting.");
-            }
-
             if (entry.Id is not null && !checks.Contains(entry.Id))
             {
-                notes.Add(FormerCheckIds.ReplacedBy(entry.Id) is { } now
-                    ? $"[Exceptions] {entry.Id}: the check has a new id: {now}. The entry has no effect until you change it."
-                    : $"[Exceptions] {entry.Id}: no check with this id exists; the entry has no effect.");
+                notes.Add($"[Exceptions] {entry.Id}: no check with this id exists; the entry has no effect.");
             }
             else if (entry.SettingId is not null && !settings.Contains(entry.SettingId))
             {

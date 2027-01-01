@@ -30,8 +30,7 @@ public sealed class LegacyCredentialStorageCheck : IHealthCheck
         };
 
         var issues = new List<string>();
-        var lmHashEnabled = infrastructure.HasData && infrastructure.LmHashEnabled;
-        if (lmHashEnabled)
+        if (infrastructure.HasData && infrastructure.LmHashEnabled)
         {
             issues.Add("Policy allows LM hash storage; 'Do not store LAN Manager hash value' is not enforced.");
         }
@@ -73,12 +72,9 @@ public sealed class LegacyCredentialStorageCheck : IHealthCheck
         }
 
         result.AffectedCount = issues.Count + reversibleAccounts.Count;
-        var critical = lmHashEnabled || passwordPolicy.ReversibleEncryptionEnabled || reversibleAccounts.Count > 0;
-        result.Outcome = critical ? CheckOutcome.Fail : CheckOutcome.Warning;
-        result.RiskScore = critical ? 70 : 55;
-        result.Summary = critical
-            ? "Legacy credential storage controls are enabled."
-            : "Credential storage controls require attention.";
+        result.Outcome = CheckOutcome.Fail;
+        result.RiskScore = 70;
+        result.Summary = "Legacy credential storage controls are enabled.";
 
         return result;
     }

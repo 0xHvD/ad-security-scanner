@@ -57,7 +57,7 @@ public class KnownIssueTests
         };
         var sites = new[] { new ActiveDirectorySiteInfo("Default-First-Site-Name", true, 1, 2, 0) };
 
-        var result = await RunAsync(new DomainControllerRedundancyCheck(), new StubAdapter { Backups = unknown, Sites = sites });
+        var result = await RunAsync(new DomainControllerBackupCheck(), new StubAdapter { Backups = unknown, Sites = sites });
 
         Assert.Equal(CheckOutcome.NotApplicable, result.Outcome);
     }

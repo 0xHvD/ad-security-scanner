@@ -157,39 +157,4 @@ public class TrackingTests : IDisposable
         Assert.All(new[] { "owner", "due", "ticket", "note" }, field => Assert.Equal(JsonValueKind.Null, open.GetProperty(field).ValueKind));
         Assert.Equal("tracking.json", document.RootElement.GetProperty("scannerData").GetProperty("trackingFile").GetString());
     }
-
-    [Fact]
-    public void A_former_id_is_named_with_its_successors_and_only_a_renamed_check_keeps_its_history()
-    {
-        var known = Execution.CheckRegistry.CreateDefaultChecks().Select(c => c.Definition.Id).ToList();
-        var tracking = new FindingTracking(new[] { new TrackedFinding { Id = "CP-AD-061", Status = "thirdParty", Note = "x" } });
-        Assert.Contains("PKI-ESC1, PKI-ESC2, PKI-ESC3", Assert.Single(tracking.Review(new DateOnly(2026, 12, 27), known, known)));
-
-        Assert.Equal("PKI-ESC7", Execution.FormerCheckIds.Current("CP-AD-124"));
-        Assert.Equal("CP-AD-061", Execution.FormerCheckIds.Current("CP-AD-061"));
-        Assert.All(new[] { "CP-AD-061", "AE010", "CP-AD-123", "CP-AD-124", "CP-AD-125" },
-            id => Assert.All(Execution.FormerCheckIds.ReplacedBy(id)!.Split(", "), now => Assert.Contains(now, known)));
-    }
-
-    [Fact]
-    public void An_id_from_before_the_numbering_by_area_still_works_in_the_files_of_the_user()
-    {
-        var known = Execution.CheckRegistry.CreateDefaultChecks().Select(c => c.Definition.Id).ToList();
-        Assert.All(known.Where(id => Execution.FormerCheckIds.FormerOf(id) is not null),
-            id => Assert.Equal(id, Execution.FormerCheckIds.Current(Execution.FormerCheckIds.FormerOf(id)!)));
-        Assert.Equal("AD-0101", Execution.FormerCheckIds.Current("pc-trust-001"));
-
-        var path = Path.GetTempFileName();
-        try
-        {
-            File.WriteAllText(path, """{ "findings": [ { "id": "PC-TRUST-001", "status": "thirdParty", "note": "x" } ] }""");
-            Assert.NotNull(FindingTracking.Load(path).For("AD-0101"));
-            File.WriteAllText(path, """{ "exceptions": [ { "id": "PC-TRUST-001", "reason": "x" } ] }""");
-            Assert.Equal("AD-0101", Assert.Single(Exceptions.RiskExceptionList.Load(path).Entries).Id);
-        }
-        finally
-        {
-            File.Delete(path);
-        }
-    }
 }

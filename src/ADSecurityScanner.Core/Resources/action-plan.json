@@ -125,14 +125,14 @@
       "owner": { "en": "Server team", "de": "Serverteam" },
       "title": { "en": "Retire unsupported and unused systems", "de": "Nicht unterstützte und ungenutzte Systeme ablösen" },
       "goal": { "en": "Unsupported operating systems, missing patches and dormant computer or domain controller accounts are the entry points that are easiest to find. Upgrade or switch them off, then delete the accounts.", "de": "Nicht unterstützte Betriebssysteme, fehlende Patches und ungenutzte Computer- oder Domänencontrollerkonten sind die am leichtesten auffindbaren Einstiegspunkte. Aktualisieren oder abschalten, danach die Konten löschen." },
-      "checks": ["AD-0601", "AD-0406", "AD-0602", "AD-0403", "AD-0402", "AD-1207", "AD-0404"]
+      "checks": ["AD-0601", "AD-0630", "AD-0406", "AD-0602", "AD-0628", "AD-0627", "AD-0403", "AD-0402", "AD-1207", "AD-0404"]
     },
     {
       "id": "ad-operations", "phase": 3, "effort": "medium", "area": "operations", "tier": 0,
       "owner": { "en": "Active Directory team", "de": "Team Active Directory" },
       "title": { "en": "Recovery and directory operations", "de": "Wiederherstellung und Verzeichnisbetrieb" },
       "goal": { "en": "Test the forest recovery plan, back up every site, keep replication healthy and remove duplicate objects.", "de": "Den Wiederherstellungsplan für die Gesamtstruktur testen, jeden Standort sichern, die Replikation gesund halten und doppelte Objekte entfernen." },
-      "checks": ["AD-0603", "AD-1201", "AD-1202", "AD-1206", "AD-0503", "AD-1205"]
+      "checks": ["AD-0603", "AD-1201", "AD-1208", "AD-1202", "AD-1206", "AD-1209", "AD-0629", "AD-0503", "AD-0505", "AD-1205"]
     },
     {
       "id": "gpo-hygiene", "phase": 3, "effort": "medium", "area": "policies", "tier": 0,

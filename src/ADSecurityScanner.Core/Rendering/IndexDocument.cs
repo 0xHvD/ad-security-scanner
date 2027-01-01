@@ -195,7 +195,7 @@ internal sealed class IndexDocument
         var html = new StringBuilder();
         html.Append($"""<!doctype html><html lang="{(_doc.German ? "de" : "en")}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">""")
             .Append($"<title>{Esc($"{_doc.Title} · {title} · {Customer}")}</title><style>").Append(DocumentAssets.StyleSheet("dashboard.css")).Append('\n').Append(DocumentAssets.Text("dashboard-index.css"))
-            .Append("""</style></head><body><div class="spectrum"></div><main class="main index-page"><header class="view-head"><div><div class="eyebrow">""").Append(Esc(_doc.Title))
+            .Append("""</style></head><body><main class="main index-page"><header class="view-head"><div><div class="eyebrow">""").Append(Esc(_doc.Title))
             .Append(_doc.Simulation ? $"""<span class="sim-banner">{L("Simulation – Demodaten", "Simulation – demo data")}</span>""" : string.Empty)
             .Append($"""</div><h1>{title}</h1></div><div class="meta">{Esc(Customer)}<br>{L("Domäne", "Domain")}: {Esc(domain)}<br>{Esc(DateLong(Points[^1].At, _doc.German))}""")
             .Append(Blank(_options.Author) ? string.Empty : $"<br>{Esc(_options.Author)}").Append("""</div></header><div class="grid g-12">""");
@@ -246,15 +246,15 @@ internal sealed class IndexDocument
         var svg = new StringBuilder($"""<svg class="index-chart" viewBox="0 0 {N(width)} {N(height)}" role="img" aria-label="{Esc(string.Join(", ", Points.Select(p => $"{DateShort(p.At, _doc.German)}: {p.Index}")))}">""");
         foreach (var line in new[] { 0, 25, 50, 75, 100 })
         {
-            svg.Append($"""<line x1="{N(left)}" x2="{N(width - right)}" y1="{N(Y(line))}" y2="{N(Y(line))}" stroke="#e8e6e1"/><text class="axis-label" x="{N(left - 8)}" y="{N(Y(line) + 4)}" text-anchor="end">{line}</text>""");
+            svg.Append($"""<line x1="{N(left)}" x2="{N(width - right)}" y1="{N(Y(line))}" y2="{N(Y(line))}" stroke="#dbe7e0"/><text class="axis-label" x="{N(left - 8)}" y="{N(Y(line) + 4)}" text-anchor="end">{line}</text>""");
         }
 
-        svg.Append($"""<polyline points="{string.Join(' ', Points.Select((p, i) => $"{N(X(i))},{N(Y(p.Index))}"))}" fill="none" stroke="#6e2dc8" stroke-width="2.5" stroke-linejoin="round"/>""");
+        svg.Append($"""<polyline points="{string.Join(' ', Points.Select((p, i) => $"{N(X(i))},{N(Y(p.Index))}"))}" fill="none" stroke="#17694f" stroke-width="2.5" stroke-linejoin="round"/>""");
         var labelled = double.NegativeInfinity;
         for (var i = 0; i < Points.Count; i++)
         {
             var last = i == Points.Count - 1;
-            svg.Append($"""<circle cx="{N(X(i))}" cy="{N(Y(Points[i].Index))}" r="6" fill="{(last ? "#b40f82" : "#6e2dc8")}" stroke="#fff" stroke-width="2"><title>{Esc($"{DateLong(Points[i].At, _doc.German)}: {Points[i].Index}")}</title></circle>""");
+            svg.Append($"""<circle cx="{N(X(i))}" cy="{N(Y(Points[i].Index))}" r="6" fill="{(last ? "#14302a" : "#17694f")}" stroke="#fff" stroke-width="2"><title>{Esc($"{DateLong(Points[i].At, _doc.German)}: {Points[i].Index}")}</title></circle>""");
 
             // scans close to each other: only the labels that have room; the last one always has its label
             if (last || (X(i) - labelled >= 80 && X(Points.Count - 1) - X(i) >= 80))

@@ -1,32 +1,15 @@
 using System.Reflection;
 using System.Text.Json;
-using ADSecurityScanner.Core.Execution;
 using ADSecurityScanner.Core.Models;
 
 namespace ADSecurityScanner.Core.Narratives;
 
 /// <summary>
-/// Central registry mapping a check id to its complete risk-pack narrative. The catalog is generated from the
-/// Resources/check-narratives.json and embedded into the assembly.
+/// The complete narrative of a check by its id, read from the embedded Resources/check-narratives.json.
 /// </summary>
 public static class NarrativeCatalog
 {
     private const string ResourceName = "check-narratives.json";
-
-    /// <summary>
-    /// Maps check ids that predate the risk-pack numbering to the id used in the risk packs.
-    /// </summary>
-    private static readonly IReadOnlyDictionary<string, string> LegacyIdMap =
-        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
-            ["ACC001"] = "PC-ACC-001",
-            ["ACC002"] = "PC-ACC-002",
-            ["ACC003"] = "PC-ACC-003",
-            ["DC001"] = "PC-OPS-004",
-            ["PA001"] = "PC-PA-001",
-            ["INF001"] = "PC-INF-001",
-            ["VA003"] = "PC-KRB-004"
-        };
 
     private static readonly Lazy<IReadOnlyDictionary<string, CheckNarrative>> Entries = new(Load);
 
@@ -48,44 +31,12 @@ public static class NarrativeCatalog
     }
 
     /// <summary>
-    /// Resolves the narrative for a check definition (explicit narrative id, legacy id mapping, then the check id itself).
-    /// </summary>
-    public static CheckNarrative? Find(CheckDefinition definition)
-    {
-        var candidates = new List<string>();
-        if (!string.IsNullOrWhiteSpace(definition.NarrativeId))
-        {
-            candidates.Add(definition.NarrativeId);
-        }
-
-        // the risk packs have their own numbers, which the checks used as well before they were numbered by audit area
-        var id = FormerCheckIds.FormerOf(definition.Id) ?? definition.Id;
-        if (LegacyIdMap.TryGetValue(id, out var mapped))
-        {
-            candidates.Add(mapped);
-        }
-
-        candidates.Add(id);
-
-        foreach (var candidate in candidates)
-        {
-            if (TryGet(candidate, out var narrative))
-            {
-                return narrative;
-            }
-        }
-
-        return null;
-    }
-
-    /// <summary>
     /// Returns the definition with every empty narrative field filled from the catalog. Values written by hand
     /// in the check itself always win.
     /// </summary>
     public static CheckDefinition Enrich(CheckDefinition definition)
     {
-        var narrative = Find(definition);
-        if (narrative is null)
+        if (!TryGet(definition.Id, out var narrative))
         {
             return definition.CvssScore > 0 ? definition with { Severity = SeverityFromCvss(definition.CvssScore) } : definition;
         }
@@ -126,7 +77,7 @@ public static class NarrativeCatalog
     };
 
     private static string Prefer(string handWritten, string? fromCatalog) =>
-        !string.IsNullOrWhiteSpace(handWritten) ? handWritten : FormerCheckIds.InText(fromCatalog ?? string.Empty);
+        !string.IsNullOrWhiteSpace(handWritten) ? handWritten : fromCatalog ?? string.Empty;
 
     private static IReadOnlyDictionary<string, CheckNarrative> Load()
     {

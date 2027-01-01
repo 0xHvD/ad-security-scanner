@@ -34,7 +34,7 @@ Application software security) is listed as such.
 * The order of the safeguards of a check is the order of relevance.
 * A relation is indicative: it says the check yields evidence for the safeguard, not that the safeguard is met. Relations that were only loosely
   justified were removed (for example default containers to "centralize account management", change auditing to "log sensitive data access").
-* `CisControlMap.Unmapped` lists the checks that deliberately have no counterpart (today AD-0603, replication health; AD-0503, duplicate SPNs; AD-0202, account lockout, for which v8.1 has no safeguard). A test fails when
+* `CisControlMap.Unmapped` lists the checks that deliberately have no counterpart (today AD-0603, replication health; AD-0503 and AD-0505, duplicate SPNs and computer objects; AD-1208, redundancy of the domain controllers; AD-0202, account lockout, for which v8.1 has no safeguard). A test fails when
   a check is neither mapped nor listed there, when a mapped check does not exist, and when a safeguard of the catalog is unused.
 * New checks get their mapping in the same change as the check.
 
