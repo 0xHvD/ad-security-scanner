@@ -216,6 +216,7 @@ public sealed class JsonFindingsExporter
                 totalFindings = report.TotalFindings(),
                 averageRiskScore = report.AverageRiskScore(),
                 accounts = report.Accounts?.ToFindings(report.Context.Anonymize),
+                certificateTemplates = report.CertificateTemplates?.ToFindings(report.Context.Anonymize),
                 posture = new
                 {
                     rawIndex = rated ? posture.RawIndex : (int?)null,

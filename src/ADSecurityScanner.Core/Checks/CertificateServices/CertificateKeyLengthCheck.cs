@@ -21,14 +21,14 @@ public sealed class CertificateKeyLengthCheck : IHealthCheck
 
     public CheckDefinition Definition { get; } = new(
         Id: "AD-1003",
-        Title: "Key Lengths Below the BSI Recommendation (RSA 3000 Bits)",
+        Title: "Key Lengths Too Short (RSA Below 3000 Bits)",
         Category: PkiCheckSupport.Category,
         Description: "Checks the keys of the CA certificates and the minimum key size of the published templates against BSI TR-02102-1: RSA with at least 3000 bits, above all for certificates that are valid beyond 2030.",
         Severity: CheckSeverity.High)
     {
         CvssScore = 7.4m,
         CvssVector = "AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        ExtendedDescription = "Whoever computes the private key of a CA can issue certificates for every account. The BSI recommends at least 3000 bits for RSA and 250 bits for elliptic curves (TR-02102-1). RSA keys below 2048 bits are too weak today. Keys with 2048 to 2999 bits are below the recommendation; the longer such a certificate stays valid, the less certain its protection is. This check therefore fails them when they are valid beyond 2030.",
+        ExtendedDescription = "Whoever computes the private key of a CA can issue certificates for every account. The BSI recommends at least 3000 bits for RSA and 250 bits for elliptic curves (TR-02102-1). RSA keys below 2048 bits are too weak today. Keys with 2048 to 2999 bits are too short as well; the longer such a certificate stays valid, the less certain its protection is. This check therefore fails them when they are valid beyond 2030.",
         MitigationGuidance = "1. Renew the CA certificates with a new key: RSA with 4096 bits (at least 3072), or P-256 and above.\n2. Raise the minimum key size of the templates to 3072 bits and issue the certificates again.\n3. Start with certificates that are valid beyond 2030 and with the CAs themselves.\n4. Check before the change that devices and smart cards support the longer keys.\n5. Plan the change to quantum-safe signatures: the BSI recommends RSA and ECDSA signatures only until the end of 2035.",
         ValidationSteps = "certutil -dump <file> shows the public key length of a certificate. In certtmpl.msc the tab Cryptography shows the minimum key size of a template.",
         MitreAttackTechniques = new[] { "T1649" }
@@ -55,6 +55,7 @@ public sealed class CertificateKeyLengthCheck : IHealthCheck
         var now = DateTimeOffset.UtcNow;
         var failures = new List<string>();
         var warnings = new List<string>();
+        var exponents = new List<string>();
 
         void Rsa(string name, int bits, DateTimeOffset? validUntil)
         {
@@ -90,7 +91,7 @@ public sealed class CertificateKeyLengthCheck : IHealthCheck
 
             if (certificate.KeyAlgorithm == "RSA" && certificate.RsaExponent is > 0 and not 65537)
             {
-                warnings.Add($"{name}: RSA public exponent {certificate.RsaExponent} instead of 65537");
+                exponents.Add($"{name}: RSA public exponent {certificate.RsaExponent} instead of 65537");
             }
         }
 
@@ -102,8 +103,9 @@ public sealed class CertificateKeyLengthCheck : IHealthCheck
             }
         }
 
-        return result.Conclude(failures.Distinct().ToList(), warnings.Distinct().ToList(),
+        var unusual = exponents.Distinct().Count();
+        return result.Conclude(failures.Distinct().ToList(), warnings.Concat(exponents).Distinct().ToList(),
             $"The CA certificates ({certificates.Count}) and the published templates ({templates.Count}) meet the key lengths of BSI TR-02102-1.",
-            (f, w) => $"Key lengths that are too short: {f}; key lengths below the recommendation or unusual exponents: {w}.");
+            (f, w) => unusual == 0 ? $"Keys that are too short: {f + w}." : $"Keys that are too short: {f + w - unusual}; unusual RSA exponents: {unusual}.");
     }
 }

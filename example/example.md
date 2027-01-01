@@ -14,13 +14,13 @@ customer: "Example Ltd"
 domain: "lab.local"
 context: "lab.local"
 contextLine: "Domain: lab.local"
-date: "1 January 2027, 15:25"
+date: "1 January 2027, 17:56"
 mode: "Simulation"
 version: "ad-security-scanner v1.0.0"
 language: "en"
 simulated: true
 anonymized: false
-completedAt: "2027-01-01T14:25:05.153019+00:00"
+completedAt: "2027-01-01T16:56:45.940015+00:00"
 kind: "findings"
 ---
 
@@ -1577,7 +1577,7 @@ kind: "findings"
 - cvss: 8.0
 - affected: 1
 - details:
-  - krbtgt password last set 2023-06-11 14:25:04Z (1300 days ago).
+  - krbtgt password last set 2023-06-11 16:56:45Z (1300 days ago).
 - moreDetails: 0
 - risk:
   > The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.
@@ -1611,7 +1611,7 @@ kind: "findings"
 
 | Finding |
 | --- |
-| krbtgt password last set 2023-06-11 14:25:04Z (1300 days ago). |
+| krbtgt password last set 2023-06-11 16:56:45Z (1300 days ago). |
 
 - more: 0
 
@@ -2042,9 +2042,9 @@ kind: "findings"
 - cvss: 8.7
 - affected: 3
 - details:
-  - extern.meyer last logon: 2025-09-08 14:25:04Z
-  - q.seidel last logon: 2026-01-26 14:25:04Z
-  - p.lang last logon: 2026-06-05 14:25:04Z
+  - extern.meyer last logon: 2025-09-08 16:56:45Z
+  - q.seidel last logon: 2026-01-26 16:56:45Z
+  - p.lang last logon: 2026-06-05 16:56:45Z
 - moreDetails: 0
 - risk: Inactive accounts are no longer maintained and monitored. An attacker can take them over unnoticed, for example by password spraying, and keeps access for good. Orphaned privileged accounts can lead directly to the compromise of the forest; server and administrator accounts enable lateral movement up to Tier 0. Unmanaged identities increase the damage of a breach and endanger traceability.
 - mitigation:
@@ -2085,9 +2085,9 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| extern.meyer | last logon: 2025-09-08 14:25:04Z |
-| q.seidel | last logon: 2026-01-26 14:25:04Z |
-| p.lang | last logon: 2026-06-05 14:25:04Z |
+| extern.meyer | last logon: 2025-09-08 16:56:45Z |
+| q.seidel | last logon: 2026-01-26 16:56:45Z |
+| p.lang | last logon: 2026-06-05 16:56:45Z |
 
 - more: 0
 
@@ -2546,7 +2546,7 @@ kind: "findings"
 ### AD-1003
 
 - id: AD-1003
-- title: Key Lengths Below the BSI Recommendation (RSA 3000 Bits)
+- title: Key Lengths Too Short (RSA Below 3000 Bits)
 - area: PG10
 - areas:
   - PG10
@@ -2555,7 +2555,7 @@ kind: "findings"
 - label: Not met
 - severity: high
 - severityRank: 3
-- summary: Key lengths that are too short: 0; key lengths below the recommendation or unusual exponents: 1.
+- summary: Keys that are too short: 1.
 - cvss: 7.4
 - affected: 1
 - details:
@@ -3907,8 +3907,8 @@ kind: "findings"
 - cvss: 6.4
 - affected: 2
 - details:
-  - adm.weber (groups: Domain Admins; last logon 2026-12-29 14:25:04Z)
-  - e.schulz (groups: Backup Operators; last logon 2026-12-29 14:25:04Z)
+  - adm.weber (groups: Domain Admins; last logon 2026-12-29 16:56:45Z)
+  - e.schulz (groups: Backup Operators; last logon 2026-12-29 16:56:45Z)
 - moreDetails: 0
 - risk:
   > - Tier 0 impact: Permanent Tier 0 membership turns any credential compromise into forest compromise potential.
@@ -3984,8 +3984,8 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| adm.weber | groups: Domain Admins; last logon 2026-12-29 14:25:04Z |
-| e.schulz | groups: Backup Operators; last logon 2026-12-29 14:25:04Z |
+| adm.weber | groups: Domain Admins; last logon 2026-12-29 16:56:45Z |
+| e.schulz | groups: Backup Operators; last logon 2026-12-29 16:56:45Z |
 
 - more: 0
 
@@ -9287,7 +9287,7 @@ kind: "findings"
 | --- | --- |
 | Customer | Example Ltd |
 | Domain | lab.local |
-| Date | 1 January 2027, 15:25 |
+| Date | 1 January 2027, 17:56 |
 | Profile | AD Security Check |
 | Checks | 170 |
 | Mode | Simulation |
@@ -9803,6 +9803,106 @@ kind: "findings"
 | 44 | 17 | credential | DCSync | DCSync (replication rights on the domain) |
 | 45 | 30 | control | GenericWrite | write access to all properties (GenericWrite) |
 
+
+## certificateTemplates
+
+- lead: All templates that at least one certification authority publishes. A click on the name shows all attributes.
+
+### templates
+
+
+#### 1
+
+- name: CorpWebServer
+- displayName: Corporate Web Server
+- purposes:
+  - Server authentication
+- logon: false
+- enrollees:
+  - LAB\Web Admins
+- suppliesSubject: true
+- approval: false
+- signatures: 0
+- exportableKey: false
+- noSecurityExtension: false
+- minimalKeySize: 3072
+- validityDays: 365
+- publishedOn:
+  - LAB-CA01
+- schemaVersion: 2
+- owner: LAB\Enterprise Admins
+- distinguishedName: CN=CorpWebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local
+
+#### 2
+
+- name: Machine
+- displayName: Computer
+- purposes:
+  - Client authentication
+  - Server authentication
+- logon: true
+- enrollees:
+  - LAB\Domain Computers
+- suppliesSubject: false
+- approval: false
+- signatures: 0
+- exportableKey: false
+- noSecurityExtension: false
+- minimalKeySize: 3072
+- validityDays: 365
+- publishedOn:
+  - LAB-CA01
+- schemaVersion: 1
+- owner: LAB\Enterprise Admins
+- distinguishedName: CN=Machine,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local
+
+#### 3
+
+- name: User
+- displayName: User
+- purposes:
+  - Client authentication
+  - Encrypting file system (EFS)
+  - Secure email
+- logon: true
+- enrollees:
+  - LAB\Domain Users
+- suppliesSubject: false
+- approval: false
+- signatures: 0
+- exportableKey: false
+- noSecurityExtension: false
+- minimalKeySize: 3072
+- validityDays: 365
+- publishedOn:
+  - LAB-CA01
+- schemaVersion: 1
+- owner: LAB\Enterprise Admins
+- distinguishedName: CN=User,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local
+
+#### 4
+
+- name: VPN-Client
+- displayName: VPN Client
+- purposes:
+  - Client authentication
+  - Encrypting file system (EFS)
+  - Secure email
+- logon: true
+- enrollees:
+  - LAB\Domain Users
+- suppliesSubject: true
+- approval: false
+- signatures: 0
+- exportableKey: false
+- noSecurityExtension: false
+- minimalKeySize: 2048
+- validityDays: 365
+- publishedOn:
+  - LAB-CA01
+- schemaVersion: 2
+- owner: LAB\Enterprise Admins
+- distinguishedName: CN=VPN-Client,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local
 
 ## accounts
 

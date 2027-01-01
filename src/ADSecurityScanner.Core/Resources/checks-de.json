@@ -255,9 +255,9 @@
       "validationSteps": "certutil -getreg CA\\csp\\CNGHashAlgorithm auf der CA zeigt SHA256 oder besser. certutil -dump <Datei> zeigt den Signaturalgorithmus eines Zertifikats."
     },
     "AD-1003": {
-      "title": "Schlüssellängen unter der BSI-Empfehlung (RSA 3000 Bit)",
+      "title": "Zu kurze Schlüssellängen (RSA unter 3000 Bit)",
       "description": "Prüft die Schlüssel der CA-Zertifikate und die minimale Schlüsselgröße der veröffentlichten Vorlagen gegen BSI TR-02102-1: RSA mit mindestens 3000 Bit, vor allem bei Zertifikaten, die über 2030 hinaus gelten.",
-      "extendedDescription": "Wer den privaten Schlüssel einer CA berechnet, kann Zertifikate für jedes Konto ausstellen. Das BSI empfiehlt mindestens 3000 Bit für RSA und 250 Bit für elliptische Kurven (TR-02102-1). RSA-Schlüssel unter 2048 Bit sind heute zu schwach. Schlüssel mit 2048 bis 2999 Bit liegen unter der Empfehlung; je länger ein solches Zertifikat gilt, desto unsicherer ist sein Schutz. Die Prüfung bewertet sie deshalb als nicht erfüllt, wenn sie über 2030 hinaus gelten.",
+      "extendedDescription": "Wer den privaten Schlüssel einer CA berechnet, kann Zertifikate für jedes Konto ausstellen. Das BSI empfiehlt mindestens 3000 Bit für RSA und 250 Bit für elliptische Kurven (TR-02102-1). RSA-Schlüssel unter 2048 Bit sind heute zu schwach. Schlüssel mit 2048 bis 2999 Bit sind ebenfalls zu kurz; je länger ein solches Zertifikat gilt, desto unsicherer ist sein Schutz. Die Prüfung bewertet sie deshalb als nicht erfüllt, wenn sie über 2030 hinaus gelten.",
       "mitigationGuidance": "1. Die CA-Zertifikate mit einem neuen Schlüssel erneuern: RSA mit 4096 Bit (mindestens 3072) oder P-256 und höher.\n2. Die minimale Schlüsselgröße der Vorlagen auf 3072 Bit anheben und die Zertifikate neu ausstellen.\n3. Mit Zertifikaten beginnen, die über 2030 hinaus gelten, und mit den CAs selbst.\n4. Vor der Umstellung prüfen, ob Geräte und Smartcards die längeren Schlüssel unterstützen.\n5. Den Wechsel zu quantensicheren Signaturen planen: Das BSI empfiehlt RSA- und ECDSA-Signaturen nur bis Ende 2035.",
       "validationSteps": "certutil -dump <Datei> zeigt die Länge des öffentlichen Schlüssels eines Zertifikats. In certtmpl.msc zeigt die Registerkarte Kryptografie die minimale Schlüsselgröße einer Vorlage."
     },

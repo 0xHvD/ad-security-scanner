@@ -1680,7 +1680,7 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:879",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:943",
    "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:44",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:405"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:406"
   ]
  },
  {
@@ -2478,7 +2478,7 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:593",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:751",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:862",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:441"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:442"
   ]
  },
  {
@@ -7298,21 +7298,30 @@
    "templates.Count"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:106"
+   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:108"
   ]
  },
  {
-  "text": "Key lengths that are too short: {0}; key lengths below the recommendation or unusual exponents: {1}.",
+  "text": "Keys that are too short: {0}.",
   "holes": [
-   "f",
-   "w"
+   "f + w"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:107"
+   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:109"
   ]
  },
  {
-  "text": "Whoever computes the private key of a CA can issue certificates for every account. The BSI recommends at least 3000 bits for RSA and 250 bits for elliptic curves (TR-02102-1). RSA keys below 2048 bits are too weak today. Keys with 2048 to 2999 bits are below the recommendation; the longer such a certificate stays valid, the less certain its protection is. This check therefore fails them when they are valid beyond 2030.",
+  "text": "Keys that are too short: {0}; unusual RSA exponents: {1}.",
+  "holes": [
+   "f + w - unusual",
+   "unusual"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:109"
+  ]
+ },
+ {
+  "text": "Whoever computes the private key of a CA can issue certificates for every account. The BSI recommends at least 3000 bits for RSA and 250 bits for elliptic curves (TR-02102-1). RSA keys below 2048 bits are too weak today. Keys with 2048 to 2999 bits are too short as well; the longer such a certificate stays valid, the less certain its protection is. This check therefore fails them when they are valid beyond 2030.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:31"
@@ -7360,7 +7369,7 @@
    "bits"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:63",
+   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:64",
    "src/ADSecurityScanner.Core/Checks/Infrastructure/LdapsCertificateHealthCheck.cs:92"
   ]
  },
@@ -7373,7 +7382,7 @@
    "MinimumRsa"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:67"
+   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:68"
   ]
  },
  {
@@ -7384,7 +7393,7 @@
    "MinimumRsa"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:71",
+   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:72",
    "src/ADSecurityScanner.Core/Checks/Infrastructure/LdapsCertificateHealthCheck.cs:96"
   ]
  },
@@ -7394,7 +7403,7 @@
    "name"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:84"
+   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:85"
   ]
  },
  {
@@ -7404,7 +7413,7 @@
    "certificate.KeySize"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:87"
+   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:88"
   ]
  },
  {
@@ -7414,7 +7423,7 @@
    "certificate.RsaExponent"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:93"
+   "src/ADSecurityScanner.Core/Checks/CertificateServices/CertificateKeyLengthCheck.cs:94"
   ]
  },
  {
@@ -9069,7 +9078,7 @@
    "src/ADSecurityScanner.Core/Checks/Operations/StaleComputerAccountsCheck.cs:95",
    "src/ADSecurityScanner.Core/Checks/Operations/ForestRecoveryPlanCheck.cs:137",
    "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:193",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:291",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:292",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:397",
    "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:23"
   ]
@@ -16504,9 +16513,9 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:160",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:304",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:327",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:329"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:305",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:328",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:330"
   ]
  },
  {
@@ -16514,8 +16523,8 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:161",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:332",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:334"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:333",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:335"
   ]
  },
  {
@@ -22014,14 +22023,14 @@
    "probe.ProbeDescription"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Execution/AssessmentEngine.cs:111"
+   "src/ADSecurityScanner.Core/Execution/AssessmentEngine.cs:112"
   ]
  },
  {
   "text": "Passive mode (--passive) reads only the directory and SYSVOL and opens no connection to individual servers. Run without --passive to assess this check.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Execution/AssessmentEngine.cs:112"
+   "src/ADSecurityScanner.Core/Execution/AssessmentEngine.cs:113"
   ]
  },
  {
@@ -22031,7 +22040,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Execution/AssessmentEngine.cs:128"
+   "src/ADSecurityScanner.Core/Execution/AssessmentEngine.cs:129"
   ]
  },
  {
@@ -22041,7 +22050,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Execution/AssessmentEngine.cs:129"
+   "src/ADSecurityScanner.Core/Execution/AssessmentEngine.cs:130"
   ]
  },
  {
@@ -23949,7 +23958,7 @@
   "text": "(domain not detected)",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentReport.cs:46"
+   "src/ADSecurityScanner.Core/Models/AssessmentReport.cs:49"
   ]
  },
  {
@@ -26320,6 +26329,232 @@
   ]
  },
  {
+  "text": "Serverauthentifizierung",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:13"
+  ]
+ },
+ {
+  "text": "Server authentication",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:13"
+  ]
+ },
+ {
+  "text": "Clientauthentifizierung",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:14"
+  ]
+ },
+ {
+  "text": "Client authentication",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:14"
+  ]
+ },
+ {
+  "text": "Codesignatur",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:15"
+  ]
+ },
+ {
+  "text": "Code signing",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:15"
+  ]
+ },
+ {
+  "text": "Sichere E-Mail",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:16"
+  ]
+ },
+ {
+  "text": "Secure email",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:16"
+  ]
+ },
+ {
+  "text": "Zeitstempel",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:17"
+  ]
+ },
+ {
+  "text": "Time stamping",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:17"
+  ]
+ },
+ {
+  "text": "OCSP-Signatur",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:18"
+  ]
+ },
+ {
+  "text": "OCSP signing",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:18"
+  ]
+ },
+ {
+  "text": "PKINIT-Clientauthentifizierung",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:19"
+  ]
+ },
+ {
+  "text": "PKINIT client authentication",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:19"
+  ]
+ },
+ {
+  "text": "KDC-Authentifizierung",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:20"
+  ]
+ },
+ {
+  "text": "KDC authentication",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:20"
+  ]
+ },
+ {
+  "text": "Smartcard-Anmeldung",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:21"
+  ]
+ },
+ {
+  "text": "Smart card logon",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:21"
+  ]
+ },
+ {
+  "text": "Zertifikatanforderungs-Agent",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:22"
+  ]
+ },
+ {
+  "text": "Certificate request agent",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:22"
+  ]
+ },
+ {
+  "text": "Verschlüsselndes Dateisystem (EFS)",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:23"
+  ]
+ },
+ {
+  "text": "Encrypting file system (EFS)",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:23"
+  ]
+ },
+ {
+  "text": "EFS-Wiederherstellung",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:24"
+  ]
+ },
+ {
+  "text": "EFS recovery",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:24"
+  ]
+ },
+ {
+  "text": "Alle Zwecke",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:25",
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:56"
+  ]
+ },
+ {
+  "text": "Any purpose",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:25",
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:56"
+  ]
+ },
+ {
+  "text": "Alle Vorlagen, die mindestens eine Zertifizierungsstelle veröffentlicht. Ein Klick auf den Namen zeigt alle Attribute.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:47"
+  ]
+ },
+ {
+  "text": "All templates that at least one certification authority publishes. A click on the name shows all attributes.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:48"
+  ]
+ },
+ {
+  "text": "Die Zertifikatvorlagen waren nicht lesbar, oder es gibt keine AD CS.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:49"
+  ]
+ },
+ {
+  "text": "The certificate templates could not be read, or there is no AD CS.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:49"
+  ]
+ },
+ {
+  "text": "Nur Administratoren",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:85"
+  ]
+ },
+ {
+  "text": "Administrators only",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/CertificateTemplateList.cs:85"
+  ]
+ },
+ {
   "text": "manual",
   "holes": [],
   "where": [
@@ -26470,112 +26705,112 @@
   "text": "Keep this state and monitor changes.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:346"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:347"
   ]
  },
  {
   "text": "If it deviates:",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:349"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:350"
   ]
  },
  {
   "text": "titlePassed",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:377"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:378"
   ]
  },
  {
   "text": "collectionNote",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:378"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:379"
   ]
  },
  {
   "text": "remediation",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:382"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:383"
   ]
  },
  {
   "text": "remediationPassed",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:385"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:386"
   ]
  },
  {
   "text": "remediationNote",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:392"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:393"
   ]
  },
  {
   "text": "seeAlso",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:397"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:398"
   ]
  },
  {
   "text": "summary",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:404"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:405"
   ]
  },
  {
   "text": "extendedDescription",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:406"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:407"
   ]
  },
  {
   "text": "detectionGuidance",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:407"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:408"
   ]
  },
  {
   "text": "validationSteps",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:409"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:410"
   ]
  },
  {
   "text": "mitigationGuidance",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:410"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:411"
   ]
  },
  {
   "text": "tierImpact",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:411"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:412"
   ]
  },
  {
   "text": "Standard-Domänenrichtlinie",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:417"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:418"
   ]
  },
  {
   "text": "(?<![„\"'`])Default Domain Policy(?<named> \\(Standard-Domänenrichtlinie\\)|, Standard-Domänenrichtlinie(?=\\)))?(?![“\"'`])",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:421"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:422"
   ]
  },
  {
@@ -26584,7 +26819,7 @@
    "DefaultDomainPolicyGloss"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:447"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:448"
   ]
  },
  {
@@ -26593,14 +26828,14 @@
    "DefaultDomainPolicyGloss"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:447"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:448"
   ]
  },
  {
   "text": "partial",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:460",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:461",
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:221"
   ]
  },
@@ -26608,7 +26843,7 @@
   "text": "notReadable",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:461",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:462",
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:361"
   ]
  },
@@ -26616,14 +26851,14 @@
   "text": "notPresent",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:462"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:463"
   ]
  },
  {
   "text": "complete",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:463",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:464",
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:361"
   ]
  },
@@ -26631,7 +26866,7 @@
   "text": "accepted",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:471",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:472",
    "src/ADSecurityScanner.Core/Reporting/DisplayStatus.cs:15"
   ]
  },
@@ -26639,38 +26874,38 @@
   "text": "thirdParty",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:479"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:480"
   ]
  },
  {
   "text": "planned",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:479"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:480"
   ]
  },
  {
   "text": "learn.microsoft.com",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:489",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:491"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:490",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:492"
   ]
  },
  {
   "text": "support.microsoft.com",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:494",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:496"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:495",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:497"
   ]
  },
  {
   "text": "cisecurity.org",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:499",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:501"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:500",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:502"
   ]
  },
  {

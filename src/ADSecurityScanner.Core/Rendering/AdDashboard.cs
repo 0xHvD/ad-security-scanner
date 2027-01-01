@@ -220,6 +220,12 @@ internal sealed class AdDashboard : DashboardRenderer
         model["manualReview"] = Array.Empty<object>();
         model["scale"] = Content.Scale.Where(e => e.Status != DisplayStatus.Manual).Select(e => new[] { e.Status, Or(e.Label, StatusLabel(e.Status)), e.Text });
 
+        var templates = Doc.ScannerData.Obj("certificateTemplates");
+        if (templates.ValueKind == JsonValueKind.Object)
+        {
+            model["certificateTemplates"] = new { lead = templates.Text("lead"), note = templates.Text("note"), templates = templates.Objs("templates") };
+        }
+
         var accounts = Doc.ScannerData.Obj("accounts");
         if (accounts.ValueKind == JsonValueKind.Object)
         {
@@ -304,6 +310,24 @@ internal sealed class AdDashboard : DashboardRenderer
             labels["pgt_" + key] = L(tipDe, tipEn);
         }
 
+        labels["ctTitle"] = L("Aktive Zertifikatvorlagen", "Active certificate templates");
+        labels["ctNone"] = L("Keine aktiven Zertifikatvorlagen.", "No active certificate templates.");
+        Column("template", "Vorlage", "Template", "", "");
+        Column("displayName", "Anzeigename", "Display name", "", "");
+        Column("purposes", "Zwecke", "Purposes", "Erweiterte Schlüsselverwendung (EKU) des ausgestellten Zertifikats.", "Extended key usage (EKU) of the issued certificate.");
+        Column("logon", "Anmeldung möglich", "Logon possible", "Mit dem Zertifikat kann man sich an der Domäne anmelden.", "The certificate can be used to log on to the domain.");
+        Column("enrollees", "Registrierung durch", "May enroll", "Wer das Zertifikat anfordern darf, ohne die Administratoren.", "Who may request the certificate, without the administrators.");
+        Column("suppliesSubject", "Name frei wählbar", "Requester sets name", "Der Antragsteller bestimmt den Namen im Zertifikat. Zusammen mit „Anmeldung möglich“ und ohne Genehmigung ist das ESC1.", "The requester decides the name in the certificate. Together with \"Logon possible\" and without approval this is ESC1.");
+        Column("approval", "Genehmigung nötig", "Approval required", "Ein Zertifikatmanager muss die Anforderung genehmigen, oder sie braucht die Signatur einer berechtigten Person.", "A certificate manager has to approve the request, or it needs the signature of an authorized person.");
+        Column("signatures", "Nötige Signaturen", "Required signatures", "", "");
+        Column("exportableKey", "Schlüssel exportierbar", "Key exportable", "Der private Schlüssel lässt sich vom Computer kopieren.", "The private key can be copied from the computer.");
+        Column("noSecurityExtension", "Ohne SID-Erweiterung", "No SID extension", "", "");
+        Column("minimalKeySize", "Schlüssellänge (Bit)", "Key size (bits)", "Minimale Schlüssellänge der Vorlage.", "Minimum key size of the template.");
+        Column("validityDays", "Gültigkeit (Tage)", "Validity (days)", "Gültigkeitsdauer eines ausgestellten Zertifikats.", "How long an issued certificate is valid.");
+        Column("publishedOn", "Veröffentlicht auf", "Published on", "", "");
+        Column("schemaVersion", "Schemaversion", "Schema version", "", "");
+        Column("issuancePolicies", "Ausstellungsrichtlinien", "Issuance policies", "", "");
+        Column("owner", "Besitzer", "Owner", "", "");
         Column("type", "Typ", "Type", "Benutzerkonto, gruppenverwaltetes (gMSA) oder delegiertes (dMSA) Dienstkonto. Bei gMSA und dMSA verwaltet die Domäne das Kennwort.", "User account, group managed (gMSA) or delegated managed (dMSA) service account. The domain manages the password of a gMSA and a dMSA.");
         Column("recognizedBy", "Erkannt an", "Recognized by", "Merkmal, an dem die Prüfung das Dienstkonto erkannt hat.", "Sign by which the scan recognized the service account.");
         Column("privileged", "Privilegiert", "Privileged", "Mitglied einer privilegierten Gruppe oder durch adminCount geschützt.", "Member of a privileged group or protected through adminCount.");

@@ -195,13 +195,14 @@ ADSSDashboardModules.push(function (api) {
   // ------------------------------------------------------------ privileged groups and their members
 
   /* the value that is the safe one: shown green, the other one red */
-  var SAFE = { enabled: true, active: true, passwordNeverExpires: false, lockedOut: false, smartCardRequired: true, serviceAccount: false, cannotBeDelegated: true, protectedUser: true, privileged: false, noPreAuthentication: false, reversibleEncryption: false };
+  var SAFE = { enabled: true, active: true, passwordNeverExpires: false, lockedOut: false, smartCardRequired: true, serviceAccount: false, cannotBeDelegated: true, protectedUser: true, privileged: false, noPreAuthentication: false, reversibleEncryption: false,
+    suppliesSubject: false, exportableKey: false, noSecurityExtension: false, logon: null, approval: null };   // null: neither value is good or bad
 
   /* the text of a value */
-  function cellText(type, v) { return v == null || v === '' ? '–' : type === 'flag' ? (v ? L.yes : L.no) : type === 'date' ? accDate(v) : type === 'num' ? num(v) : String(v); }
-  function flagClass(key, v) { return v == null ? '' : v === SAFE[key] ? ' good' : ' bad'; }
+  function cellText(type, v) { return v == null || v === '' ? '–' : type === 'flag' ? (v ? L.yes : L.no) : type === 'date' ? accDate(v) : type === 'num' ? num(v) : Array.isArray(v) ? v.join(', ') || '–' : String(v); }
+  function flagClass(key, v) { return v == null || SAFE[key] === null ? '' : v === SAFE[key] ? ' good' : ' bad'; }
 
-  /* a table with search, sort and export. column: { key, type: name, num, date, flag or text }; link(row): the address behind the first cell, if it has one */
+  /* a table with search, sort and export. column: { key, type: name, num, int (a number without separators), date, flag or text }; link(row): the address behind the first cell, if it has one */
   function grid(el, id, title, columns, rows, link, none) {
     var state = { q: '', sort: 0, dir: 1, shown: 200 }, list = rows;
     function text(c, v) { return cellText(c.type, v); }
@@ -219,7 +220,7 @@ ADSSDashboardModules.push(function (api) {
         }).join('') + '</tr></thead><tbody>' + list.slice(0, state.shown).map(function (r) {
           return '<tr>' + columns.map(function (c, i) {
             var v = text(c, r[i]), to = i === 0 && link(r);
-            return '<td data-label="' + esc(c.label || L['pg_' + c.key]) + '" class="' + c.type + (c.type === 'flag' ? flagClass(c.key, r[i]) : '') + '">' + (to ? '<a href="' + esc(to) + '">' + esc(v) + '</a>' : esc(v)) + '</td>';
+            return '<td data-label="' + esc(c.label || L['pg_' + c.key]) + '" class="' + c.type + (c.type === 'flag' ? flagClass(c.key, r[i]) : c.key === 'minimalKeySize' && shortKey(r[i]) ? ' bad' : '') + '">' + (to ? '<a href="' + esc(to) + '">' + esc(v) + '</a>' : esc(v)) + '</td>';
           }).join('') + '</tr>';
         }).join('') + '</tbody></table>' + (list.length > state.shown ? '<p style="margin-top:14px"><button type="button" class="toggle" data-grid-more>' + esc(L.accMore) + ' (' + num(state.shown) + ' / ' + num(list.length) + ')</button></p>' : '');
     }
@@ -259,6 +260,54 @@ ADSSDashboardModules.push(function (api) {
     return Object.keys(seen).map(function (k) { return seen[k]; });
   }
 
+  /* a window over the page; path and params: its address while it is open */
+  function openWindow(title, body, path, params) {
+    // the browser keeps the focus inside, closes with Esc and gives the focus back
+    var box = document.createElement('dialog');
+    box.className = 'pg-dialog';
+    box.setAttribute('aria-labelledby', 'pg-title');
+    box.innerHTML = '<header><h2 id="pg-title">' + esc(title) + '</h2><button type="button" class="pg-close" aria-label="' + esc(L.close) + '">×</button></header><div class="pg-body">' + body + '</div>';
+    api.main().appendChild(box);
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.pg-close')) { box.close(); } });
+    box.addEventListener('close', function () { box.remove(); api.replace(path, new URLSearchParams()); });
+    box.showModal();
+    api.replace(path, params);
+    return box;
+  }
+
+  /* the rule of AD-1003: RSA below 3000 bits; 256, 384 and 521 are sizes of elliptic curves */
+  function shortKey(bits) { return bits > 0 && bits < 3000 && [256, 384, 521].indexOf(bits) < 0; }
+
+  /* all attributes of an object as the content of a window */
+  function factList(o) {
+    return '<dl class="pg-facts">' + Object.keys(o).filter(function (k) { return k !== 'name'; }).map(function (k) {
+      var v = o[k], type = SAFE[k] !== undefined ? 'flag' : k === 'created' || k === 'lastLogon' || k === 'passwordLastSet' ? 'date' : 'text';
+      return '<div><dt>' + esc(L['pg_' + k]) + '</dt><dd class="' + type + (type === 'flag' ? flagClass(k, v) : k === 'minimalKeySize' && shortKey(v) ? ' bad' : '') + '">' + (Array.isArray(v) ? v.map(esc).join('<br>') || '–' : esc(cellText(type, v))) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  /* the active certificate templates at the end of the area AD CS */
+  function areaTemplates(a, el) {
+    var C = D.certificateTemplates, path = 'area/' + a.id;
+    if (!C || a.code !== 'PG10') { return; }
+    var address = function (name) { var q = new URLSearchParams(); q.set('template', name); return q; };
+    var open = function (name) {
+      var t = C.templates.filter(function (x) { return x.name === name; })[0];
+      if (t) { openWindow(t.name, factList(t), path, address(name)); }
+    };
+    var fields = ['name', 'purposes', 'logon', 'enrollees', 'suppliesSubject', 'approval', 'exportableKey', 'minimalKeySize', 'validityDays', 'publishedOn'];
+    el.innerHTML = '<div class="subhead">' + esc(L.ctTitle) + ' (' + C.templates.length + ')</div><p class="lead">' + esc(C.lead) + '</p>' + (C.note ? '<p class="acc-note">' + esc(C.note) + '</p>' : '') + '<div id="ct-grid"></div>';
+    grid(document.getElementById('ct-grid'), L.ctTitle, L.ctTitle, fields.map(function (c) {
+      return { key: c, label: c === 'name' ? L.pg_template : '', type: c === 'name' ? 'name' : SAFE[c] !== undefined ? 'flag' : c === 'minimalKeySize' || c === 'validityDays' ? 'int' : 'text' };
+    }), C.templates.map(function (t) { return fields.map(function (c) { return t[c]; }); }), function (r) { return api.hrefWith(path, address(r[0])); }, L.ctNone);
+    el.addEventListener('click', function (e) {
+      var link = e.target.closest('td.name a');
+      if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); open(link.textContent); }
+    });
+    var wanted = new URLSearchParams(location.hash.split('?')[1] || '').get('template');
+    if (wanted) { open(wanted); }
+  }
+
   /* the privileged groups and the service accounts; a click on a name opens a window: the members of the group (?group=, * for all groups) or the attributes of the account (?account=) */
   function viewPrivileged(params) {
     var G = ACC && ACC.groups, main = api.main();
@@ -274,7 +323,7 @@ ADSSDashboardModules.push(function (api) {
       var group = G.groups.filter(function (g) { return g.name === name; })[0] || (name === '*' ? { name: L.pgAll, rows: all, nested: [], computers: [], external: 0 } : null);
       if (!group) { return; }
       var facts = [[L.pgNested, group.nested.join(', ')], [L.pgComputers, group.computers.join(', ')], [L.pgExternal, group.external ? num(group.external) : '']].filter(function (f) { return f[1]; });
-      var box = openWindow(group.name, facts.map(function (f) { return '<p class="acc-info"><b>' + esc(f[0]) + ':</b> ' + esc(f[1]) + '</p>'; }).join('') + '<div class="pg-members"></div>', address('group', name));
+      var box = openWindow(group.name, facts.map(function (f) { return '<p class="acc-info"><b>' + esc(f[0]) + ':</b> ' + esc(f[1]) + '</p>'; }).join('') + '<div class="pg-members"></div>', 'privileged', address('group', name));
       grid(box.querySelector('.pg-members'), group.name, group.name, G.columns.map(function (c) {
         return { key: c, type: c === 'name' ? 'name' : c === 'distinguishedName' ? 'text' : SAFE[c] === undefined ? 'date' : 'flag' };
       }), group.rows, function () { return ''; });
@@ -283,25 +332,7 @@ ADSSDashboardModules.push(function (api) {
     function openAccount(name) {
       var a = S && S.accounts.filter(function (x) { return x.name === name; })[0];
       if (!a) { return; }
-      openWindow(a.name, '<dl class="pg-facts">' + Object.keys(a).filter(function (k) { return k !== 'name'; }).map(function (k) {
-        var v = a[k], type = SAFE[k] !== undefined ? 'flag' : k === 'created' || k === 'lastLogon' || k === 'passwordLastSet' ? 'date' : 'text';
-        return '<div><dt>' + esc(L['pg_' + k]) + '</dt><dd class="' + type + (type === 'flag' ? flagClass(k, v) : '') + '">' + (Array.isArray(v) ? v.map(esc).join('<br>') || '–' : esc(cellText(type, v))) + '</dd></div>';
-      }).join('') + '</dl>', address('account', name));
-    }
-
-    function openWindow(title, body, params) {
-      // the browser keeps the focus inside, closes with Esc and gives the focus back
-      var box = document.createElement('dialog');
-      box.className = 'pg-dialog';
-      box.setAttribute('aria-labelledby', 'pg-title');
-      box.innerHTML = '<header><h2 id="pg-title">' + esc(title) + '</h2><button type="button" class="pg-close" aria-label="' + esc(L.close) + '">×</button></header><div class="pg-body">' +
-        body + '</div>';
-      main.appendChild(box);
-      box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.pg-close')) { box.close(); } });
-      box.addEventListener('close', function () { box.remove(); api.replace('privileged', address()); });
-      box.showModal();
-      api.replace('privileged', params);
-      return box;
+      openWindow(a.name, factList(a), 'privileged', address('account', name));
     }
 
     var count = function (rows, test) { return rows.filter(test).length; };
@@ -450,6 +481,7 @@ ADSSDashboardModules.push(function (api) {
       computers: viewAccounts('computers', L.navComputers, ['enabled', 'disabled', 'active', 'inactive', 'accessDenied', 'sidHistory', 'badPrimaryGroup', 'unconstrainedDelegation', 'unconstrainedDelegationDisabled', 'reversibleEncryption']) },
     overview: viewStart,
     areaExtra: areaPaths,
+    areaEnd: areaTemplates,
     titles: { paths: L.navPaths, privileged: L.navPrivileged, users: L.navUsers, computers: L.navComputers },
     planKpi: function () {
       return AD.pathCheck ? '<a class="kpi" href="#/paths"><div class="k">' + esc(L.navPaths) + '</div><div class="v' + (PATHS.length ? ' crit' : '') + '">' + PATHS.length + '</div></a>' : '';
@@ -482,7 +514,6 @@ ADSSDashboardModules.push(function (api) {
         html += '<div class="k">' + esc(L.pathOne) + '</div><p>' + chain(PATHS[f.path]) + '</p><p style="margin-top:8px"><a class="link-btn" href="' + esc(pathHref(PATHS[f.path])) + '">' + esc(L.pathOpen) + ' →</a></p>';
       }
       if (f.riskHtml) { html += '<div class="k">' + esc(passed ? L.riskIfDeviates : L.risk) + '</div><div class="md">' + f.riskHtml + '</div>'; }
-      if (f.collectionNoteHtml) { html += '<div class="k">' + esc(L.collectionNote) + '</div><div class="md">' + f.collectionNoteHtml + '</div>'; }
       if (f.remediationHtml) { html += '<div class="k">' + esc(L.recommendation) + '</div><div class="rec md">' + f.remediationHtml + '</div>'; }
       if (f.mitigationHtml) { html += '<div class="k">' + esc(passed ? L.mitigationIfDeviates : L.mitigation) + '</div><div class="md">' + f.mitigationHtml + '</div>'; }
       if (f.references.length || f.mitre.length) {
@@ -494,6 +525,7 @@ ADSSDashboardModules.push(function (api) {
         html += '<div class="k">' + esc(L.tracking) + '</div><p class="mono">' + ['status', 'owner', 'due', 'ticket'].filter(function (k) { return t[k]; }).map(function (k) { return esc(t[k]); }).join(' · ') +
           (t.note ? '<br>' + esc(t.note) : '') + '</p>';
       }
+      if (f.collectionNoteHtml) { html += '<div class="k">' + esc(L.collectionNote) + '</div><div class="md">' + f.collectionNoteHtml + '</div>'; }
       return withTabs(f, html);
     },
     drawerClick: function (t, f, e) {

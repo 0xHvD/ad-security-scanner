@@ -25,6 +25,9 @@ public sealed class AssessmentReport
     /// <summary>All user and computer accounts of the domain for the lists of the dashboard.</summary>
     public ADSecurityScanner.Core.Reporting.AccountInventory? Accounts { get; set; }
 
+    /// <summary>The certificate templates that a CA publishes.</summary>
+    public ADSecurityScanner.Core.Reporting.CertificateTemplateList? CertificateTemplates { get; set; }
+
     /// <summary>
     /// Name of the assessed domain as reported by the directory (<c>null</c> when it could not be read).
     /// </summary>

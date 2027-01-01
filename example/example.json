@@ -11,8 +11,8 @@
     "profileTitle": "AD Security Check",
     "profile": "ad",
     "language": "en",
-    "startedAt": "2027-01-01T14:25:04.644034+00:00",
-    "completedAt": "2027-01-01T14:25:05.153019+00:00",
+    "startedAt": "2027-01-01T16:56:45.405107+00:00",
+    "completedAt": "2027-01-01T16:56:45.940015+00:00",
     "simulation": true,
     "anonymized": false,
     "target": {
@@ -1232,9 +1232,9 @@
         "riskAndImpact": "Inactive accounts are no longer maintained and monitored. An attacker can take them over unnoticed, for example by password spraying, and keeps access for good. Orphaned privileged accounts can lead directly to the compromise of the forest; server and administrator accounts enable lateral movement up to Tier 0. Unmanaged identities increase the damage of a breach and endanger traceability.",
         "collectionNote": "",
         "details": [
-          "extern.meyer last logon: 2025-09-08 14:25:04Z",
-          "q.seidel last logon: 2026-01-26 14:25:04Z",
-          "p.lang last logon: 2026-06-05 14:25:04Z"
+          "extern.meyer last logon: 2025-09-08 16:56:45Z",
+          "q.seidel last logon: 2026-01-26 16:56:45Z",
+          "p.lang last logon: 2026-06-05 16:56:45Z"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -3130,8 +3130,8 @@
         "riskAndImpact": "- **Tier 0 impact:** Permanent Tier 0 membership turns any credential compromise into forest compromise potential.\n- **Tier 1 impact:** Persistent server admin rights are a common stepping stone to Tier 0 via lateral movement, credential dumping on servers, and abuse of delegated rights.\n- **Business impact:** Increased likelihood of ransomware blast radius, extended dwell time, and inability to confidently evict an adversary because privilege pathways remain open.",
         "collectionNote": "",
         "details": [
-          "adm.weber (groups: Domain Admins; last logon 2026-12-29 14:25:04Z)",
-          "e.schulz (groups: Backup Operators; last logon 2026-12-29 14:25:04Z)"
+          "adm.weber (groups: Domain Admins; last logon 2026-12-29 16:56:45Z)",
+          "e.schulz (groups: Backup Operators; last logon 2026-12-29 16:56:45Z)"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -3293,7 +3293,7 @@
         "riskAndImpact": "The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.\n\n**How an attacker obtains the krbtgt secret:** It already requires far-reaching rights. Typical ways are (1) DCSync, i.e. retrieving the password hashes through AD replication with the right “Replicating Directory Changes All”, for example as a Domain Admin or through a wrongly privileged account (MITRE T1003.006, see AD-0801); (2) reading the NTDS.dit database on a domain controller or from a DC backup or VM snapshot (T1003.003, see AD-0303); (3) compromising a domain controller itself.\n\n**Impact on Tier 0:** Compromise of krbtgt is in effect compromise of the domain, in the root domain of a forest possibly of the whole forest. Forged tickets survive password resets of all other accounts and stay valid until krbtgt has been rotated twice. An old password extends the period in which a secret stolen earlier can still be used. This undermines incident response and clean-up.",
         "collectionNote": "",
         "details": [
-          "krbtgt password last set 2023-06-11 14:25:04Z (1300 days ago)."
+          "krbtgt password last set 2023-06-11 16:56:45Z (1300 days ago)."
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -8541,7 +8541,7 @@
     {
       "id": "AD-1003",
       "kind": "check",
-      "title": "Key Lengths Below the BSI Recommendation (RSA 3000 Bits)",
+      "title": "Key Lengths Too Short (RSA Below 3000 Bits)",
       "area": "PG10",
       "areas": [
         "PG10"
@@ -8549,7 +8549,7 @@
       "severity": "High",
       "status": "Warning",
       "displayStatus": "fail",
-      "summary": "Key lengths that are too short: 0; key lengths below the recommendation or unusual exponents: 1.",
+      "summary": "Keys that are too short: 1.",
       "description": "Checks the keys of the CA certificates and the minimum key size of the published templates against BSI TR-02102-1: RSA with at least 3000 bits, above all for certificates that are valid beyond 2030.",
       "recommendation": "Renew CA certificates with short keys and raise the minimum key size of the templates to at least 3072 bits (RSA) or P-256. Begin with everything that is valid beyond 2030.",
       "controls": [
@@ -8597,7 +8597,7 @@
         },
         "trend": null,
         "acceptedRisk": null,
-        "extendedDescription": "Whoever computes the private key of a CA can issue certificates for every account. The BSI recommends at least 3000 bits for RSA and 250 bits for elliptic curves (TR-02102-1). RSA keys below 2048 bits are too weak today. Keys with 2048 to 2999 bits are below the recommendation; the longer such a certificate stays valid, the less certain its protection is. This check therefore fails them when they are valid beyond 2030.",
+        "extendedDescription": "Whoever computes the private key of a CA can issue certificates for every account. The BSI recommends at least 3000 bits for RSA and 250 bits for elliptic curves (TR-02102-1). RSA keys below 2048 bits are too weak today. Keys with 2048 to 2999 bits are too short as well; the longer such a certificate stays valid, the less certain its protection is. This check therefore fails them when they are valid beyond 2030.",
         "detectionGuidance": "",
         "validationSteps": "certutil -dump <file> shows the public key length of a certificate. In certtmpl.msc the tab Cryptography shows the minimum key size of a template.",
         "mitigationGuidance": "1. Renew the CA certificates with a new key: RSA with 4096 bits (at least 3072), or P-256 and above.\n2. Raise the minimum key size of the templates to 3072 bits and issue the certificates again.\n3. Start with certificates that are valid beyond 2030 and with the CAs themselves.\n4. Check before the change that devices and smart cards support the longer keys.\n5. Plan the change to quantum-safe signatures: the BSI recommends RSA and ECDSA signatures only until the end of 2035.",
@@ -16051,6 +16051,117 @@
           }
         ]
       }
+    },
+    "certificateTemplates": {
+      "lead": "All templates that at least one certification authority publishes. A click on the name shows all attributes.",
+      "note": null,
+      "templates": [
+        {
+          "name": "CorpWebServer",
+          "displayName": "Corporate Web Server",
+          "purposes": [
+            "Server authentication"
+          ],
+          "logon": false,
+          "enrollees": [
+            "LAB\\Web Admins"
+          ],
+          "suppliesSubject": true,
+          "approval": false,
+          "signatures": 0,
+          "exportableKey": false,
+          "noSecurityExtension": false,
+          "minimalKeySize": 3072,
+          "validityDays": 365,
+          "publishedOn": [
+            "LAB-CA01"
+          ],
+          "schemaVersion": 2,
+          "issuancePolicies": [],
+          "owner": "LAB\\Enterprise Admins",
+          "distinguishedName": "CN=CorpWebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local"
+        },
+        {
+          "name": "Machine",
+          "displayName": "Computer",
+          "purposes": [
+            "Client authentication",
+            "Server authentication"
+          ],
+          "logon": true,
+          "enrollees": [
+            "LAB\\Domain Computers"
+          ],
+          "suppliesSubject": false,
+          "approval": false,
+          "signatures": 0,
+          "exportableKey": false,
+          "noSecurityExtension": false,
+          "minimalKeySize": 3072,
+          "validityDays": 365,
+          "publishedOn": [
+            "LAB-CA01"
+          ],
+          "schemaVersion": 1,
+          "issuancePolicies": [],
+          "owner": "LAB\\Enterprise Admins",
+          "distinguishedName": "CN=Machine,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local"
+        },
+        {
+          "name": "User",
+          "displayName": "User",
+          "purposes": [
+            "Client authentication",
+            "Encrypting file system (EFS)",
+            "Secure email"
+          ],
+          "logon": true,
+          "enrollees": [
+            "LAB\\Domain Users"
+          ],
+          "suppliesSubject": false,
+          "approval": false,
+          "signatures": 0,
+          "exportableKey": false,
+          "noSecurityExtension": false,
+          "minimalKeySize": 3072,
+          "validityDays": 365,
+          "publishedOn": [
+            "LAB-CA01"
+          ],
+          "schemaVersion": 1,
+          "issuancePolicies": [],
+          "owner": "LAB\\Enterprise Admins",
+          "distinguishedName": "CN=User,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local"
+        },
+        {
+          "name": "VPN-Client",
+          "displayName": "VPN Client",
+          "purposes": [
+            "Client authentication",
+            "Encrypting file system (EFS)",
+            "Secure email"
+          ],
+          "logon": true,
+          "enrollees": [
+            "LAB\\Domain Users"
+          ],
+          "suppliesSubject": true,
+          "approval": false,
+          "signatures": 0,
+          "exportableKey": false,
+          "noSecurityExtension": false,
+          "minimalKeySize": 2048,
+          "validityDays": 365,
+          "publishedOn": [
+            "LAB-CA01"
+          ],
+          "schemaVersion": 2,
+          "issuancePolicies": [],
+          "owner": "LAB\\Enterprise Admins",
+          "distinguishedName": "CN=VPN-Client,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=lab,DC=local"
+        }
+      ]
     },
     "posture": {
       "rawIndex": 74,

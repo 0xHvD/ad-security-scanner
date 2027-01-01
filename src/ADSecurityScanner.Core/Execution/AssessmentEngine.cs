@@ -55,6 +55,7 @@ public sealed class AssessmentEngine
         progress?.Report(new AssessmentProgress(completed, _checks.Count, string.Empty));
 
         report.Accounts = await ADSecurityScanner.Core.Reporting.AccountInventory.BuildAsync(adapter, cancellationToken);
+        report.CertificateTemplates = await ADSecurityScanner.Core.Reporting.CertificateTemplateList.BuildAsync(adapter, cancellationToken);
 
         var notes = context.Exceptions.Review(today, _checks.Select(c => c.Definition.Id),
             BaselineCatalog.Benchmarks.SelectMany(b => b.Settings).Select(s => s.Id));

@@ -33,6 +33,10 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
   service account. A click on a name shows all attributes. The data is in `scannerData.accounts.serviceAccounts`.
 - The page "Computer accounts" shows enabled, disabled, active, inactive, access denied, SID history, bad primary group, unconstrained delegation (enabled and
   disabled) and reversible passwords. The page "User accounts" shows the same and locked out, password never expires, password not required and DES enabled.
+- The area PG10 lists the active certificate templates with purposes, enrollment rights, key size and more. A click on a name shows all attributes. The data is in
+  `scannerData.certificateTemplates`.
+- The collection note of a finding is now at its end, below the references.
+- AD-1003 is now "Key lengths too short": every key below the recommendation counts as too short, and unusual RSA exponents are counted separately.
 - The title, risk, recommendation and measures of an attack path follow the type of its steps (GenericAll, GenericWrite, WriteDacl, Contains, MemberOf,
   Unconstrained, AllowedToDelegate, DCSync and the others).
 - Every attack path is a finding of its own in the dashboard (`AD-1301.1` ...), with its own title, summary and recommendation. The findings file still has one

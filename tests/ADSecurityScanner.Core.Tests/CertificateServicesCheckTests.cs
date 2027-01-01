@@ -1,3 +1,4 @@
+using ADSecurityScanner.Core.Reporting;
 using ADSecurityScanner.Core.Adapters;
 using ADSecurityScanner.Core.Checks.CertificateServices;
 using ADSecurityScanner.Core.Checks.PrivilegedAccess;
@@ -352,6 +353,20 @@ public class CertificateServicesCheckTests
         var hygiene = await RunSimulatedAsync("AD-1003");
         Assert.Equal(CheckOutcome.Fail, hygiene.Outcome);
         Assert.Contains(hygiene.FindingDetails, d => d.StartsWith("Template WorkstationAuth") && d.Contains("1024"));
+        Assert.Matches(@"^Keys that are too short: \d+; unusual RSA exponents: \d+\.$|^Keys that are too short: \d+\.$", hygiene.Summary);
+    }
+
+    [Fact]
+    public async Task The_template_list_has_the_published_templates_only()
+    {
+        var adapter = new SimulationActiveDirectoryAdapter(null);
+        var all = (await adapter.GetCertificateServicesAsync()).Templates;
+        var list = System.Text.Json.JsonSerializer.SerializeToElement((await CertificateTemplateList.BuildAsync(adapter)).ToFindings(anonymize: false)).GetProperty("templates").EnumerateArray().ToList();
+
+        Assert.Equal(all.Where(t => t.PublishedOn.Count > 0).Select(t => t.Name).Order(StringComparer.OrdinalIgnoreCase), list.Select(t => t.GetProperty("name").GetString()));
+        Assert.Contains(all, t => t.PublishedOn.Count == 0);
+        var risky = list.Single(t => t.GetProperty("name").GetString() == "CorpAuthentication");
+        Assert.True(risky.GetProperty("suppliesSubject").GetBoolean() && risky.GetProperty("logon").GetBoolean() && !risky.GetProperty("approval").GetBoolean());
     }
 
     private static RodcPrincipal P(string name, string sid) => new() { Name = name, Sid = sid };
