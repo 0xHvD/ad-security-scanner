@@ -1,3 +1,4 @@
+using ADSecurityScanner.Core.History;
 using ADSecurityScanner.Core.Adapters;
 using ADSecurityScanner.Core.Compliance;
 using ADSecurityScanner.Core.Exceptions;
@@ -71,7 +72,7 @@ public sealed class ScanRunner
         // without any option and with a terminal the start menu offers the same choices as the flags
         if (interactiveStart)
         {
-            var selection = new StartMenu(Console.In, Console.Out, DomainDetector.Detect, StartMenu.DefaultHistoryFolders(), context.Language ?? "en").Run();
+            var selection = new StartMenu(Console.In, Console.Out, DomainDetector.Detect, context.Language ?? "en").Run();
             if (selection is null)
             {
                 return 0;
@@ -144,9 +145,9 @@ public sealed class ScanRunner
             }
         }
 
-        if (!string.IsNullOrWhiteSpace(context.HistoryPath) && !Directory.Exists(context.HistoryPath) && !File.Exists(context.HistoryPath))
+        if (context.HistoryPaths.FirstOrDefault(p => !Directory.Exists(p) && !File.Exists(p)) is { } missing)
         {
-            Console.Error.WriteLine($"[ERROR] The history folder '{context.HistoryPath}' was not found.");
+            Console.Error.WriteLine($"[ERROR] The earlier report or folder '{missing}' was not found.");
             return 1;
         }
 
@@ -155,7 +156,9 @@ public sealed class ScanRunner
         try
         {
             outputs = ReportOutput.ResolveAll(context);
-            ReportOutput.EnsureNoInput(outputs.Select(o => o.JsonPath), context.DataSeedPath, context.EvidencePath, context.ExceptionsPath, context.TrackingPath, context.HistoryPath);
+            ReportOutput.EnsureNoInput(
+                outputs.SelectMany(o => new[] { Path.ChangeExtension(o.JsonPath, null), IndexDocument.StemOf(o.JsonPath) }).SelectMany(stem => new[] { stem + ".json", stem + ".html" }),
+                new[] { context.DataSeedPath, context.EvidencePath, context.ExceptionsPath, context.TrackingPath }.Concat(context.HistoryPaths).ToArray());
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
@@ -215,21 +218,37 @@ public sealed class ScanRunner
 
         report.Scope = $"{Title}: {checks.Count} checks, {AuditAreaCatalog.Areas.Count} audit areas";
 
-        if (!string.IsNullOrWhiteSpace(context.HistoryPath))
+        // without --history the folder of the results is searched; an anonymized run has no domain name to compare
+        var chosen = context.HistoryPaths.Count > 0;
+        if (chosen || (context.Documents is not null && !context.Anonymize))
         {
             try
             {
-                report.Timeline = ADSecurityScanner.Core.History.Timeline.For(report, context.HistoryPath);
-                Console.WriteLine(string.Format(Loc.T("History        : {0} earlier run(s) compared"), report.Timeline.Runs.Count - 1));
-                foreach (var note in report.Timeline.Notes)
+                var timeline = Timeline.For(report, chosen ? context.HistoryPaths.ToArray() : new[] { Path.GetDirectoryName(Path.GetFullPath(outputs[0].JsonPath))! });
+                if (timeline.HasHistory)
                 {
-                    Console.Error.WriteLine("[WARNING] " + note);
+                    report.Timeline = timeline;
+                    Console.WriteLine(string.Format(Loc.T("History        : {0} earlier run(s) compared"), timeline.Runs.Count - 1));
+                }
+
+                // in the folder of the results other files are normal; the index dashboard names them
+                foreach (var note in chosen ? timeline.Notes : Array.Empty<string>())
+                {
+                    Console.Error.WriteLine("[WARNING] " + Loc.T(note));
+                }
+
+                if (chosen && !timeline.HasHistory)
+                {
+                    Console.Error.WriteLine(Loc.T("[WARNING] None of the given reports can be compared with this run: there is no index dashboard."));
                 }
             }
-            catch (Exception ex) when (ex is FileNotFoundException or IOException or UnauthorizedAccessException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                Console.Error.WriteLine($"[ERROR] {ex.Message}");
-                return 1;
+                Console.Error.WriteLine($"[{(chosen ? "ERROR" : "WARNING")}] {ex.Message}");
+                if (chosen)
+                {
+                    return 1;
+                }
             }
         }
 
@@ -261,6 +280,10 @@ public sealed class ScanRunner
             foreach (var (_, jsonPath) in outputs)
             {
                 documentsWritten &= await DocumentWriter.WriteAsync(jsonPath, documents, (d, o) => new AdDashboard(d, o), Console.Out, Console.Error, Loc.T);
+                if (report.Timeline is { HasHistory: true } timeline)
+                {
+                    documentsWritten &= await IndexDocument.WriteAsync(jsonPath, documents, timeline, Console.Out, Console.Error);
+                }
             }
         }
 

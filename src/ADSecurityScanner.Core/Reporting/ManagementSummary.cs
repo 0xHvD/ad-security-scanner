@@ -5,7 +5,7 @@ namespace ADSecurityScanner.Core.Reporting;
 /// <summary>One audit area as the management summary needs it: the short title, the status (<c>fail</c>, <c>pass</c>, <c>notAssessed</c>) and the index.</summary>
 public sealed record SummaryArea(string ShortTitle, string Status, int? Index);
 
-/// <summary>An attack path to Tier 0 as the management summary needs it: where it starts and what kind of principal that is (<c>broad</c> = every account of the domain).</summary>
+/// <summary>An attack path to domain takeover as the management summary needs it: where it starts and what kind of principal that is (<c>broad</c> = every account of the domain).</summary>
 public sealed record SummaryPath(string Entry, string EntryKind);
 
 /// <summary>
@@ -59,8 +59,8 @@ public static class ManagementSummary
             var critical = input.CriticalFailed switch
             {
                 0 => T(", keine davon ist kritisch.", ", none of them critical."),
-                1 => T(", darunter 1 kritische.", ", including 1 critical one."),
-                var n => T($", darunter {n} kritische.", $", including {n} critical ones.")
+                1 => T("; 1 Befund ist kritisch.", "; 1 finding is critical."),
+                var n => T($"; {n} Befunde sind kritisch.", $"; {n} findings are critical.")
             };
             text.Add(areas + critical);
         }
@@ -166,21 +166,21 @@ public static class ManagementSummary
         if (paths == 1)
         {
             return broad > 0
-                ? T("Die Angriffspfadanalyse zeigt 1 Pfad zu Tier 0. Er ist für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 1 path to Tier 0. It is open to every account of the domain.")
-                : T("Die Angriffspfadanalyse zeigt 1 Pfad zu Tier 0. Dieser ist nicht für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 1 path to Tier 0. It is not open to every account of the domain.");
+                ? T("Die Angriffspfadanalyse zeigt 1 Pfad zur Domänenübernahme. Er ist für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 1 path to domain takeover. It is open to every account of the domain.")
+                : T("Die Angriffspfadanalyse zeigt 1 Pfad zur Domänenübernahme. Dieser ist nicht für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 1 path to domain takeover. It is not open to every account of the domain.");
         }
 
         if (broad == 0)
         {
-            return T($"Die Angriffspfadanalyse zeigt {paths} Pfade zu Tier 0, keiner davon ist für jedes Konto der Domäne erreichbar.",
-                     $"The attack path analysis shows {paths} paths to Tier 0, none of them open to every account of the domain.");
+            return T($"Die Angriffspfadanalyse zeigt {paths} Pfade zur Domänenübernahme, keiner davon ist für jedes Konto der Domäne erreichbar.",
+                     $"The attack path analysis shows {paths} paths to domain takeover, none of them open to every account of the domain.");
         }
 
         return broad == 1
-            ? T($"Die Angriffspfadanalyse zeigt {paths} Pfade zu Tier 0, 1 davon ist für jedes Konto der Domäne erreichbar.",
-                $"The attack path analysis shows {paths} paths to Tier 0, 1 of them open to every account of the domain.")
-            : T($"Die Angriffspfadanalyse zeigt {paths} Pfade zu Tier 0, {broad} davon sind für jedes Konto der Domäne erreichbar.",
-                $"The attack path analysis shows {paths} paths to Tier 0, {broad} of them open to every account of the domain.");
+            ? T($"Die Angriffspfadanalyse zeigt {paths} Pfade zur Domänenübernahme, 1 davon ist für jedes Konto der Domäne erreichbar.",
+                $"The attack path analysis shows {paths} paths to domain takeover, 1 of them open to every account of the domain.")
+            : T($"Die Angriffspfadanalyse zeigt {paths} Pfade zur Domänenübernahme, {broad} davon sind für jedes Konto der Domäne erreichbar.",
+                $"The attack path analysis shows {paths} paths to domain takeover, {broad} of them open to every account of the domain.");
     }
 
     /// <summary>

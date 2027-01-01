@@ -15,7 +15,7 @@ internal enum AttackNodeKind
     /// <summary>A directory object, GPO or SYSVOL folder that is a step on the way.</summary>
     Object,
 
-    /// <summary>The single target node: control over the domain (Tier 0).</summary>
+    /// <summary>Control over the domain. Only used to compute the paths: what is shown ends at the object before it (Domain Admins, the domain root, a DC).</summary>
     TierZero
 }
 
@@ -47,7 +47,19 @@ public sealed record AttackPath(
     int Length,
     IReadOnlyList<AttackPathStep> Steps,
     int ExposedUsers,
-    IReadOnlyList<string> ExposedUserSample);
+    IReadOnlyList<string> ExposedUserSample)
+{
+    /// <summary>The texts of the path as a finding; the exporter writes them in the language of the file.</summary>
+    public string? Title { get; init; }
+
+    public string? Summary { get; init; }
+
+    public string? Recommendation { get; init; }
+
+    public string? Risk { get; init; }
+
+    public string? Mitigation { get; init; }
+}
 
 /// <summary>
 /// Directed graph of "who controls what" built from the collected directory data. A path from a principal to the

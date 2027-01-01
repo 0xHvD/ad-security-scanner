@@ -165,8 +165,8 @@ public class AccountAndAttackPathCheckTests
         Assert.Equal(CheckOutcome.Fail, result.Outcome);
         var paths = Assert.IsAssignableFrom<IReadOnlyList<AttackPath>>(result.Data["attackPaths"]);
         var helpdesk = Assert.Single(paths, p => p.Entry == "Helpdesk");
-        Assert.Equal(3, helpdesk.Length);
-        Assert.Equal(new[] { "OU=Service", "svc_repl", "Tier 0 (control of the domain)" }, helpdesk.Steps.Select(s => s.To));
+        Assert.Equal(3, helpdesk.Steps.Count);
+        Assert.Equal(new[] { "OU=Service", "svc_repl", "Domain root" }, helpdesk.Steps.Select(s => s.To));
         Assert.Equal(AttackPathAnalysisCheck.RelDcSync, helpdesk.Steps[^1].Relation);
         Assert.Equal(2, helpdesk.ExposedUsers);
         Assert.Equal(new[] { "hd1", "hd2" }, helpdesk.ExposedUserSample);
@@ -214,11 +214,15 @@ public class AccountAndAttackPathCheckTests
         ControlNode Node(string name) => Assert.Single(graph.Nodes, n => n.Name == name);
         IEnumerable<string> Labels(string from, string to) => graph.Edges.Where(e => graph.Nodes[e.From].Name == from && graph.Nodes[e.To].Name == to).Select(e => e.Label);
 
-        Assert.Equal("tier0", graph.Nodes[0].Kind);
+        Assert.DoesNotContain(graph.Nodes, n => n.Kind == "tier0");
+        Assert.Equal(AttackPathAnalysisCheck.RelTierZeroGroup, Node("Domain Admins").Takeover);
+        Assert.Equal(AttackPathAnalysisCheck.RelDomainRoot, Node("Domain root").Takeover);
+        Assert.Null(Node("Helpdesk").Takeover);
+        Assert.Contains("Unconstrained", Labels("SRV-OLD01", "Domain Controllers"));
         Assert.Equal(0, graph.OmittedNodes);
         Assert.Contains("unconstrained", Node("SRV-OLD01").Flags);
         Assert.Contains("tier0", Node("Domain Admins").Flags);
-        Assert.Contains("DCSync", Labels("MSOL_4f2a91c3", graph.Nodes[0].Name));
+        Assert.Contains("DCSync", Labels("MSOL_4f2a91c3", "Domain root"));
         Assert.Contains("GenericWrite", Labels("Domain Users", "OU=Servers"));
         Assert.Contains("Owns", Labels("Helpdesk Tier2", "Domain Admins"));
         Assert.Contains(graph.Nodes, n => n.Flags.Contains("kerberoastable"));
@@ -230,7 +234,9 @@ public class AccountAndAttackPathCheckTests
         Assert.DoesNotContain(graph.Edges, e => e.Kind == "memberOf" && graph.Nodes[e.To].Kind == "broad");
 
         // every entry of the paths is in the graph, so the first query of the dashboard is complete
-        Assert.All((IReadOnlyList<AttackPath>)result.Data["attackPaths"], p => Assert.Contains(graph.Nodes, n => n.Name == p.Entry));
+        var paths = (IReadOnlyList<AttackPath>)result.Data["attackPaths"];
+        Assert.All(paths, p => Assert.Contains(graph.Nodes, n => n.Name == p.Entry));
+        Assert.All(paths, p => Assert.NotNull(graph.Nodes.First(n => n.Name == p.Steps[^1].To).Takeover));   // every path ends at a real object
     }
 
     [Fact]
@@ -248,14 +254,16 @@ public class AccountAndAttackPathCheckTests
         }
 
         graph.Add(helpdesk, step, AttackEdgeKind.Control, "reset password");
-        graph.Add(step, graph.TierZero, AttackEdgeKind.Credential, "DCSync (replication rights on the domain)");
+        var domain = graph.Object("DC=lab", "Domain root");
+        graph.Add(step, domain, AttackEdgeKind.Credential, "DCSync (replication rights on the domain)");
+        graph.Add(domain, graph.TierZero, AttackEdgeKind.TierZero, "domain object: control of the domain");
         var users = new[] { new UserAccountInfo("a49", true, false, false, false, Now, new[] { "Helpdesk" }, servicePrincipalNames: new[] { "http/a49" }) };
 
         var control = ControlGraph.Of(graph, users, Array.Empty<ComputerAccountInfo>(), new HashSet<string>(), k => k.ToString(), maxNodes: 7);
 
         Assert.Equal(7, control.Nodes.Count);
         Assert.Equal(47, control.OmittedNodes);
-        Assert.All(new[] { "Helpdesk", "zz_step", "OU=Staff", "a49" }, name => Assert.Contains(control.Nodes, n => n.Name == name));
+        Assert.All(new[] { "Helpdesk", "zz_step", "OU=Staff", "a49", "Domain root" }, name => Assert.Contains(control.Nodes, n => n.Name == name));
         Assert.Contains(control.Edges, e => e.Label == "ResetPassword");
     }
 

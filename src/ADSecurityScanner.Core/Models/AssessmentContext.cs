@@ -8,7 +8,7 @@ namespace ADSecurityScanner.Core.Models;
 public sealed class AssessmentContext
 {
     private AssessmentContext(string? domain, string? outputPath, bool simulate, string? dataSeedPath, bool diagnostics, string? evidencePath,
-        bool passive, IReadOnlyList<string>? languages, string? exceptionsPath, bool anonymize, string? trackingPath = null, string? historyPath = null)
+        bool passive, IReadOnlyList<string>? languages, string? exceptionsPath, bool anonymize, string? trackingPath = null, IReadOnlyList<string>? historyPaths = null)
     {
         Domain = domain;
         OutputPath = outputPath;
@@ -21,7 +21,7 @@ public sealed class AssessmentContext
         ExceptionsPath = exceptionsPath;
         Anonymize = anonymize;
         TrackingPath = trackingPath;
-        HistoryPath = historyPath;
+        HistoryPaths = historyPaths ?? Array.Empty<string>();
         StartedAt = DateTimeOffset.UtcNow;
     }
 
@@ -70,8 +70,11 @@ public sealed class AssessmentContext
     /// <summary>JSON file with the status of open findings: planned fixes and risks that another control covers (see docs/TRACKING.md).</summary>
     public string? TrackingPath { get; }
 
-    /// <summary>Folder with the findings files of earlier runs; the findings file then contains the timeline (see docs/TIMELINE.md).</summary>
-    public string? HistoryPath { get; }
+    /// <summary>
+    /// Earlier reports, index documents or folders with them for the index dashboard (<c>--history</c>, see docs/TIMELINE.md). Empty: the folder the
+    /// results are written to is searched.
+    /// </summary>
+    public IReadOnlyList<string> HistoryPaths { get; }
 
     /// <summary>
     /// What <c>--customer</c> and <c>--author</c> put on the dashboard that is written after the scan; <c>null</c> with <c>--no-report</c>: only the
@@ -103,7 +106,7 @@ public sealed class AssessmentContext
     /// <summary>A copy of the context with the languages that the user chose (the first one is the language of the console).</summary>
     public AssessmentContext WithLanguages(IEnumerable<string> languages)
     {
-        var copy = new AssessmentContext(Domain, OutputPath, UseSimulation, DataSeedPath, Diagnostics, EvidencePath, Passive, languages.Distinct().ToList(), ExceptionsPath, Anonymize, TrackingPath, HistoryPath) { Documents = Documents, FailOn = FailOn };
+        var copy = new AssessmentContext(Domain, OutputPath, UseSimulation, DataSeedPath, Diagnostics, EvidencePath, Passive, languages.Distinct().ToList(), ExceptionsPath, Anonymize, TrackingPath, HistoryPaths) { Documents = Documents, FailOn = FailOn };
         copy.UseExceptions(Exceptions);
         copy.UseTracking(Tracking);
         return copy;
@@ -129,7 +132,7 @@ public sealed class AssessmentContext
         string? exceptions = null;
         var anonymize = false;
         string? tracking = null;
-        string? history = null;
+        var history = new List<string>();
         string? customer = null;
         string? author = null;
         var noReport = false;
@@ -171,7 +174,12 @@ public sealed class AssessmentContext
                     tracking = ReadValue(ref i);
                     break;
                 case "--history":
-                    history = ReadValue(ref i);
+                    history.Add(ReadValue(ref i));
+                    while (i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal))
+                    {
+                        history.Add(args[++i]);
+                    }
+
                     break;
                 case "--customer":
                     customer = ReadValue(ref i);
@@ -199,6 +207,11 @@ public sealed class AssessmentContext
         if (noReport && (customer ?? author) is not null)
         {
             throw new ArgumentException("--customer and --author stand on the dashboard and cannot be combined with --no-report.");
+        }
+
+        if (anonymize && history.Count > 0)
+        {
+            throw new ArgumentException("--history cannot be combined with --anonymize: an anonymized run has no domain name to compare.");
         }
 
         return new AssessmentContext(domain, output, simulate, seed, diagnostics, evidence, passive, languages, exceptions, anonymize, tracking, history)

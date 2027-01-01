@@ -11,8 +11,8 @@
     "profileTitle": "AD Security Check",
     "profile": "ad",
     "language": "de",
-    "startedAt": "2026-12-31T17:05:49.214832+00:00",
-    "completedAt": "2026-12-31T17:05:50.093562+00:00",
+    "startedAt": "2027-01-01T14:23:44.864364+00:00",
+    "completedAt": "2027-01-01T14:23:45.579824+00:00",
     "simulation": true,
     "anonymized": false,
     "target": {
@@ -25,7 +25,7 @@
   },
   "managementSummary": {
     "grade": "F",
-    "text": "Die Active-Directory-Umgebung ist unzureichend abgesichert. Es besteht dringender Handlungsbedarf. Es bestehen Schwachstellen, über die ein Angreifer mit einem gewöhnlichen Benutzerkonto die Kontrolle über die Domäne erlangen kann. 13 von 13 Prüfgebieten enthalten nicht erfüllte Anforderungen, darunter 42 kritische. Am schwächsten bewertet: Dienstkonten (0) und Delegierungen (0). Die Angriffspfadanalyse zeigt 13 Pfade zu Tier 0, 3 davon sind für jedes Konto der Domäne erreichbar. Die Maßnahmen der ersten Phase des Maßnahmenplans sollten umgehend umgesetzt werden. 1 Check wurde nur teilweise bewertet. 1 Check konnte nicht bewertet werden (Daten nicht lesbar oder nicht erfasst). 1 Check betrifft eine Komponente, die in der Umgebung nicht vorhanden ist."
+    "text": "Die Active-Directory-Umgebung ist unzureichend abgesichert. Es besteht dringender Handlungsbedarf. Es bestehen Schwachstellen, über die ein Angreifer mit einem gewöhnlichen Benutzerkonto die Kontrolle über die Domäne erlangen kann. 13 von 13 Prüfgebieten enthalten nicht erfüllte Anforderungen; 54 Befunde sind kritisch. Am schwächsten bewertet: Dienstkonten (0) und Delegierungen (0). Die Angriffspfadanalyse zeigt 13 Pfade zur Domänenübernahme, 3 davon sind für jedes Konto der Domäne erreichbar. Die Maßnahmen der ersten Phase des Maßnahmenplans sollten umgehend umgesetzt werden. 1 Check wurde nur teilweise bewertet. 1 Check konnte nicht bewertet werden (Daten nicht lesbar oder nicht erfasst). 1 Check betrifft eine Komponente, die in der Umgebung nicht vorhanden ist."
   },
   "rating": {
     "score": 14,
@@ -83,7 +83,7 @@
     "mode": "Simulation",
     "filePrefix": "ad-security-scanner",
     "areasLead": "Der Check bewertet 13 Prüfgebiete mit 170 automatisierten Checks. Der Index je Prüfgebiet reicht von 0 bis 100 und gewichtet jeden Check nach seiner Schwere (CVSS).",
-    "planLead": "Die offenen Befunde sind zu Arbeitspaketen mit gemeinsamer Ursache zusammengefasst und in drei Phasen geordnet: zuerst Wege zur Übernahme der Domäne, dann die Angriffsfläche, zuletzt Härtung und Betrieb. Der Index nach jedem Paket zeigt die Wirkung (heute 14).",
+    "planLead": "Die offenen Befunde sind zu Arbeitspaketen mit gemeinsamer Ursache zusammengefasst und in drei Phasen geordnet: zuerst Wege zur Übernahme der Domäne, dann die Angriffsfläche, zuletzt Härtung und Betrieb.",
     "planTitle": "Maßnahmenplan",
     "planTeaser": "Arbeitspakete",
     "manualReviewLead": "Konzepte, Prozesse und der installierte Patch-Stand sind im Verzeichnis nicht sichtbar.",
@@ -110,11 +110,11 @@
         },
         {
           "title": "Bewertung",
-          "text": "CVSS-gewichteter Index je Prüfgebiet und gesamt, Angriffspfade zu Tier 0"
+          "text": "CVSS-gewichteter Index je Prüfgebiet und gesamt, Angriffspfade zur Domänenübernahme"
         },
         {
           "title": "Bericht",
-          "text": "Befunde, Maßnahmenplan und manuelle Prüfpunkte"
+          "text": "Befunde und Maßnahmenplan"
         }
       ],
       "scale": [
@@ -153,7 +153,7 @@
         "Der Index (0–100) ergibt sich aus den bewerteten Checks, gewichtet nach CVSS; ein offener kritischer Befund begrenzt den Gesamtindex (Deckelung). Noten: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 50, sonst F.",
         "Nicht bewertbare und nicht zutreffende Checks fließen nicht in den Index ein.",
         "Bei nicht bewertbaren und nicht zutreffenden Checks werden Schwere und CVSS nicht gewertet; sie zählen nicht zu den offenen Befunden nach Schwere.",
-        "Konzepte, Prozesse und der installierte Patch-Stand sind im Verzeichnis nicht sichtbar; sie stehen als manuelle Prüfpunkte im jeweiligen Kapitel.",
+        "Konzepte, Prozesse und der installierte Patch-Stand sind im Verzeichnis nicht sichtbar; sie sind nicht Teil der Bewertung.",
         "Die Deckelung des Gesamtindex zählt nur fehlgeschlagene Checks (keine Warnungen) mit einem Gewicht ab 9,0 (CVSS), in diesem Lauf 33. Die Zahl der kritischen Befunde (42) folgt dagegen der Schwere und schließt Warnungen ein; beide Zahlen können daher voneinander abweichen."
       ],
       "identifiers": [
@@ -179,11 +179,11 @@
       "partial": "nur teilweise bewertbar"
     },
     "attackPaths": {
-      "title": "Angriffspfade zu Tier 0",
-      "lead": "Kürzeste Wege von Konten und Gruppen außerhalb von Tier 0 zu Tier 0 (Domänen-Admins, Domänencontroller und gleichwertige Objekte). Jeder Schritt ist eine Berechtigung oder Mitgliedschaft, die ein Angreifer ausnutzen kann.",
-      "target": "Tier 0",
+      "title": "Angriffspfade zur Domänenübernahme",
+      "lead": "Kürzeste Wege von nicht privilegierten Konten und Gruppen zu einem Objekt, mit dem sich die Domäne übernehmen lässt, zum Beispiel Domain root, Domain Admins oder ein Domänencontroller. Diese Objekte tragen im Graphen eine Krone. Jeder Schritt ist eine Berechtigung oder Mitgliedschaft, die ein Angreifer ausnutzen kann.",
+      "target": "Domänenübernahme",
       "broadEntry": "jedes Konto der Domäne",
-      "none": "Die Angriffspfadanalyse hat keinen Pfad zu Tier 0 gefunden.",
+      "none": "Die Angriffspfadanalyse hat keinen Pfad zur Domänenübernahme gefunden.",
       "notRun": "Die Angriffspfadanalyse wurde nicht ausgeführt."
     }
   },
@@ -1501,10 +1501,10 @@
         "riskAndImpact": "Inaktive Konten werden nicht mehr gepflegt und überwacht. Ein Angreifer kann sie unbemerkt übernehmen, z. B. per Password Spraying, und behält dauerhaft Zugriff. Verwaiste privilegierte Konten können unmittelbar zur Kompromittierung der Gesamtstruktur führen, Server- und Administratorkonten ermöglichen laterale Bewegung bis nach Tier 0. Nicht verwaltete Identitäten vergrößern den Schaden bei einem Einbruch und gefährden die Nachvollziehbarkeit.",
         "collectionNote": "",
         "details": [
-          "MSOL_77c1d002 letzte Anmeldung: 2025-11-06 17:05:49Z",
-          "legacyapp letzte Anmeldung: 2026-06-14 17:05:49Z",
-          "Administrator letzte Anmeldung: 2026-06-14 17:05:49Z",
-          "bob letzte Anmeldung: 2026-09-02 17:05:49Z"
+          "MSOL_77c1d002 letzte Anmeldung: 2025-11-07 14:23:44Z",
+          "legacyapp letzte Anmeldung: 2026-06-15 14:23:44Z",
+          "Administrator letzte Anmeldung: 2026-06-15 14:23:44Z",
+          "bob letzte Anmeldung: 2026-09-03 14:23:44Z"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -2720,7 +2720,7 @@
         "riskAndImpact": "- **Auswirkung auf Tier 0:** Erhöhtes Risiko, dass jede Kompromittierung mit Zugriff auf NTDS.dit oder Replikation eine schnellere Wiederherstellung von Anmeldeinformationen privilegierter Konten ermöglicht und damit eine rasche Domänenherrschaft.\n- **Auswirkung auf Tier 1/2:** Höhere Erfolgsquote beim Knacken von Kennwörtern und bei der Wiederverwendung von Anmeldeinformationen über Systeme hinweg, was laterale Bewegung und die Ausbreitung von Ransomware ermöglicht.\n- **Geschäftliche Auswirkung:** Kürzere Zeit bis zur Wirkung beim Angreifer; höhere Wahrscheinlichkeit einer vollständigen Kompromittierung der Umgebung nach dem ersten Zugriff.",
         "collectionNote": "",
         "details": [
-          "legacyapp erlaubt umkehrbare Kennwortspeicherung (letzte Anmeldung 2026-06-14 17:05:49Z).",
+          "legacyapp erlaubt umkehrbare Kennwortspeicherung (letzte Anmeldung 2026-06-15 14:23:44Z).",
           "Die Richtlinie erlaubt die Speicherung von LM-Hashes; „Keine LAN-Manager-Hashwerte speichern“ wird nicht durchgesetzt.",
           "Die Kennwortrichtlinie der Domäne erlaubt die Speicherung von Kennwörtern mit umkehrbarer Verschlüsselung."
         ],
@@ -3557,11 +3557,11 @@
         "riskAndImpact": "- **Auswirkung auf Tier 0:** Ständige Tier-0-Mitgliedschaft macht aus jeder Kompromittierung von Anmeldeinformationen das Potenzial einer Kompromittierung der Gesamtstruktur.\n- **Auswirkung auf Tier 1:** Ständige Serveradministratorrechte sind ein häufiges Sprungbrett nach Tier 0 durch laterale Bewegung, Auslesen von Anmeldeinformationen auf Servern und Missbrauch delegierter Rechte.\n- **Geschäftliche Auswirkung:** Größerer Wirkungsradius von Ransomware, längere Verweildauer und die Unfähigkeit, einen Angreifer sicher zu vertreiben, weil Rechtewege offen bleiben.",
         "collectionNote": "",
         "details": [
-          "Administrator (Gruppen: Domain Admins, Enterprise Admins, Schema Admins; letzte Anmeldung 2026-06-14 17:05:49Z) [Kennwort läuft nie ab]",
-          "bob (Gruppen: Backup Operators; letzte Anmeldung 2026-09-02 17:05:49Z) [Kennwort läuft nie ab]",
-          "breakglass01 (Gruppen: Domain Admins; letzte Anmeldung 2026-12-11 17:05:49Z) [Kennwort läuft nie ab]",
-          "shadowadmin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-16 17:05:49Z) [Kennwort läuft nie ab]",
-          "smart.admin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-29 17:05:49Z) [Kennwort läuft nie ab]"
+          "Administrator (Gruppen: Domain Admins, Enterprise Admins, Schema Admins; letzte Anmeldung 2026-06-15 14:23:44Z) [Kennwort läuft nie ab]",
+          "bob (Gruppen: Backup Operators; letzte Anmeldung 2026-09-03 14:23:44Z) [Kennwort läuft nie ab]",
+          "breakglass01 (Gruppen: Domain Admins; letzte Anmeldung 2026-12-12 14:23:44Z) [Kennwort läuft nie ab]",
+          "shadowadmin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-17 14:23:44Z) [Kennwort läuft nie ab]",
+          "smart.admin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-30 14:23:44Z) [Kennwort läuft nie ab]"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -3710,7 +3710,7 @@
       "severity": "High",
       "status": "Fail",
       "displayStatus": "fail",
-      "summary": "Das Kennwort des Kontos krbtgt wurde zuletzt am 14.07.2024 gesetzt und ist 900 Tage alt (Soll: höchstens 365 Tage).",
+      "summary": "Das Kennwort des Kontos krbtgt wurde zuletzt am 15.07.2024 gesetzt und ist 900 Tage alt (Soll: höchstens 365 Tage).",
       "description": "Prüft, dass das Kennwort des Kontos krbtgt, das jedes Kerberos-Ticket signiert, regelmäßig rotiert wird.",
       "recommendation": "Das krbtgt-Kennwort mindestens jährlich und nach jedem Verdacht auf eine Domänenkompromittierung zweimal zurücksetzen. Die reguläre Ticketlebensdauer (TGT) beträgt 10 Stunden. Im regulären Betrieb daher einen Abstand von 12 Stunden zwischen den beiden Zurücksetzungen einhalten: Alle vorhandenen Tickets sind dann abgelaufen, Sommer-/Winterzeitumstellungen und Replikationslatenzen sind ausgeschlossen. Rotation nur bei gesunder Replikation durchführen.",
       "controls": [
@@ -3726,7 +3726,7 @@
         "riskAndImpact": "Das Konto krbtgt ist das Dienstkonto des Kerberos-Schlüsselverteilungscenters (KDC). Mit seinem Schlüssel werden alle Ticket Granting Tickets (TGTs) der Domäne signiert. Wer den Schlüssel kennt, kann beliebige Tickets fälschen („Golden Ticket“): für jedes Konto, mit beliebigen Gruppenmitgliedschaften und ohne ein Kennwort zu kennen.\n\n**Wie ein Angreifer an das krbtgt-Geheimnis gelangt:** Er benötigt dafür bereits weitreichende Rechte. Typische Wege sind (1) DCSync, also der Abruf der Kennwort-Hashes über die AD-Replikation mit dem Recht „Verzeichnisänderungen replizieren (alle)“, etwa als Domänen-Admin oder über ein fehlerhaft berechtigtes Konto (MITRE T1003.006, siehe AD-0801); (2) das Auslesen der Datenbank NTDS.dit auf einem Domänencontroller oder aus einer DC-Sicherung bzw. einem VM-Snapshot (T1003.003, siehe AD-0303); (3) die Kompromittierung eines Domänencontrollers selbst.\n\n**Auswirkung auf Tier 0:** Die Kompromittierung von krbtgt ist faktisch die Kompromittierung der Domäne, in der Stammdomäne einer Gesamtstruktur ggf. der gesamten Gesamtstruktur. Gefälschte Tickets überstehen Kennwortzurücksetzungen aller anderen Konten und bleiben gültig, bis krbtgt zweimal rotiert wurde. Ein altes Kennwort verlängert den Zeitraum, in dem ein früher entwendetes Geheimnis noch nutzbar ist. Das untergräbt Vorfallsbehandlung und Bereinigung.",
         "collectionNote": "",
         "details": [
-          "Das krbtgt-Kennwort wurde zuletzt am 2024-07-14 17:05:49Z gesetzt (vor 900 Tagen)."
+          "Das krbtgt-Kennwort wurde zuletzt am 2024-07-15 14:23:44Z gesetzt (vor 900 Tagen)."
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -5135,7 +5135,7 @@
         "riskAndImpact": "Das Computerkonto AZUREADSSOACC stellt in der Domäne den Kerberos-Schlüssel für Seamless SSO bereit. Wird dieser Schlüssel nicht regelmäßig erneuert, bleibt ein einmal erbeuteter Schlüssel dauerhaft nutzbar: Ein Angreifer kann damit Kerberos-Tickets für Entra-ID-Anmeldungen synchronisierter Benutzer fälschen, bei privilegierten Konten auch für Administratoren. Das Risiko entfällt, solange Seamless SSO nicht eingerichtet ist.",
         "collectionNote": "",
         "details": [
-          "Das Kennwort von AZUREADSSOACC wurde zuletzt am 2025-11-26 17:05:49Z gesetzt (vor 400 Tagen)."
+          "Das Kennwort von AZUREADSSOACC wurde zuletzt am 2025-11-27 14:23:44Z gesetzt (vor 400 Tagen)."
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -7757,8 +7757,8 @@
         "riskAndImpact": "Computerkonten, die sich lange nicht angemeldet haben oder deren Kennwort nicht rotiert wird (Standard: alle 30 Tage), gehören meist zu stillgelegten Systemen. Als vertrauenswürdige Konten bleiben sie nutzbar: Ein Angreifer kann ihr Kennwort übernehmen oder das Konto für ressourcenbasierte Delegierung missbrauchen. Ein gestohlenes Computerkennwort bleibt dauerhaft gültig.",
         "collectionNote": "Die letzte Anmeldung stammt aus lastLogonTimestamp (Genauigkeit etwa 14 Tage). Bei Konten ohne Anmeldung gilt das Datum der Kennwortänderung als Erstellungsdatum, sodass neue Computer nicht gemeldet werden.",
         "details": [
-          "AZUREADSSOACC: keine Anmeldung seit 2025-11-26 (400 Tage)",
-          "WKS-OLD07: keine Anmeldung seit 2026-06-04 (210 Tage)",
+          "AZUREADSSOACC: keine Anmeldung seit 2025-11-27 (400 Tage)",
+          "WKS-OLD07: keine Anmeldung seit 2026-06-05 (210 Tage)",
           "SRV-OLD01: Computerkennwort vor 400 Tagen gesetzt"
         ],
         "table": null,
@@ -8622,7 +8622,7 @@
         "riskAndImpact": "Läuft ein CA-Zertifikat ab, fallen alle davon abhängigen Dienste aus, zum Beispiel Smartcard-Anmeldung, LDAPS und VPN.",
         "collectionNote": "Die Zertifikate werden aus dem Attribut cACertificate der PKI-Container in der Konfigurationspartition gelesen. Abgelaufene und innerhalb von 90 Tagen ablaufende Zertifikate führen zu einer Warnung. Die Schlüssel und Signaturen bewerten AD-1003 und AD-1002.",
         "details": [
-          "CN=LAB-ROOT-CA (Certification Authorities): läuft am 2027-02-09 ab (39 Tage)"
+          "CN=LAB-ROOT-CA (Certification Authorities): läuft am 2027-02-10 ab (39 Tage)"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -9284,7 +9284,7 @@
         "details": [
           "CN=LAB-CA01 (AIA): RSA-Schlüssel mit 1024 Bit",
           "CN=LAB-CA01 (NTAuthCertificates): RSA-Schlüssel mit 1024 Bit",
-          "Template CorpWebServer (Corporate Web Server): RSA-Schlüssel mit 2048 Bit, gültig bis 2031-12-30 und damit über 2030 hinaus (mindestens 3000 Bit)",
+          "Template CorpWebServer (Corporate Web Server): RSA-Schlüssel mit 2048 Bit, gültig bis 2031-12-31 und damit über 2030 hinaus (mindestens 3000 Bit)",
           "Template WorkstationAuth (Workstation Authentication): RSA-Schlüssel mit 1024 Bit",
           "CN=LAB-ROOT-CA (Certification Authorities): RSA-Schlüssel mit 2048 Bit (mindestens 3000 Bit)",
           "Template AdminAccessPolicy (Admin Access (issuance policy)): RSA-Schlüssel mit 2048 Bit (mindestens 3000 Bit)",
@@ -12938,7 +12938,7 @@
         "riskAndImpact": "- **Sicherheitsauswirkung:** Höhere Gefährdung durch das Abfangen von Anmeldeinformationen und die Manipulation von Verzeichnisabfragen, wenn LDAP nicht vertrauenswürdige Segmente durchquert.\n- **Auswirkungen auf die Tiers:** DCs gehören zu Tier 0; eine schwache TLS-Konfiguration auf DCs macht Abfangangriffe besser durchführbar.\n- **Geschäftliche Auswirkung:** Offenlegung von Daten, Kompromittierung von Identitäten und betriebliche Anfälligkeit bei Sicherheitsupgrades.",
         "collectionNote": "",
         "details": [
-          "dc01.lab.local: Zertifikat abgelaufen am 2026-12-19",
+          "dc01.lab.local: Zertifikat abgelaufen am 2026-12-20",
           "rodc01.lab.local: LDAPS auf Port 636 nicht erreichbar (Es konnte keine Verbindung hergestellt werden, da der Zielcomputer die Verbindung verweigerte.)",
           "dc01.lab.local: selbstsigniertes Zertifikat (CN=dc01.lab.local); Clients können es nicht gegen die Enterprise-CA validieren",
           "dc01.lab.local: RSA-Schlüssel mit 2048 Bit (mindestens 3000 Bit)",
@@ -14584,7 +14584,7 @@
     {
       "id": "AD-1301",
       "kind": "check",
-      "title": "Angriffspfade von nicht privilegierten Prinzipalen zu Tier 0",
+      "title": "Angriffspfade von nicht privilegierten Prinzipalen zur Domänenübernahme",
       "area": "PG13",
       "areas": [
         "PG13"
@@ -14592,9 +14592,9 @@
       "severity": "Critical",
       "status": "Fail",
       "displayStatus": "fail",
-      "summary": "13 Angriffspfade führen zu Tier 0, 3 davon von breiten Gruppen, denen jedes Konto angehört.",
-      "description": "Verkettet Gruppenmitgliedschaften, ACLs auf kritischen Objekten und OUs, Schreibrechte auf GPOs und SYSVOL, Replikationsrechte, Kerberos-Delegierung und Leser verwalteter Kennwörter zu einem Graphen und meldet jeden Prinzipal außerhalb von Tier 0, der die Kontrolle über die Domäne erreicht.",
-      "recommendation": "Jeden Angriffspfad an dem Schritt unterbrechen, der Tier 0 am nächsten liegt, beginnend mit den Pfaden, die bei breiten Gruppen starten, und Tier-0-Objekte in OUs verschieben, die nur Tier-0-Administratoren kontrollieren.\n\nSiehe auch AD-0801 (Replikationsrechte (DCSync) am Domänenstamm).",
+      "summary": "13 Angriffspfade führen zur Kontrolle über die Domäne, 3 davon von breiten Gruppen, denen jedes Konto angehört.",
+      "description": "Verkettet Gruppenmitgliedschaften, ACLs auf kritischen Objekten und OUs, Schreibrechte auf GPOs und SYSVOL, Replikationsrechte, Kerberos-Delegierung und Leser verwalteter Kennwörter zu einem Graphen und meldet jeden nicht privilegierten Prinzipal, der die Kontrolle über die Domäne erreicht.",
+      "recommendation": "Jeden Angriffspfad am letzten Schritt vor der Domänenübernahme unterbrechen, beginnend mit den Pfaden, die bei breiten Gruppen starten, und privilegierte Konten und Domänencontroller in OUs verschieben, die nur Domänenadministratoren kontrollieren.\n\nSiehe auch AD-0801 (Replikationsrechte (DCSync) am Domänenstamm).",
       "controls": [
         "6.8 Define and maintain role-based access control",
         "5.4 Restrict administrator privileges to dedicated administrator accounts",
@@ -14609,19 +14609,19 @@
         "riskAndImpact": "Jeder Pfad ist ein Weg, auf dem ein Angreifer, der den Einstiegsprinzipal kontrolliert – durch Phishing, ein gestohlenes Kennwort oder einen kompromittierten Arbeitsplatz –, Rechte gleichwertig zu Domänen-Admins erlangt. Ein Pfad von einer breiten Gruppe ist für jeden Benutzer der Domäne erreichbar.",
         "collectionNote": "",
         "details": [
-          "Authenticated Users (jedes Konto der Domäne): kann in den Ordner schreiben → \\\\lab.local\\SYSVOL\\lab.local\\Policies → SYSVOL: Richtlinien und Skripte der Domänencontroller → Tier 0 (Kontrolle über die Domäne)",
-          "Domain Users (jedes Konto der Domäne): Schreibzugriff auf alle Eigenschaften (GenericWrite) → OU=Servers → enthält geschützte Konten → Tier 0 (Kontrolle über die Domäne)",
-          "Domain Computers (jedes Konto der Domäne): kann das verwaltete Kennwort lesen → gmsa_deploy → Gruppenmitgliedschaft → Domain Admins → ist eine Tier-0-Gruppe → Tier 0 (Kontrolle über die Domäne)",
-          "MSOL_4f2a91c3 (Benutzer): DCSync (Replikationsrechte auf der Domäne) → Tier 0 (Kontrolle über die Domäne)",
-          "SRV-OLD01 (Computer): uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers → Tier 0 (Kontrolle über die Domäne)",
-          "svc_backup_sync (Benutzer): DCSync (Replikationsrechte auf der Domäne) → Tier 0 (Kontrolle über die Domäne)",
-          "Exchange Windows Permissions (Gruppe): WriteDacl (kann die Berechtigungen ändern) → Domain root → Domänenobjekt: Kontrolle über die Domäne → Tier 0 (Kontrolle über die Domäne)",
-          "FileOps Team (Gruppe): WriteDacl (kann die Berechtigungen ändern) → OU=Servers → enthält geschützte Konten → Tier 0 (Kontrolle über die Domäne)",
-          "Helpdesk (Gruppe): ist der Besitzer und kann daher die ACL umschreiben → CN=DC01 → ist ein Domänencontroller → Tier 0 (Kontrolle über die Domäne)",
-          "Helpdesk Tier2 (Gruppe): ist der Besitzer und kann daher die ACL umschreiben → Domain Admins → ist eine Tier-0-Gruppe → Tier 0 (Kontrolle über die Domäne)",
-          "Script Editors (Gruppe): kann in den Ordner schreiben → \\\\lab.local\\SYSVOL\\lab.local\\scripts → SYSVOL: Richtlinien und Skripte der Domänencontroller → Tier 0 (Kontrolle über die Domäne)",
-          "Server Admins (Gruppe): Schreibzugriff auf alle Eigenschaften (GenericWrite) → OU=Domain Controllers → enthält die Domänencontroller → Tier 0 (Kontrolle über die Domäne)",
-          "Backup Servers (Gruppe): kann das verwaltete Kennwort lesen → gmsa_backup → Gruppenmitgliedschaft → Backup Operators → ist eine Tier-0-Gruppe → Tier 0 (Kontrolle über die Domäne)"
+          "Authenticated Users (jedes Konto der Domäne): kann in den Ordner schreiben → \\\\lab.local\\SYSVOL\\lab.local\\Policies",
+          "Domain Computers (jedes Konto der Domäne): kann das verwaltete Kennwort lesen → gmsa_deploy → Gruppenmitgliedschaft → Domain Admins",
+          "Domain Users (jedes Konto der Domäne): Schreibzugriff auf alle Eigenschaften (GenericWrite) → OU=Servers → enthält das Objekt → SRV-OLD01 → uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers → Domain Controllers",
+          "MSOL_4f2a91c3 (Benutzer): DCSync (Replikationsrechte auf der Domäne) → Domain root",
+          "Exchange Windows Permissions (Gruppe): WriteDacl (kann die Berechtigungen ändern) → Domain root",
+          "Helpdesk (Gruppe): ist der Besitzer und kann daher die ACL umschreiben → DC01",
+          "Helpdesk Tier2 (Gruppe): ist der Besitzer und kann daher die ACL umschreiben → Domain Admins",
+          "Script Editors (Gruppe): kann in den Ordner schreiben → \\\\lab.local\\SYSVOL\\lab.local\\scripts",
+          "Server Admins (Gruppe): Schreibzugriff auf alle Eigenschaften (GenericWrite) → OU=Domain Controllers",
+          "SRV-OLD01 (Computer): uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers → Domain Controllers",
+          "svc_backup_sync (Benutzer): DCSync (Replikationsrechte auf der Domäne) → Domain root",
+          "Backup Servers (Gruppe): kann das verwaltete Kennwort lesen → gmsa_backup → Gruppenmitgliedschaft → Backup Operators",
+          "FileOps Team (Gruppe): WriteDacl (kann die Berechtigungen ändern) → OU=Servers → enthält das Objekt → SRV-OLD01 → uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers → Domain Controllers"
         ],
         "table": null,
         "mitreAttackTechniques": [
@@ -14662,10 +14662,10 @@
         },
         "trend": null,
         "acceptedRisk": null,
-        "extendedDescription": "Angreifer suchen nicht nach einzelnen Fehlkonfigurationen, sondern nach Pfaden: Eine Helpdesk-Gruppe darf das Kennwort eines Dienstkontos zurücksetzen, das Dienstkonto darf eine OU beschreiben, die OU enthält einen Administrator. Jeder Schritt wirkt für sich wie eine gewöhnliche Delegierung, zusammen liefern sie die Domäne aus. Angreifer denken selbstverständlich in solchen Pfaden. Dieser Check baut denselben Typ Graph aus den Daten, die der ad-security-scanner ohnehin erhebt: Mitgliedschaften von Benutzern und Gruppen, die ACLs des Domänenobjekts, von AdminSDHolder, der OU Domain Controllers, der privilegierten Gruppen, der Domänencontroller-Objekte, des Policies-Containers, der AD-CS-Objekte und der Organisationseinheiten, die Bearbeitungsrechte auf GPOs, die für Domänencontroller gelten, Schreibzugriff auf SYSVOL, Replikationsrechte (DCSync), uneingeschränkte und eingeschränkte Delegierung sowie die Leser der Kennwörter privilegierter verwalteter Dienstkonten. Eine Breitensuche findet für jeden Prinzipal außerhalb von Tier 0 den kürzesten Pfad zur Kontrolle über die Domäne. Pfade, die bei einer breiten Gruppe wie Domänen-Benutzer beginnen, bedeuten, dass jedes Konto der Domäne – und damit jeder per Phishing übernommene Benutzer – die Domäne übernehmen kann.",
-        "detectionGuidance": "Verwendete Daten: memberOf der Benutzer, member der privilegierten Gruppen, nTSecurityDescriptor der Tier-0-Objekte und OUs, die GPO-Berechtigungen und gPLink-Ziele, die NTFS-ACLs von SYSVOL, userAccountControl (TRUSTED_FOR_DELEGATION), msDS-AllowedToDelegateTo und msDS-GroupMSAMembership. Erwartete Prinzipale (SYSTEM, Administratoren, Domänen- und Organisations-Admins, Domänencontroller) sind keine Startpunkte. Pfade, die nur aus Mitgliedschaften in privilegierten Gruppen bestehen, melden die Mitgliedschafts-Checks, nicht dieser Check.\n\nFür einen vollständigen Graphen mit Sitzungen und lokalen Administratorrechten auf Mitgliedsservern Sitzungen und lokale Administratoren gesondert erheben und auswerten.",
+        "extendedDescription": "Angreifer suchen nicht nach einzelnen Fehlkonfigurationen, sondern nach Pfaden: Eine Helpdesk-Gruppe darf das Kennwort eines Dienstkontos zurücksetzen, das Dienstkonto darf eine OU beschreiben, die OU enthält einen Administrator. Jeder Schritt wirkt für sich wie eine gewöhnliche Delegierung, zusammen liefern sie die Domäne aus. Angreifer denken selbstverständlich in solchen Pfaden. Dieser Check baut denselben Typ Graph aus den Daten, die der ad-security-scanner ohnehin erhebt: Mitgliedschaften von Benutzern und Gruppen, die ACLs des Domänenobjekts, von AdminSDHolder, der OU Domain Controllers, der privilegierten Gruppen, der Domänencontroller-Objekte, des Policies-Containers, der AD-CS-Objekte und der Organisationseinheiten, die Bearbeitungsrechte auf GPOs, die für Domänencontroller gelten, Schreibzugriff auf SYSVOL, Replikationsrechte (DCSync), uneingeschränkte und eingeschränkte Delegierung sowie die Leser der Kennwörter privilegierter verwalteter Dienstkonten. Eine Breitensuche findet für jeden nicht privilegierten Prinzipal den kürzesten Pfad zur Kontrolle über die Domäne. Pfade, die bei einer breiten Gruppe wie Domänen-Benutzer beginnen, bedeuten, dass jedes Konto der Domäne – und damit jeder per Phishing übernommene Benutzer – die Domäne übernehmen kann.",
+        "detectionGuidance": "Verwendete Daten: memberOf der Benutzer, member der privilegierten Gruppen, nTSecurityDescriptor der kritischen Objekte und OUs, die GPO-Berechtigungen und gPLink-Ziele, die NTFS-ACLs von SYSVOL, userAccountControl (TRUSTED_FOR_DELEGATION), msDS-AllowedToDelegateTo und msDS-GroupMSAMembership. Erwartete Prinzipale (SYSTEM, Administratoren, Domänen- und Organisations-Admins, Domänencontroller) sind keine Startpunkte. Pfade, die nur aus Mitgliedschaften in privilegierten Gruppen bestehen, melden die Mitgliedschafts-Checks, nicht dieser Check.\n\nFür einen vollständigen Graphen mit Sitzungen und lokalen Administratorrechten auf Mitgliedsservern Sitzungen und lokale Administratoren gesondert erheben und auswerten.",
         "validationSteps": "1. Die Befund-JSON öffnen (findings[].data.attackPaths) und jedem Schritt folgen.\n2. Jeden ACL-Schritt mit (Get-Acl 'AD:<Distinguished Name>').Access oder dsacls <Distinguished Name> bestätigen.\n3. Das Ergebnis unabhängig bestätigen: kürzeste Pfade vom Einstiegsprinzipal zu Domänen-Admins.",
-        "mitigationGuidance": "1. Jeden Pfad an dem Schritt unterbrechen, der Tier 0 am nächsten liegt: den ACL-Eintrag, das GPO-Bearbeitungsrecht, das Replikationsrecht oder die Delegierung entfernen, die nach Tier 0 führt.\n2. Zuerst breite Gruppen (Jeder, Authentifizierte Benutzer, Domänen-Benutzer) aus allen Schritten entfernen: Diese Pfade stehen jedem Konto offen.\n3. Tier-0-Konten und -Computer in OUs verschieben, die nur Tier-0-Administratoren kontrollieren.\n4. Die Analyse nach jeder Änderung und regelmäßig, zum Beispiel monatlich, mit einer Angriffspfadanalyse wiederholen.",
+        "mitigationGuidance": "1. Jeden Pfad am letzten Schritt vor der Domänenübernahme unterbrechen: den ACL-Eintrag, das GPO-Bearbeitungsrecht, das Replikationsrecht oder die Delegierung entfernen, die zum privilegierten Objekt führt.\n2. Zuerst breite Gruppen (Jeder, Authentifizierte Benutzer, Domänen-Benutzer) aus allen Schritten entfernen: Diese Pfade stehen jedem Konto offen.\n3. Privilegierte Konten und Computer in OUs verschieben, die nur Domänenadministratoren kontrollieren.\n4. Die Analyse nach jeder Änderung und regelmäßig, zum Beispiel monatlich, mit einer Angriffspfadanalyse wiederholen.",
         "tierImpact": "Tier 0",
         "technicalBackground": "Einzelne, harmlos wirkende Delegierungen lassen sich verketten: Die Kontrolle über eine OU gibt die Kontrolle über die Konten darin, die Kontrolle über ein Konto gibt dessen Gruppenmitgliedschaften und Rechte. Die Analyse folgt diesen Ketten bis zur Kontrolle über die Domäne.",
         "referenceUrl": "https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model",
@@ -14679,7 +14679,7 @@
             {
               "entry": "Authenticated Users",
               "entryKind": "broad",
-              "length": 2,
+              "length": 1,
               "steps": [
                 {
                   "from": "Authenticated Users",
@@ -14687,45 +14687,20 @@
                   "relation": "kann in den Ordner schreiben",
                   "to": "\\\\lab.local\\SYSVOL\\lab.local\\Policies",
                   "toKind": "object"
-                },
-                {
-                  "from": "\\\\lab.local\\SYSVOL\\lab.local\\Policies",
-                  "fromKind": "object",
-                  "relation": "SYSVOL: Richtlinien und Skripte der Domänencontroller",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
                 }
               ],
               "exposedUsers": 18,
-              "exposedUserSample": []
-            },
-            {
-              "entry": "Domain Users",
-              "entryKind": "broad",
-              "length": 2,
-              "steps": [
-                {
-                  "from": "Domain Users",
-                  "fromKind": "broad",
-                  "relation": "Schreibzugriff auf alle Eigenschaften (GenericWrite)",
-                  "to": "OU=Servers",
-                  "toKind": "object"
-                },
-                {
-                  "from": "OU=Servers",
-                  "fromKind": "object",
-                  "relation": "enthält geschützte Konten",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
-                }
-              ],
-              "exposedUsers": 18,
-              "exposedUserSample": []
+              "exposedUserSample": [],
+              "title": "Angriffspfad von Authenticated Users zu \\\\lab.local\\SYSVOL\\lab.local\\Policies über WriteFolder",
+              "summary": "Jedes Konto der Domäne (über Authenticated Users) erreicht \\\\lab.local\\SYSVOL\\lab.local\\Policies in 1 Schritt (WriteFolder) und kann damit die Domäne übernehmen.",
+              "recommendation": "Das Schreibrecht von Authenticated Users auf den Ordner \\\\lab.local\\SYSVOL\\lab.local\\Policies entfernen.",
+              "risk": "1. WriteFolder: Authenticated Users kann Dateien in \\\\lab.local\\SYSVOL\\lab.local\\Policies ändern. Domänencontroller und Clients führen Skripte und Richtlinien von dort aus.",
+              "mitigation": "1. WriteFolder: Das Schreibrecht von Authenticated Users auf den Ordner \\\\lab.local\\SYSVOL\\lab.local\\Policies entfernen.\n2. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
             },
             {
               "entry": "Domain Computers",
               "entryKind": "broad",
-              "length": 3,
+              "length": 2,
               "steps": [
                 {
                   "from": "Domain Computers",
@@ -14740,17 +14715,50 @@
                   "relation": "Gruppenmitgliedschaft",
                   "to": "Domain Admins",
                   "toKind": "group"
-                },
-                {
-                  "from": "Domain Admins",
-                  "fromKind": "group",
-                  "relation": "ist eine Tier-0-Gruppe",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
                 }
               ],
               "exposedUsers": 18,
-              "exposedUserSample": []
+              "exposedUserSample": [],
+              "title": "Angriffspfad von Domain Computers zu Domain Admins über ReadGMSAPassword",
+              "summary": "Jedes Konto der Domäne (über Domain Computers) erreicht Domain Admins in 2 Schritten (ReadGMSAPassword → MemberOf) und kann damit die Domäne übernehmen.",
+              "recommendation": "Domain Computers aus den Prinzipalen entfernen, die das verwaltete Kennwort von gmsa_deploy lesen dürfen (msDS-GroupMSAMembership).",
+              "risk": "1. ReadGMSAPassword: Domain Computers kann das verwaltete Kennwort von gmsa_deploy lesen und sich als dieses Dienstkonto anmelden.\n2. MemberOf: gmsa_deploy ist Mitglied von Domain Admins. Wer gmsa_deploy übernimmt, hat alle Rechte dieser Gruppe.",
+              "mitigation": "1. ReadGMSAPassword: Domain Computers aus den Prinzipalen entfernen, die das verwaltete Kennwort von gmsa_deploy lesen dürfen (msDS-GroupMSAMembership).\n2. MemberOf: gmsa_deploy aus der Gruppe Domain Admins entfernen. Benötigt das Konto einzelne Rechte, diese gezielt delegieren.\n3. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
+            },
+            {
+              "entry": "Domain Users",
+              "entryKind": "broad",
+              "length": 3,
+              "steps": [
+                {
+                  "from": "Domain Users",
+                  "fromKind": "broad",
+                  "relation": "Schreibzugriff auf alle Eigenschaften (GenericWrite)",
+                  "to": "OU=Servers",
+                  "toKind": "object"
+                },
+                {
+                  "from": "OU=Servers",
+                  "fromKind": "object",
+                  "relation": "enthält das Objekt",
+                  "to": "SRV-OLD01",
+                  "toKind": "computer"
+                },
+                {
+                  "from": "SRV-OLD01",
+                  "fromKind": "computer",
+                  "relation": "uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers",
+                  "to": "Domain Controllers",
+                  "toKind": "group"
+                }
+              ],
+              "exposedUsers": 18,
+              "exposedUserSample": [],
+              "title": "Angriffspfad von Domain Users zu Domain Controllers über GenericWrite",
+              "summary": "Jedes Konto der Domäne (über Domain Users) erreicht Domain Controllers in 3 Schritten (GenericWrite → Contains → Unconstrained) und kann damit die Domäne übernehmen.",
+              "recommendation": "Die Berechtigung GenericWrite von Domain Users auf OU=Servers entfernen. Zusätzlich SRV-OLD01 aus OU=Servers in eine OU verschieben, die nur Domänenadministratoren kontrollieren.",
+              "risk": "1. GenericWrite: Domain Users kann die Eigenschaften von OU=Servers ändern, zum Beispiel über gPLink eine Gruppenrichtlinie verknüpfen, die auf die Objekte darin wirkt.\n2. Contains: SRV-OLD01 liegt in OU=Servers. Wer OU=Servers kontrolliert, erreicht über vererbte Berechtigungen oder eine verknüpfte Gruppenrichtlinie auch SRV-OLD01.\n3. Unconstrained: SRV-OLD01 speichert die Kerberos-Tickets (TGT) aller Konten, die sich dort anmelden. Wird ein Domänencontroller zur Anmeldung an SRV-OLD01 gezwungen, lässt sich mit seinem Ticket die Domäne übernehmen.",
+              "mitigation": "1. GenericWrite: Die Berechtigung GenericWrite von Domain Users auf OU=Servers entfernen. Wird eine Aufgabe delegiert, nur das einzelne Recht vergeben, zum Beispiel das Zurücksetzen von Kennwörtern.\n2. Contains: SRV-OLD01 aus OU=Servers in eine OU verschieben, die nur Domänenadministratoren kontrollieren.\n3. Unconstrained: Die uneingeschränkte Delegierung von SRV-OLD01 entfernen. Benötigt der Dienst eine Delegierung, sie auf die einzelnen Zieldienste einschränken. Privilegierte Konten als „Konto ist vertraulich und kann nicht delegiert werden“ kennzeichnen und die Druckwarteschlange auf Domänencontrollern deaktivieren.\n4. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
             },
             {
               "entry": "MSOL_4f2a91c3",
@@ -14761,14 +14769,124 @@
                   "from": "MSOL_4f2a91c3",
                   "fromKind": "user",
                   "relation": "DCSync (Replikationsrechte auf der Domäne)",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
+                  "to": "Domain root",
+                  "toKind": "object"
                 }
               ],
               "exposedUsers": 1,
               "exposedUserSample": [
                 "MSOL_4f2a91c3"
-              ]
+              ],
+              "title": "Angriffspfad von MSOL_4f2a91c3 zu Domain root über DCSync",
+              "summary": "Der Benutzer MSOL_4f2a91c3 erreicht Domain root in 1 Schritt (DCSync) und kann damit die Domäne übernehmen.",
+              "recommendation": "Die Replikationsrechte von MSOL_4f2a91c3 auf Domain root entfernen. Nur Domänencontroller und ein dokumentiertes Verzeichnissynchronisierungskonto benötigen sie.",
+              "risk": "1. DCSync: MSOL_4f2a91c3 darf Verzeichnisdaten wie ein Domänencontroller replizieren und kann damit alle Kennwort-Hashes der Domäne abrufen, auch den von krbtgt.",
+              "mitigation": "1. DCSync: Die Replikationsrechte von MSOL_4f2a91c3 auf Domain root entfernen. Nur Domänencontroller und ein dokumentiertes Verzeichnissynchronisierungskonto benötigen sie. Besteht der Verdacht, dass das Recht genutzt wurde, das Kennwort von krbtgt zweimal und die Kennwörter privilegierter Konten zurücksetzen.\n2. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
+            },
+            {
+              "entry": "Exchange Windows Permissions",
+              "entryKind": "group",
+              "length": 1,
+              "steps": [
+                {
+                  "from": "Exchange Windows Permissions",
+                  "fromKind": "group",
+                  "relation": "WriteDacl (kann die Berechtigungen ändern)",
+                  "to": "Domain root",
+                  "toKind": "object"
+                }
+              ],
+              "exposedUsers": 0,
+              "exposedUserSample": [],
+              "title": "Angriffspfad von Exchange Windows Permissions zu Domain root über WriteDacl",
+              "summary": "Die Gruppe Exchange Windows Permissions erreicht Domain root in 1 Schritt (WriteDacl) und kann damit die Domäne übernehmen.",
+              "recommendation": "Die Berechtigung WriteDacl von Exchange Windows Permissions auf Domain root entfernen.",
+              "risk": "1. WriteDacl: Exchange Windows Permissions kann die Berechtigungen des Domänenobjekts ändern, sich Replikationsrechte geben und danach alle Kennwort-Hashes auslesen (DCSync).",
+              "mitigation": "1. WriteDacl: Die Berechtigung WriteDacl von Exchange Windows Permissions auf Domain root entfernen. Danach die ACL auf Einträge prüfen, die darüber bereits hinzugefügt wurden.\n2. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
+            },
+            {
+              "entry": "Helpdesk",
+              "entryKind": "group",
+              "length": 1,
+              "steps": [
+                {
+                  "from": "Helpdesk",
+                  "fromKind": "group",
+                  "relation": "ist der Besitzer und kann daher die ACL umschreiben",
+                  "to": "DC01",
+                  "toKind": "computer"
+                }
+              ],
+              "exposedUsers": 0,
+              "exposedUserSample": [],
+              "title": "Angriffspfad von Helpdesk zu DC01 über Owns",
+              "summary": "Die Gruppe Helpdesk erreicht DC01 in 1 Schritt (Owns) und kann damit die Domäne übernehmen.",
+              "recommendation": "Helpdesk als Besitzer von DC01 durch Domain Admins ersetzen.",
+              "risk": "1. Owns: Helpdesk ist der Besitzer von DC01 und kann daher jederzeit die Berechtigungen ändern.",
+              "mitigation": "1. Owns: Helpdesk als Besitzer von DC01 durch Domain Admins ersetzen. Danach die ACL auf Einträge prüfen, die der Besitzer hinzugefügt hat.\n2. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
+            },
+            {
+              "entry": "Helpdesk Tier2",
+              "entryKind": "group",
+              "length": 1,
+              "steps": [
+                {
+                  "from": "Helpdesk Tier2",
+                  "fromKind": "group",
+                  "relation": "ist der Besitzer und kann daher die ACL umschreiben",
+                  "to": "Domain Admins",
+                  "toKind": "group"
+                }
+              ],
+              "exposedUsers": 0,
+              "exposedUserSample": [],
+              "title": "Angriffspfad von Helpdesk Tier2 zu Domain Admins über Owns",
+              "summary": "Die Gruppe Helpdesk Tier2 erreicht Domain Admins in 1 Schritt (Owns) und kann damit die Domäne übernehmen.",
+              "recommendation": "Helpdesk Tier2 als Besitzer von Domain Admins durch Domain Admins ersetzen.",
+              "risk": "1. Owns: Helpdesk Tier2 ist der Besitzer von Domain Admins und kann daher jederzeit die Berechtigungen ändern.",
+              "mitigation": "1. Owns: Helpdesk Tier2 als Besitzer von Domain Admins durch Domain Admins ersetzen. Danach die ACL auf Einträge prüfen, die der Besitzer hinzugefügt hat.\n2. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
+            },
+            {
+              "entry": "Script Editors",
+              "entryKind": "group",
+              "length": 1,
+              "steps": [
+                {
+                  "from": "Script Editors",
+                  "fromKind": "group",
+                  "relation": "kann in den Ordner schreiben",
+                  "to": "\\\\lab.local\\SYSVOL\\lab.local\\scripts",
+                  "toKind": "object"
+                }
+              ],
+              "exposedUsers": 0,
+              "exposedUserSample": [],
+              "title": "Angriffspfad von Script Editors zu \\\\lab.local\\SYSVOL\\lab.local\\scripts über WriteFolder",
+              "summary": "Die Gruppe Script Editors erreicht \\\\lab.local\\SYSVOL\\lab.local\\scripts in 1 Schritt (WriteFolder) und kann damit die Domäne übernehmen.",
+              "recommendation": "Das Schreibrecht von Script Editors auf den Ordner \\\\lab.local\\SYSVOL\\lab.local\\scripts entfernen.",
+              "risk": "1. WriteFolder: Script Editors kann Dateien in \\\\lab.local\\SYSVOL\\lab.local\\scripts ändern. Domänencontroller und Clients führen Skripte und Richtlinien von dort aus.",
+              "mitigation": "1. WriteFolder: Das Schreibrecht von Script Editors auf den Ordner \\\\lab.local\\SYSVOL\\lab.local\\scripts entfernen.\n2. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
+            },
+            {
+              "entry": "Server Admins",
+              "entryKind": "group",
+              "length": 1,
+              "steps": [
+                {
+                  "from": "Server Admins",
+                  "fromKind": "group",
+                  "relation": "Schreibzugriff auf alle Eigenschaften (GenericWrite)",
+                  "to": "OU=Domain Controllers",
+                  "toKind": "object"
+                }
+              ],
+              "exposedUsers": 0,
+              "exposedUserSample": [],
+              "title": "Angriffspfad von Server Admins zu OU=Domain Controllers über GenericWrite",
+              "summary": "Die Gruppe Server Admins erreicht OU=Domain Controllers in 1 Schritt (GenericWrite) und kann damit die Domäne übernehmen.",
+              "recommendation": "Die Berechtigung GenericWrite von Server Admins auf OU=Domain Controllers entfernen.",
+              "risk": "1. GenericWrite: Server Admins kann die Eigenschaften von OU=Domain Controllers ändern, zum Beispiel über gPLink eine Gruppenrichtlinie verknüpfen, die auf die Objekte darin wirkt.",
+              "mitigation": "1. GenericWrite: Die Berechtigung GenericWrite von Server Admins auf OU=Domain Controllers entfernen. Wird eine Aufgabe delegiert, nur das einzelne Recht vergeben, zum Beispiel das Zurücksetzen von Kennwörtern.\n2. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
             },
             {
               "entry": "SRV-OLD01",
@@ -14779,12 +14897,17 @@
                   "from": "SRV-OLD01",
                   "fromKind": "computer",
                   "relation": "uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
+                  "to": "Domain Controllers",
+                  "toKind": "group"
                 }
               ],
               "exposedUsers": 0,
-              "exposedUserSample": []
+              "exposedUserSample": [],
+              "title": "Angriffspfad von SRV-OLD01 zu Domain Controllers über Unconstrained",
+              "summary": "Der Computer SRV-OLD01 erreicht Domain Controllers in 1 Schritt (Unconstrained) und kann damit die Domäne übernehmen.",
+              "recommendation": "Die uneingeschränkte Delegierung von SRV-OLD01 entfernen. Benötigt der Dienst eine Delegierung, sie auf die einzelnen Zieldienste einschränken.",
+              "risk": "1. Unconstrained: SRV-OLD01 speichert die Kerberos-Tickets (TGT) aller Konten, die sich dort anmelden. Wird ein Domänencontroller zur Anmeldung an SRV-OLD01 gezwungen, lässt sich mit seinem Ticket die Domäne übernehmen.",
+              "mitigation": "1. Unconstrained: Die uneingeschränkte Delegierung von SRV-OLD01 entfernen. Benötigt der Dienst eine Delegierung, sie auf die einzelnen Zieldienste einschränken. Privilegierte Konten als „Konto ist vertraulich und kann nicht delegiert werden“ kennzeichnen und die Druckwarteschlange auf Domänencontrollern deaktivieren.\n2. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
             },
             {
               "entry": "svc_backup_sync",
@@ -14795,155 +14918,22 @@
                   "from": "svc_backup_sync",
                   "fromKind": "user",
                   "relation": "DCSync (Replikationsrechte auf der Domäne)",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
-                }
-              ],
-              "exposedUsers": 0,
-              "exposedUserSample": []
-            },
-            {
-              "entry": "Exchange Windows Permissions",
-              "entryKind": "group",
-              "length": 2,
-              "steps": [
-                {
-                  "from": "Exchange Windows Permissions",
-                  "fromKind": "group",
-                  "relation": "WriteDacl (kann die Berechtigungen ändern)",
                   "to": "Domain root",
                   "toKind": "object"
-                },
-                {
-                  "from": "Domain root",
-                  "fromKind": "object",
-                  "relation": "Domänenobjekt: Kontrolle über die Domäne",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
                 }
               ],
               "exposedUsers": 0,
-              "exposedUserSample": []
-            },
-            {
-              "entry": "FileOps Team",
-              "entryKind": "group",
-              "length": 2,
-              "steps": [
-                {
-                  "from": "FileOps Team",
-                  "fromKind": "group",
-                  "relation": "WriteDacl (kann die Berechtigungen ändern)",
-                  "to": "OU=Servers",
-                  "toKind": "object"
-                },
-                {
-                  "from": "OU=Servers",
-                  "fromKind": "object",
-                  "relation": "enthält geschützte Konten",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
-                }
-              ],
-              "exposedUsers": 0,
-              "exposedUserSample": []
-            },
-            {
-              "entry": "Helpdesk",
-              "entryKind": "group",
-              "length": 2,
-              "steps": [
-                {
-                  "from": "Helpdesk",
-                  "fromKind": "group",
-                  "relation": "ist der Besitzer und kann daher die ACL umschreiben",
-                  "to": "CN=DC01",
-                  "toKind": "object"
-                },
-                {
-                  "from": "CN=DC01",
-                  "fromKind": "object",
-                  "relation": "ist ein Domänencontroller",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
-                }
-              ],
-              "exposedUsers": 0,
-              "exposedUserSample": []
-            },
-            {
-              "entry": "Helpdesk Tier2",
-              "entryKind": "group",
-              "length": 2,
-              "steps": [
-                {
-                  "from": "Helpdesk Tier2",
-                  "fromKind": "group",
-                  "relation": "ist der Besitzer und kann daher die ACL umschreiben",
-                  "to": "Domain Admins",
-                  "toKind": "group"
-                },
-                {
-                  "from": "Domain Admins",
-                  "fromKind": "group",
-                  "relation": "ist eine Tier-0-Gruppe",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
-                }
-              ],
-              "exposedUsers": 0,
-              "exposedUserSample": []
-            },
-            {
-              "entry": "Script Editors",
-              "entryKind": "group",
-              "length": 2,
-              "steps": [
-                {
-                  "from": "Script Editors",
-                  "fromKind": "group",
-                  "relation": "kann in den Ordner schreiben",
-                  "to": "\\\\lab.local\\SYSVOL\\lab.local\\scripts",
-                  "toKind": "object"
-                },
-                {
-                  "from": "\\\\lab.local\\SYSVOL\\lab.local\\scripts",
-                  "fromKind": "object",
-                  "relation": "SYSVOL: Richtlinien und Skripte der Domänencontroller",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
-                }
-              ],
-              "exposedUsers": 0,
-              "exposedUserSample": []
-            },
-            {
-              "entry": "Server Admins",
-              "entryKind": "group",
-              "length": 2,
-              "steps": [
-                {
-                  "from": "Server Admins",
-                  "fromKind": "group",
-                  "relation": "Schreibzugriff auf alle Eigenschaften (GenericWrite)",
-                  "to": "OU=Domain Controllers",
-                  "toKind": "object"
-                },
-                {
-                  "from": "OU=Domain Controllers",
-                  "fromKind": "object",
-                  "relation": "enthält die Domänencontroller",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
-                }
-              ],
-              "exposedUsers": 0,
-              "exposedUserSample": []
+              "exposedUserSample": [],
+              "title": "Angriffspfad von svc_backup_sync zu Domain root über DCSync",
+              "summary": "Der Benutzer svc_backup_sync erreicht Domain root in 1 Schritt (DCSync) und kann damit die Domäne übernehmen.",
+              "recommendation": "Die Replikationsrechte von svc_backup_sync auf Domain root entfernen. Nur Domänencontroller und ein dokumentiertes Verzeichnissynchronisierungskonto benötigen sie.",
+              "risk": "1. DCSync: svc_backup_sync darf Verzeichnisdaten wie ein Domänencontroller replizieren und kann damit alle Kennwort-Hashes der Domäne abrufen, auch den von krbtgt.",
+              "mitigation": "1. DCSync: Die Replikationsrechte von svc_backup_sync auf Domain root entfernen. Nur Domänencontroller und ein dokumentiertes Verzeichnissynchronisierungskonto benötigen sie. Besteht der Verdacht, dass das Recht genutzt wurde, das Kennwort von krbtgt zweimal und die Kennwörter privilegierter Konten zurücksetzen.\n2. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
             },
             {
               "entry": "Backup Servers",
               "entryKind": "group",
-              "length": 3,
+              "length": 2,
               "steps": [
                 {
                   "from": "Backup Servers",
@@ -14958,295 +14948,381 @@
                   "relation": "Gruppenmitgliedschaft",
                   "to": "Backup Operators",
                   "toKind": "group"
-                },
-                {
-                  "from": "Backup Operators",
-                  "fromKind": "group",
-                  "relation": "ist eine Tier-0-Gruppe",
-                  "to": "Tier 0 (control of the domain)",
-                  "toKind": "tier0"
                 }
               ],
               "exposedUsers": 0,
-              "exposedUserSample": []
+              "exposedUserSample": [],
+              "title": "Angriffspfad von Backup Servers zu Backup Operators über ReadGMSAPassword",
+              "summary": "Die Gruppe Backup Servers erreicht Backup Operators in 2 Schritten (ReadGMSAPassword → MemberOf) und kann damit die Domäne übernehmen.",
+              "recommendation": "Backup Servers aus den Prinzipalen entfernen, die das verwaltete Kennwort von gmsa_backup lesen dürfen (msDS-GroupMSAMembership).",
+              "risk": "1. ReadGMSAPassword: Backup Servers kann das verwaltete Kennwort von gmsa_backup lesen und sich als dieses Dienstkonto anmelden.\n2. MemberOf: gmsa_backup ist Mitglied von Backup Operators. Wer gmsa_backup übernimmt, hat alle Rechte dieser Gruppe.",
+              "mitigation": "1. ReadGMSAPassword: Backup Servers aus den Prinzipalen entfernen, die das verwaltete Kennwort von gmsa_backup lesen dürfen (msDS-GroupMSAMembership).\n2. MemberOf: gmsa_backup aus der Gruppe Backup Operators entfernen. Benötigt das Konto einzelne Rechte, diese gezielt delegieren.\n3. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
+            },
+            {
+              "entry": "FileOps Team",
+              "entryKind": "group",
+              "length": 3,
+              "steps": [
+                {
+                  "from": "FileOps Team",
+                  "fromKind": "group",
+                  "relation": "WriteDacl (kann die Berechtigungen ändern)",
+                  "to": "OU=Servers",
+                  "toKind": "object"
+                },
+                {
+                  "from": "OU=Servers",
+                  "fromKind": "object",
+                  "relation": "enthält das Objekt",
+                  "to": "SRV-OLD01",
+                  "toKind": "computer"
+                },
+                {
+                  "from": "SRV-OLD01",
+                  "fromKind": "computer",
+                  "relation": "uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers",
+                  "to": "Domain Controllers",
+                  "toKind": "group"
+                }
+              ],
+              "exposedUsers": 0,
+              "exposedUserSample": [],
+              "title": "Angriffspfad von FileOps Team zu Domain Controllers über WriteDacl",
+              "summary": "Die Gruppe FileOps Team erreicht Domain Controllers in 3 Schritten (WriteDacl → Contains → Unconstrained) und kann damit die Domäne übernehmen.",
+              "recommendation": "Die Berechtigung WriteDacl von FileOps Team auf OU=Servers entfernen. Zusätzlich SRV-OLD01 aus OU=Servers in eine OU verschieben, die nur Domänenadministratoren kontrollieren.",
+              "risk": "1. WriteDacl: FileOps Team kann die Berechtigungen von OU=Servers ändern und sich selbst Vollzugriff geben.\n2. Contains: SRV-OLD01 liegt in OU=Servers. Wer OU=Servers kontrolliert, erreicht über vererbte Berechtigungen oder eine verknüpfte Gruppenrichtlinie auch SRV-OLD01.\n3. Unconstrained: SRV-OLD01 speichert die Kerberos-Tickets (TGT) aller Konten, die sich dort anmelden. Wird ein Domänencontroller zur Anmeldung an SRV-OLD01 gezwungen, lässt sich mit seinem Ticket die Domäne übernehmen.",
+              "mitigation": "1. WriteDacl: Die Berechtigung WriteDacl von FileOps Team auf OU=Servers entfernen. Danach die ACL auf Einträge prüfen, die darüber bereits hinzugefügt wurden.\n2. Contains: SRV-OLD01 aus OU=Servers in eine OU verschieben, die nur Domänenadministratoren kontrollieren.\n3. Unconstrained: Die uneingeschränkte Delegierung von SRV-OLD01 entfernen. Benötigt der Dienst eine Delegierung, sie auf die einzelnen Zieldienste einschränken. Privilegierte Konten als „Konto ist vertraulich und kann nicht delegiert werden“ kennzeichnen und die Druckwarteschlange auf Domänencontrollern deaktivieren.\n4. Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben."
             }
           ],
           "controlGraph": {
             "nodes": [
               {
-                "name": "Tier 0 (control of the domain)",
-                "kind": "tier0",
-                "flags": []
-              },
-              {
                 "name": "Account Operators",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Administrators",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
-              },
-              {
-                "name": "Authenticated Users",
-                "kind": "broad",
-                "flags": []
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Backup Operators",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
-                "name": "Backup Servers",
-                "kind": "group",
-                "flags": []
+                "name": "DC01",
+                "kind": "computer",
+                "flags": [
+                  "dc",
+                  "tier0"
+                ],
+                "takeover": "ist ein Domänencontroller"
+              },
+              {
+                "name": "DC02",
+                "kind": "computer",
+                "flags": [
+                  "dc",
+                  "tier0"
+                ],
+                "takeover": "ist ein Domänencontroller"
               },
               {
                 "name": "DnsAdmins",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Domain Admins",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
-              },
-              {
-                "name": "Domain Computers",
-                "kind": "broad",
-                "flags": []
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Domain Controllers",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
-              },
-              {
-                "name": "Domain Users",
-                "kind": "broad",
-                "flags": []
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Enterprise Admins",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Enterprise Domain Controllers",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Enterprise Key Admins",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
-              },
-              {
-                "name": "Exchange Windows Permissions",
-                "kind": "group",
-                "flags": []
-              },
-              {
-                "name": "FileOps Team",
-                "kind": "group",
-                "flags": []
-              },
-              {
-                "name": "gmsa_backup",
-                "kind": "user",
-                "flags": [
-                  "tier0"
-                ]
-              },
-              {
-                "name": "gmsa_deploy",
-                "kind": "user",
-                "flags": [
-                  "tier0"
-                ]
-              },
-              {
-                "name": "Helpdesk",
-                "kind": "group",
-                "flags": []
-              },
-              {
-                "name": "Helpdesk Leads",
-                "kind": "group",
-                "flags": [
-                  "tier0"
-                ]
-              },
-              {
-                "name": "Helpdesk Tier2",
-                "kind": "group",
-                "flags": []
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Key Admins",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
-              },
-              {
-                "name": "Network Team",
-                "kind": "group",
-                "flags": [
-                  "tier0"
-                ]
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "CN=a1b2c3d4-0000-4000-8000-1234567890ab",
                 "kind": "object",
-                "flags": []
+                "flags": [],
+                "takeover": "AD-FS-Schlüssel: Token für beliebige Konten"
               },
               {
                 "name": "CN=ADFS",
                 "kind": "object",
-                "flags": []
+                "flags": [],
+                "takeover": "AD-FS-Schlüssel: Token für beliebige Konten"
               },
               {
                 "name": "CN=AdminSDHolder",
                 "kind": "object",
-                "flags": []
-              },
-              {
-                "name": "CN=DC01",
-                "kind": "object",
-                "flags": []
-              },
-              {
-                "name": "CN=DC02",
-                "kind": "object",
-                "flags": []
+                "flags": [],
+                "takeover": "AdminSDHolder: seine ACL wird auf alle geschützten Konten kopiert"
               },
               {
                 "name": "CN=Policies",
                 "kind": "object",
-                "flags": []
+                "flags": [],
+                "takeover": "enthält alle Gruppenrichtlinienobjekte"
               },
               {
                 "name": "Domain root",
                 "kind": "object",
-                "flags": []
+                "flags": [],
+                "takeover": "Domänenobjekt: Kontrolle über die Domäne"
               },
               {
                 "name": "GPO Default Domain Policy",
                 "kind": "object",
                 "flags": [
                   "policy"
-                ]
+                ],
+                "takeover": "gilt für die Domänencontroller"
               },
               {
                 "name": "GPO Default Domain Controllers Policy",
                 "kind": "object",
                 "flags": [
                   "policy"
-                ]
+                ],
+                "takeover": "gilt für die Domänencontroller"
               },
               {
                 "name": "GPO Legacy Software Deployment",
                 "kind": "object",
                 "flags": [
                   "policy"
-                ]
+                ],
+                "takeover": "gilt für die Domänencontroller"
               },
               {
                 "name": "GPO Time Settings",
                 "kind": "object",
                 "flags": [
                   "policy"
-                ]
+                ],
+                "takeover": "gilt für die Domänencontroller"
               },
               {
                 "name": "GPO WSUS Client Settings",
                 "kind": "object",
                 "flags": [
                   "policy"
-                ]
+                ],
+                "takeover": "gilt für die Domänencontroller"
               },
               {
                 "name": "OU=Domain Controllers",
                 "kind": "object",
-                "flags": []
-              },
-              {
-                "name": "OU=Servers",
-                "kind": "object",
-                "flags": []
+                "flags": [],
+                "takeover": "enthält die Domänencontroller"
               },
               {
                 "name": "\\\\lab.local\\NETLOGON",
                 "kind": "object",
                 "flags": [
                   "policy"
-                ]
+                ],
+                "takeover": "SYSVOL: Richtlinien und Skripte der Domänencontroller"
               },
               {
                 "name": "\\\\lab.local\\SYSVOL\\lab.local\\Policies",
                 "kind": "object",
                 "flags": [
                   "policy"
-                ]
+                ],
+                "takeover": "SYSVOL: Richtlinien und Skripte der Domänencontroller"
               },
               {
                 "name": "\\\\lab.local\\SYSVOL\\lab.local\\scripts",
                 "kind": "object",
                 "flags": [
                   "policy"
-                ]
+                ],
+                "takeover": "SYSVOL: Richtlinien und Skripte der Domänencontroller"
               },
               {
                 "name": "Print Operators",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Schema Admins",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
-              },
-              {
-                "name": "Script Editors",
-                "kind": "group",
-                "flags": []
-              },
-              {
-                "name": "Server Admins",
-                "kind": "group",
-                "flags": []
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
               },
               {
                 "name": "Server Operators",
                 "kind": "group",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": "Gruppe mit Kontrolle über die Domäne"
+              },
+              {
+                "name": "Authenticated Users",
+                "kind": "broad",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "Backup Servers",
+                "kind": "group",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "Domain Computers",
+                "kind": "broad",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "Domain Users",
+                "kind": "broad",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "Exchange Windows Permissions",
+                "kind": "group",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "FileOps Team",
+                "kind": "group",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "gmsa_backup",
+                "kind": "user",
+                "flags": [
+                  "tier0"
+                ],
+                "takeover": null
+              },
+              {
+                "name": "gmsa_deploy",
+                "kind": "user",
+                "flags": [
+                  "tier0"
+                ],
+                "takeover": null
+              },
+              {
+                "name": "Helpdesk",
+                "kind": "group",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "Helpdesk Leads",
+                "kind": "group",
+                "flags": [
+                  "tier0"
+                ],
+                "takeover": null
+              },
+              {
+                "name": "Helpdesk Tier2",
+                "kind": "group",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "Network Team",
+                "kind": "group",
+                "flags": [
+                  "tier0"
+                ],
+                "takeover": null
+              },
+              {
+                "name": "OU=Servers",
+                "kind": "object",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "Script Editors",
+                "kind": "group",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "Server Admins",
+                "kind": "group",
+                "flags": [],
+                "takeover": null
+              },
+              {
+                "name": "SRV-OLD01",
+                "kind": "computer",
+                "flags": [
+                  "unconstrained"
+                ],
+                "takeover": null
               },
               {
                 "name": "delegsvc",
@@ -15254,7 +15330,8 @@
                 "flags": [
                   "kerberoastable",
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "legacyapp",
@@ -15262,14 +15339,8 @@
                 "flags": [
                   "kerberoastable",
                   "asrep"
-                ]
-              },
-              {
-                "name": "SRV-OLD01",
-                "kind": "computer",
-                "flags": [
-                  "unconstrained"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "svc_adfs",
@@ -15277,7 +15348,8 @@
                 "flags": [
                   "kerberoastable",
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "svc_sql",
@@ -15286,42 +15358,48 @@
                   "kerberoastable",
                   "unconstrained",
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "Administrator",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "alice",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "bob",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "breakglass01",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "dns.ops",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "former.contractor",
@@ -15329,604 +15407,406 @@
                 "flags": [
                   "disabled",
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "helpdesk.lead",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "MSOL_4f2a91c3",
                 "kind": "user",
-                "flags": []
+                "flags": [],
+                "takeover": null
               },
               {
                 "name": "MSOL_77c1d002",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "net.admin1",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "PRINT-GW01",
                 "kind": "computer",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "shadowadmin",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "smart.admin",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "svc_backup",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "svc_backup_sync",
                 "kind": "user",
-                "flags": []
+                "flags": [],
+                "takeover": null
               },
               {
                 "name": "svc_dns",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               },
               {
                 "name": "tier0-admin",
                 "kind": "user",
                 "flags": [
                   "tier0"
-                ]
+                ],
+                "takeover": null
               }
             ],
             "edges": [
               {
-                "from": 1,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 2,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 3,
-                "to": 38,
-                "kind": "control",
-                "label": "Write",
-                "relation": "kann in den Ordner schreiben"
-              },
-              {
-                "from": 4,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 5,
-                "to": 16,
-                "kind": "credential",
-                "label": "ReadGMSAPassword",
-                "relation": "kann das verwaltete Kennwort lesen"
-              },
-              {
                 "from": 6,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 7,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 7,
-                "to": 2,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 8,
-                "to": 17,
-                "kind": "credential",
-                "label": "ReadGMSAPassword",
-                "relation": "kann das verwaltete Kennwort lesen"
-              },
-              {
-                "from": 9,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 10,
-                "to": 36,
-                "kind": "control",
-                "label": "GenericWrite",
-                "relation": "Schreibzugriff auf alle Eigenschaften (GenericWrite)"
-              },
-              {
-                "from": 11,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 11,
-                "to": 2,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 12,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 13,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 14,
-                "to": 29,
-                "kind": "control",
-                "label": "WriteDacl",
-                "relation": "WriteDacl (kann die Berechtigungen ändern)"
-              },
-              {
-                "from": 15,
-                "to": 36,
-                "kind": "control",
-                "label": "WriteDacl",
-                "relation": "WriteDacl (kann die Berechtigungen ändern)"
-              },
-              {
-                "from": 16,
-                "to": 4,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 17,
-                "to": 7,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 18,
-                "to": 26,
-                "kind": "control",
-                "label": "Owns",
-                "relation": "ist der Besitzer und kann daher die ACL umschreiben"
-              },
-              {
-                "from": 19,
-                "to": 7,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 20,
-                "to": 7,
-                "kind": "control",
-                "label": "Owns",
-                "relation": "ist der Besitzer und kann daher die ACL umschreiben"
-              },
-              {
-                "from": 20,
-                "to": 25,
-                "kind": "control",
-                "label": "GenericAll",
-                "relation": "Vollzugriff (GenericAll)"
-              },
-              {
-                "from": 21,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 22,
-                "to": 6,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 23,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "AD-FS-Schlüssel: Token für beliebige Konten"
-              },
-              {
-                "from": 24,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "AD-FS-Schlüssel: Token für beliebige Konten"
-              },
-              {
-                "from": 25,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "AdminSDHolder: seine ACL wird auf alle geschützten Konten kopiert"
-              },
-              {
-                "from": 26,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist ein Domänencontroller"
-              },
-              {
-                "from": 27,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist ein Domänencontroller"
-              },
-              {
-                "from": 28,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "enthält alle Gruppenrichtlinienobjekte"
-              },
-              {
-                "from": 29,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "Domänenobjekt: Kontrolle über die Domäne"
-              },
-              {
-                "from": 30,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "gilt für die Domänencontroller"
-              },
-              {
-                "from": 31,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "gilt für die Domänencontroller"
-              },
-              {
-                "from": 32,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "gilt für die Domänencontroller"
-              },
-              {
-                "from": 33,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "gilt für die Domänencontroller"
-              },
-              {
-                "from": 34,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "gilt für die Domänencontroller"
-              },
-              {
-                "from": 35,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "enthält die Domänencontroller"
-              },
-              {
-                "from": 36,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "enthält geschützte Konten"
-              },
-              {
-                "from": 36,
-                "to": 47,
-                "kind": "contains",
-                "label": "Contains",
-                "relation": "enthält das Objekt"
-              },
-              {
-                "from": 37,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "SYSVOL: Richtlinien und Skripte der Domänencontroller"
-              },
-              {
-                "from": 38,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "SYSVOL: Richtlinien und Skripte der Domänencontroller"
-              },
-              {
-                "from": 39,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "SYSVOL: Richtlinien und Skripte der Domänencontroller"
-              },
-              {
-                "from": 40,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 41,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 42,
-                "to": 39,
-                "kind": "control",
-                "label": "Write",
-                "relation": "kann in den Ordner schreiben"
-              },
-              {
-                "from": 43,
-                "to": 35,
-                "kind": "control",
-                "label": "GenericWrite",
-                "relation": "Schreibzugriff auf alle Eigenschaften (GenericWrite)"
-              },
-              {
-                "from": 44,
-                "to": 0,
-                "kind": "tierZero",
-                "label": "ControlsDomain",
-                "relation": "ist eine Tier-0-Gruppe"
-              },
-              {
-                "from": 44,
-                "to": 31,
-                "kind": "control",
-                "label": "EditGPO",
-                "relation": "kann das GPO bearbeiten"
-              },
-              {
-                "from": 45,
-                "to": 44,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 47,
-                "to": 0,
-                "kind": "delegation",
-                "label": "Unconstrained",
-                "relation": "uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers"
-              },
-              {
-                "from": 48,
-                "to": 7,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 48,
-                "to": 23,
-                "kind": "control",
-                "label": "GenericAll",
-                "relation": "Vollzugriff (GenericAll)"
-              },
-              {
-                "from": 49,
-                "to": 0,
-                "kind": "delegation",
-                "label": "Unconstrained",
-                "relation": "uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers"
-              },
-              {
-                "from": 49,
-                "to": 7,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 50,
-                "to": 2,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 50,
-                "to": 7,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 50,
-                "to": 11,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 50,
-                "to": 41,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 51,
-                "to": 6,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 52,
-                "to": 4,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 53,
-                "to": 7,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 54,
-                "to": 6,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 55,
-                "to": 19,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 56,
-                "to": 19,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 57,
-                "to": 0,
-                "kind": "credential",
-                "label": "DCSync",
-                "relation": "DCSync (Replikationsrechte auf der Domäne)"
-              },
-              {
-                "from": 58,
                 "to": 1,
                 "kind": "memberOf",
                 "label": "MemberOf",
                 "relation": "Gruppenmitgliedschaft"
               },
               {
-                "from": 59,
-                "to": 22,
+                "from": 8,
+                "to": 1,
                 "kind": "memberOf",
                 "label": "MemberOf",
                 "relation": "Gruppenmitgliedschaft"
               },
               {
-                "from": 60,
-                "to": 40,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
+                "from": 28,
+                "to": 18,
+                "kind": "control",
+                "label": "EditGPO",
+                "relation": "kann das GPO bearbeiten"
               },
               {
-                "from": 61,
-                "to": 7,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
+                "from": 29,
+                "to": 24,
+                "kind": "control",
+                "label": "Write",
+                "relation": "kann in den Ordner schreiben"
               },
               {
-                "from": 62,
-                "to": 7,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 63,
-                "to": 4,
-                "kind": "memberOf",
-                "label": "MemberOf",
-                "relation": "Gruppenmitgliedschaft"
-              },
-              {
-                "from": 64,
-                "to": 0,
+                "from": 30,
+                "to": 35,
                 "kind": "credential",
-                "label": "DCSync",
-                "relation": "DCSync (Replikationsrechte auf der Domäne)"
+                "label": "ReadGMSAPassword",
+                "relation": "kann das verwaltete Kennwort lesen"
               },
               {
-                "from": 65,
+                "from": 31,
+                "to": 36,
+                "kind": "credential",
+                "label": "ReadGMSAPassword",
+                "relation": "kann das verwaltete Kennwort lesen"
+              },
+              {
+                "from": 32,
+                "to": 41,
+                "kind": "control",
+                "label": "GenericWrite",
+                "relation": "Schreibzugriff auf alle Eigenschaften (GenericWrite)"
+              },
+              {
+                "from": 33,
+                "to": 16,
+                "kind": "control",
+                "label": "WriteDacl",
+                "relation": "WriteDacl (kann die Berechtigungen ändern)"
+              },
+              {
+                "from": 34,
+                "to": 41,
+                "kind": "control",
+                "label": "WriteDacl",
+                "relation": "WriteDacl (kann die Berechtigungen ändern)"
+              },
+              {
+                "from": 35,
+                "to": 2,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 36,
                 "to": 6,
                 "kind": "memberOf",
                 "label": "MemberOf",
                 "relation": "Gruppenmitgliedschaft"
               },
               {
-                "from": 66,
+                "from": 37,
+                "to": 3,
+                "kind": "control",
+                "label": "Owns",
+                "relation": "ist der Besitzer und kann daher die ACL umschreiben"
+              },
+              {
+                "from": 38,
+                "to": 6,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 39,
+                "to": 6,
+                "kind": "control",
+                "label": "Owns",
+                "relation": "ist der Besitzer und kann daher die ACL umschreiben"
+              },
+              {
+                "from": 39,
+                "to": 14,
+                "kind": "control",
+                "label": "GenericAll",
+                "relation": "Vollzugriff (GenericAll)"
+              },
+              {
+                "from": 40,
+                "to": 5,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 41,
+                "to": 44,
+                "kind": "contains",
+                "label": "Contains",
+                "relation": "enthält das Objekt"
+              },
+              {
+                "from": 42,
+                "to": 25,
+                "kind": "control",
+                "label": "Write",
+                "relation": "kann in den Ordner schreiben"
+              },
+              {
+                "from": 43,
+                "to": 22,
+                "kind": "control",
+                "label": "GenericWrite",
+                "relation": "Schreibzugriff auf alle Eigenschaften (GenericWrite)"
+              },
+              {
+                "from": 44,
                 "to": 7,
+                "kind": "delegation",
+                "label": "Unconstrained",
+                "relation": "uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers"
+              },
+              {
+                "from": 45,
+                "to": 28,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 47,
+                "to": 6,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 47,
+                "to": 12,
+                "kind": "control",
+                "label": "GenericAll",
+                "relation": "Vollzugriff (GenericAll)"
+              },
+              {
+                "from": 48,
+                "to": 6,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 48,
+                "to": 7,
+                "kind": "delegation",
+                "label": "Unconstrained",
+                "relation": "uneingeschränkte Delegierung: erbeutet das TGT eines zur Authentifizierung gezwungenen Domänencontrollers"
+              },
+              {
+                "from": 49,
+                "to": 1,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 49,
+                "to": 6,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 49,
+                "to": 8,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 49,
+                "to": 27,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 50,
+                "to": 5,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 51,
+                "to": 2,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 52,
+                "to": 6,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 53,
+                "to": 5,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 54,
+                "to": 38,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 55,
+                "to": 38,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 56,
+                "to": 16,
+                "kind": "credential",
+                "label": "DCSync",
+                "relation": "DCSync (Replikationsrechte auf der Domäne)"
+              },
+              {
+                "from": 57,
+                "to": 0,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 58,
+                "to": 40,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 59,
+                "to": 26,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 60,
+                "to": 6,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 61,
+                "to": 6,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 62,
+                "to": 2,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 63,
+                "to": 16,
+                "kind": "credential",
+                "label": "DCSync",
+                "relation": "DCSync (Replikationsrechte auf der Domäne)"
+              },
+              {
+                "from": 64,
+                "to": 5,
+                "kind": "memberOf",
+                "label": "MemberOf",
+                "relation": "Gruppenmitgliedschaft"
+              },
+              {
+                "from": 65,
+                "to": 6,
                 "kind": "memberOf",
                 "label": "MemberOf",
                 "relation": "Gruppenmitgliedschaft"
@@ -15935,8 +15815,8 @@
             "omittedNodes": 0
           },
           "graph": {
-            "nodes": 94,
-            "edges": 104,
+            "nodes": 92,
+            "edges": 103,
             "tierZeroPrincipals": 37
           }
         }
@@ -15956,13 +15836,883 @@
     "averageRiskScore": 67.17647058823529,
     "accounts": {
       "inactiveAfterDays": 90,
+      "privilegedGroups": {
+        "lead": "Die integrierten Gruppen mit administrativen Rechten und alle Benutzer darin, direkt oder über verschachtelte Gruppen. Ein Klick auf den Namen zeigt die Mitglieder.",
+        "note": null,
+        "groups": [
+          {
+            "name": "Account Operators",
+            "nestedGroups": [],
+            "computers": [],
+            "externalMembers": 0,
+            "members": [
+              {
+                "name": "MSOL_77c1d002",
+                "enabled": true,
+                "active": false,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": true,
+                "cannotBeDelegated": false,
+                "created": "2023-06-11",
+                "lastLogon": "2025-11-07",
+                "passwordLastSet": "2023-06-11",
+                "protectedUser": false,
+                "distinguishedName": "CN=MSOL_77c1d002,CN=Users,DC=lab,DC=local"
+              }
+            ]
+          },
+          {
+            "name": "Administrators",
+            "nestedGroups": [
+              "Domain Admins",
+              "Enterprise Admins"
+            ],
+            "computers": [],
+            "externalMembers": 0,
+            "members": [
+              {
+                "name": "Administrator",
+                "enabled": true,
+                "active": false,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2024-04-06",
+                "lastLogon": "2026-06-15",
+                "passwordLastSet": "2024-07-15",
+                "protectedUser": false,
+                "distinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "bob",
+                "enabled": true,
+                "active": false,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2020-09-14",
+                "lastLogon": "2026-09-03",
+                "passwordLastSet": null,
+                "protectedUser": false,
+                "distinguishedName": "CN=bob,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "breakglass01",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2023-12-28",
+                "lastLogon": "2026-12-12",
+                "passwordLastSet": "2023-09-19",
+                "protectedUser": false,
+                "distinguishedName": "CN=breakglass01,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "former.contractor",
+                "enabled": false,
+                "active": false,
+                "passwordNeverExpires": false,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2024-10-23",
+                "lastLogon": "2025-11-27",
+                "passwordLastSet": "2025-11-07",
+                "protectedUser": false,
+                "distinguishedName": "CN=former.contractor,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "helpdesk.lead",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": false,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2024-07-15",
+                "lastLogon": "2026-12-29",
+                "passwordLastSet": "2026-11-02",
+                "protectedUser": false,
+                "distinguishedName": "CN=helpdesk.lead,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "shadowadmin",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2022-01-27",
+                "lastLogon": "2026-12-17",
+                "passwordLastSet": "2026-09-23",
+                "protectedUser": false,
+                "distinguishedName": "CN=shadowadmin,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "smart.admin",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": true,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2022-08-15",
+                "lastLogon": "2026-12-30",
+                "passwordLastSet": "2025-01-31",
+                "protectedUser": false,
+                "distinguishedName": "CN=smart.admin,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "svc_adfs",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": true,
+                "cannotBeDelegated": false,
+                "created": "2023-09-19",
+                "lastLogon": "2026-12-31",
+                "passwordLastSet": "2025-04-01",
+                "protectedUser": false,
+                "distinguishedName": "CN=svc_adfs,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "svc_sql",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": true,
+                "cannotBeDelegated": false,
+                "created": "2020-12-23",
+                "lastLogon": "2026-11-22",
+                "passwordLastSet": "2024-10-23",
+                "protectedUser": false,
+                "distinguishedName": "CN=svc_sql,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "tier0-admin",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": false,
+                "lockedOut": false,
+                "smartCardRequired": true,
+                "serviceAccount": false,
+                "cannotBeDelegated": true,
+                "created": "2022-05-07",
+                "lastLogon": "2026-12-31",
+                "passwordLastSet": "2026-12-02",
+                "protectedUser": true,
+                "distinguishedName": "CN=tier0-admin,CN=Users,DC=lab,DC=local"
+              }
+            ]
+          },
+          {
+            "name": "Backup Operators",
+            "nestedGroups": [],
+            "computers": [],
+            "externalMembers": 0,
+            "members": [
+              {
+                "name": "bob",
+                "enabled": true,
+                "active": false,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2020-09-14",
+                "lastLogon": "2026-09-03",
+                "passwordLastSet": "2026-06-15",
+                "protectedUser": false,
+                "distinguishedName": "CN=bob,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "svc_backup",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": true,
+                "cannotBeDelegated": false,
+                "created": "2025-01-31",
+                "lastLogon": "2026-12-31",
+                "passwordLastSet": "2026-12-02",
+                "protectedUser": false,
+                "distinguishedName": "CN=svc_backup,CN=Users,DC=lab,DC=local"
+              }
+            ]
+          },
+          {
+            "name": "Cert Publishers",
+            "nestedGroups": [],
+            "computers": [
+              "DC01$",
+              "DC02$"
+            ],
+            "externalMembers": 0,
+            "members": []
+          },
+          {
+            "name": "DnsAdmins",
+            "nestedGroups": [
+              "Network Team"
+            ],
+            "computers": [],
+            "externalMembers": 1,
+            "members": [
+              {
+                "name": "alice",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": false,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2020-06-06",
+                "lastLogon": "2026-12-27",
+                "passwordLastSet": "2026-12-12",
+                "protectedUser": false,
+                "distinguishedName": "CN=alice,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "dns.ops",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": false,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2025-05-11",
+                "lastLogon": "2026-12-23",
+                "passwordLastSet": "2026-11-22",
+                "protectedUser": false,
+                "distinguishedName": "CN=dns.ops,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "net.admin1",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": false,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2025-08-19",
+                "lastLogon": "2026-12-23",
+                "passwordLastSet": "2026-11-22",
+                "protectedUser": false,
+                "distinguishedName": "CN=net.admin1,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "svc_dns",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": true,
+                "cannotBeDelegated": false,
+                "created": "2025-11-27",
+                "lastLogon": "2026-12-31",
+                "passwordLastSet": "2025-01-31",
+                "protectedUser": false,
+                "distinguishedName": "CN=svc_dns,CN=Users,DC=lab,DC=local"
+              }
+            ]
+          },
+          {
+            "name": "Domain Admins",
+            "nestedGroups": [
+              "Helpdesk Leads"
+            ],
+            "computers": [],
+            "externalMembers": 0,
+            "members": [
+              {
+                "name": "Administrator",
+                "enabled": true,
+                "active": false,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2024-04-06",
+                "lastLogon": "2026-06-15",
+                "passwordLastSet": "2024-07-15",
+                "protectedUser": false,
+                "distinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "bob",
+                "enabled": true,
+                "active": false,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2020-09-14",
+                "lastLogon": "2026-09-03",
+                "passwordLastSet": null,
+                "protectedUser": false,
+                "distinguishedName": "CN=bob,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "breakglass01",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2023-12-28",
+                "lastLogon": "2026-12-12",
+                "passwordLastSet": "2023-09-19",
+                "protectedUser": false,
+                "distinguishedName": "CN=breakglass01,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "former.contractor",
+                "enabled": false,
+                "active": false,
+                "passwordNeverExpires": false,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2024-10-23",
+                "lastLogon": "2025-11-27",
+                "passwordLastSet": "2025-11-07",
+                "protectedUser": false,
+                "distinguishedName": "CN=former.contractor,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "helpdesk.lead",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": false,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2024-07-15",
+                "lastLogon": "2026-12-29",
+                "passwordLastSet": "2026-11-02",
+                "protectedUser": false,
+                "distinguishedName": "CN=helpdesk.lead,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "shadowadmin",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2022-01-27",
+                "lastLogon": "2026-12-17",
+                "passwordLastSet": "2026-09-23",
+                "protectedUser": false,
+                "distinguishedName": "CN=shadowadmin,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "smart.admin",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": true,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2022-08-15",
+                "lastLogon": "2026-12-30",
+                "passwordLastSet": "2025-01-31",
+                "protectedUser": false,
+                "distinguishedName": "CN=smart.admin,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "svc_adfs",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": true,
+                "cannotBeDelegated": false,
+                "created": "2023-09-19",
+                "lastLogon": "2026-12-31",
+                "passwordLastSet": "2025-04-01",
+                "protectedUser": false,
+                "distinguishedName": "CN=svc_adfs,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "svc_sql",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": true,
+                "cannotBeDelegated": false,
+                "created": "2020-12-23",
+                "lastLogon": "2026-11-22",
+                "passwordLastSet": "2024-10-23",
+                "protectedUser": false,
+                "distinguishedName": "CN=svc_sql,CN=Users,DC=lab,DC=local"
+              },
+              {
+                "name": "tier0-admin",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": false,
+                "lockedOut": false,
+                "smartCardRequired": true,
+                "serviceAccount": false,
+                "cannotBeDelegated": true,
+                "created": "2022-05-07",
+                "lastLogon": "2026-12-31",
+                "passwordLastSet": "2026-12-02",
+                "protectedUser": true,
+                "distinguishedName": "CN=tier0-admin,CN=Users,DC=lab,DC=local"
+              }
+            ]
+          },
+          {
+            "name": "Enterprise Admins",
+            "nestedGroups": [],
+            "computers": [],
+            "externalMembers": 0,
+            "members": [
+              {
+                "name": "Administrator",
+                "enabled": true,
+                "active": false,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2024-04-06",
+                "lastLogon": "2026-06-15",
+                "passwordLastSet": "2024-07-15",
+                "protectedUser": false,
+                "distinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
+              }
+            ]
+          },
+          {
+            "name": "Print Operators",
+            "nestedGroups": [],
+            "computers": [
+              "PRINT-GW01$"
+            ],
+            "externalMembers": 0,
+            "members": []
+          },
+          {
+            "name": "Replicator",
+            "nestedGroups": [],
+            "computers": [],
+            "externalMembers": 0,
+            "members": []
+          },
+          {
+            "name": "Schema Admins",
+            "nestedGroups": [],
+            "computers": [],
+            "externalMembers": 0,
+            "members": [
+              {
+                "name": "Administrator",
+                "enabled": true,
+                "active": false,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": false,
+                "cannotBeDelegated": false,
+                "created": "2024-04-06",
+                "lastLogon": "2026-06-15",
+                "passwordLastSet": "2024-07-15",
+                "protectedUser": false,
+                "distinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
+              }
+            ]
+          },
+          {
+            "name": "Server Operators",
+            "nestedGroups": [],
+            "computers": [],
+            "externalMembers": 0,
+            "members": [
+              {
+                "name": "delegsvc",
+                "enabled": true,
+                "active": true,
+                "passwordNeverExpires": true,
+                "lockedOut": false,
+                "smartCardRequired": false,
+                "serviceAccount": true,
+                "cannotBeDelegated": false,
+                "created": "2021-10-19",
+                "lastLogon": "2026-11-02",
+                "passwordLastSet": "2025-08-19",
+                "protectedUser": false,
+                "distinguishedName": "CN=delegsvc,CN=Users,DC=lab,DC=local"
+              }
+            ]
+          }
+        ]
+      },
+      "serviceAccounts": {
+        "lead": "Verwaltete Dienstkonten (gMSA, dMSA), Benutzer mit einem Dienstprinzipalnamen (SPN) und Benutzer, deren Name auf ein Dienstkonto hinweist. Dienstkonten ohne diese Merkmale erkennt die Prüfung nicht. Ein Klick auf den Namen zeigt alle Attribute.",
+        "note": null,
+        "accounts": [
+          {
+            "name": "delegsvc",
+            "type": "Benutzer",
+            "recognizedBy": "SPN",
+            "enabled": true,
+            "active": true,
+            "privileged": true,
+            "passwordNeverExpires": true,
+            "passwordLastSet": "2025-08-19",
+            "lastLogon": "2026-11-02",
+            "encryption": "Nicht festgelegt",
+            "delegation": "Eingeschränkt",
+            "servicePrincipalNames": [
+              "cifs/delegsvc.lab.local"
+            ],
+            "delegationTargets": [
+              "cifs/file.lab.local"
+            ],
+            "privilegedGroups": [
+              "Server Operators"
+            ],
+            "passwordReaders": [],
+            "noPreAuthentication": false,
+            "reversibleEncryption": false,
+            "cannotBeDelegated": false,
+            "lockedOut": false,
+            "created": "2021-10-19",
+            "distinguishedName": "CN=delegsvc,CN=Users,DC=lab,DC=local"
+          },
+          {
+            "name": "gmsa_backup$",
+            "type": "gMSA",
+            "recognizedBy": "Verwaltetes Dienstkonto",
+            "enabled": true,
+            "active": null,
+            "privileged": true,
+            "passwordNeverExpires": null,
+            "passwordLastSet": null,
+            "lastLogon": null,
+            "encryption": null,
+            "delegation": null,
+            "servicePrincipalNames": [],
+            "delegationTargets": [],
+            "privilegedGroups": [
+              "Backup Operators"
+            ],
+            "passwordReaders": [
+              "LAB\\Backup Servers"
+            ],
+            "noPreAuthentication": null,
+            "reversibleEncryption": null,
+            "cannotBeDelegated": null,
+            "lockedOut": null,
+            "created": null,
+            "distinguishedName": "CN=gmsa_backup,CN=Managed Service Accounts,DC=lab,DC=local"
+          },
+          {
+            "name": "gmsa_deploy$",
+            "type": "gMSA",
+            "recognizedBy": "Verwaltetes Dienstkonto",
+            "enabled": true,
+            "active": null,
+            "privileged": true,
+            "passwordNeverExpires": null,
+            "passwordLastSet": null,
+            "lastLogon": null,
+            "encryption": null,
+            "delegation": null,
+            "servicePrincipalNames": [],
+            "delegationTargets": [],
+            "privilegedGroups": [
+              "Domain Admins"
+            ],
+            "passwordReaders": [
+              "LAB\\Domain Computers"
+            ],
+            "noPreAuthentication": null,
+            "reversibleEncryption": null,
+            "cannotBeDelegated": null,
+            "lockedOut": null,
+            "created": null,
+            "distinguishedName": "CN=gmsa_deploy,CN=Managed Service Accounts,DC=lab,DC=local"
+          },
+          {
+            "name": "gmsa_web$",
+            "type": "gMSA",
+            "recognizedBy": "Verwaltetes Dienstkonto",
+            "enabled": true,
+            "active": null,
+            "privileged": false,
+            "passwordNeverExpires": null,
+            "passwordLastSet": null,
+            "lastLogon": null,
+            "encryption": null,
+            "delegation": null,
+            "servicePrincipalNames": [],
+            "delegationTargets": [],
+            "privilegedGroups": [],
+            "passwordReaders": [
+              "LAB\\Web Servers"
+            ],
+            "noPreAuthentication": null,
+            "reversibleEncryption": null,
+            "cannotBeDelegated": null,
+            "lockedOut": null,
+            "created": null,
+            "distinguishedName": "CN=gmsa_web,CN=Managed Service Accounts,DC=lab,DC=local"
+          },
+          {
+            "name": "legacyapp",
+            "type": "Benutzer",
+            "recognizedBy": "SPN",
+            "enabled": true,
+            "active": false,
+            "privileged": false,
+            "passwordNeverExpires": true,
+            "passwordLastSet": "2022-11-23",
+            "lastLogon": "2026-06-15",
+            "encryption": "DES",
+            "delegation": "Keine",
+            "servicePrincipalNames": [
+              "HTTP/legacy.lab.local"
+            ],
+            "delegationTargets": [],
+            "privilegedGroups": [],
+            "passwordReaders": [],
+            "noPreAuthentication": true,
+            "reversibleEncryption": true,
+            "cannotBeDelegated": false,
+            "lockedOut": false,
+            "created": "2021-07-11",
+            "distinguishedName": "CN=legacyapp,CN=Users,DC=lab,DC=local"
+          },
+          {
+            "name": "MSOL_4f2a91c3",
+            "type": "Benutzer",
+            "recognizedBy": "Name",
+            "enabled": true,
+            "active": true,
+            "privileged": false,
+            "passwordNeverExpires": true,
+            "passwordLastSet": "2024-07-15",
+            "lastLogon": "2026-12-31",
+            "encryption": "Nicht festgelegt",
+            "delegation": "Keine",
+            "servicePrincipalNames": [],
+            "delegationTargets": [],
+            "privilegedGroups": [],
+            "passwordReaders": [],
+            "noPreAuthentication": false,
+            "reversibleEncryption": false,
+            "cannotBeDelegated": false,
+            "lockedOut": false,
+            "created": "2023-03-03",
+            "distinguishedName": "CN=MSOL_4f2a91c3,CN=Users,DC=lab,DC=local"
+          },
+          {
+            "name": "MSOL_77c1d002",
+            "type": "Benutzer",
+            "recognizedBy": "Name",
+            "enabled": true,
+            "active": false,
+            "privileged": true,
+            "passwordNeverExpires": true,
+            "passwordLastSet": "2023-06-11",
+            "lastLogon": "2025-11-07",
+            "encryption": "Nicht festgelegt",
+            "delegation": "Keine",
+            "servicePrincipalNames": [],
+            "delegationTargets": [],
+            "privilegedGroups": [
+              "Account Operators"
+            ],
+            "passwordReaders": [],
+            "noPreAuthentication": false,
+            "reversibleEncryption": false,
+            "cannotBeDelegated": false,
+            "lockedOut": false,
+            "created": "2023-06-11",
+            "distinguishedName": "CN=MSOL_77c1d002,CN=Users,DC=lab,DC=local"
+          },
+          {
+            "name": "svc_adfs",
+            "type": "Benutzer",
+            "recognizedBy": "SPN",
+            "enabled": true,
+            "active": true,
+            "privileged": true,
+            "passwordNeverExpires": true,
+            "passwordLastSet": "2025-04-01",
+            "lastLogon": "2026-12-31",
+            "encryption": "Nicht festgelegt",
+            "delegation": "Keine",
+            "servicePrincipalNames": [
+              "host/adfs.lab.local"
+            ],
+            "delegationTargets": [],
+            "privilegedGroups": [
+              "Administrators",
+              "Domain Admins"
+            ],
+            "passwordReaders": [],
+            "noPreAuthentication": false,
+            "reversibleEncryption": false,
+            "cannotBeDelegated": false,
+            "lockedOut": false,
+            "created": "2023-09-19",
+            "distinguishedName": "CN=svc_adfs,CN=Users,DC=lab,DC=local"
+          },
+          {
+            "name": "svc_backup",
+            "type": "Benutzer",
+            "recognizedBy": "Name",
+            "enabled": true,
+            "active": true,
+            "privileged": true,
+            "passwordNeverExpires": true,
+            "passwordLastSet": "2026-12-02",
+            "lastLogon": "2026-12-31",
+            "encryption": "Nicht festgelegt",
+            "delegation": "Keine",
+            "servicePrincipalNames": [],
+            "delegationTargets": [],
+            "privilegedGroups": [
+              "Backup Operators"
+            ],
+            "passwordReaders": [],
+            "noPreAuthentication": false,
+            "reversibleEncryption": false,
+            "cannotBeDelegated": false,
+            "lockedOut": false,
+            "created": "2025-01-31",
+            "distinguishedName": "CN=svc_backup,CN=Users,DC=lab,DC=local"
+          },
+          {
+            "name": "svc_dns",
+            "type": "Benutzer",
+            "recognizedBy": "Name",
+            "enabled": true,
+            "active": true,
+            "privileged": true,
+            "passwordNeverExpires": true,
+            "passwordLastSet": "2025-01-31",
+            "lastLogon": "2026-12-31",
+            "encryption": "Nicht festgelegt",
+            "delegation": "Keine",
+            "servicePrincipalNames": [],
+            "delegationTargets": [],
+            "privilegedGroups": [
+              "DnsAdmins"
+            ],
+            "passwordReaders": [],
+            "noPreAuthentication": false,
+            "reversibleEncryption": false,
+            "cannotBeDelegated": false,
+            "lockedOut": false,
+            "created": "2025-11-27",
+            "distinguishedName": "CN=svc_dns,CN=Users,DC=lab,DC=local"
+          },
+          {
+            "name": "svc_sql",
+            "type": "Benutzer",
+            "recognizedBy": "SPN",
+            "enabled": true,
+            "active": true,
+            "privileged": true,
+            "passwordNeverExpires": true,
+            "passwordLastSet": "2024-10-23",
+            "lastLogon": "2026-11-22",
+            "encryption": "RC4",
+            "delegation": "Uneingeschränkt",
+            "servicePrincipalNames": [
+              "MSSQLSvc/sql.lab.local:1433"
+            ],
+            "delegationTargets": [],
+            "privilegedGroups": [
+              "Administrators",
+              "Domain Admins"
+            ],
+            "passwordReaders": [],
+            "noPreAuthentication": false,
+            "reversibleEncryption": false,
+            "cannotBeDelegated": false,
+            "lockedOut": false,
+            "created": "2020-12-23",
+            "distinguishedName": "CN=svc_sql,CN=Users,DC=lab,DC=local"
+          }
+        ]
+      },
       "users": {
-        "lead": "Alle Benutzerkonten der Domäne. Deaktivierte Konten tragen keine weiteren Merkmale. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+        "lead": "Alle Benutzerkonten der Domäne. Ein Klick auf einen Wert zeigt die Benutzer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
         "complete": true,
         "note": null,
         "total": 21,
         "enabled": 18,
         "flags": [
+          {
+            "key": "enabled",
+            "label": "Aktiviert",
+            "text": "Das Konto ist aktiviert.",
+            "risk": false,
+            "checkId": null,
+            "count": 18
+          },
+          {
+            "key": "disabled",
+            "label": "Deaktiviert",
+            "text": "Das Konto ist deaktiviert. Markiert werden dafür nur die uneingeschränkte Delegierung und die primäre Gruppe.",
+            "risk": false,
+            "checkId": null,
+            "count": 3
+          },
+          {
+            "key": "active",
+            "label": "Aktiv",
+            "text": "Aktiviert und nicht inaktiv.",
+            "risk": false,
+            "checkId": null,
+            "count": 14
+          },
           {
             "key": "inactive",
             "label": "Inaktiv",
@@ -15970,6 +16720,22 @@
             "risk": true,
             "checkId": "AD-0401",
             "count": 4
+          },
+          {
+            "key": "accessDenied",
+            "label": "Zugriff verweigert",
+            "text": "Das Konto wurde gefunden, aber sein Zustand war für das Prüfkonto nicht lesbar. Es zählt weder als aktiviert noch als deaktiviert. Objekte, die das Prüfkonto gar nicht sieht, fehlen in der Liste.",
+            "risk": true,
+            "checkId": null,
+            "count": 0
+          },
+          {
+            "key": "lockedOut",
+            "label": "Gesperrt",
+            "text": "Das Konto war zum Zeitpunkt der Prüfung nach Fehlanmeldungen gesperrt.",
+            "risk": false,
+            "checkId": null,
+            "count": 0
           },
           {
             "key": "neverLoggedOn",
@@ -16037,10 +16803,34 @@
           },
           {
             "key": "unconstrainedDelegation",
-            "label": "Uneingeschränkte Delegierung",
+            "label": "Uneingeschränkte Delegierung (aktiviert)",
             "text": "Das Konto kann sich als jeder Benutzer ausgeben, der sich an seinem Dienst anmeldet.",
             "risk": true,
             "checkId": "AD-0701",
+            "count": 1
+          },
+          {
+            "key": "unconstrainedDelegationDisabled",
+            "label": "Uneingeschränkte Delegierung (deaktiviert)",
+            "text": "Das Konto ist deaktiviert, das Recht ist aber noch eingetragen und gilt wieder, sobald es jemand aktiviert.",
+            "risk": true,
+            "checkId": null,
+            "count": 0
+          },
+          {
+            "key": "badPrimaryGroup",
+            "label": "Falsche primäre Gruppe",
+            "text": "Die primäre Gruppe ist weder Domain Users (513) noch Domain Guests (514).",
+            "risk": true,
+            "checkId": null,
+            "count": 2
+          },
+          {
+            "key": "desEnabled",
+            "label": "DES aktiviert",
+            "text": "Das Konto darf Kerberos-Tickets mit DES verwenden. Diese Verschlüsselung gilt als gebrochen.",
+            "risk": true,
+            "checkId": "AD-0504",
             "count": 1
           },
           {
@@ -16058,22 +16848,6 @@
             "risk": false,
             "checkId": null,
             "count": 16
-          },
-          {
-            "key": "lockedOut",
-            "label": "Gesperrt",
-            "text": "Das Konto war zum Zeitpunkt der Prüfung nach Fehlanmeldungen gesperrt.",
-            "risk": false,
-            "checkId": null,
-            "count": 0
-          },
-          {
-            "key": "disabled",
-            "label": "Deaktiviert",
-            "text": "Das Konto ist deaktiviert. Weitere Merkmale werden dafür nicht gesetzt.",
-            "risk": false,
-            "checkId": null,
-            "count": 3
           }
         ],
         "accounts": [
@@ -16081,11 +16855,12 @@
             "name": "Administrator",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-06-14",
-            "passwordLastSet": "2024-07-14",
-            "created": "2024-04-05",
+            "lastLogon": "2026-06-15",
+            "passwordLastSet": "2024-07-15",
+            "created": "2024-04-06",
             "location": "CN=Users",
             "flags": [
+              "enabled",
               "inactive",
               "passwordNeverExpires",
               "passwordOld",
@@ -16096,11 +16871,13 @@
             "name": "alice",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-26",
+            "lastLogon": "2026-12-27",
             "passwordLastSet": null,
-            "created": "2020-06-05",
+            "created": "2020-06-06",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "privileged"
             ]
           },
@@ -16108,13 +16885,15 @@
             "name": "bob",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-09-02",
+            "lastLogon": "2026-09-03",
             "passwordLastSet": null,
-            "created": "2020-09-13",
+            "created": "2020-09-14",
             "location": "CN=Users",
             "flags": [
+              "enabled",
               "inactive",
               "passwordNeverExpires",
+              "badPrimaryGroup",
               "sidHistory",
               "privileged"
             ]
@@ -16123,11 +16902,13 @@
             "name": "breakglass01",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-11",
-            "passwordLastSet": "2023-09-18",
-            "created": "2023-12-27",
+            "lastLogon": "2026-12-12",
+            "passwordLastSet": "2023-09-19",
+            "created": "2023-12-28",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "passwordNeverExpires",
               "passwordOld",
               "privileged"
@@ -16139,7 +16920,7 @@
             "operatingSystem": null,
             "lastLogon": null,
             "passwordLastSet": null,
-            "created": "2021-04-01",
+            "created": "2021-04-02",
             "location": "CN=Users",
             "flags": [
               "disabled"
@@ -16149,11 +16930,13 @@
             "name": "delegsvc",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-11-01",
-            "passwordLastSet": "2025-08-18",
-            "created": "2021-10-18",
+            "lastLogon": "2026-11-02",
+            "passwordLastSet": "2025-08-19",
+            "created": "2021-10-19",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "passwordNeverExpires",
               "passwordOld",
               "servicePrincipalName",
@@ -16164,11 +16947,13 @@
             "name": "dns.ops",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-22",
-            "passwordLastSet": "2026-11-21",
-            "created": "2025-05-10",
+            "lastLogon": "2026-12-23",
+            "passwordLastSet": "2026-11-22",
+            "created": "2025-05-11",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "privileged"
             ]
           },
@@ -16176,9 +16961,9 @@
             "name": "former.contractor",
             "enabled": false,
             "operatingSystem": null,
-            "lastLogon": "2025-11-26",
-            "passwordLastSet": "2025-11-06",
-            "created": "2024-10-22",
+            "lastLogon": "2025-11-27",
+            "passwordLastSet": "2025-11-07",
+            "created": "2024-10-23",
             "location": "CN=Users",
             "flags": [
               "disabled"
@@ -16188,11 +16973,13 @@
             "name": "helpdesk.lead",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-28",
-            "passwordLastSet": "2026-11-01",
-            "created": "2024-07-14",
+            "lastLogon": "2026-12-29",
+            "passwordLastSet": "2026-11-02",
+            "created": "2024-07-15",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "privileged"
             ]
           },
@@ -16201,8 +16988,8 @@
             "enabled": false,
             "operatingSystem": null,
             "lastLogon": null,
-            "passwordLastSet": "2024-04-05",
-            "created": "2022-11-22",
+            "passwordLastSet": "2024-04-06",
+            "created": "2022-11-23",
             "location": "CN=Users",
             "flags": [
               "disabled"
@@ -16212,11 +16999,12 @@
             "name": "legacyapp",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-06-14",
-            "passwordLastSet": "2022-11-22",
-            "created": "2021-07-10",
+            "lastLogon": "2026-06-15",
+            "passwordLastSet": "2022-11-23",
+            "created": "2021-07-11",
             "location": "CN=Users",
             "flags": [
+              "enabled",
               "inactive",
               "passwordNotRequired",
               "passwordNeverExpires",
@@ -16224,6 +17012,7 @@
               "reversibleEncryption",
               "noPreAuthentication",
               "servicePrincipalName",
+              "desEnabled",
               "sidHistory"
             ]
           },
@@ -16231,11 +17020,13 @@
             "name": "MSOL_4f2a91c3",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2024-07-14",
-            "created": "2023-03-02",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2024-07-15",
+            "created": "2023-03-03",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "passwordNeverExpires",
               "passwordOld"
             ]
@@ -16244,11 +17035,12 @@
             "name": "MSOL_77c1d002",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2025-11-06",
-            "passwordLastSet": "2023-06-10",
-            "created": "2023-06-10",
+            "lastLogon": "2025-11-07",
+            "passwordLastSet": "2023-06-11",
+            "created": "2023-06-11",
             "location": "CN=Users",
             "flags": [
+              "enabled",
               "inactive",
               "passwordNeverExpires",
               "passwordOld",
@@ -16259,11 +17051,13 @@
             "name": "net.admin1",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-22",
-            "passwordLastSet": "2026-11-21",
-            "created": "2025-08-18",
+            "lastLogon": "2026-12-23",
+            "passwordLastSet": "2026-11-22",
+            "created": "2025-08-19",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "privileged"
             ]
           },
@@ -16271,12 +17065,15 @@
             "name": "shadowadmin",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-16",
+            "lastLogon": "2026-12-17",
             "passwordLastSet": null,
-            "created": "2022-01-26",
+            "created": "2022-01-27",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "passwordNeverExpires",
+              "badPrimaryGroup",
               "privileged"
             ]
           },
@@ -16284,11 +17081,13 @@
             "name": "smart.admin",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-29",
-            "passwordLastSet": "2025-01-30",
-            "created": "2022-08-14",
+            "lastLogon": "2026-12-30",
+            "passwordLastSet": "2025-01-31",
+            "created": "2022-08-15",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "passwordNeverExpires",
               "passwordOld",
               "privileged"
@@ -16298,11 +17097,13 @@
             "name": "svc_adfs",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2025-03-31",
-            "created": "2023-09-18",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2025-04-01",
+            "created": "2023-09-19",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "passwordNeverExpires",
               "passwordOld",
               "servicePrincipalName",
@@ -16313,11 +17114,13 @@
             "name": "svc_backup",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-01",
-            "created": "2025-01-30",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-02",
+            "created": "2025-01-31",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "passwordNeverExpires",
               "privileged"
             ]
@@ -16326,11 +17129,13 @@
             "name": "svc_dns",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2025-01-30",
-            "created": "2025-11-26",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2025-01-31",
+            "created": "2025-11-27",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "passwordNeverExpires",
               "passwordOld",
               "privileged"
@@ -16340,11 +17145,13 @@
             "name": "svc_sql",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-11-21",
-            "passwordLastSet": "2024-10-22",
-            "created": "2020-12-22",
+            "lastLogon": "2026-11-22",
+            "passwordLastSet": "2024-10-23",
+            "created": "2020-12-23",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "passwordHint",
               "passwordNeverExpires",
               "passwordOld",
@@ -16357,23 +17164,49 @@
             "name": "tier0-admin",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-30",
+            "lastLogon": "2026-12-31",
             "passwordLastSet": null,
-            "created": "2022-05-06",
+            "created": "2022-05-07",
             "location": "CN=Users",
             "flags": [
+              "enabled",
+              "active",
               "privileged"
             ]
           }
         ]
       },
       "computers": {
-        "lead": "Alle Computerkonten der Domäne. Deaktivierte Konten tragen keine weiteren Merkmale. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+        "lead": "Alle Computerkonten der Domäne. Ein Klick auf einen Wert zeigt die Computer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
         "complete": true,
         "note": null,
         "total": 18,
         "enabled": 17,
         "flags": [
+          {
+            "key": "enabled",
+            "label": "Aktiviert",
+            "text": "Das Konto ist aktiviert.",
+            "risk": false,
+            "checkId": null,
+            "count": 17
+          },
+          {
+            "key": "disabled",
+            "label": "Deaktiviert",
+            "text": "Das Konto ist deaktiviert. Inaktivität, altes Kennwort und fehlendes LAPS werden dafür nicht markiert.",
+            "risk": false,
+            "checkId": null,
+            "count": 1
+          },
+          {
+            "key": "active",
+            "label": "Aktiv",
+            "text": "Aktiviert und nicht inaktiv. Domänencontroller zählen immer als aktiv, solange sie aktiviert sind.",
+            "risk": false,
+            "checkId": null,
+            "count": 15
+          },
           {
             "key": "inactive",
             "label": "Inaktiv",
@@ -16381,6 +17214,14 @@
             "risk": true,
             "checkId": "AD-0402",
             "count": 2
+          },
+          {
+            "key": "accessDenied",
+            "label": "Zugriff verweigert",
+            "text": "Das Konto wurde gefunden, aber sein Zustand war für das Prüfkonto nicht lesbar. Es zählt weder als aktiviert noch als deaktiviert. Objekte, die das Prüfkonto gar nicht sieht, fehlen in der Liste.",
+            "risk": true,
+            "checkId": null,
+            "count": 0
           },
           {
             "key": "neverLoggedOn",
@@ -16424,10 +17265,34 @@
           },
           {
             "key": "unconstrainedDelegation",
-            "label": "Uneingeschränkte Delegierung",
+            "label": "Uneingeschränkte Delegierung (aktiviert)",
             "text": "Der Computer kann sich als jeder Benutzer ausgeben, der sich an ihm anmeldet. Bei Domänencontrollern ist das normal und nicht markiert.",
             "risk": true,
             "checkId": "AD-0703",
+            "count": 1
+          },
+          {
+            "key": "unconstrainedDelegationDisabled",
+            "label": "Uneingeschränkte Delegierung (deaktiviert)",
+            "text": "Das Konto ist deaktiviert, das Recht ist aber noch eingetragen und gilt wieder, sobald es jemand aktiviert.",
+            "risk": true,
+            "checkId": null,
+            "count": 0
+          },
+          {
+            "key": "badPrimaryGroup",
+            "label": "Falsche primäre Gruppe",
+            "text": "Die primäre Gruppe ist nicht die vorgesehene: Domain Computers (515), Domain Controllers (516) oder Read-only Domain Controllers (521).",
+            "risk": true,
+            "checkId": null,
+            "count": 2
+          },
+          {
+            "key": "reversibleEncryption",
+            "label": "Umkehrbare Verschlüsselung",
+            "text": "Das Kennwort wird so gespeichert, dass es sich zurückrechnen lässt.",
+            "risk": true,
+            "checkId": null,
             "count": 1
           },
           {
@@ -16445,14 +17310,6 @@
             "risk": false,
             "checkId": null,
             "count": 2
-          },
-          {
-            "key": "disabled",
-            "label": "Deaktiviert",
-            "text": "Das Konto ist deaktiviert. Weitere Merkmale werden dafür nicht gesetzt.",
-            "risk": false,
-            "checkId": null,
-            "count": 1
           }
         ],
         "accounts": [
@@ -16461,10 +17318,11 @@
             "enabled": true,
             "operatingSystem": null,
             "lastLogon": null,
-            "passwordLastSet": "2025-11-26",
-            "created": "2022-06-05",
+            "passwordLastSet": "2025-11-27",
+            "created": "2022-06-06",
             "location": "CN=Computers",
             "flags": [
+              "enabled",
               "inactive",
               "neverLoggedOn",
               "passwordOld"
@@ -16474,11 +17332,13 @@
             "name": "DC01",
             "enabled": true,
             "operatingSystem": "Windows Server 2012 R2 Standard",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-21",
-            "created": "2018-10-14",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-22",
+            "created": "2018-10-15",
             "location": "OU=Domain Controllers",
             "flags": [
+              "enabled",
+              "active",
               "domainController"
             ]
           },
@@ -16486,11 +17346,13 @@
             "name": "DC02",
             "enabled": true,
             "operatingSystem": "Windows Server 2019 Standard",
-            "lastLogon": "2026-11-01",
-            "passwordLastSet": "2026-09-02",
-            "created": "2019-04-22",
+            "lastLogon": "2026-11-02",
+            "passwordLastSet": "2026-09-03",
+            "created": "2019-04-23",
             "location": "OU=Domain Controllers",
             "flags": [
+              "enabled",
+              "active",
               "domainController"
             ]
           },
@@ -16498,31 +17360,39 @@
             "name": "LT-W11-001",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-26",
-            "created": "2025-07-19",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-27",
+            "created": "2025-07-20",
             "location": "OU=Laptops",
-            "flags": []
+            "flags": [
+              "enabled",
+              "active"
+            ]
           },
           {
             "name": "LT-W11-002",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-28",
-            "created": "2026-01-25",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-29",
+            "created": "2026-01-26",
             "location": "OU=Laptops",
-            "flags": []
+            "flags": [
+              "enabled",
+              "active"
+            ]
           },
           {
             "name": "PRE2K-PRINT01",
             "enabled": true,
             "operatingSystem": null,
             "lastLogon": null,
-            "passwordLastSet": "2026-11-16",
-            "created": "2026-11-16",
+            "passwordLastSet": "2026-11-17",
+            "created": "2026-11-17",
             "location": "CN=Computers",
             "flags": [
+              "enabled",
+              "active",
               "neverLoggedOn",
               "passwordNotRequired"
             ]
@@ -16531,21 +17401,26 @@
             "name": "SRV-APP01",
             "enabled": true,
             "operatingSystem": "Windows Server 2022 Standard",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-19",
-            "created": "2027-02-09",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-20",
+            "created": "2027-02-10",
             "location": "OU=Servers",
-            "flags": []
+            "flags": [
+              "enabled",
+              "active"
+            ]
           },
           {
             "name": "SRV-FILE01",
             "enabled": true,
             "operatingSystem": "Windows Server 2012 R2 Standard",
-            "lastLogon": "2026-12-29",
-            "passwordLastSet": "2026-12-01",
-            "created": "2020-05-06",
+            "lastLogon": "2026-12-30",
+            "passwordLastSet": "2026-12-02",
+            "created": "2020-05-07",
             "location": "OU=Servers",
             "flags": [
+              "enabled",
+              "active",
               "unsupportedSystem",
               "noLaps"
             ]
@@ -16554,26 +17429,32 @@
             "name": "SRV-OLD01",
             "enabled": true,
             "operatingSystem": "Windows Server 2003",
-            "lastLogon": "2026-12-11",
-            "passwordLastSet": "2025-11-26",
-            "created": "2019-10-29",
+            "lastLogon": "2026-12-12",
+            "passwordLastSet": "2025-11-27",
+            "created": "2019-10-30",
             "location": "OU=Legacy,OU=Servers",
             "flags": [
+              "enabled",
+              "active",
               "passwordOld",
               "unsupportedSystem",
               "noLaps",
-              "unconstrainedDelegation"
+              "unconstrainedDelegation",
+              "badPrimaryGroup",
+              "reversibleEncryption"
             ]
           },
           {
             "name": "WKS-001",
             "enabled": true,
             "operatingSystem": "Windows 7 Professional",
-            "lastLogon": "2026-12-28",
-            "passwordLastSet": "2026-12-06",
-            "created": "2020-11-12",
+            "lastLogon": "2026-12-29",
+            "passwordLastSet": "2026-12-07",
+            "created": "2020-11-13",
             "location": "CN=Computers",
             "flags": [
+              "enabled",
+              "active",
               "unsupportedSystem",
               "noLaps"
             ]
@@ -16582,9 +17463,9 @@
             "name": "WKS-001 CNF:0f1e2d3c",
             "enabled": false,
             "operatingSystem": "Windows 7 Professional",
-            "lastLogon": "2026-03-06",
+            "lastLogon": "2026-03-07",
             "passwordLastSet": null,
-            "created": "2021-11-27",
+            "created": "2021-11-28",
             "location": "CN=Computers",
             "flags": [
               "disabled"
@@ -16594,11 +17475,13 @@
             "name": "WKS-002",
             "enabled": true,
             "operatingSystem": "Windows 10 Enterprise",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-11",
-            "created": "2021-05-21",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-12",
+            "created": "2021-05-22",
             "location": "OU=Workstations",
             "flags": [
+              "enabled",
+              "active",
               "unsupportedSystem"
             ]
           },
@@ -16606,23 +17489,27 @@
             "name": "WKS-003",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-13",
-            "created": "2022-12-12",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-14",
+            "created": "2022-12-13",
             "location": "CN=Computers",
             "flags": [
-              "noLaps"
+              "enabled",
+              "active",
+              "noLaps",
+              "badPrimaryGroup"
             ]
           },
           {
             "name": "WKS-OLD07",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-06-04",
-            "passwordLastSet": "2026-05-30",
-            "created": "2023-06-20",
+            "lastLogon": "2026-06-05",
+            "passwordLastSet": "2026-05-31",
+            "created": "2023-06-21",
             "location": "CN=Computers",
             "flags": [
+              "enabled",
               "inactive",
               "passwordOld"
             ]
@@ -16631,31 +17518,39 @@
             "name": "WKS-W11-001",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-19",
-            "created": "2023-12-27",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-20",
+            "created": "2023-12-28",
             "location": "OU=Workstations",
-            "flags": []
+            "flags": [
+              "enabled",
+              "active"
+            ]
           },
           {
             "name": "WKS-W11-002",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-29",
-            "passwordLastSet": "2026-12-22",
-            "created": "2024-07-04",
+            "lastLogon": "2026-12-30",
+            "passwordLastSet": "2026-12-23",
+            "created": "2024-07-05",
             "location": "OU=Workstations",
-            "flags": []
+            "flags": [
+              "enabled",
+              "active"
+            ]
           },
           {
             "name": "WKS-W11-003",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-24",
-            "created": "2025-01-10",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-25",
+            "created": "2025-01-11",
             "location": "OU=Workstations",
             "flags": [
+              "enabled",
+              "active",
               "noLaps"
             ]
           },
@@ -16663,11 +17558,13 @@
             "name": "WKS-W11-004",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-29",
-            "passwordLastSet": "2026-12-27",
-            "created": "2026-08-03",
+            "lastLogon": "2026-12-30",
+            "passwordLastSet": "2026-12-28",
+            "created": "2026-08-04",
             "location": "OU=Workstations",
             "flags": [
+              "enabled",
+              "active",
               "noLaps"
             ]
           }

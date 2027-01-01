@@ -377,7 +377,7 @@ public class TimelineTests : IDisposable
         Write("3.json", Doc("other.local", Now.AddDays(-9), true, ("A", "Fail")));
         Write("4.json", Doc("lab.local", Now.AddDays(-8), false, ("A", "Fail")));        // a live run next to a simulated one
         Write("5.json", Doc("lab.local", Now.AddDays(1), true, ("A", "Fail")));          // newer than this run
-        Write("6.json", Doc("lab.local", Now.AddDays(-20), true, ("A", "Fail")));        // the same time as the first
+        Write("6.json", Doc("lab.local", Now.AddDays(-20), true, ("A", "Pass")));        // the same time as the first, other results
         File.WriteAllText(Path.Combine(_directory, "7.json"), "{ broken");
         File.WriteAllText(Path.Combine(_directory, "notes.txt"), "ignored");
 

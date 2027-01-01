@@ -43,13 +43,13 @@ ad-security-scanner  ──►  *.json  ──►  *.html   dashboard: filter, s
 
 - **170 checks in 13 audit areas**: accounts, privileged access, Kerberos, delegation, ACLs, Group Policy, certificate services, Configuration Manager, trusts,
   logging and more.
-- **Attack path explorer**: an interactive graph from ordinary accounts to Tier 0 with ten ready-made queries, a path finder between two objects and the choke
+- **Attack path explorer**: an interactive graph from ordinary accounts to domain takeover with ten ready-made queries, a path finder between two objects and the choke
   points where one fix closes several paths ([how to use it](docs/ATTACK-PATHS.md)).
 - **Findings you can act on**: every finding has the affected objects, the risk, the fix and how to validate it; CVSS v3.1 and MITRE ATT&CK where available.
 - **Posture score**: an index from 0 to 100 with a grade, per audit area and overall ([how it is computed](docs/SCORING.md)).
-- **Action plan**: open findings grouped into work packages with owner, effort and the index after each package.
+- **Action plan**: open findings grouped into work packages with owner and effort.
 - **Group Policy analysis**: links, coverage, problems, and a comparison with security baselines.
-- **Timeline**: compare runs and see what is new, fixed, back again or overdue.
+- **Index dashboard**: from the second scan of a domain on, a document of its own shows the measured index over all scans and what is new, fixed, back again or overdue.
 - **Accepted risks and status**: record decisions and planned fixes in JSON files next to the scan.
 - **All accounts**: lists of every user and computer account, with inactive ones, passwords that may be empty and more as filters.
 - **For automation**: `--fail-on` sets the exit code when findings are open.
@@ -87,7 +87,7 @@ dotnet publish src/ADSecurityScanner -c Release -r win-x64 --self-contained true
 ad-security-scanner --domain corp.example.com                  # one domain
 ad-security-scanner --passive                                  # LDAP and SYSVOL only
 ad-security-scanner --language en,de --customer "Example Ltd"  # both languages, name in the dashboard
-ad-security-scanner --history reports                          # compare with earlier runs
+ad-security-scanner --history old.html index.json              # index dashboard from chosen earlier reports
 ```
 
 | Option | Purpose |
@@ -97,7 +97,7 @@ ad-security-scanner --history reports                          # compare with ea
 | `--language en\|de\|en,de\|all` | language of the files and the console |
 | `--passive` | no connection to individual servers |
 | `--exceptions <file>` / `--tracking <file>` / `--evidence <file>` | accepted risks, status of findings, evidence about processes |
-| `--history <folder>` | timeline over earlier runs |
+| `--history <path> …` | earlier reports, an index document (JSON or HTML) or folders for the index dashboard; default: the folder of the results |
 | `--customer <name>` / `--author <name>` / `--no-report` | names in the dashboard, or the findings file only |
 | `--anonymize` | pseudonyms instead of names |
 | `--fail-on critical\|high\|medium\|any` | exit code 4 when findings are open |

@@ -1997,6 +1997,60 @@
  ],
  "PrivilegedGroups": [
   {
+   "Name": "Group Policy Creator Owners",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Replicator",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": true,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Read-only Domain Controllers",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": true,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Enterprise Read-only Domain Controllers",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": true,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Key Admins",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
+   "Name": "Enterprise Key Admins",
+   "DirectMembers": [],
+   "NestedGroups": [],
+   "EffectiveUsers": [],
+   "IsInformational": false,
+   "ExternalMemberCount": 0,
+   "ComputerMembers": []
+  },
+  {
    "Name": "Domain Admins",
    "DirectMembers": [
     "Administrator",
@@ -2005,6 +2059,19 @@
    ],
    "NestedGroups": [],
    "EffectiveUsers": [
+    {
+     "SamAccountName": "Administrator",
+     "Enabled": true,
+     "LastLogon": "@-20d",
+     "PasswordLastSet": "@-120d",
+     "IsServiceAccount": false,
+     "PasswordNeverExpires": false,
+     "SmartCardRequired": false,
+     "CanBeDelegated": false,
+     "IsProtectedUser": false,
+     "WhenCreated": "@-900d",
+     "DistinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
+    },
     {
      "SamAccountName": "svc_backup",
      "Enabled": true,
@@ -4590,8 +4657,22 @@
  ],
  "ManagedAccounts": {
   "HasData": true,
-  "Detail": "No managed service accounts.",
-  "Accounts": []
+  "Detail": "1 managed service account.",
+  "Accounts": [
+   {
+    "Name": "gmsa_web$",
+    "Kind": "Group",
+    "DistinguishedName": "CN=gmsa_web,CN=Managed Service Accounts,DC=lab,DC=local",
+    "Enabled": true,
+    "PasswordReaders": [
+     {
+      "Name": "SRV-WEB01$",
+      "Sid": "S-1-5-21-1111111111-2222222222-3333333333-1601"
+     }
+    ],
+    "PasswordReadersCollected": true
+   }
+  ]
  },
  "GpoContent": {
   "HasData": true,

@@ -1,30 +1,49 @@
-# Timeline
+# Index dashboard
 
-One assessment says where a domain stands. Several assessments say **whether it gets better**. `--history <folder>` reads the findings files of
-earlier runs (`*.json`, written next to every dashboard) and the dashboard then shows the development: the index over time, what is new, what was
-fixed, what came back, how long findings stay open and which are overdue.
+One assessment says where a domain stands. Several assessments say **whether it gets better**. The dashboard of a scan shows only that scan. From the
+second scan of a domain on, the scanner also writes an **index dashboard**: a document of its own with the measured index of every scan, what is new, what
+was fixed, what came back, how long findings stay open and which are overdue.
+
+| File | Content |
+| --- | --- |
+| `<name>-index.html` | the page, works offline and without JavaScript |
+| `<name>-index.json` | the results of every scan, for the next continuation |
+| `<name>-index.md` | the same content as text |
+
+## Which scans are used
 
 ```bash
-# every run writes reports/ad-security_<domain>_<yyyyMMdd-HHmm>.json; point the next run at the folder
-dotnet run --project src/ADSecurityScanner -- --history reports
+# automatic: another report of the same domain lies in the folder of the results
+ad-security-scanner
+
+# one, two or any number of earlier reports, JSON or HTML
+ad-security-scanner --history january.json february.html
+
+# continue an index document; the older reports are not needed any more
+ad-security-scanner --history ad-security_corp.example.com_20270101-0900-index.html
+
+# all reports of a folder
+ad-security-scanner --history archive
 ```
 
-The folder can be the one the results are written to. The file of the current run is written after the comparison, so it is never its own history.
-To see the page without earlier runs, `tools/make_demo_history.py` invents a few (see the end of this page).
+- With `--history` only the given paths are used; the folder of the results is not searched.
+- An index document has the results of all its scans. The new document next to the current findings file has them and the current scan; the old one stays as it is.
+- A scan that is in several files (JSON, HTML, another language, an index document) counts once.
+- A dashboard page of a version before this one has no data for the index; use its JSON file.
+- `--no-report` writes no index dashboard. `--anonymize` cannot be combined with `--history` and does not search the folder.
 
 ## What you see
 
-The panel *Timeline* on the start page of the dashboard, when at least one earlier run was compared:
-
 | Part | Meaning |
 | --- | --- |
-| Line under the title | Index **like for like** (before → now), over the checks that both runs assessed |
-| Chart | Posture index at every run, at its date |
-| Tiles | New, back again, fixed, overdue, median days to fix |
-| Lists | The ids of the new, returned and fixed findings; a click opens the finding |
+| Tiles | Number of scans, change since the first and the previous scan, fixed, new, back again, overdue, median days to fix |
+| Chart | Measured index of every scan, at its date; the line under the title compares **like for like**, over the checks that both scans assessed |
+| All scans | Index, change, checks not met (the attack paths count as one check), critical findings, assessed checks and source file of every scan |
+| Index per audit area | First scan, previous scan, now |
+| Lists | Fixed, new, back again, checked for the first time and still open findings |
+| Files that are not part of the index | every skipped file with the reason |
 
-The findings file has more: `scannerData.history` (runs with their risk areas and the index before the critical gate, change, open findings by age, skipped
-files) and `items[].check.trend` (state, open since, days open, target, overdue).
+The findings file has the comparison too: `scannerData.history` and `items[].check.trend` (state, open since, days open, target, overdue).
 
 ## The method
 
@@ -34,11 +53,11 @@ These rules make the comparison fair; they are the reason a number can be truste
    index of each run from those, with the current formula and critical gate (`PostureScoring.Score`), not from the index stored in the file. A
    change of the model therefore does not cut the line. `scannerData.posture.scoringModel` in the file says which model wrote the stored figure.
 2. **Only comparable runs are used.** Same domain (not case sensitive), same mode (live or simulated), older than the current run. Every other file in
-   the folder is skipped and listed under *Files that are not part of the timeline* with the reason. A file that is not a findings file is skipped too.
+   the folder is skipped and listed under *Files that are not part of the index* with the reason. A file that is not a findings file is skipped too.
 3. **A check is followed through the runs that assessed it.** A run in which the check was *not applicable* or *could not run* neither opens nor closes
    a finding: the unknown run is left out and the streak continues across it.
 4. **The index change is like for like.** It compares the two runs over the checks that **both** assessed. A check that is new in the tool, or that
-   could not run last time, cannot move the figure. The chart shows each run over all its checks; the tile shows the like-for-like change.
+   could not run last time, cannot move the figure. The chart shows each run over all its checks; the line under its title shows the like-for-like change.
 5. **What happened to a finding** (seen from the current run):
 
    | State | Meaning |
@@ -82,4 +101,4 @@ The invented files are only a demonstration; never use them as data. `tools/make
 from its outcome in that file to its outcome in the current run at a random run, so that the timeline shows fixes. A demonstration report
 can be made that way: the current run is the simulation with a healthy seed, the earlier runs are invented and start from the plain simulation.
 
-Implementation: `src/ADSecurityScanner.Core/History/` (`RunSnapshot`, `RunHistory`, `Timeline`, `TimelineMethod`); tests: `TimelineTests`.
+Implementation: `src/ADSecurityScanner.Core/History/` (`RunFile`, `RunSnapshot`, `RunHistory`, `Timeline`, `TimelineMethod`) and `Rendering/IndexDocument.cs`; tests: `TimelineTests`, `DocumentTests`.

@@ -33,8 +33,50 @@ public class AccountInventoryTests : IDisposable
         Assert.Equal((await adapter.GetUserAccountsAsync()).Count, inventory.Users.Count);
         Assert.Equal((await adapter.GetComputerAccountsAsync()).Count, inventory.Computers.Count);
         Assert.True(inventory.UsersComplete && inventory.ComputersComplete);
-        Assert.All(inventory.Users.Where(u => !u.Enabled), u => Assert.Equal(new[] { "disabled" }, u.Flags));
+        Assert.All(inventory.Users.Where(u => !u.Enabled), u => Assert.All(u.Flags, f => Assert.Contains(f, new[] { "disabled", "unconstrainedDelegationDisabled", "badPrimaryGroup", "accessDenied" })));
         Assert.DoesNotContain(inventory.Users.Concat(inventory.Computers), a => a.Enabled && a.Flags.Contains("disabled"));
+    }
+
+    [Fact]
+    public async Task Every_account_is_enabled_disabled_or_not_readable_and_every_enabled_one_active_or_inactive()
+    {
+        var inventory = await AccountInventory.BuildAsync(new SimulationActiveDirectoryAdapter(null));
+        var accounts = inventory.Users.Concat(inventory.Computers).ToList();
+
+        Assert.All(accounts, c => Assert.Single(c.Flags, f => f is "enabled" or "disabled" or "accessDenied"));
+        Assert.All(accounts.Where(c => c.Enabled), c => Assert.Single(c.Flags, f => f is "active" or "inactive"));
+        Assert.DoesNotContain(accounts, c => !c.Enabled && (c.Flags.Contains("active") || c.Flags.Contains("inactive") || c.Flags.Contains("unconstrainedDelegation")));
+    }
+
+    [Fact]
+    public async Task A_group_has_the_users_of_its_nested_groups_and_every_attribute_of_a_member()
+    {
+        var run = await RunAsync("--language", "en", "--no-report", "--data-seed", TestData.Path("demo-seed.json"));
+        var groups = run.GetProperty("scannerData").GetProperty("accounts").GetProperty("privilegedGroups").GetProperty("groups").EnumerateArray().ToList();
+        string[] Members(string group) => groups.Single(g => g.GetProperty("name").GetString() == group).GetProperty("members").EnumerateArray().Select(m => m.GetProperty("name").GetString()!).ToArray();
+
+        Assert.Equal(new[] { "adm.weber", "Administrator", "svc_backup" }, Members("Domain Admins"));
+        Assert.Equal(new[] { "adm.alice", "adm.weber", "Administrator", "svc_backup" }, Members("Administrators"));
+        Assert.Empty(Members("Schema Admins"));
+
+        var member = groups.Single(g => g.GetProperty("name").GetString() == "Domain Admins").GetProperty("members").EnumerateArray().Last();
+        Assert.Equal(
+            new[] { "name", "enabled", "active", "passwordNeverExpires", "lockedOut", "smartCardRequired", "serviceAccount", "cannotBeDelegated", "created", "lastLogon", "passwordLastSet", "protectedUser", "distinguishedName" },
+            member.EnumerateObject().Select(p => p.Name));
+        Assert.True(member.GetProperty("serviceAccount").GetBoolean() && member.GetProperty("passwordNeverExpires").GetBoolean());
+    }
+
+    [Fact]
+    public async Task Service_accounts_are_recognized_by_kind_spn_and_name()
+    {
+        var run = await RunAsync("--language", "en", "--no-report", "--data-seed", TestData.Path("demo-seed.json"));
+        var accounts = run.GetProperty("scannerData").GetProperty("accounts").GetProperty("serviceAccounts").GetProperty("accounts").EnumerateArray().ToList();
+
+        Assert.Equal(new[] { "gmsa_web$: Managed service account", "scan.copier: Name", "svc_app: SPN", "svc_backup: SPN", "svc_sql: SPN" },
+            accounts.Select(a => $"{a.GetProperty("name").GetString()}: {a.GetProperty("recognizedBy").GetString()}"));
+        var backup = accounts.Single(a => a.GetProperty("name").GetString() == "svc_backup");
+        Assert.True(backup.GetProperty("privileged").GetBoolean());
+        Assert.Contains("Domain Admins", backup.GetProperty("privilegedGroups").EnumerateArray().Select(g => g.GetString()));
     }
 
     [Theory]

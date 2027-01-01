@@ -296,7 +296,7 @@ public sealed class JsonFindingsExporter
 
     /// <summary>
     /// The numbers the management summary is built from, counted like the display statuses of the report: the critical findings are the checks
-    /// not met with severity Critical (<c>rating.failBySeverity.critical</c>).
+    /// not met with severity Critical (<c>rating.failBySeverity.critical</c>); every attack path counts as one, as in the dashboard.
     /// </summary>
     private static SummaryInput SummaryInputOf(AssessmentReport report, string grade, IReadOnlyList<AuditAreaResult> areas, int criticalFindings)
     {
@@ -306,11 +306,14 @@ public sealed class JsonFindingsExporter
             paths = value as IEnumerable<AttackPath>;
         }
 
+        var list = (paths ?? Array.Empty<AttackPath>()).ToList();
+        var pathArea = areas.FirstOrDefault(a => a.Area.Id == "PG13");
+        var morePaths = pathArea?.Status == DisplayStatus.Fail ? Math.Max(0, list.Count - 1) : 0;
         return new SummaryInput(
             grade,
             areas.Select(a => new SummaryArea(Loc.IsGerman ? a.Area.Short.De : a.Area.Short.En, a.Status, a.Index)).ToList(),
-            criticalFindings,
-            (paths ?? Array.Empty<AttackPath>()).Select(p => new SummaryPath(p.Entry, p.EntryKind)).ToList(),
+            criticalFindings + morePaths,
+            list.Select(p => new SummaryPath(p.Entry, p.EntryKind)).ToList(),
             report.Results.Count(r => r.EffectiveAssessment == CheckAssessment.Partial),
             report.Results.Count(r => r.EffectiveAssessment == CheckAssessment.NotReadable
                                       || (r.EffectiveAssessment == CheckAssessment.Complete && r.Outcome is CheckOutcome.Error or CheckOutcome.NotApplicable)),
@@ -321,14 +324,14 @@ public sealed class JsonFindingsExporter
     private static IDictionary<string, object> LocalizedData(IDictionary<string, object> data)
     {
         var copy = new SortedDictionary<string, object>(data, StringComparer.Ordinal);
-        if (Loc.IsGerman && copy.TryGetValue("attackPaths", out var value) && value is IEnumerable<AttackPath> paths)
+        if (copy.TryGetValue("attackPaths", out var value) && value is IEnumerable<AttackPath> paths)
         {
-            copy["attackPaths"] = paths.Select(p => p with { Steps = p.Steps.Select(s => s with { Relation = Loc.Fragment(s.Relation) }).ToList() }).ToList();
+            copy["attackPaths"] = paths.Select(AttackPathTexts.With).ToList();
         }
 
         if (Loc.IsGerman && copy.TryGetValue("controlGraph", out var graph) && graph is ControlGraph control)
         {
-            copy["controlGraph"] = control with { Edges = control.Edges.Select(e => e with { Relation = Loc.Fragment(e.Relation) }).ToList() };
+            copy["controlGraph"] = control with { Nodes = control.Nodes.Select(n => n.Takeover is null ? n : n with { Takeover = Loc.Fragment(n.Takeover) }).ToList(), Edges = control.Edges.Select(e => e with { Relation = Loc.Fragment(e.Relation) }).ToList() };
         }
 
         if (copy.TryGetValue(CheckResult.ObjectGroupsKey, out var groups) && groups is IEnumerable<ObjectGroup> list)

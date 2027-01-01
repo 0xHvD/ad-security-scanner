@@ -1,0 +1,13 @@
+/* The index document of the ad-security-scanner: one page without a side bar. */
+.index-page { max-width: 1240px; margin: 0 auto; }
+.index-now { text-align: center; }
+.index-now b { display: block; font: 900 72px/1 var(--black); color: var(--violet); }
+.index-now span { font: 13px/1.6 var(--mono); color: var(--muted); }
+.index-page .kpis { margin-top: 0; border-top: 0; }
+.index-page .kpi, .index-page .kpi:hover { cursor: default; }
+.index-page .kpi:hover .v:not(.crit) { color: inherit; }
+.index-chart { display: block; width: 100%; height: auto; }
+.index-chart .axis-label { font: 12px var(--mono); fill: var(--muted); }
+.index-value { font: 700 15px var(--sans); fill: var(--ink); }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 800px) { .index-page { padding: 24px 16px 40px; } .index-page .hero { grid-template-columns: 1fr; } .index-chart .axis-label, .index-value { font-size: 22px; } }

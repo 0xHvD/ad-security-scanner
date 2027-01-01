@@ -12,9 +12,16 @@ namespace ADSecurityScanner.Core.Reporting;
 public sealed record InventoryAccount(string Name, string? DistinguishedName, bool Enabled, DateTimeOffset? LastLogon, DateTimeOffset? PasswordLastSet,
     DateTimeOffset? Created, string? OperatingSystem, IReadOnlyList<string> Flags);
 
+/// <summary>A user of a privileged group; <c>null</c> for a value the directory did not return.</summary>
+public sealed record InventoryMember(string Name, bool Enabled, bool Active, bool PasswordNeverExpires, bool? LockedOut, bool SmartCardRequired, bool ServiceAccount,
+    bool CannotBeDelegated, DateTimeOffset? Created, DateTimeOffset? LastLogon, DateTimeOffset? PasswordLastSet, bool ProtectedUser, string? DistinguishedName);
+
+/// <summary>A built-in privileged group with all its users, direct and nested.</summary>
+public sealed record InventoryGroup(string Name, IReadOnlyList<InventoryMember> Members, IReadOnlyList<string> NestedGroups, IReadOnlyList<string> Computers, int ExternalMembers);
+
 /// <summary>
 /// All user and computer accounts of the domain (<c>scannerData.accounts</c>). The marks use the rules of the checks they name; a finding can
-/// count more cases than the mark (AD-0402 has both inactive computers and old machine passwords). Except for "disabled" and "domain controller", only enabled accounts have marks.
+/// count more cases than the mark (AD-0402 has both inactive computers and old machine passwords). A disabled account has only the marks that stay a risk when somebody enables it.
 /// </summary>
 public sealed class AccountInventory
 {
@@ -28,9 +35,19 @@ public sealed class AccountInventory
 
     private static readonly Mark[] UserMarks =
     {
+        new("enabled", false, null, "Aktiviert", "Enabled", "Das Konto ist aktiviert.", "The account is enabled."),
+        new("disabled", false, null, "Deaktiviert", "Disabled",
+            "Das Konto ist deaktiviert. Markiert werden dafür nur die uneingeschränkte Delegierung und die primäre Gruppe.",
+            "The account is disabled. Only unconstrained delegation and the primary group are marked for it."),
+        new("active", false, null, "Aktiv", "Active", "Aktiviert und nicht inaktiv.", "Enabled and not inactive."),
         new("inactive", true, "AD-0401", "Inaktiv", "Inactive",
             "Keine Anmeldung seit mehr als 90 Tagen. Bei Konten ohne Anmeldung zählt das Erstellungsdatum.",
             "No logon for more than 90 days. For an account without a logon, the creation date counts."),
+        new("accessDenied", true, null, "Zugriff verweigert", "Access denied",
+            "Das Konto wurde gefunden, aber sein Zustand war für das Prüfkonto nicht lesbar. Es zählt weder als aktiviert noch als deaktiviert. Objekte, die das Prüfkonto gar nicht sieht, fehlen in der Liste.",
+            "The account was found, but the scan account could not read its state. It counts neither as enabled nor as disabled. Objects that the scan account cannot see at all are missing from the list."),
+        new("lockedOut", false, null, "Gesperrt", "Locked out",
+            "Das Konto war zum Zeitpunkt der Prüfung nach Fehlanmeldungen gesperrt.", "The account was locked out after failed logons at the time of the scan."),
         new("neverLoggedOn", false, null, "Nie angemeldet", "Never logged on",
             "Das Verzeichnis enthält keine Anmeldung für dieses Konto.", "The directory holds no logon for this account."),
         new("passwordNotRequired", true, "AD-0207", "Kennwort möglicherweise leer", "Password may be empty",
@@ -50,24 +67,36 @@ public sealed class AccountInventory
         new("servicePrincipalName", false, "AD-0501", "Dienstkonto (SPN)", "Service account (SPN)",
             "Das Konto hat einen Dienstprinzipalnamen. Bei einem schwachen Kennwort ist Kerberoasting möglich.",
             "The account has a service principal name. With a weak password, Kerberoasting is possible."),
-        new("unconstrainedDelegation", true, "AD-0701", "Uneingeschränkte Delegierung", "Unconstrained delegation",
+        new("unconstrainedDelegation", true, "AD-0701", "Uneingeschränkte Delegierung (aktiviert)", "Unconstrained delegation (enabled)",
             "Das Konto kann sich als jeder Benutzer ausgeben, der sich an seinem Dienst anmeldet.", "The account can act as every user who logs on to its service."),
+        new("unconstrainedDelegationDisabled", true, null, "Uneingeschränkte Delegierung (deaktiviert)", "Unconstrained delegation (disabled)",
+            "Das Konto ist deaktiviert, das Recht ist aber noch eingetragen und gilt wieder, sobald es jemand aktiviert.",
+            "The account is disabled, but the right is still set and applies again as soon as someone enables it."),
+        new("badPrimaryGroup", true, null, "Falsche primäre Gruppe", "Bad primary group",
+            "Die primäre Gruppe ist weder Domain Users (513) noch Domain Guests (514).", "The primary group is neither Domain Users (513) nor Domain Guests (514)."),
+        new("desEnabled", true, "AD-0504", "DES aktiviert", "DES enabled",
+            "Das Konto darf Kerberos-Tickets mit DES verwenden. Diese Verschlüsselung gilt als gebrochen.", "The account may use Kerberos tickets with DES. This encryption is broken."),
         new("sidHistory", false, "AD-0105", "SID-Verlauf", "SID history",
             "Das Konto trägt SIDs aus einer früheren Domäne und deren Rechte.", "The account carries SIDs of an earlier domain and their rights."),
         new("privileged", false, null, "Privilegiert", "Privileged",
             "Mitglied einer privilegierten Gruppe, auch verschachtelt, oder über adminCount geschützt.",
-            "Member of a privileged group, also nested, or protected through adminCount."),
-        new("lockedOut", false, null, "Gesperrt", "Locked out",
-            "Das Konto war zum Zeitpunkt der Prüfung nach Fehlanmeldungen gesperrt.", "The account was locked out after failed logons at the time of the scan."),
-        new("disabled", false, null, "Deaktiviert", "Disabled",
-            "Das Konto ist deaktiviert. Weitere Merkmale werden dafür nicht gesetzt.", "The account is disabled. It has no other marks.")
+            "Member of a privileged group, also nested, or protected through adminCount.")
     };
 
     private static readonly Mark[] ComputerMarks =
     {
+        new("enabled", false, null, "Aktiviert", "Enabled",
+            "Das Konto ist aktiviert.", "The account is enabled."),
+        new("disabled", false, null, "Deaktiviert", "Disabled",
+            "Das Konto ist deaktiviert. Inaktivität, altes Kennwort und fehlendes LAPS werden dafür nicht markiert.", "The account is disabled. Inactivity, an old password and missing LAPS are not marked for it."),
+        new("active", false, null, "Aktiv", "Active",
+            "Aktiviert und nicht inaktiv. Domänencontroller zählen immer als aktiv, solange sie aktiviert sind.", "Enabled and not inactive. Domain controllers always count as active while they are enabled."),
         new("inactive", true, "AD-0402", "Inaktiv", "Inactive",
             "Keine Anmeldung seit mehr als 90 Tagen, ohne Domänencontroller. Bei Konten ohne Anmeldung zählt die letzte Kennwortänderung.",
             "No logon for more than 90 days, without domain controllers. For an account without a logon, the last password change counts."),
+        new("accessDenied", true, null, "Zugriff verweigert", "Access denied",
+            "Das Konto wurde gefunden, aber sein Zustand war für das Prüfkonto nicht lesbar. Es zählt weder als aktiviert noch als deaktiviert. Objekte, die das Prüfkonto gar nicht sieht, fehlen in der Liste.",
+            "The account was found, but the scan account could not read its state. It counts neither as enabled nor as disabled. Objects that the scan account cannot see at all are missing from the list."),
         new("neverLoggedOn", false, null, "Nie angemeldet", "Never logged on",
             "Das Verzeichnis enthält keine Anmeldung für dieses Konto.", "The directory holds no logon for this account."),
         new("passwordNotRequired", true, "AD-0211", "Kennwort möglicherweise leer", "Password may be empty",
@@ -82,15 +111,21 @@ public sealed class AccountInventory
         new("noLaps", true, "AD-1106", "Ohne LAPS", "Without LAPS",
             "Aktiver Computer, für dessen lokalen Administrator kein LAPS-Kennwort im Verzeichnis steht.",
             "Active computer without a LAPS password for its local administrator in the directory."),
-        new("unconstrainedDelegation", true, "AD-0703", "Uneingeschränkte Delegierung", "Unconstrained delegation",
+        new("unconstrainedDelegation", true, "AD-0703", "Uneingeschränkte Delegierung (aktiviert)", "Unconstrained delegation (enabled)",
             "Der Computer kann sich als jeder Benutzer ausgeben, der sich an ihm anmeldet. Bei Domänencontrollern ist das normal und nicht markiert.",
             "The computer can act as every user who logs on to it. This is normal for domain controllers, which are not marked."),
+        new("unconstrainedDelegationDisabled", true, null, "Uneingeschränkte Delegierung (deaktiviert)", "Unconstrained delegation (disabled)",
+            "Das Konto ist deaktiviert, das Recht ist aber noch eingetragen und gilt wieder, sobald es jemand aktiviert.",
+            "The account is disabled, but the right is still set and applies again as soon as someone enables it."),
+        new("badPrimaryGroup", true, null, "Falsche primäre Gruppe", "Bad primary group",
+            "Die primäre Gruppe ist nicht die vorgesehene: Domain Computers (515), Domain Controllers (516) oder Read-only Domain Controllers (521).",
+            "The primary group is not the intended one: Domain Computers (515), Domain Controllers (516) or Read-only Domain Controllers (521)."),
+        new("reversibleEncryption", true, null, "Umkehrbare Verschlüsselung", "Reversible password",
+            "Das Kennwort wird so gespeichert, dass es sich zurückrechnen lässt.", "The password is stored in a form that can be turned back into plain text."),
         new("sidHistory", false, "AD-0105", "SID-Verlauf", "SID history",
             "Das Konto trägt SIDs aus einer früheren Domäne und deren Rechte.", "The account carries SIDs of an earlier domain and their rights."),
         new("domainController", false, null, "Domänencontroller", "Domain controller",
-            "Schreibbarer oder schreibgeschützter Domänencontroller.", "Writable or read-only domain controller."),
-        new("disabled", false, null, "Deaktiviert", "Disabled",
-            "Das Konto ist deaktiviert. Weitere Merkmale werden dafür nicht gesetzt.", "The account is disabled. It has no other marks.")
+            "Schreibbarer oder schreibgeschützter Domänencontroller.", "Writable or read-only domain controller.")
     };
 
     /// <summary>The first part of a distinguished name with its comma, and the domain at the end.</summary>
@@ -99,6 +134,13 @@ public sealed class AccountInventory
     public IReadOnlyList<InventoryAccount> Users { get; private init; } = Array.Empty<InventoryAccount>();
 
     public IReadOnlyList<InventoryAccount> Computers { get; private init; } = Array.Empty<InventoryAccount>();
+
+    public IReadOnlyList<InventoryGroup> Groups { get; private init; } = Array.Empty<InventoryGroup>();
+
+    public bool GroupsRead { get; private init; }
+
+    /// <summary>Writes the service accounts in the current language; the argument says if the report is anonymized.</summary>
+    private Func<bool, object> ServiceAccounts { get; init; } = _ => new { };
 
     /// <summary><c>false</c> when the directory did not return every account.</summary>
     public bool UsersComplete { get; private init; }
@@ -110,35 +152,140 @@ public sealed class AccountInventory
         var now = DateTimeOffset.UtcNow;
         var (users, usersRead) = await ReadAsync(adapter.GetUserAccountsAsync, cancellationToken);
         var (computers, computersRead) = await ReadAsync(adapter.GetComputerAccountsAsync, cancellationToken);
-        var (groups, _) = await ReadAsync(adapter.GetPrivilegedGroupsAsync, cancellationToken);
+        var (groups, groupsRead) = await ReadAsync(adapter.GetPrivilegedGroupsAsync, cancellationToken);
+        var managed = await ReadManagedAsync(adapter, cancellationToken);
         var privileged = groups.Where(g => !g.IsInformational).SelectMany(g => g.EffectiveUsers).Select(u => u.SamAccountName).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         // the live adapter reports a list that broke off with these words (SystemDirectoryServicesAdapter)
         bool BrokeOff(string kind) => adapter.CollectionWarnings.Any(w => w.StartsWith(kind + " accounts could not be enumerated completely", StringComparison.Ordinal));
 
+        var inventoryGroups = GroupsOf(groups, users, now);
+        var usersComplete = usersRead && !BrokeOff("User");
         return new AccountInventory
         {
             Users = users.OrderBy(u => u.SamAccountName, StringComparer.OrdinalIgnoreCase)
-                .Select(u => new InventoryAccount(u.SamAccountName, u.DistinguishedName, u.Enabled, u.LastLogon, u.PasswordLastSet, u.WhenCreated, null,
+                .Select(u => new InventoryAccount(u.SamAccountName, u.DistinguishedName, u.Enabled && !u.AccessDenied, u.LastLogon, u.PasswordLastSet, u.WhenCreated, null,
                     FlagsOf(u, privileged, now))).ToList(),
             Computers = computers.OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase)
-                .Select(c => new InventoryAccount(c.Name.ReplaceLineEndings(" "), c.DistinguishedName, c.Enabled, c.LastLogon, c.PasswordLastSet, c.WhenCreated,
+                .Select(c => new InventoryAccount(c.Name.ReplaceLineEndings(" "), c.DistinguishedName, c.Enabled && !c.AccessDenied, c.LastLogon, c.PasswordLastSet, c.WhenCreated,
                     c.OperatingSystem, FlagsOf(c, now))).ToList(),
-            UsersComplete = usersRead && !BrokeOff("User"),
+            Groups = inventoryGroups,
+            ServiceAccounts = anonymize => ServiceAccountList.Build(users, usersComplete, managed, inventoryGroups, privileged, now, anonymize,
+                dn => OutsideLocation.Replace(dn, string.Empty)),
+            GroupsRead = groupsRead && groups.Count > 0,
+            UsersComplete = usersComplete,
             ComputersComplete = computersRead && !BrokeOff("Computer")
         };
     }
+
+    /// <summary>The primary group is not in <c>memberOf</c>: an account whose primary group is Domain Admins is found by its number only.</summary>
+    private static readonly IReadOnlyDictionary<string, int> PrimaryGroupIds = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Domain Admins"] = 512, ["Cert Publishers"] = 517, ["Schema Admins"] = 518, ["Enterprise Admins"] = 519, ["Group Policy Creator Owners"] = 520
+    };
+
+    private static IReadOnlyList<InventoryGroup> GroupsOf(IReadOnlyCollection<PrivilegedGroupInfo> groups, IReadOnlyCollection<UserAccountInfo> users, DateTimeOffset now)
+    {
+        var byName = groups.DistinctBy(g => g.Name, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Name, StringComparer.OrdinalIgnoreCase);
+        var accounts = users.DistinctBy(u => u.SamAccountName, StringComparer.OrdinalIgnoreCase).ToDictionary(u => u.SamAccountName, StringComparer.OrdinalIgnoreCase);
+
+        InventoryMember Member(string name, bool enabled, DateTimeOffset? lastLogon, DateTimeOffset? created, DateTimeOffset? passwordLastSet, bool neverExpires, bool smartCard,
+            bool service, bool cannotBeDelegated, bool protectedUser, string? dn) =>
+            new(name, enabled, enabled && !IsOlder(lastLogon ?? created ?? DateTimeOffset.MinValue, InactiveAfterDays, now), neverExpires,
+                accounts.TryGetValue(name, out var account) ? account.IsLockedOut : null, smartCard, service, cannotBeDelegated, created ?? accounts.GetValueOrDefault(name)?.WhenCreated,
+                lastLogon, passwordLastSet, protectedUser, dn);
+
+        // a group has the members of its nested groups too; "seen" stops at a circle
+        void Collect(PrivilegedGroupInfo group, HashSet<string> seen, Dictionary<string, InventoryMember> members)
+        {
+            if (!seen.Add(group.Name))
+            {
+                return;
+            }
+
+            foreach (var m in group.EffectiveUsers)
+            {
+                var created = m.WhenCreated ?? accounts.GetValueOrDefault(m.SamAccountName)?.WhenCreated;
+                members.TryAdd(m.SamAccountName, Member(m.SamAccountName, m.Enabled, m.LastLogon, created, m.PasswordLastSet, m.PasswordNeverExpires, m.SmartCardRequired,
+                    m.IsServiceAccount, !m.CanBeDelegated, m.IsProtectedUser, m.DistinguishedName));
+            }
+
+            var id = PrimaryGroupIds.GetValueOrDefault(group.Name);
+            foreach (var u in group.DirectMembers.Select(d => accounts.GetValueOrDefault(d)).OfType<UserAccountInfo>().Concat(accounts.Values.Where(u => id > 0 && u.PrimaryGroupId == id)))
+            {
+                members.TryAdd(u.SamAccountName, Member(u.SamAccountName, u.Enabled, u.LastLogon, u.WhenCreated, u.PasswordLastSet, u.PasswordNeverExpires, u.SmartCardRequired,
+                    u.ServicePrincipalNames.Count > 0, u.SensitiveAndNotDelegated, u.IsProtectedUser, u.DistinguishedName));
+            }
+
+            foreach (var nested in group.NestedGroups.Select(n => byName.GetValueOrDefault(n)).OfType<PrivilegedGroupInfo>())
+            {
+                Collect(nested, seen, members);
+            }
+        }
+
+        return byName.Values.OrderBy(g => g.Name, StringComparer.OrdinalIgnoreCase).Select(g =>
+        {
+            var members = new Dictionary<string, InventoryMember>(StringComparer.OrdinalIgnoreCase);
+            Collect(g, new HashSet<string>(StringComparer.OrdinalIgnoreCase), members);
+            return new InventoryGroup(g.Name, members.Values.OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase).ToList(), g.NestedGroups, g.ComputerMembers, g.ExternalMemberCount);
+        }).ToList();
+    }
+
+    private static async Task<ManagedServiceAccountScan> ReadManagedAsync(IActiveDirectoryAdapter adapter, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await adapter.GetManagedServiceAccountsAsync(cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            return new ManagedServiceAccountScan();
+        }
+    }
+
+    private object GroupList(bool anonymize) => new
+    {
+        lead = T("Die integrierten Gruppen mit administrativen Rechten und alle Benutzer darin, direkt oder über verschachtelte Gruppen. Ein Klick auf den Namen zeigt die Mitglieder.",
+            "The built-in groups with administrative rights and all users in them, directly or through nested groups. A click on the name shows the members."),
+        note = GroupsRead ? null : T("Die privilegierten Gruppen waren nicht lesbar.", "The privileged groups could not be read."),
+        groups = Groups.Select(g => new
+        {
+            name = g.Name,
+            nestedGroups = g.NestedGroups,
+            computers = g.Computers,
+            externalMembers = g.ExternalMembers,
+            members = g.Members.Select(m => new
+            {
+                name = anonymize && m.Name.Length < 3 ? "***" : m.Name,
+                enabled = m.Enabled,
+                active = m.Active,
+                passwordNeverExpires = m.PasswordNeverExpires,
+                lockedOut = m.LockedOut,
+                smartCardRequired = m.SmartCardRequired,
+                serviceAccount = m.ServiceAccount,
+                cannotBeDelegated = m.CannotBeDelegated,
+                created = Date(m.Created),
+                lastLogon = Date(m.LastLogon),
+                passwordLastSet = Date(m.PasswordLastSet),
+                protectedUser = m.ProtectedUser,
+                // the common name can be the real name of a person, which the anonymizer does not know
+                distinguishedName = m.DistinguishedName is null ? null : anonymize ? OutsideLocation.Replace(m.DistinguishedName, string.Empty) : m.DistinguishedName
+            })
+        })
+    };
 
     /// <summary>The content of <c>scannerData.accounts</c> in the current language.</summary>
     internal object ToFindings(bool anonymize) => new
     {
         inactiveAfterDays = InactiveAfterDays,
+        privilegedGroups = GroupList(anonymize),
+        serviceAccounts = ServiceAccounts(anonymize),
         users = List(Users, UserMarks, UsersComplete, anonymize, T(
-            "Alle Benutzerkonten der Domäne. Deaktivierte Konten tragen keine weiteren Merkmale. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
-            "All user accounts of the domain. Disabled accounts have no other marks. The last logon (lastLogonTimestamp) is accurate to about 14 days.")),
+            "Alle Benutzerkonten der Domäne. Ein Klick auf einen Wert zeigt die Benutzer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+            "All user accounts of the domain. A click on a value shows its users. The last logon (lastLogonTimestamp) is accurate to about 14 days.")),
         computers = List(Computers, ComputerMarks, ComputersComplete, anonymize, T(
-            "Alle Computerkonten der Domäne. Deaktivierte Konten tragen keine weiteren Merkmale. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
-            "All computer accounts of the domain. Disabled accounts have no other marks. The last logon (lastLogonTimestamp) is accurate to about 14 days."))
+            "Alle Computerkonten der Domäne. Ein Klick auf einen Wert zeigt die Computer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+            "All computer accounts of the domain. A click on a value shows its computers. The last logon (lastLogonTimestamp) is accurate to about 14 days."))
     };
 
     private static object List(IReadOnlyList<InventoryAccount> accounts, Mark[] marks, bool complete, bool anonymize, string lead) => new
@@ -173,13 +320,24 @@ public sealed class AccountInventory
 
     private static IReadOnlyList<string> FlagsOf(UserAccountInfo user, HashSet<string> privileged, DateTimeOffset now)
     {
-        if (!user.Enabled)
+        if (user.AccessDenied)
         {
-            return new[] { "disabled" };
+            return new[] { "accessDenied" };
         }
 
+        // 0: the primary group was not collected
+        var badPrimaryGroup = user.PrimaryGroupId is not (0 or 513 or 514);
+        if (!user.Enabled)
+        {
+            return Keys(("disabled", true), ("unconstrainedDelegationDisabled", user.TrustedForDelegation), ("badPrimaryGroup", badPrimaryGroup));
+        }
+
+        var inactive = IsOlder(user.LastLogon ?? user.WhenCreated ?? DateTimeOffset.MinValue, InactiveAfterDays, now);
         return Keys(
-            ("inactive", IsOlder(user.LastLogon ?? user.WhenCreated ?? DateTimeOffset.MinValue, InactiveAfterDays, now)),
+            ("enabled", true),
+            ("active", !inactive),
+            ("inactive", inactive),
+            ("lockedOut", user.IsLockedOut),
             ("neverLoggedOn", user.LastLogon is null),
             ("passwordNotRequired", user.PasswordNotRequired),
             ("passwordHint", user.PasswordHintAttributes.Count > 0),
@@ -189,22 +347,36 @@ public sealed class AccountInventory
             ("noPreAuthentication", user.DoNotRequirePreAuthentication),
             ("servicePrincipalName", user.ServicePrincipalNames.Count > 0),
             ("unconstrainedDelegation", user.TrustedForDelegation),
+            ("badPrimaryGroup", badPrimaryGroup),
+            // DES-CBC-CRC and DES-CBC-MD5
+            ("desEnabled", user.UseDesKeyOnly || (user.SupportedEncryptionTypes & 0x3) != 0),
             ("sidHistory", user.SidHistory.Count > 0),
-            ("privileged", privileged.Contains(user.SamAccountName) || PrivilegedAccounts.IsPrivileged(user)),
-            ("lockedOut", user.IsLockedOut));
+            ("privileged", privileged.Contains(user.SamAccountName) || PrivilegedAccounts.IsPrivileged(user)));
     }
 
     private static IReadOnlyList<string> FlagsOf(ComputerAccountInfo computer, DateTimeOffset now)
     {
+        if (computer.AccessDenied)
+        {
+            return new[] { "accessDenied" };
+        }
+
+        // 0: the primary group was not collected
+        var intended = computer.IsReadOnlyDomainController ? 521 : computer.IsDomainController ? 516 : 515;
+        var badPrimaryGroup = computer.PrimaryGroupId != 0 && computer.PrimaryGroupId != intended;
         if (!computer.Enabled)
         {
-            return Keys(("domainController", computer.IsDomainController), ("disabled", true));
+            return Keys(("disabled", true), ("unconstrainedDelegationDisabled", computer.TrustedForDelegation && !computer.IsDomainController), ("badPrimaryGroup", badPrimaryGroup),
+                ("reversibleEncryption", computer.PasswordReversibleEncryption), ("sidHistory", computer.SidHistory.Count > 0), ("domainController", computer.IsDomainController));
         }
 
         var member = !computer.IsDomainController && !computer.IsReplicationConflict;
         var active = !computer.IsDomainController && computer.LastLogon is not null && !IsOlder(computer.LastLogon, InactiveAfterDays, now);
+        var inactive = member && IsOlder(computer.LastLogon ?? computer.PasswordLastSet, InactiveAfterDays, now);
         return Keys(
-            ("inactive", member && IsOlder(computer.LastLogon ?? computer.PasswordLastSet, InactiveAfterDays, now)),
+            ("enabled", true),
+            ("active", !inactive),
+            ("inactive", inactive),
             ("neverLoggedOn", computer.LastLogon is null),
             ("passwordNotRequired", member && computer.PasswordNotRequired),
             ("passwordOld", member && IsOlder(computer.PasswordLastSet, MachinePasswordOldAfterDays, now)),
@@ -212,6 +384,8 @@ public sealed class AccountInventory
                 && OperatingSystemLifecycle.StateAt(entry, now.UtcDateTime) == SupportState.Unsupported),
             ("noLaps", active && !computer.HasLapsPassword && !LapsCoverageCheck.IsServiceObject(computer)),
             ("unconstrainedDelegation", member && computer.TrustedForDelegation),
+            ("badPrimaryGroup", badPrimaryGroup),
+            ("reversibleEncryption", computer.PasswordReversibleEncryption),
             ("sidHistory", computer.SidHistory.Count > 0),
             ("domainController", computer.IsDomainController));
     }

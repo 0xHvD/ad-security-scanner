@@ -5,7 +5,7 @@ using ADSecurityScanner.Core.Localization;
 namespace ADSecurityScanner.Core.Cli;
 
 /// <summary>What the user chose in the start menu; <see cref="ToArguments"/> turns it into the command-line options of the same run.</summary>
-public sealed record StartSelection(bool Simulate, string? Domain, string? HistoryPath, string Languages = "en")
+public sealed record StartSelection(bool Simulate, string? Domain, IReadOnlyList<string>? HistoryPaths, string Languages = "en")
 {
     /// <summary>The options that the choice stands for, so the menu and the command line lead through the same code.</summary>
     public IReadOnlyList<string> ToArguments()
@@ -21,9 +21,9 @@ public sealed record StartSelection(bool Simulate, string? Domain, string? Histo
             args.AddRange(new[] { "--domain", Domain });
         }
 
-        if (!string.IsNullOrWhiteSpace(HistoryPath))
+        if (HistoryPaths is { Count: > 0 })
         {
-            args.AddRange(new[] { "--history", HistoryPath });
+            args.AddRange(HistoryPaths.Prepend("--history"));
         }
 
         args.AddRange(new[] { "--language", Languages });
@@ -33,7 +33,7 @@ public sealed record StartSelection(bool Simulate, string? Domain, string? Histo
 
 /// <summary>
 /// The menu that is shown when the program starts without options: start (with the choice of the domain), simulation mode, the
-/// timeline over earlier runs and the languages. The options 2 to 4 are switches that can be combined; 1 starts the run. It uses the same
+/// earlier reports for the index dashboard and the languages. The options 2 to 4 are switches that can be combined; 1 starts the run. It uses the same
 /// options as the command line, so nothing can be done in the menu that cannot be done with a flag.
 /// </summary>
 public sealed class StartMenu
@@ -41,7 +41,6 @@ public sealed class StartMenu
     private readonly TextReader _input;
     private readonly TextWriter _output;
     private readonly Func<string?> _detectDomain;
-    private readonly IReadOnlyList<string> _historyFolders;
     private readonly string _initialLanguage;
 
     private static readonly (string Code, string Name)[] LanguageNames = { ("en", "English"), ("de", "Deutsch") };
@@ -49,23 +48,14 @@ public sealed class StartMenu
     /// <param name="input">Where the answers come from (the console input).</param>
     /// <param name="output">Where the menu is written.</param>
     /// <param name="detectDomain">Finds the default domain, see <see cref="DomainDetector.Detect"/>.</param>
-    /// <param name="historyFolders">The folders searched for findings files of earlier runs, in this order (the folder the reports are written to first).</param>
     /// <param name="initialLanguage">The language that is checked at the start: the one chosen for the console.</param>
-    public StartMenu(TextReader input, TextWriter output, Func<string?> detectDomain, IReadOnlyList<string> historyFolders, string initialLanguage = "en")
+    public StartMenu(TextReader input, TextWriter output, Func<string?> detectDomain, string initialLanguage = "en")
     {
         _initialLanguage = LanguageNames.Any(l => l.Code == initialLanguage) ? initialLanguage : "en";
         _input = input;
         _output = output;
         _detectDomain = detectDomain;
-        _historyFolders = historyFolders;
     }
-
-    /// <summary>The folders searched by default: <c>./reports</c> (where a run without <c>--output</c> writes) and the current folder.</summary>
-    public static IReadOnlyList<string> DefaultHistoryFolders() => new[]
-    {
-        Path.Combine(Environment.CurrentDirectory, "reports"),
-        Environment.CurrentDirectory
-    };
 
     /// <summary>
     /// Shows the menu until the user starts or quits.
@@ -74,7 +64,7 @@ public sealed class StartMenu
     public StartSelection? Run()
     {
         var simulate = false;
-        string? historyPath = null;
+        IReadOnlyList<string>? historyPaths = null;
         var languages = new HashSet<string> { _initialLanguage };
 
         while (true)
@@ -82,7 +72,7 @@ public sealed class StartMenu
             _output.WriteLine(Loc.T("What do you want to do?"));
             _output.WriteLine($"  [1] {Loc.T("Start the assessment")}");
             _output.WriteLine($"  [2] {Loc.T("Simulation mode (demo data instead of the live directory)")}{State(simulate)}");
-            _output.WriteLine($"  [3] {Loc.T("Merge earlier findings files into a timeline")}{(historyPath is null ? State(false) : $"  [{Loc.T("switched on")}: {historyPath}]")}");
+            _output.WriteLine($"  [3] {Loc.T("Choose earlier reports for the index dashboard")}{(historyPaths is null ? State(false) : $"  [{Loc.T("switched on")}: {string.Join("; ", historyPaths)}]")}");
             _output.WriteLine($"  [4] {Loc.T("Languages of the findings file")}  [{LanguageSummary(languages)}]");
             _output.WriteLine($"  [0] {Loc.T("Quit the program")}");
             _output.Write(Loc.T("Choice (Enter = 1): "));
@@ -107,12 +97,12 @@ public sealed class StartMenu
                     }
 
                     _output.WriteLine();
-                    return new StartSelection(simulate, domain is "" ? null : domain, historyPath, LanguageList(languages));
+                    return new StartSelection(simulate, domain is "" ? null : domain, historyPaths, LanguageList(languages));
                 case "2":
                     simulate = !simulate;
                     break;
                 case "3":
-                    historyPath = historyPath is null ? ChooseHistory() : null;
+                    historyPaths = historyPaths is null ? ChooseHistory() : null;
                     break;
                 case "4":
                     if (!ChooseLanguages(languages))
@@ -213,63 +203,37 @@ public sealed class StartMenu
     }
 
     /// <summary>
-    /// Option 3: needs at least one findings file of the ad-security-scanner. They are looked for in the folders of the program; without one the user
-    /// is asked for a file or a folder. Returns <c>null</c> when nothing is chosen (the option stays off).
+    /// Option 3: the earlier reports for the index dashboard. They are only needed when they are not in the folder of the results, which is always
+    /// searched. Returns <c>null</c> when nothing is chosen (the option stays off).
     /// </summary>
-    private string? ChooseHistory()
+    private IReadOnlyList<string>? ChooseHistory()
     {
-        foreach (var folder in _historyFolders)
-        {
-            var count = CountFindingsFiles(folder);
-            if (count > 0)
-            {
-                _output.WriteLine(string.Format(CultureInfo.InvariantCulture, Loc.T("Found {0} findings file(s) of earlier runs in {1}."), count, folder));
-                return folder;
-            }
-        }
-
-        _output.WriteLine(Loc.T("There is no findings file (*.json) of an earlier run in the folder of the findings files."));
+        _output.WriteLine(Loc.T("Earlier reports of the domain in the folder of the results are found without this option."));
         while (true)
         {
-            _output.Write(Loc.T("Path of a findings file or of a folder with findings files (Enter = cancel): "));
-            var answer = _input.ReadLine()?.Trim().Trim('"');
-            if (string.IsNullOrEmpty(answer))
+            _output.Write(Loc.T("Earlier reports, index documents (JSON or HTML) or folders, separated by ';' (Enter = cancel): "));
+            var paths = (_input.ReadLine() ?? string.Empty).Split(';').Select(p => p.Trim().Trim('"')).Where(p => p.Length > 0).ToList();
+            if (paths.Count == 0)
             {
                 return null;
             }
 
-            if (File.Exists(answer) ? IsFindingsFile(answer) : CountFindingsFiles(answer) > 0)
+            if (paths.FirstOrDefault(p => !HasRuns(p)) is not { } wrong)
             {
-                return answer;
+                return paths;
             }
 
-            _output.WriteLine(string.Format(CultureInfo.InvariantCulture, Loc.T("'{0}' is not an ad-security-scanner findings file and holds none."), answer));
+            _output.WriteLine(string.Format(CultureInfo.InvariantCulture, Loc.T("'{0}' is not a report of the ad-security-scanner and holds none."), wrong));
         }
     }
 
-    /// <summary>The number of the ad-security-scanner findings files in <paramref name="folder"/> (not its subfolders); 0 when the folder does not exist.</summary>
-    public static int CountFindingsFiles(string folder)
+    private static bool HasRuns(string path)
     {
         try
         {
-            return Directory.Exists(folder)
-                ? Directory.EnumerateFiles(folder, "*" + RunHistory.FindingsSuffix, SearchOption.TopDirectoryOnly).Count(IsFindingsFile)
-                : 0;
+            return Directory.Exists(path) ? RunFile.In(path).Any(HasRuns) : RunFile.Read(path).Count > 0;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            return 0;
-        }
-    }
-
-    private static bool IsFindingsFile(string path)
-    {
-        try
-        {
-            RunSnapshot.FromFile(path);
-            return true;
-        }
-        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
             return false;
         }

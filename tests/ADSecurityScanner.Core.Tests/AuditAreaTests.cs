@@ -138,7 +138,7 @@ public sealed class AuditAreaTests : IDisposable
         Assert.NotEmpty(paths);
         var first = paths[0];   // camelCase like the rest of the file
         Assert.Equal("broad", first.GetProperty("entryKind").GetString());
-        Assert.Equal("tier0", first.GetProperty("steps").EnumerateArray().Last().GetProperty("toKind").GetString());
+        Assert.NotEqual("tier0", first.GetProperty("steps").EnumerateArray().Last().GetProperty("toKind").GetString());
     }
 
     [Fact]

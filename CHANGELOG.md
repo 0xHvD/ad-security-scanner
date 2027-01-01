@@ -4,6 +4,15 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 
 ## Unreleased
 
+### Index dashboard
+
+- From the second scan of a domain on, the scanner writes an index dashboard (`<name>-index.html`, `.json`, `.md`) with the measured index of every scan. It finds the
+  earlier reports in the folder of the results.
+- `--history` takes one or more earlier reports, index documents or folders, as JSON or HTML. An index document can be continued without the older reports
+  ([`docs/TIMELINE.md`](docs/TIMELINE.md)). `--history` cannot be combined with `--anonymize`.
+- The dashboard of a scan no longer shows the timeline and the forecast of the index after each work package.
+- The dashboard no longer shows the manual review items. They stay in the findings file.
+
 ### Configuration Manager (SCCM/MECM)
 
 - `AD-0811` finds the container `System Management` and shows who else than the site servers controls it.
@@ -15,6 +24,19 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 
 - The page "Attack paths" is an interactive graph now: ten ready-made queries, a path finder between two objects, details of every object, zoom, full screen and
   SVG export ([`docs/ATTACK-PATHS.md`](docs/ATTACK-PATHS.md)). `check.data.controlGraph` of `AD-1301` holds its data.
+- Every path ends at the object that gives control of the domain (Domain Admins, the domain root, a domain controller ...) and no longer at a collective node "Tier 0".
+  These objects have a crown. An OU with protected accounts leads on to these accounts. The length of a path no longer counts the step into Tier 0.
+- The overview lists the ten queries; each one opens its graph on the page "Attack paths".
+- New page "Privileged accounts": the built-in privileged groups with the numbers of their users, and for each group a window with all users, direct and
+  nested, with 13 attributes. Search, sort and export work on both tables. The data is in `scannerData.accounts.privilegedGroups`.
+- The same page lists the service accounts: managed service accounts (gMSA, dMSA), users with a service principal name and users whose name points to a
+  service account. A click on a name shows all attributes. The data is in `scannerData.accounts.serviceAccounts`.
+- The page "Computer accounts" shows enabled, disabled, active, inactive, access denied, SID history, bad primary group, unconstrained delegation (enabled and
+  disabled) and reversible passwords. The page "User accounts" shows the same and locked out, password never expires, password not required and DES enabled.
+- The title, risk, recommendation and measures of an attack path follow the type of its steps (GenericAll, GenericWrite, WriteDacl, Contains, MemberOf,
+  Unconstrained, AllowedToDelegate, DCSync and the others).
+- Every attack path is a finding of its own in the dashboard (`AD-1301.1` ...), with its own title, summary and recommendation. The findings file still has one
+  result for the check `AD-1301`; its paths hold the texts. The audit area `PG13` and the page "Attack paths" link to each other.
 
 ### Documentation
 
@@ -126,7 +148,7 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 ### New start page of the dashboard
 
 - The start page says what to do first: the first work packages with their gain in the index, the attack paths that are open to every account, and the audit
-  areas with the weakest first and their open findings by severity. It replaces the radar chart and the chart of the results per area.
+  areas in the order of their numbers and their open findings by severity. It replaces the radar chart and the chart of the results per area.
 - The timeline (`--history`) is now shown: index over the runs, new, returned, fixed and overdue findings. Before, only the findings file had it.
 - `tools/make_demo_history.py` reads and writes format 4.0.
 

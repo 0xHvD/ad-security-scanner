@@ -159,7 +159,7 @@ public static class ReportContent
             input.Simulation ? "Simulation" : input.Passive ? passive : "Live",
             Cli.ScanRunner.ProgramName,
             AreasLead(input),
-            PlanLead(input.IndexNow),
+            PlanLead(),
             T("Maßnahmenplan", "Action plan"),
             T("Arbeitspakete", "Work packages"),
             T("Konzepte, Prozesse und der installierte Patch-Stand sind im Verzeichnis nicht sichtbar.", "Concepts, processes and the installed patch level are not visible in the directory."),
@@ -178,12 +178,12 @@ public static class ReportContent
             new Dictionary<string, string>(),
             new ReportAssessmentNotes(T("nur teilweise bewertbar", "partially assessable")),
             new ReportAttackPaths(
-                T("Angriffspfade zu Tier 0", "Attack paths to Tier 0"),
-                T("Kürzeste Wege von Konten und Gruppen außerhalb von Tier 0 zu Tier 0 (Domänen-Admins, Domänencontroller und gleichwertige Objekte). Jeder Schritt ist eine Berechtigung oder Mitgliedschaft, die ein Angreifer ausnutzen kann.",
-                  "Shortest routes from accounts and groups outside Tier 0 to Tier 0 (domain admins, domain controllers and equivalent objects). Each step is a permission or membership an attacker can abuse."),
-                "Tier 0",
+                T("Angriffspfade zur Domänenübernahme", "Attack paths to domain takeover"),
+                T("Kürzeste Wege von nicht privilegierten Konten und Gruppen zu einem Objekt, mit dem sich die Domäne übernehmen lässt, zum Beispiel Domain root, Domain Admins oder ein Domänencontroller. Diese Objekte tragen im Graphen eine Krone. Jeder Schritt ist eine Berechtigung oder Mitgliedschaft, die ein Angreifer ausnutzen kann.",
+                  "Shortest routes from non-privileged accounts and groups to an object that gives control of the domain, for example the domain root, Domain Admins or a domain controller. These objects have a crown in the graph. Each step is a permission or membership an attacker can abuse."),
+                T("Domänenübernahme", "domain takeover"),
                 T("jedes Konto der Domäne", "every account of the domain"),
-                T("Die Angriffspfadanalyse hat keinen Pfad zu Tier 0 gefunden.", "The attack path analysis found no path to Tier 0."),
+                T("Die Angriffspfadanalyse hat keinen Pfad zur Domänenübernahme gefunden.", "The attack path analysis found no path to domain takeover."),
                 T("Die Angriffspfadanalyse wurde nicht ausgeführt.", "The attack path analysis was not run.")))
         {
             CollectiveNotes = CollectiveNotes(input.Findings),
@@ -192,13 +192,9 @@ public static class ReportContent
         };
     }
 
-    /// <summary>The lead of the action plan, with the index of today when there is one.</summary>
-    private static string PlanLead(int? indexNow)
-    {
-        var today = indexNow is { } index ? T($" (heute {index})", $" (today {index})") : string.Empty;
-        return T($"Die offenen Befunde sind zu Arbeitspaketen mit gemeinsamer Ursache zusammengefasst und in drei Phasen geordnet: zuerst Wege zur Übernahme der Domäne, dann die Angriffsfläche, zuletzt Härtung und Betrieb. Der Index nach jedem Paket zeigt die Wirkung{today}.",
-                 $"The open findings are grouped into work packages with a common cause and ordered in three phases: first the paths to domain takeover, then the attack surface, finally hardening and operations. The index after each package shows the effect{today}.");
-    }
+    private static string PlanLead() =>
+        T("Die offenen Befunde sind zu Arbeitspaketen mit gemeinsamer Ursache zusammengefasst und in drei Phasen geordnet: zuerst Wege zur Übernahme der Domäne, dann die Angriffsfläche, zuletzt Härtung und Betrieb.",
+                 "The open findings are grouped into work packages with a common cause and ordered in three phases: first the paths to domain takeover, then the attack surface, finally hardening and operations.");
 
     /// <summary>
     /// The limits of the run as a whole (<c>collection.limitations</c>): the simulation, the passive mode and the checks that could be assessed only
@@ -265,8 +261,8 @@ public static class ReportContent
                 + P(input.AuditAreas, " in 1 Prüfgebiet", " in {n} Prüfgebieten", " in 1 audit area", " in {n} audit areas")),
             new(T("Bewertung", "Rating"),
                 T("CVSS-gewichteter Index je Prüfgebiet und gesamt", "CVSS weighted index per audit area and overall")
-                + (paths ? T(", Angriffspfade zu Tier 0", ", attack paths to Tier 0") : string.Empty)),
-            new(T("Bericht", "Report"), T("Befunde, Maßnahmenplan und manuelle Prüfpunkte", "Findings, action plan and manual review items"))
+                + (paths ? T(", Angriffspfade zur Domänenübernahme", ", attack paths to domain takeover") : string.Empty)),
+            new(T("Bericht", "Report"), T("Befunde und Maßnahmenplan", "Findings and action plan"))
         };
     }
 
@@ -300,8 +296,8 @@ public static class ReportContent
               + "offenen Befunden nach Schwere.",
               "For checks that are not assessable or not applicable, severity and CVSS are not rated; they do not count as open findings "
               + "by severity."),
-            T("Konzepte, Prozesse und der installierte Patch-Stand sind im Verzeichnis nicht sichtbar; sie stehen als manuelle Prüfpunkte im jeweiligen Kapitel.",
-              "Concepts, processes and the installed patch level are not visible in the directory; they are listed as manual review items in each chapter.")
+            T("Konzepte, Prozesse und der installierte Patch-Stand sind im Verzeichnis nicht sichtbar; sie sind nicht Teil der Bewertung.",
+              "Concepts, processes and the installed patch level are not visible in the directory; they are not part of the rating.")
         };
 
         if (input.CappingFailures != input.CriticalFindings)

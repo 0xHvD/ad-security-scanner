@@ -3,8 +3,11 @@ using ADSecurityScanner.Core.Models;
 
 namespace ADSecurityScanner.Core.Checks.Support;
 
-/// <summary>A node of the exported graph; an edge names it by its position in <see cref="ControlGraph.Nodes"/>.</summary>
-public sealed record ControlNode(string Name, string Kind, IReadOnlyList<string> Flags);
+/// <summary>
+/// A node of the exported graph; an edge names it by its position in <see cref="ControlGraph.Nodes"/>. <paramref name="Takeover"/> says why control of the
+/// object is control of the domain; it is <c>null</c> for every other object.
+/// </summary>
+public sealed record ControlNode(string Name, string Kind, IReadOnlyList<string> Flags, string? Takeover = null);
 
 /// <summary>Who controls what: <paramref name="Label"/> is the short technical name of the right, <paramref name="Relation"/> its text.</summary>
 public sealed record ControlEdge(int From, int To, string Kind, string Label, string Relation);
@@ -92,15 +95,17 @@ public sealed partial record ControlGraph(IReadOnlyList<ControlNode> Nodes, IRea
             .Where(p => !IsAccount(kinds[p.Key]) || Weak(p.Key))
             .SelectMany(p => p.Value.Select(e => e.To.Key))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var candidates = graph.Nodes.Where(n => chosen.Contains(n.Key) || Weak(n.Key))
-            .OrderBy(n => n.Kind == AttackNodeKind.TierZero ? 0 : !IsAccount(n) || steps.Contains(n.Key) ? 1 : Weak(n.Key) ? 2 : 3)
+        var takeover = edges.Where(e => e.Kind == AttackEdgeKind.TierZero).DistinctBy(e => e.From.Key, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(e => e.From.Key, e => e.Relation, StringComparer.OrdinalIgnoreCase);
+        var candidates = graph.Nodes.Where(n => n.Kind != AttackNodeKind.TierZero && (chosen.Contains(n.Key) || Weak(n.Key)))
+            .OrderBy(n => takeover.ContainsKey(n.Key) ? 0 : !IsAccount(n) || steps.Contains(n.Key) ? 1 : Weak(n.Key) ? 2 : 3)
             .ThenBy(n => n.Key, StringComparer.OrdinalIgnoreCase)
             .ToList();
         var nodes = candidates.Take(maxNodes).ToList();
         var index = nodes.Select((n, i) => (n.Key, i)).ToDictionary(x => x.Key, x => x.i, StringComparer.OrdinalIgnoreCase);
 
         return new ControlGraph(
-            nodes.Select(n => new ControlNode(n.Name, kindName(n.Kind), flags.TryGetValue(n.Key, out var list) ? list : Array.Empty<string>())).ToList(),
+            nodes.Select(n => new ControlNode(n.Name, kindName(n.Kind), flags.TryGetValue(n.Key, out var list) ? list : Array.Empty<string>(), takeover.GetValueOrDefault(n.Key))).ToList(),
             edges.Where(e => index.ContainsKey(e.From.Key) && index.ContainsKey(e.To.Key))
                 .Select(e => new ControlEdge(index[e.From.Key], index[e.To.Key], char.ToLowerInvariant(e.Kind.ToString()[0]) + e.Kind.ToString()[1..], LabelOf(e), e.Relation))
                 .OrderBy(e => e.From).ThenBy(e => e.To).ThenBy(e => e.Kind, StringComparer.Ordinal)
@@ -113,10 +118,22 @@ public sealed partial record ControlGraph(IReadOnlyList<ControlNode> Nodes, IRea
     {
         AttackEdgeKind.MemberOf => "MemberOf",
         AttackEdgeKind.Contains => "Contains",
-        AttackEdgeKind.TierZero => "ControlsDomain",
         AttackEdgeKind.Delegation => edge.Relation.StartsWith("unconstrained", StringComparison.Ordinal) ? "Unconstrained" : "AllowedToDelegate",
         AttackEdgeKind.Credential => edge.Relation.StartsWith("DCSync", StringComparison.Ordinal) ? "DCSync" : "ReadGMSAPassword",
         _ => ControlLabel(edge.Relation)
+    };
+
+    /// <summary>The same name for a step of a written path, which has only the relation.</summary>
+    internal static string LabelOf(string relation) => relation switch
+    {
+        PrivilegedAccess.AttackPathAnalysisCheck.RelMember => "MemberOf",
+        PrivilegedAccess.AttackPathAnalysisCheck.RelContains => "Contains",
+        PrivilegedAccess.AttackPathAnalysisCheck.RelUnconstrained => "Unconstrained",
+        PrivilegedAccess.AttackPathAnalysisCheck.RelConstrainedToDc => "AllowedToDelegate",
+        PrivilegedAccess.AttackPathAnalysisCheck.RelDcSync => "DCSync",
+        PrivilegedAccess.AttackPathAnalysisCheck.RelGmsaReader => "ReadGMSAPassword",
+        PrivilegedAccess.AttackPathAnalysisCheck.RelSysvolWrite => "WriteFolder",
+        _ => ControlLabel(relation)
     };
 
     private static string ControlLabel(string relation)

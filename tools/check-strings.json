@@ -530,7 +530,11 @@
   "text": "enabled",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/Helpers/PasswordHintDetector.cs:61"
+   "src/ADSecurityScanner.Core/Adapters/Helpers/PasswordHintDetector.cs:61",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:38",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:88",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:337",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:377"
   ]
  },
  {
@@ -1011,8 +1015,8 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1050",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:874",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:938"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:875",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:939"
   ]
  },
  {
@@ -1064,8 +1068,8 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1064",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:914",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1055"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:915",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1057"
   ]
  },
  {
@@ -1484,8 +1488,9 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1293",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1134",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1146"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1136",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1148",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184"
   ]
  },
  {
@@ -1553,7 +1558,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1386",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1523"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1525"
   ]
  },
  {
@@ -1561,7 +1566,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1386",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1524"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1526"
   ]
  },
  {
@@ -1569,7 +1574,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1386",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1525"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1527"
   ]
  },
  {
@@ -1577,7 +1582,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1386",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1526"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1528"
   ]
  },
  {
@@ -1585,7 +1590,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1386",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1527"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1529"
   ]
  },
  {
@@ -1619,7 +1624,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1409",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1327"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1329"
   ]
  },
  {
@@ -1627,7 +1632,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1415",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1328"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1330"
   ]
  },
  {
@@ -1635,7 +1640,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1421",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1329"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1331"
   ]
  },
  {
@@ -1643,7 +1648,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1427",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1330"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1332"
   ]
  },
  {
@@ -1672,10 +1677,10 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1496",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:878",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:942",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:879",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:943",
    "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:44",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:402"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:405"
   ]
  },
  {
@@ -1817,7 +1822,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1705",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2091"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2093"
   ]
  },
  {
@@ -2473,7 +2478,7 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:593",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:751",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:862",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:438"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:441"
   ]
  },
  {
@@ -3133,10 +3138,10 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GroupPolicyContent.cs:63",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GroupPolicyContent.cs:132",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GroupPolicyContent.cs:167",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1895",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1924",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1951",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1962",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1897",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1926",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1953",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1964",
    "src/ADSecurityScanner.Core/Adapters/Helpers/GppPasswordScanner.cs:36",
    "src/ADSecurityScanner.Core/Adapters/Helpers/GppPasswordScanner.cs:50",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:47",
@@ -3309,37 +3314,37 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:558",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:563",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:727",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:766",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:871",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:945",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1095",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1100",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1197",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:767",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:872",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:946",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1097",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1102",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1199",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1222",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1223",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1273",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1301",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1356",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1383",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1422",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1456",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1487",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1492",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1505",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1509",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1796",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1800",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1815",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1820",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1868",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1876",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1895",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1914",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2217",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2221",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2240",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2241",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1201",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1224",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1225",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1275",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1303",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1358",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1385",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1424",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1458",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1489",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1494",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1507",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1511",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1798",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1802",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1817",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1822",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1870",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1878",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1897",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1916",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2219",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2223",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2242",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2243",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:38",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:39",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:64",
@@ -3402,12 +3407,12 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:111",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:146",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:147",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:860",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:905",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1273",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1298",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1356",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1381"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:861",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:906",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1275",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1300",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1358",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1383"
   ]
  },
  {
@@ -3434,8 +3439,8 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.PrincipalKinds.cs:34",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:48",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:72",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1242",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1245",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1244",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1247",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:38",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:40",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:139",
@@ -3456,14 +3461,14 @@
   "text": "LDAP server signing requirement",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1022"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1024"
   ]
  },
  {
   "text": "LDAP channel binding",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1023"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1025"
   ]
  },
  {
@@ -3472,21 +3477,21 @@
    "(string.IsNullOrWhiteSpace(policy.Detail) ? string.Empty : \": \" + policy.Detail)"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1027"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1029"
   ]
  },
  {
   "text": "Passive mode: the unsigned LDAP bind probe was not run.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1032"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1034"
   ]
  },
  {
   "text": "Pre-Windows 2000 Compatible Access",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1063"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1065"
   ]
  },
  {
@@ -3495,42 +3500,42 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1115"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1117"
   ]
  },
  {
   "text": "{domain}-512",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1125"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1127"
   ]
  },
  {
   "text": "{domain}-520",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1133"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1135"
   ]
  },
  {
   "text": "{domain}-517",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1134"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1136"
   ]
  },
  {
   "text": "{domain}-521",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1136"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1138"
   ]
  },
  {
   "text": "{domain}-526",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1138"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1140"
   ]
  },
  {
@@ -3550,7 +3555,7 @@
   "text": "{domain}",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1182"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1184"
   ]
  },
  {
@@ -3561,7 +3566,7 @@
    "memberDns.Count"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1233"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1235"
   ]
  },
  {
@@ -3596,7 +3601,7 @@
    "Describe(ex)"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1660"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1662"
   ]
  },
  {
@@ -3612,7 +3617,7 @@
   "text": "1 GPO could not be read from SYSVOL; settings in it count as \"not configured\".",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1684"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1686"
   ]
  },
  {
@@ -3621,14 +3626,14 @@
    "snapshot.UnreadableGpoCount"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1685"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1687"
   ]
  },
  {
   "text": "The Group Policy collection stopped at its GPO limit; the remaining GPOs were not assessed.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1690"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1692"
   ]
  },
  {
@@ -3637,7 +3642,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1766"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1768"
   ]
  },
  {
@@ -3646,7 +3651,7 @@
    "MaxOrganizationalUnits"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1828"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1830"
   ]
  },
  {
@@ -3655,94 +3660,94 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1837"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1839"
   ]
  },
  {
   "text": "The Public Key Services container does not exist.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1859"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1861"
   ]
  },
  {
   "text": "certificateTemplates",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1868",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1882"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1870",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1884"
   ]
  },
  {
   "text": "msPKI-Template-Schema-Version",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1895",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1926"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1897",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1928"
   ]
  },
  {
   "text": "msPKI-Certificate-Name-Flag",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1895",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1927"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1897",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1929"
   ]
  },
  {
   "text": "msPKI-Enrollment-Flag",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1896",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1928"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1898",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1930"
   ]
  },
  {
   "text": "msPKI-Private-Key-Flag",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1896",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1929"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1898",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1931"
   ]
  },
  {
   "text": "msPKI-RA-Signature",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1896",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1930"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1898",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1932"
   ]
  },
  {
   "text": "msPKI-Minimal-Key-Size",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1896",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1931"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1898",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1933"
   ]
  },
  {
   "text": "msPKI-Certificate-Application-Policy",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1897",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1915"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1899",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1917"
   ]
  },
  {
   "text": "msPKI-Certificate-Policy",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1897",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1934"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1899",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1936"
   ]
  },
  {
   "text": "msPKI-RA-Application-Policies",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1897",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1935"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1899",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1937"
   ]
  },
  {
@@ -3751,15 +3756,15 @@
    "MaxCertificateTemplates"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1909"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1911"
   ]
  },
  {
   "text": "msPKI-Cert-Template-OID",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1951",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1961"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1953",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1963"
   ]
  },
  {
@@ -3768,7 +3773,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1970"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1972"
   ]
  },
  {
@@ -3778,7 +3783,7 @@
    "templates.Count"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1999"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2001"
   ]
  },
  {
@@ -3787,16 +3792,16 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2005"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2007"
   ]
  },
  {
   "text": "cACertificate",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2105",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2110",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2115"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2107",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2112",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2117"
   ]
  },
  {
@@ -3814,7 +3819,7 @@
    "dnsName"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2295"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2297"
   ]
  },
  {
@@ -3832,7 +3837,7 @@
    "dc.Name"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2600"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2602"
   ]
  },
  {
@@ -3841,7 +3846,7 @@
    "dc.Name"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2605"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2607"
   ]
  },
  {
@@ -3851,7 +3856,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2609"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2611"
   ]
  },
  {
@@ -3860,7 +3865,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2615"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2617"
   ]
  },
  {
@@ -3869,14 +3874,14 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2616"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2618"
   ]
  },
  {
   "text": "No domain controller could be probed for LDAP signing",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2622"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2624"
   ]
  },
  {
@@ -3885,7 +3890,7 @@
    "reached"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2625"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2627"
   ]
  },
  {
@@ -3929,15 +3934,15 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:345",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:346",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:727",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:765",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:870",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:944",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1273",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1300",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1356",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1377",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1421",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1450",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:766",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:871",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:945",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1275",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1302",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1358",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1379",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1423",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1452",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:98",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:105",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:139",
@@ -3988,13 +3993,13 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:345",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:351",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:727",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:770",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1096",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1100",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2060",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2061",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2338",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2339",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:771",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1098",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1102",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2062",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2063",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2340",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2341",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:115",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:128",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:128"
@@ -4082,8 +4087,8 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:542",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:590",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:591",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1222",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1224",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1226",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:115",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:126",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:126",
@@ -4198,8 +4203,8 @@
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:723",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:748",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1421",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1444"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1423",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1446"
   ]
  },
  {
@@ -4207,9 +4212,9 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:724",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:758",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:866",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:908"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:759",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:867",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:909"
   ]
  },
  {
@@ -4218,21 +4223,21 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:777"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:778"
   ]
  },
  {
   "text": "The security settings of the DNS zones are not collected by this version of the scanner.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:789"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:790"
   ]
  },
  {
   "text": "Group Policy settings could not be read.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:797"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:798"
   ]
  },
  {
@@ -4242,59 +4247,59 @@
    "(client is null ? \"not configured by GPO (default: not required)\" : $\"{client.GpoName} = {client.Value.Number}\")"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:812"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:813"
   ]
  },
  {
   "text": "not configured by GPO (domain controller default: required)",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:812"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:813"
   ]
  },
  {
   "text": "not configured by GPO (default: not required)",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:812"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:813"
   ]
  },
  {
   "text": "The SYSVOL replication mode is not collected by this version of the scanner.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:821"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:822"
   ]
  },
  {
   "text": "LDAP discovery telemetry not collected yet.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:836"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:837"
   ]
  },
  {
   "text": "msDS-User-Account-Control-Computed",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:873",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:946"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:874",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:947"
   ]
  },
  {
   "text": "msSFU30Password",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:876",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:938"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:877",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:939"
   ]
  },
  {
   "text": "homeMDB",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:881",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:951"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:882",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:953"
   ]
  },
  {
@@ -4303,33 +4308,33 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:959"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:961"
   ]
  },
  {
   "text": "pwdProperties",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:978",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:988"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:980",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:990"
   ]
  },
  {
   "text": "lockoutThreshold",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:979",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1002",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1002"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:981",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1004",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1004"
   ]
  },
  {
   "text": "lockoutDuration",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:980",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1003",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1003"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:982",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1005",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1005"
   ]
  },
  {
@@ -5291,7 +5296,9 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordNeverExpiresCheck.cs:63",
-   "src/ADSecurityScanner.Core/Adapters/Helpers/PolicyStatusBuilder.cs:232"
+   "src/ADSecurityScanner.Core/Adapters/Helpers/PolicyStatusBuilder.cs:232",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:38",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:88"
   ]
  },
  {
@@ -8481,7 +8488,7 @@
    "src/ADSecurityScanner.Core/Checks/DomainConfiguration/ComputersInDefaultContainerCheck.cs:69",
    "src/ADSecurityScanner.Core/Checks/DomainConfiguration/LapsCoverageCheck.cs:73",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1591",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:128"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:177"
   ]
  },
  {
@@ -9063,7 +9070,8 @@
    "src/ADSecurityScanner.Core/Checks/Operations/ForestRecoveryPlanCheck.cs:137",
    "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:193",
    "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:291",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:223"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:397",
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:23"
   ]
  },
  {
@@ -16135,10 +16143,11 @@
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AdminSdHolderDriftCheck.cs:84",
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AdministrativeAccountSeparationCheck.cs:55",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:23",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:46",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:49",
    "src/ADSecurityScanner.Core/Models/DomainInfo.cs:196",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1421",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:17"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:17",
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:95"
   ]
  },
  {
@@ -16494,29 +16503,29 @@
   "text": "attackPaths",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:158",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:160",
    "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:304",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:324",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:326"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:327",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:329"
   ]
  },
  {
   "text": "controlGraph",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:159",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:329",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:331"
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:161",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:332",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:334"
   ]
  },
  {
-  "text": "No principal outside Tier 0 reaches control of the domain through the analysed relations ({0} nodes, {1} edges).",
+  "text": "No non-privileged principal reaches control of the domain through the analysed relations ({0} nodes, {1} edges).",
   "holes": [
    "graph.NodeCount",
    "graph.EdgeCount"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:165"
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:167"
   ]
  },
  {
@@ -16525,71 +16534,71 @@
    "paths.Count - MaxDetailPaths"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:176",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:178",
    "src/ADSecurityScanner.Core/Checks/GroupPolicy/GpoTamperingSurfaceCheck.cs:75",
    "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:62"
   ]
  },
  {
-  "text": "1 attack path leads to Tier 0; it starts from a broad group that every account belongs to.",
+  "text": "1 attack path leads to control of the domain; it starts from a broad group that every account belongs to.",
   "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:186"
-  ]
- },
- {
-  "text": "1 attack path leads from a principal outside Tier 0 to control of the domain (entry: {0}, step: {1}).",
-  "holes": [
-   "paths[0].Entry",
-   "Step(paths[0].Steps[0])"
-  ],
-  "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:187"
-  ]
- },
- {
-  "text": "1 attack path leads from a principal outside Tier 0 to control of the domain (entry: {0}, steps: {1}).",
-  "holes": [
-   "paths[0].Entry",
-   "string.Join(\" → \", paths[0].Steps.Select(Step))"
-  ],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:188"
   ]
  },
  {
-  "text": "{0} attack paths lead from principals outside Tier 0 to control of the domain.",
+  "text": "1 attack path leads from a non-privileged principal to control of the domain (entry: {0}, step: {1}).",
   "holes": [
-   "paths.Count"
+   "paths[0].Entry",
+   "Step(paths[0].Steps[0])"
   ],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:189"
   ]
  },
  {
-  "text": "{0} attack paths lead to Tier 0, 1 of them from a broad group that every account belongs to.",
+  "text": "1 attack path leads from a non-privileged principal to control of the domain (entry: {0}, steps: {1}).",
   "holes": [
-   "paths.Count"
+   "paths[0].Entry",
+   "string.Join(\" → \", paths[0].Steps.Select(Step))"
   ],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:190"
   ]
  },
  {
-  "text": "{0} attack paths lead to Tier 0, {1} of them from broad groups that every account belongs to.",
+  "text": "{0} attack paths lead from non-privileged principals to control of the domain.",
   "holes": [
-   "paths.Count",
-   "broad"
+   "paths.Count"
   ],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:191"
   ]
  },
  {
+  "text": "{0} attack paths lead to control of the domain, 1 of them from a broad group that every account belongs to.",
+  "holes": [
+   "paths.Count"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:192"
+  ]
+ },
+ {
+  "text": "{0} attack paths lead to control of the domain, {1} of them from broad groups that every account belongs to.",
+  "holes": [
+   "paths.Count",
+   "broad"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:193"
+  ]
+ },
+ {
   "text": "every account of the domain",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:200",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:202",
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:185"
   ]
  },
@@ -16597,7 +16606,7 @@
   "text": "group, 1 user through membership",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:204"
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:206"
   ]
  },
  {
@@ -16606,39 +16615,41 @@
    "path.ExposedUsers"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:205"
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:207"
   ]
  },
  {
   "text": "computer",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:208",
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:208",
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:220",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:210",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:210",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:222",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PrivilegedSidHistoryCheck.cs:45",
    "src/ADSecurityScanner.Core/Checks/DomainConfiguration/DefaultContainersCheck.cs:48",
    "src/ADSecurityScanner.Core/Checks/Operations/StaleComputerAccountsCheck.cs:91",
    "src/ADSecurityScanner.Core/Checks/Support/AclAnalysis.cs:51",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.PrincipalKinds.cs:37",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1802",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1251",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:46"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1253",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:46",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:39",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:171"
   ]
  },
  {
   "text": "principal",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:209",
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:223"
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:211",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:225"
   ]
  },
  {
   "text": "object",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:221"
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:223"
   ]
  },
  {
@@ -16706,10 +16717,17 @@
   ]
  },
  {
+  "text": "group membership",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:33"
+  ]
+ },
+ {
   "text": "Everyone",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:328",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:333",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:12",
    "src/ADSecurityScanner.Core/Execution/BaselineEvaluator.cs:22",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:292",
@@ -16720,7 +16738,7 @@
   "text": "Authenticated Users",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:328",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:333",
    "src/ADSecurityScanner.Core/Checks/Support/GpoAnalysis.cs:19",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:15",
    "src/ADSecurityScanner.Core/Execution/BaselineEvaluator.cs:21",
@@ -16740,7 +16758,7 @@
   "text": "Domain Users",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:328",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:333",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:36",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:932",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1001",
@@ -16769,16 +16787,9 @@
   "text": "Domain Computers",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:328",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:333",
    "src/ADSecurityScanner.Core/Checks/Support/GpoAnalysis.cs:24",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:38"
-  ]
- },
- {
-  "text": "group membership",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:33"
   ]
  },
  {
@@ -16789,7 +16800,7 @@
   ]
  },
  {
-  "text": "is a Tier 0 group",
+  "text": "group with control of the domain",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:35"
@@ -16848,7 +16859,7 @@
   "text": "sysvol:",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:420"
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:427"
   ]
  },
  {
@@ -16926,14 +16937,14 @@
   ]
  },
  {
-  "text": "Attackers do not look at single misconfigurations, they look for paths: a helpdesk group may reset the password of a service account, the service account may write an OU, the OU contains an administrator. Each step on its own looks like an ordinary delegation, together they hand over the domain. Attackers think in paths like this as a matter of course. This check builds the same kind of graph from the data ad-security-scanner collects anyway: memberships of users and groups, the ACLs of the domain object, AdminSDHolder, the Domain Controllers OU, the privileged groups, the domain controller objects, the Policies container, the AD CS objects and the organizational units, the edit rights on the GPOs that apply to domain controllers, write access to SYSVOL, replication rights (DCSync), unconstrained and constrained delegation and the readers of the passwords of privileged managed service accounts. A breadth-first search finds the shortest path from every principal outside Tier 0 to control of the domain. Paths that start at a broad group such as Domain Users mean that every account of the domain, and so every phished user, can take over the domain.",
+  "text": "Attackers do not look at single misconfigurations, they look for paths: a helpdesk group may reset the password of a service account, the service account may write an OU, the OU contains an administrator. Each step on its own looks like an ordinary delegation, together they hand over the domain. Attackers think in paths like this as a matter of course. This check builds the same kind of graph from the data ad-security-scanner collects anyway: memberships of users and groups, the ACLs of the domain object, AdminSDHolder, the Domain Controllers OU, the privileged groups, the domain controller objects, the Policies container, the AD CS objects and the organizational units, the edit rights on the GPOs that apply to domain controllers, write access to SYSVOL, replication rights (DCSync), unconstrained and constrained delegation and the readers of the passwords of privileged managed service accounts. A breadth-first search finds the shortest path from every non-privileged principal to control of the domain. Paths that start at a broad group such as Domain Users mean that every account of the domain, and so every phished user, can take over the domain.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:63"
   ]
  },
  {
-  "text": "Data used: memberOf of the users, member of the privileged groups, nTSecurityDescriptor of the Tier 0 objects and OUs, the GPO permissions and gPLink targets, the NTFS ACLs of SYSVOL, userAccountControl (TRUSTED_FOR_DELEGATION), msDS-AllowedToDelegateTo and msDS-GroupMSAMembership. Expected principals (SYSTEM, Administrators, Domain and Enterprise Admins, domain controllers) are not starting points. Paths that consist only of memberships in privileged groups are reported by the membership checks, not here.\n\nFor a full graph that also contains sessions and local administrator rights on member servers, collect and analyse the sessions and local administrators separately.",
+  "text": "Data used: memberOf of the users, member of the privileged groups, nTSecurityDescriptor of the critical objects and OUs, the GPO permissions and gPLink targets, the NTFS ACLs of SYSVOL, userAccountControl (TRUSTED_FOR_DELEGATION), msDS-AllowedToDelegateTo and msDS-GroupMSAMembership. Expected principals (SYSTEM, Administrators, Domain and Enterprise Admins, domain controllers) are not starting points. Paths that consist only of memberships in privileged groups are reported by the membership checks, not here.\n\nFor a full graph that also contains sessions and local administrator rights on member servers, collect and analyse the sessions and local administrators separately.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:64"
@@ -16954,14 +16965,14 @@
   ]
  },
  {
-  "text": "1. Break each path at the step closest to Tier 0: remove the ACL entry, the GPO edit right, the replication right or the delegation that leads into Tier 0.\n2. Remove broad groups (Everyone, Authenticated Users, Domain Users) from every step first: these paths are open to every account.\n3. Move Tier 0 accounts and computers into OUs that only Tier 0 administrators control.\n4. Repeat the analysis after every change and regularly, for example monthly, with an attack path analysis.",
+  "text": "1. Break each path at the last step before the domain takeover: remove the ACL entry, the GPO edit right, the replication right or the delegation that leads to the privileged object.\n2. Remove broad groups (Everyone, Authenticated Users, Domain Users) from every step first: these paths are open to every account.\n3. Move privileged accounts and computers into OUs that only domain administrators control.\n4. Repeat the analysis after every change and regularly, for example monthly, with an attack path analysis.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:67"
   ]
  },
  {
-  "text": "Break every attack path at the step closest to Tier 0, starting with the paths that begin at broad groups, and move Tier 0 objects into OUs that only Tier 0 administrators control.",
+  "text": "Break every attack path at the last step before the domain takeover, starting with the paths that begin at broad groups, and move privileged accounts and domain controllers into OUs that only domain administrators control.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:89"
@@ -18171,8 +18182,8 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1080",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1287",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1059",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1129"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1061",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1131"
   ]
  },
  {
@@ -18200,8 +18211,8 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1097",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1296",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1062",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1132",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1064",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1134",
    "src/ADSecurityScanner.Core/Adapters/Helpers/LocalGroupPreferenceParser.cs:92"
   ]
  },
@@ -18228,8 +18239,8 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1055",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1281",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1060",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1130"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1062",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1132"
   ]
  },
  {
@@ -18250,8 +18261,8 @@
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:19",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1291",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1061",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1131"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1063",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1133"
   ]
  },
  {
@@ -18265,8 +18276,8 @@
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:30",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:19",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1056",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1138"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1058",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1140"
   ]
  },
  {
@@ -18280,8 +18291,8 @@
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:31",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:19",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1057",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1139"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1059",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1141"
   ]
  },
  {
@@ -18973,8 +18984,9 @@
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:28",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:19",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1054",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1133"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1056",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1135",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184"
   ]
  },
  {
@@ -18982,8 +18994,8 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/PrimaryGroupMembershipCheck.cs:26",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1137",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1146"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1139",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1148"
   ]
  },
  {
@@ -18992,6 +19004,7 @@
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/PrimaryGroupMembershipCheck.cs:27",
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:24",
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:453",
    "src/ADSecurityScanner.Core/Checks/GroupPolicy/LocalAdminAbuseViaGpoCheck.cs:17",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:25",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:39",
@@ -19004,8 +19017,8 @@
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/PrimaryGroupMembershipCheck.cs:28",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:29",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1136",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1146"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1138",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1148"
   ]
  },
  {
@@ -19299,8 +19312,9 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1329",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1787",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1051",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1125",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1053",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1127",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184",
    "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:17"
   ]
  },
@@ -19337,8 +19351,9 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1275",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1276",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1053",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1126",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1055",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1128",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184",
    "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:17"
   ]
  },
@@ -19367,8 +19382,9 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1090",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1268",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1052",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1127",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1054",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1129",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184",
    "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:17"
   ]
  },
@@ -19418,8 +19434,8 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1090",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1274",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1058",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1128",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1060",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1130",
    "src/ADSecurityScanner.Core/Adapters/Helpers/LocalGroupPreferenceParser.cs:89"
   ]
  },
@@ -19502,7 +19518,8 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/PrivilegedPasswordNeverExpiresCheck.cs:40",
-   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/ForeignPrincipalsInPrivilegedGroupsCheck.cs:39"
+   "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/ForeignPrincipalsInPrivilegedGroupsCheck.cs:39",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:250"
   ]
  },
  {
@@ -20782,7 +20799,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/Support/AclAnalysis.cs:98",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:124"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:141"
   ]
  },
  {
@@ -20811,14 +20828,15 @@
   "text": "Tier 0 (control of the domain)",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/AttackPathGraph.cs:71"
+   "src/ADSecurityScanner.Core/Checks/Support/AttackPathGraph.cs:83"
   ]
  },
  {
   "text": "Domain root",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:143"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:143",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:172"
   ]
  },
  {
@@ -20863,8 +20881,8 @@
    "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:217",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:146",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:148",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:867",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:912",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:868",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:913",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:115",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:127"
   ]
@@ -20882,112 +20900,124 @@
   "text": "Contains",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:115"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:120",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:130",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:86",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:115"
   ]
  },
  {
   "text": "Unconstrained",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:117"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:121",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:131",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:90",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:120",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:142",
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:109"
   ]
  },
  {
   "text": "DCSync",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:118",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:118"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:122",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:122",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:133",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:94",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:118",
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:146"
   ]
  },
  {
   "text": "(member)",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:129"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:146"
   ]
  },
  {
   "text": "add itself",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:129"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:146"
   ]
  },
  {
   "text": "the owner",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:134"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:151"
   ]
  },
  {
   "text": "\\((GenericAll|GenericWrite)\\)|^(WriteDacl|WriteOwner)\\b|^write (\\S+)$",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:20"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:23"
   ]
  },
  {
   "text": "disabled",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:45",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:55",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:48",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:58",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PasswordHintDetector.cs:61",
    "src/ADSecurityScanner.Core/Adapters/Helpers/LocalGroupPreferenceParser.cs:21",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:62",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:92",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:178",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:201"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:39",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:90",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:332",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:369"
   ]
  },
  {
   "text": "kerberoastable",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:46",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:86"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:49",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:89"
   ]
  },
  {
   "text": "unconstrained",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:48",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:57",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:86",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:117"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:51",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:60",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:89",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:121"
   ]
  },
  {
   "text": "constrained",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:49",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:58",
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:86"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:52",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:61",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:89"
   ]
  },
  {
   "text": "obj:gpo:",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:68"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:71"
   ]
  },
  {
   "text": "obj:sysvol:",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:68"
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:71"
   ]
  },
  {
   "text": "policy",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:68",
+   "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:71",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PasswordHintDetector.cs:60"
   ]
  },
@@ -21331,8 +21361,8 @@
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:17",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1292",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1135",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1146"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1137",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1148"
   ]
  },
  {
@@ -23774,112 +23804,112 @@
   "text": "--domain",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:143"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:146"
   ]
  },
  {
   "text": "--output",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:146"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:149"
   ]
  },
  {
   "text": "--simulate",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:149"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:152"
   ]
  },
  {
   "text": "--diagnostics",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:152"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:155"
   ]
  },
  {
   "text": "--data-seed",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:155"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:158"
   ]
  },
  {
   "text": "--evidence",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:158"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:161"
   ]
  },
  {
   "text": "--passive",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:161"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:164"
   ]
  },
  {
   "text": "--anonymize",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:164"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:167"
   ]
  },
  {
   "text": "--exceptions",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:167"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:170"
   ]
  },
  {
   "text": "--tracking",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:170"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:173"
   ]
  },
  {
   "text": "--history",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:173"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:176"
   ]
  },
  {
   "text": "--customer",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:176"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:184"
   ]
  },
  {
   "text": "--author",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:179"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:187"
   ]
  },
  {
   "text": "--no-report",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:182"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:190"
   ]
  },
  {
   "text": "--fail-on",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:185"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:193"
   ]
  },
  {
   "text": "--language",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:188"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:196"
   ]
  },
  {
@@ -23888,7 +23918,7 @@
    "token"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:194"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:202"
   ]
  },
  {
@@ -23897,21 +23927,21 @@
    "token"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:195"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:203"
   ]
  },
  {
   "text": "critical",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:212"
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:225"
   ]
  },
  {
   "text": "medium",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:214",
+   "src/ADSecurityScanner.Core/Models/AssessmentContext.cs:227",
    "src/ADSecurityScanner.Core/Reporting/ActionPlan.cs:113"
   ]
  },
@@ -24054,533 +24084,969 @@
   ]
  },
  {
+  "text": "Das Kennzeichen PASSWD_NOTREQD ist gesetzt: Das Kennwort kann leer oder der Computername sein. Ob das so ist, steht nicht im Verzeichnis.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:103"
+  ]
+ },
+ {
+  "text": "The flag PASSWD_NOTREQD is set: the password can be empty or the computer name. The directory does not show whether it is.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:104"
+  ]
+ },
+ {
+  "text": "Computerkennwort älter als 90 Tage",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:105"
+  ]
+ },
+ {
+  "text": "Machine password older than 90 days",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:105"
+  ]
+ },
+ {
+  "text": "Windows ändert das Kennwort alle 30 Tage. Ein altes Kennwort heißt, dass der Computer fehlt oder die Änderung nicht gelingt.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:106"
+  ]
+ },
+ {
+  "text": "Windows changes the password every 30 days. An old one means that the computer is gone or cannot change it.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:107"
+  ]
+ },
+ {
+  "text": "unsupportedSystem",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:108",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:383"
+  ]
+ },
+ {
+  "text": "Betriebssystem ohne Support",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:108"
+  ]
+ },
+ {
+  "text": "Unsupported operating system",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:108"
+  ]
+ },
+ {
+  "text": "Aktiver Computer mit einem Betriebssystem, das keine Sicherheitsupdates mehr bekommt.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:109"
+  ]
+ },
+ {
+  "text": "Active computer with an operating system that gets no security updates any more.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:110"
+  ]
+ },
+ {
+  "text": "noLaps",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:111",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:385"
+  ]
+ },
+ {
+  "text": "Ohne LAPS",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:111"
+  ]
+ },
+ {
+  "text": "Without LAPS",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:111"
+  ]
+ },
+ {
+  "text": "Aktiver Computer, für dessen lokalen Administrator kein LAPS-Kennwort im Verzeichnis steht.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:112"
+  ]
+ },
+ {
+  "text": "Active computer without a LAPS password for its local administrator in the directory.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:113"
+  ]
+ },
+ {
+  "text": "Der Computer kann sich als jeder Benutzer ausgeben, der sich an ihm anmeldet. Bei Domänencontrollern ist das normal und nicht markiert.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:115"
+  ]
+ },
+ {
+  "text": "The computer can act as every user who logs on to it. This is normal for domain controllers, which are not marked.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:116"
+  ]
+ },
+ {
+  "text": "Die primäre Gruppe ist nicht die vorgesehene: Domain Computers (515), Domain Controllers (516) oder Read-only Domain Controllers (521).",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:121"
+  ]
+ },
+ {
+  "text": "The primary group is not the intended one: Domain Computers (515), Domain Controllers (516) or Read-only Domain Controllers (521).",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:122"
+  ]
+ },
+ {
+  "text": "Reversible password",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:123"
+  ]
+ },
+ {
+  "text": "domainController",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:127",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:370",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:390"
+  ]
+ },
+ {
+  "text": "Domänencontroller",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:127"
+  ]
+ },
+ {
+  "text": "Domain controller",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:127"
+  ]
+ },
+ {
+  "text": "Schreibbarer oder schreibgeschützter Domänencontroller.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:128"
+  ]
+ },
+ {
+  "text": "Writable or read-only domain controller.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:128"
+  ]
+ },
+ {
   "text": " accounts could not be enumerated completely",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:117"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:160"
   ]
  },
  {
-  "text": "Alle Benutzerkonten der Domäne. Deaktivierte Konten tragen keine weiteren Merkmale. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+  "text": "Die integrierten Gruppen mit administrativen Rechten und alle Benutzer darin, direkt oder über verschachtelte Gruppen. Ein Klick auf den Namen zeigt die Mitglieder.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:137"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:248"
   ]
  },
  {
-  "text": "All user accounts of the domain. Disabled accounts have no other marks. The last logon (lastLogonTimestamp) is accurate to about 14 days.",
+  "text": "The built-in groups with administrative rights and all users in them, directly or through nested groups. A click on the name shows the members.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:138"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:249"
   ]
  },
  {
-  "text": "Alle Computerkonten der Domäne. Deaktivierte Konten tragen keine weiteren Merkmale. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+  "text": "Die privilegierten Gruppen waren nicht lesbar.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:140"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:250"
   ]
  },
  {
-  "text": "All computer accounts of the domain. Disabled accounts have no other marks. The last logon (lastLogonTimestamp) is accurate to about 14 days.",
+  "text": "Alle Benutzerkonten der Domäne. Ein Klick auf einen Wert zeigt die Benutzer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:141"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:284"
+  ]
+ },
+ {
+  "text": "All user accounts of the domain. A click on a value shows its users. The last logon (lastLogonTimestamp) is accurate to about 14 days.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:285"
+  ]
+ },
+ {
+  "text": "Alle Computerkonten der Domäne. Ein Klick auf einen Wert zeigt die Computer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:287"
+  ]
+ },
+ {
+  "text": "All computer accounts of the domain. A click on a value shows its computers. The last logon (lastLogonTimestamp) is accurate to about 14 days.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:288"
   ]
  },
  {
   "text": "Die Liste ist unvollständig: Nicht alle Konten waren lesbar.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:148"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:295"
   ]
  },
  {
   "text": "The list is incomplete: not every account could be read.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:148"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:295"
   ]
  },
  {
-  "text": "inactive",
+  "text": "Aktiviert",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:31",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:68",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:182",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:207"
-  ]
- },
- {
-  "text": "Inaktiv",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:31",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:68"
-  ]
- },
- {
-  "text": "Inactive",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:31",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:68"
-  ]
- },
- {
-  "text": "Keine Anmeldung seit mehr als 90 Tagen. Bei Konten ohne Anmeldung zählt das Erstellungsdatum.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:32"
-  ]
- },
- {
-  "text": "No logon for more than 90 days. For an account without a logon, the creation date counts.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:33"
-  ]
- },
- {
-  "text": "Nie angemeldet",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:34",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:71"
-  ]
- },
- {
-  "text": "Never logged on",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:34",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:71"
-  ]
- },
- {
-  "text": "Das Verzeichnis enthält keine Anmeldung für dieses Konto.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:35",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:72"
-  ]
- },
- {
-  "text": "The directory holds no logon for this account.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:35",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:72"
-  ]
- },
- {
-  "text": "Kennwort möglicherweise leer",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:36",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:73"
-  ]
- },
- {
-  "text": "Password may be empty",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:36",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:73"
-  ]
- },
- {
-  "text": "Das Kennzeichen PASSWD_NOTREQD ist gesetzt: Das Konto darf ein leeres Kennwort haben. Ob es leer ist, steht nicht im Verzeichnis.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:37"
-  ]
- },
- {
-  "text": "The flag PASSWD_NOTREQD is set: the account may have an empty password. The directory does not show whether it is empty.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:38"
-  ]
- },
- {
-  "text": "passwordHint",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:39",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:185"
-  ]
- },
- {
-  "text": "Kennwort in Beschreibung vermutet",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:39"
-  ]
- },
- {
-  "text": "Password suspected in description",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:39"
-  ]
- },
- {
-  "text": "Die Beschreibung oder das Feld Info liest sich wie ein Kennwort. Der Text wird nicht gespeichert.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:40"
-  ]
- },
- {
-  "text": "The description or the info field reads like a password. The text is not stored.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:41"
-  ]
- },
- {
-  "text": "Kennwort läuft nie ab",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:42"
-  ]
- },
- {
-  "text": "Password never expires",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:42"
-  ]
- },
- {
-  "text": "Das Konto ist vom Ablauf des Kennworts ausgenommen.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:43"
-  ]
- },
- {
-  "text": "The account is exempt from password expiry.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:43"
-  ]
- },
- {
-  "text": "passwordOld",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:44",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:76",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:187",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:210"
-  ]
- },
- {
-  "text": "Kennwort älter als 1 Jahr",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:44"
-  ]
- },
- {
-  "text": "Password older than 1 year",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:44"
-  ]
- },
- {
-  "text": "Das Kennwort wurde seit mehr als 365 Tagen nicht geändert.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:45"
-  ]
- },
- {
-  "text": "The password has not changed for more than 365 days.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:45"
-  ]
- },
- {
-  "text": "reversibleEncryption",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:46",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:188"
-  ]
- },
- {
-  "text": "Umkehrbare Verschlüsselung",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:46"
-  ]
- },
- {
-  "text": "Reversible encryption",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:46"
-  ]
- },
- {
-  "text": "Das Kennwort wird so gespeichert, dass es sich zurückrechnen lässt.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:47"
-  ]
- },
- {
-  "text": "The password is stored in a form that can be turned back into plain text.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:47"
-  ]
- },
- {
-  "text": "Ohne Kerberos-Vorauthentifizierung",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:48"
-  ]
- },
- {
-  "text": "No Kerberos pre-authentication",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:48"
-  ]
- },
- {
-  "text": "Das Kennwort lässt sich ohne Anmeldung offline angreifen (AS-REP-Roasting).",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:49"
-  ]
- },
- {
-  "text": "The password can be attacked offline without a logon (AS-REP roasting).",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:49"
-  ]
- },
- {
-  "text": "Dienstkonto (SPN)",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:50"
-  ]
- },
- {
-  "text": "Service account (SPN)",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:50"
-  ]
- },
- {
-  "text": "Das Konto hat einen Dienstprinzipalnamen. Bei einem schwachen Kennwort ist Kerberoasting möglich.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:51"
-  ]
- },
- {
-  "text": "The account has a service principal name. With a weak password, Kerberoasting is possible.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:52"
-  ]
- },
- {
-  "text": "unconstrainedDelegation",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:53",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:85",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:191",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:214"
-  ]
- },
- {
-  "text": "Uneingeschränkte Delegierung",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:53",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:85"
-  ]
- },
- {
-  "text": "Unconstrained delegation",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:53",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:85"
-  ]
- },
- {
-  "text": "Das Konto kann sich als jeder Benutzer ausgeben, der sich an seinem Dienst anmeldet.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:54"
-  ]
- },
- {
-  "text": "The account can act as every user who logs on to its service.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:54"
-  ]
- },
- {
-  "text": "sidHistory",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:55",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:88",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:192",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:215"
-  ]
- },
- {
-  "text": "SID-Verlauf",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:55",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:38",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:88"
   ]
  },
  {
-  "text": "SID history",
+  "text": "Das Konto ist aktiviert.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:55",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:88"
-  ]
- },
- {
-  "text": "Das Konto trägt SIDs aus einer früheren Domäne und deren Rechte.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:56",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:38",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:89"
   ]
  },
  {
-  "text": "The account carries SIDs of an earlier domain and their rights.",
+  "text": "The account is enabled.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:56",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:38",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:89"
-  ]
- },
- {
-  "text": "privileged",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:57",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:193"
-  ]
- },
- {
-  "text": "Privilegiert",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:57"
-  ]
- },
- {
-  "text": "Privileged",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:57"
-  ]
- },
- {
-  "text": "Mitglied einer privilegierten Gruppe, auch verschachtelt, oder über adminCount geschützt.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:58"
-  ]
- },
- {
-  "text": "Member of a privileged group, also nested, or protected through adminCount.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:59"
-  ]
- },
- {
-  "text": "lockedOut",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:60",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:194"
-  ]
- },
- {
-  "text": "Gesperrt",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:60"
-  ]
- },
- {
-  "text": "Locked out",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:60"
-  ]
- },
- {
-  "text": "Das Konto war zum Zeitpunkt der Prüfung nach Fehlanmeldungen gesperrt.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:61"
-  ]
- },
- {
-  "text": "The account was locked out after failed logons at the time of the scan.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:61"
   ]
  },
  {
   "text": "Deaktiviert",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:62",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:92"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:39",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:90"
   ]
  },
  {
   "text": "Disabled",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:62",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:39",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:90"
+  ]
+ },
+ {
+  "text": "Das Konto ist deaktiviert. Markiert werden dafür nur die uneingeschränkte Delegierung und die primäre Gruppe.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:40"
+  ]
+ },
+ {
+  "text": "The account is disabled. Only unconstrained delegation and the primary group are marked for it.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:41"
+  ]
+ },
+ {
+  "text": "active",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:42",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:92",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:338",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:378"
+  ]
+ },
+ {
+  "text": "Active",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:42",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:92"
   ]
  },
  {
-  "text": "Das Konto ist deaktiviert. Weitere Merkmale werden dafür nicht gesetzt.",
+  "text": "Aktiviert und nicht inaktiv.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:42"
+  ]
+ },
+ {
+  "text": "Enabled and not inactive.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:42"
+  ]
+ },
+ {
+  "text": "inactive",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:43",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:94",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:339",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:379"
+  ]
+ },
+ {
+  "text": "Inaktiv",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:43",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:94"
+  ]
+ },
+ {
+  "text": "Inactive",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:43",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:94"
+  ]
+ },
+ {
+  "text": "Keine Anmeldung seit mehr als 90 Tagen. Bei Konten ohne Anmeldung zählt das Erstellungsdatum.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:44"
+  ]
+ },
+ {
+  "text": "No logon for more than 90 days. For an account without a logon, the creation date counts.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:45"
+  ]
+ },
+ {
+  "text": "accessDenied",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:46",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:97",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:325",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:361"
+  ]
+ },
+ {
+  "text": "Zugriff verweigert",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:46",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:97"
+  ]
+ },
+ {
+  "text": "Access denied",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:46",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:97"
+  ]
+ },
+ {
+  "text": "Das Konto wurde gefunden, aber sein Zustand war für das Prüfkonto nicht lesbar. Es zählt weder als aktiviert noch als deaktiviert. Objekte, die das Prüfkonto gar nicht sieht, fehlen in der Liste.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:47",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:98"
+  ]
+ },
+ {
+  "text": "The account was found, but the scan account could not read its state. It counts neither as enabled nor as disabled. Objects that the scan account cannot see at all are missing from the list.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:48",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:99"
+  ]
+ },
+ {
+  "text": "lockedOut",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:49",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:340"
+  ]
+ },
+ {
+  "text": "Gesperrt",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:49"
+  ]
+ },
+ {
+  "text": "Locked out",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:49"
+  ]
+ },
+ {
+  "text": "Das Konto war zum Zeitpunkt der Prüfung nach Fehlanmeldungen gesperrt.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:50"
+  ]
+ },
+ {
+  "text": "The account was locked out after failed logons at the time of the scan.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:50"
+  ]
+ },
+ {
+  "text": "Nie angemeldet",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:51",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:100"
+  ]
+ },
+ {
+  "text": "Never logged on",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:51",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:100"
+  ]
+ },
+ {
+  "text": "Das Verzeichnis enthält keine Anmeldung für dieses Konto.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:52",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:101"
+  ]
+ },
+ {
+  "text": "The directory holds no logon for this account.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:52",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:101"
+  ]
+ },
+ {
+  "text": "Kennwort möglicherweise leer",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:53",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:102"
+  ]
+ },
+ {
+  "text": "Password may be empty",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:53",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:102"
+  ]
+ },
+ {
+  "text": "Das Kennzeichen PASSWD_NOTREQD ist gesetzt: Das Konto darf ein leeres Kennwort haben. Ob es leer ist, steht nicht im Verzeichnis.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:54"
+  ]
+ },
+ {
+  "text": "The flag PASSWD_NOTREQD is set: the account may have an empty password. The directory does not show whether it is empty.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:55"
+  ]
+ },
+ {
+  "text": "passwordHint",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:56",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:343"
+  ]
+ },
+ {
+  "text": "Kennwort in Beschreibung vermutet",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:56"
+  ]
+ },
+ {
+  "text": "Password suspected in description",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:56"
+  ]
+ },
+ {
+  "text": "Die Beschreibung oder das Feld Info liest sich wie ein Kennwort. Der Text wird nicht gespeichert.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:57"
+  ]
+ },
+ {
+  "text": "The description or the info field reads like a password. The text is not stored.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:58"
+  ]
+ },
+ {
+  "text": "Kennwort läuft nie ab",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:59"
+  ]
+ },
+ {
+  "text": "Password never expires",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:59"
+  ]
+ },
+ {
+  "text": "Das Konto ist vom Ablauf des Kennworts ausgenommen.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:60"
+  ]
+ },
+ {
+  "text": "The account is exempt from password expiry.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:60"
+  ]
+ },
+ {
+  "text": "passwordOld",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:61",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:105",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:345",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:382"
+  ]
+ },
+ {
+  "text": "Kennwort älter als 1 Jahr",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:61"
+  ]
+ },
+ {
+  "text": "Password older than 1 year",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:61"
+  ]
+ },
+ {
+  "text": "Das Kennwort wurde seit mehr als 365 Tagen nicht geändert.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:62"
+  ]
+ },
+ {
+  "text": "The password has not changed for more than 365 days.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:62"
+  ]
+ },
+ {
+  "text": "reversibleEncryption",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:63",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:123",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:346",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:370",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:388"
+  ]
+ },
+ {
+  "text": "Umkehrbare Verschlüsselung",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:63",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:123"
+  ]
+ },
+ {
+  "text": "Reversible encryption",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:63"
+  ]
+ },
+ {
+  "text": "Das Kennwort wird so gespeichert, dass es sich zurückrechnen lässt.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:64",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:124"
+  ]
+ },
+ {
+  "text": "The password is stored in a form that can be turned back into plain text.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:64",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:124"
+  ]
+ },
+ {
+  "text": "Ohne Kerberos-Vorauthentifizierung",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:65"
+  ]
+ },
+ {
+  "text": "No Kerberos pre-authentication",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:65"
+  ]
+ },
+ {
+  "text": "Das Kennwort lässt sich ohne Anmeldung offline angreifen (AS-REP-Roasting).",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:66"
+  ]
+ },
+ {
+  "text": "The password can be attacked offline without a logon (AS-REP roasting).",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:66"
+  ]
+ },
+ {
+  "text": "Dienstkonto (SPN)",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:67"
+  ]
+ },
+ {
+  "text": "Service account (SPN)",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:67"
+  ]
+ },
+ {
+  "text": "Das Konto hat einen Dienstprinzipalnamen. Bei einem schwachen Kennwort ist Kerberoasting möglich.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:68"
+  ]
+ },
+ {
+  "text": "The account has a service principal name. With a weak password, Kerberoasting is possible.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:69"
+  ]
+ },
+ {
+  "text": "unconstrainedDelegation",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:70",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:114",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:349",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:386"
+  ]
+ },
+ {
+  "text": "Uneingeschränkte Delegierung (aktiviert)",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:70",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:114"
+  ]
+ },
+ {
+  "text": "Unconstrained delegation (enabled)",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:70",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:114"
+  ]
+ },
+ {
+  "text": "Das Konto kann sich als jeder Benutzer ausgeben, der sich an seinem Dienst anmeldet.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:71"
+  ]
+ },
+ {
+  "text": "The account can act as every user who logs on to its service.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:71"
+  ]
+ },
+ {
+  "text": "Uneingeschränkte Delegierung (deaktiviert)",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:72",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:117"
+  ]
+ },
+ {
+  "text": "Unconstrained delegation (disabled)",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:72",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:117"
+  ]
+ },
+ {
+  "text": "Das Konto ist deaktiviert, das Recht ist aber noch eingetragen und gilt wieder, sobald es jemand aktiviert.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:73",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:118"
+  ]
+ },
+ {
+  "text": "The account is disabled, but the right is still set and applies again as soon as someone enables it.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:74",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:119"
+  ]
+ },
+ {
+  "text": "Falsche primäre Gruppe",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:75",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:120"
+  ]
+ },
+ {
+  "text": "Bad primary group",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:75",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:120"
+  ]
+ },
+ {
+  "text": "Die primäre Gruppe ist weder Domain Users (513) noch Domain Guests (514).",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:76"
+  ]
+ },
+ {
+  "text": "The primary group is neither Domain Users (513) nor Domain Guests (514).",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:76"
+  ]
+ },
+ {
+  "text": "desEnabled",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:77",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:352"
+  ]
+ },
+ {
+  "text": "DES aktiviert",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:77"
+  ]
+ },
+ {
+  "text": "DES enabled",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:77"
+  ]
+ },
+ {
+  "text": "Das Konto darf Kerberos-Tickets mit DES verwenden. Diese Verschlüsselung gilt als gebrochen.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:78"
+  ]
+ },
+ {
+  "text": "The account may use Kerberos tickets with DES. This encryption is broken.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:78"
+  ]
+ },
+ {
+  "text": "sidHistory",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:79",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:125",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:353",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:370",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:389"
+  ]
+ },
+ {
+  "text": "SID-Verlauf",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:79",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:125"
+  ]
+ },
+ {
+  "text": "SID history",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:79",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:125"
+  ]
+ },
+ {
+  "text": "Das Konto trägt SIDs aus einer früheren Domäne und deren Rechte.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:80",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:126"
+  ]
+ },
+ {
+  "text": "The account carries SIDs of an earlier domain and their rights.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:80",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:126"
+  ]
+ },
+ {
+  "text": "privileged",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:81",
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:354"
+  ]
+ },
+ {
+  "text": "Privilegiert",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:81"
+  ]
+ },
+ {
+  "text": "Privileged",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:81"
+  ]
+ },
+ {
+  "text": "Mitglied einer privilegierten Gruppe, auch verschachtelt, oder über adminCount geschützt.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:82"
+  ]
+ },
+ {
+  "text": "Member of a privileged group, also nested, or protected through adminCount.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:83"
+  ]
+ },
+ {
+  "text": "Das Konto ist deaktiviert. Inaktivität, altes Kennwort und fehlendes LAPS werden dafür nicht markiert.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:91"
+  ]
+ },
+ {
+  "text": "The account is disabled. Inactivity, an old password and missing LAPS are not marked for it.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:91"
+  ]
+ },
+ {
+  "text": "Aktiviert und nicht inaktiv. Domänencontroller zählen immer als aktiv, solange sie aktiviert sind.",
+  "holes": [],
+  "where": [
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:93"
   ]
  },
  {
-  "text": "The account is disabled. It has no other marks.",
+  "text": "Enabled and not inactive. Domain controllers always count as active while they are enabled.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:63",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:93"
   ]
  },
@@ -24588,179 +25054,14 @@
   "text": "Keine Anmeldung seit mehr als 90 Tagen, ohne Domänencontroller. Bei Konten ohne Anmeldung zählt die letzte Kennwortänderung.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:69"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:95"
   ]
  },
  {
   "text": "No logon for more than 90 days, without domain controllers. For an account without a logon, the last password change counts.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:70"
-  ]
- },
- {
-  "text": "Das Kennzeichen PASSWD_NOTREQD ist gesetzt: Das Kennwort kann leer oder der Computername sein. Ob das so ist, steht nicht im Verzeichnis.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:74"
-  ]
- },
- {
-  "text": "The flag PASSWD_NOTREQD is set: the password can be empty or the computer name. The directory does not show whether it is.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:75"
-  ]
- },
- {
-  "text": "Computerkennwort älter als 90 Tage",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:76"
-  ]
- },
- {
-  "text": "Machine password older than 90 days",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:76"
-  ]
- },
- {
-  "text": "Windows ändert das Kennwort alle 30 Tage. Ein altes Kennwort heißt, dass der Computer fehlt oder die Änderung nicht gelingt.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:77"
-  ]
- },
- {
-  "text": "Windows changes the password every 30 days. An old one means that the computer is gone or cannot change it.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:78"
-  ]
- },
- {
-  "text": "unsupportedSystem",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:79",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:211"
-  ]
- },
- {
-  "text": "Betriebssystem ohne Support",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:79"
-  ]
- },
- {
-  "text": "Unsupported operating system",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:79"
-  ]
- },
- {
-  "text": "Aktiver Computer mit einem Betriebssystem, das keine Sicherheitsupdates mehr bekommt.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:80"
-  ]
- },
- {
-  "text": "Active computer with an operating system that gets no security updates any more.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:81"
-  ]
- },
- {
-  "text": "noLaps",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:82",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:213"
-  ]
- },
- {
-  "text": "Ohne LAPS",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:82"
-  ]
- },
- {
-  "text": "Without LAPS",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:82"
-  ]
- },
- {
-  "text": "Aktiver Computer, für dessen lokalen Administrator kein LAPS-Kennwort im Verzeichnis steht.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:83"
-  ]
- },
- {
-  "text": "Active computer without a LAPS password for its local administrator in the directory.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:84"
-  ]
- },
- {
-  "text": "Der Computer kann sich als jeder Benutzer ausgeben, der sich an ihm anmeldet. Bei Domänencontrollern ist das normal und nicht markiert.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:86"
-  ]
- },
- {
-  "text": "The computer can act as every user who logs on to it. This is normal for domain controllers, which are not marked.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:87"
-  ]
- },
- {
-  "text": "domainController",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:90",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:201",
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:216"
-  ]
- },
- {
-  "text": "Domänencontroller",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:90"
-  ]
- },
- {
-  "text": "Domain controller",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:90"
-  ]
- },
- {
-  "text": "Schreibbarer oder schreibgeschützter Domänencontroller.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:91"
-  ]
- },
- {
-  "text": "Writable or read-only domain controller.",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:91"
+   "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:96"
   ]
  },
  {
@@ -24927,6 +25228,1098 @@
   ]
  },
  {
+  "text": "{0} kann Dateien in {1} ändern. Domänencontroller und Clients führen Skripte und Richtlinien von dort aus.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:100"
+  ]
+ },
+ {
+  "text": "{0} can change files in {1}. Domain controllers and clients run scripts and policies from there.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:101"
+  ]
+ },
+ {
+  "text": "{0} kann das Kennwort von {1} zurücksetzen und sich damit anmelden.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:102"
+  ]
+ },
+ {
+  "text": "{0} can reset the password of {1} and log on with it.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:103"
+  ]
+ },
+ {
+  "text": "{0} kann Mitglieder in {1} eintragen, auch sich selbst.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:104"
+  ]
+ },
+ {
+  "text": "{0} can add members to {1}, itself too.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:104"
+  ]
+ },
+ {
+  "text": "{0} hat auf {1} dieses Recht: {2}.",
+  "holes": [
+   "from",
+   "to",
+   "Loc.Fragment(step.Relation)"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:105"
+  ]
+ },
+ {
+  "text": "{0} has this right on {1}: {2}.",
+  "holes": [
+   "from",
+   "to",
+   "step.Relation"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:105"
+  ]
+ },
+ {
+  "text": "{0} aus {1} in eine OU verschieben, die nur Domänenadministratoren kontrollieren.",
+  "holes": [
+   "to",
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:115"
+  ]
+ },
+ {
+  "text": "Move {0} from {1} to an OU that only domain administrators control.",
+  "holes": [
+   "to",
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:116"
+  ]
+ },
+ {
+  "text": "{0} aus der Gruppe {1} entfernen.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:117"
+  ]
+ },
+ {
+  "text": "Remove {0} from the group {1}.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:117"
+  ]
+ },
+ {
+  "text": "Die Replikationsrechte von {0} auf {1} entfernen. Nur Domänencontroller und ein dokumentiertes Verzeichnissynchronisierungskonto benötigen sie.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:118"
+  ]
+ },
+ {
+  "text": "Remove the replication rights of {0} on {1}. Only domain controllers and a documented directory synchronization account need them.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:119"
+  ]
+ },
+ {
+  "text": "Die uneingeschränkte Delegierung von {0} entfernen. Benötigt der Dienst eine Delegierung, sie auf die einzelnen Zieldienste einschränken.",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:120"
+  ]
+ },
+ {
+  "text": "Remove the unconstrained delegation of {0}. If the service needs delegation, constrain it to the single target services.",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:121"
+  ]
+ },
+ {
+  "text": "Die Dienste von {0} aus den Delegierungszielen von {1} (msDS-AllowedToDelegateTo) entfernen.",
+  "holes": [
+   "to",
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:122"
+  ]
+ },
+ {
+  "text": "Remove the services of {0} from the delegation targets of {1} (msDS-AllowedToDelegateTo).",
+  "holes": [
+   "to",
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:123"
+  ]
+ },
+ {
+  "text": "{0} aus den Prinzipalen entfernen, die das verwaltete Kennwort von {1} lesen dürfen (msDS-GroupMSAMembership).",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:124"
+  ]
+ },
+ {
+  "text": "Remove {0} from the principals that may read the managed password of {1} (msDS-GroupMSAMembership).",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:125"
+  ]
+ },
+ {
+  "text": "Das Bearbeitungsrecht von {0} auf {1} entfernen.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:126"
+  ]
+ },
+ {
+  "text": "Remove the edit right of {0} on {1}.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:126"
+  ]
+ },
+ {
+  "text": "Das Schreibrecht von {0} auf den Ordner {1} entfernen.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:127"
+  ]
+ },
+ {
+  "text": "Remove the write permission of {0} on the folder {1}.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:127"
+  ]
+ },
+ {
+  "text": "{0} als Besitzer von {1} durch Domain Admins ersetzen.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:128"
+  ]
+ },
+ {
+  "text": "Replace {0} as the owner of {1} with Domain Admins.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:128"
+  ]
+ },
+ {
+  "text": "Die Berechtigung {0} von {1} auf {2} entfernen.",
+  "holes": [
+   "label",
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:129"
+  ]
+ },
+ {
+  "text": "Remove the permission {0} of {1} on {2}.",
+  "holes": [
+   "label",
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:129"
+  ]
+ },
+ {
+  "text": "Die Berechtigung „{0}“ von {1} auf {2} entfernen.",
+  "holes": [
+   "Loc.Fragment(step.Relation)",
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:130"
+  ]
+ },
+ {
+  "text": "Remove the permission \"{0}\" of {1} on {2}.",
+  "holes": [
+   "step.Relation",
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:130"
+  ]
+ },
+ {
+  "text": " Wird eine Aufgabe delegiert, nur das einzelne Recht vergeben, zum Beispiel das Zurücksetzen von Kennwörtern.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:137"
+  ]
+ },
+ {
+  "text": " When a task is delegated, grant only the single right, for example to reset passwords.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:138"
+  ]
+ },
+ {
+  "text": " Danach die ACL auf Einträge prüfen, die darüber bereits hinzugefügt wurden.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:139"
+  ]
+ },
+ {
+  "text": " Then check the ACL for entries that were already added with it.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:139"
+  ]
+ },
+ {
+  "text": " Danach die ACL auf Einträge prüfen, die der Besitzer hinzugefügt hat.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:140"
+  ]
+ },
+ {
+  "text": " Then check the ACL for entries that the owner has added.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:140"
+  ]
+ },
+ {
+  "text": " Benötigt das Konto einzelne Rechte, diese gezielt delegieren.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:141"
+  ]
+ },
+ {
+  "text": " If the account needs single rights, delegate exactly these.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:141"
+  ]
+ },
+ {
+  "text": " Privilegierte Konten als „Konto ist vertraulich und kann nicht delegiert werden“ kennzeichnen und die Druckwarteschlange auf Domänencontrollern deaktivieren.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:142"
+  ]
+ },
+ {
+  "text": " Mark privileged accounts as \"Account is sensitive and cannot be delegated\" and disable the print spooler on domain controllers.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:143"
+  ]
+ },
+ {
+  "text": " Privilegierte Konten in die Gruppe Protected Users aufnehmen oder vor Delegierung schützen.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:144"
+  ]
+ },
+ {
+  "text": " Add privileged accounts to the group Protected Users or protect them against delegation.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:145"
+  ]
+ },
+ {
+  "text": " Besteht der Verdacht, dass das Recht genutzt wurde, das Kennwort von krbtgt zweimal und die Kennwörter privilegierter Konten zurücksetzen.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:146"
+  ]
+ },
+ {
+  "text": " If it may have been used, reset the password of krbtgt twice and the passwords of privileged accounts.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:147"
+  ]
+ },
+ {
+  "text": " Zusätzlich {0} aus {1} in eine OU verschieben, die nur Domänenadministratoren kontrollieren.",
+  "holes": [
+   "step.To",
+   "step.From"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:153"
+  ]
+ },
+ {
+  "text": " Also move {0} from {1} to an OU that only domain administrators control.",
+  "holes": [
+   "step.To",
+   "step.From"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:154"
+  ]
+ },
+ {
+  "text": "Angriffspfad von {0} zu {1} über {2}",
+  "holes": [
+   "path.Entry",
+   "target",
+   "labels[0]"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:22"
+  ]
+ },
+ {
+  "text": "Attack path from {0} to {1} through {2}",
+  "holes": [
+   "path.Entry",
+   "target",
+   "labels[0]"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:22"
+  ]
+ },
+ {
+  "text": "{0} erreicht {1} in {2} {3} ({4}) und kann damit die Domäne übernehmen.",
+  "holes": [
+   "Subject(path)",
+   "target",
+   "steps",
+   "(steps == 1 ? \"Schritt\" : \"Schritten\")",
+   "chain"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:24"
+  ]
+ },
+ {
+  "text": "Schritt",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:24"
+  ]
+ },
+ {
+  "text": "Schritten",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:24"
+  ]
+ },
+ {
+  "text": "{0} reaches {1} in {2} {3} ({4}) and can take over the domain with it.",
+  "holes": [
+   "Subject(path)",
+   "target",
+   "steps",
+   "(steps == 1 ? \"step\" : \"steps\")",
+   "chain"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:25"
+  ]
+ },
+ {
+  "text": "step",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:25"
+  ]
+ },
+ {
+  "text": "steps",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:25"
+  ]
+ },
+ {
+  "text": "Die Analyse danach wiederholen: Ein längerer Pfad kann bleiben.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:29"
+  ]
+ },
+ {
+  "text": "Repeat the analysis afterwards: a longer path can remain.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:29"
+  ]
+ },
+ {
+  "text": "Jedes Konto der Domäne (über {0})",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:36"
+  ]
+ },
+ {
+  "text": "Every account of the domain (through {0})",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:36"
+  ]
+ },
+ {
+  "text": "Die Gruppe {0}",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:37"
+  ]
+ },
+ {
+  "text": "The group {0}",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:37"
+  ]
+ },
+ {
+  "text": "Der Benutzer {0}",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:38"
+  ]
+ },
+ {
+  "text": "The user {0}",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:38"
+  ]
+ },
+ {
+  "text": "Der Computer {0}",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:39"
+  ]
+ },
+ {
+  "text": "The computer {0}",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:39"
+  ]
+ },
+ {
+  "text": "Der Prinzipal {0}",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:40"
+  ]
+ },
+ {
+  "text": "The principal {0}",
+  "holes": [
+   "path.Entry"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:40"
+  ]
+ },
+ {
+  "text": " 1 aktiver Benutzer ist Mitglied dieser Gruppe.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:45"
+  ]
+ },
+ {
+  "text": " 1 enabled user is a member of this group.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:45"
+  ]
+ },
+ {
+  "text": " {0} aktive Benutzer sind Mitglied dieser Gruppe.",
+  "holes": [
+   "path.ExposedUsers"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:46"
+  ]
+ },
+ {
+  "text": " {0} enabled users are members of this group.",
+  "holes": [
+   "path.ExposedUsers"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:46"
+  ]
+ },
+ {
+  "text": "{0} hat Vollzugriff auf das Domänenobjekt, kann sich Replikationsrechte geben und danach alle Kennwort-Hashes auslesen.",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:55"
+  ]
+ },
+ {
+  "text": "{0} has full control of the domain object, can grant itself replication rights and then read all password hashes.",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:56"
+  ]
+ },
+ {
+  "text": "{0} hat Vollzugriff auf {1} und kann Berechtigungen setzen, die sich auf die Objekte darin vererben.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:57"
+  ]
+ },
+ {
+  "text": "{0} has full control of {1} and can set permissions that the objects in it inherit.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:58"
+  ]
+ },
+ {
+  "text": "{0} hat Vollzugriff auf die Gruppe {1}, kann sich als Mitglied eintragen und erhält damit ihre Rechte.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:59"
+  ]
+ },
+ {
+  "text": "{0} has full control of the group {1}, can add itself as a member and gets its rights.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:60"
+  ]
+ },
+ {
+  "text": "{0} hat Vollzugriff auf das Konto {1}, kann sein Kennwort zurücksetzen und sich damit anmelden.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:61"
+  ]
+ },
+ {
+  "text": "{0} has full control of the account {1}, can reset its password and log on with it.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:62"
+  ]
+ },
+ {
+  "text": "{0} hat Vollzugriff auf das Computerkonto {1}, kann eine ressourcenbasierte Delegierung eintragen und sich dort als Administrator ausgeben.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:63"
+  ]
+ },
+ {
+  "text": "{0} has full control of the computer account {1}, can enter a resource-based delegation and act there as an administrator.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:64"
+  ]
+ },
+ {
+  "text": "{0} hat Vollzugriff auf {1} und kann Inhalt, Besitzer und Berechtigungen ändern.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:65"
+  ]
+ },
+ {
+  "text": "{0} has full control of {1} and can change its content, owner and permissions.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:66"
+  ]
+ },
+ {
+  "text": "{0} kann die Eigenschaften des Domänenobjekts ändern, zum Beispiel über gPLink eine Gruppenrichtlinie mit der ganzen Domäne verknüpfen.",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:67"
+  ]
+ },
+ {
+  "text": "{0} can change the properties of the domain object, for example link a Group Policy object to the whole domain through gPLink.",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:68"
+  ]
+ },
+ {
+  "text": "{0} kann die Eigenschaften von {1} ändern, zum Beispiel über gPLink eine Gruppenrichtlinie verknüpfen, die auf die Objekte darin wirkt.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:69"
+  ]
+ },
+ {
+  "text": "{0} can change the properties of {1}, for example link a Group Policy object through gPLink that applies to the objects in it.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:70"
+  ]
+ },
+ {
+  "text": "{0} kann die Eigenschaften der Gruppe {1} ändern, auch das Attribut member: Jedes Konto lässt sich als Mitglied eintragen.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:71"
+  ]
+ },
+ {
+  "text": "{0} can change the properties of the group {1}, the attribute member too: any account can be added as a member.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:72"
+  ]
+ },
+ {
+  "text": "{0} kann die Eigenschaften des Kontos {1} ändern, zum Beispiel einen Dienstprinzipalnamen für Kerberoasting oder einen eigenen Anmeldeschlüssel (msDS-KeyCredentialLink) eintragen.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:73"
+  ]
+ },
+ {
+  "text": "{0} can change the properties of the account {1}, for example enter a service principal name for Kerberoasting or a logon key of its own (msDS-KeyCredentialLink).",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:74"
+  ]
+ },
+ {
+  "text": "{0} kann die Eigenschaften des Computerkontos {1} ändern, eine ressourcenbasierte Delegierung eintragen und sich dort als Administrator ausgeben.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:75"
+  ]
+ },
+ {
+  "text": "{0} can change the properties of the computer account {1}, enter a resource-based delegation and act there as an administrator.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:76"
+  ]
+ },
+ {
+  "text": "{0} kann alle Eigenschaften von {1} ändern.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:77"
+  ]
+ },
+ {
+  "text": "{0} can change all properties of {1}.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:77"
+  ]
+ },
+ {
+  "text": "{0} kann die Berechtigungen des Domänenobjekts ändern, sich Replikationsrechte geben und danach alle Kennwort-Hashes auslesen (DCSync).",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:78"
+  ]
+ },
+ {
+  "text": "{0} can change the permissions of the domain object, grant itself replication rights and then read all password hashes (DCSync).",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:79"
+  ]
+ },
+ {
+  "text": "{0} kann die Berechtigungen von {1} ändern und sich selbst Vollzugriff geben.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:80"
+  ]
+ },
+ {
+  "text": "{0} can change the permissions of {1} and grant itself full control.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:81"
+  ]
+ },
+ {
+  "text": "{0} kann den Besitz von {1} übernehmen und danach die Berechtigungen ändern.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:82"
+  ]
+ },
+ {
+  "text": "{0} can take ownership of {1} and then change its permissions.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:83"
+  ]
+ },
+ {
+  "text": "{0} ist der Besitzer von {1} und kann daher jederzeit die Berechtigungen ändern.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:84"
+  ]
+ },
+ {
+  "text": "{0} is the owner of {1} and can therefore change its permissions at any time.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:85"
+  ]
+ },
+ {
+  "text": "{0} liegt in {1}. Wer {2} kontrolliert, erreicht über vererbte Berechtigungen oder eine verknüpfte Gruppenrichtlinie auch {3}.",
+  "holes": [
+   "to",
+   "from",
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:86"
+  ]
+ },
+ {
+  "text": "{0} is in {1}. Who controls {2} also reaches {3} through inherited permissions or a linked Group Policy object.",
+  "holes": [
+   "to",
+   "from",
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:87"
+  ]
+ },
+ {
+  "text": "{0} ist Mitglied von {1}. Wer {2} übernimmt, hat alle Rechte dieser Gruppe.",
+  "holes": [
+   "from",
+   "to",
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:88"
+  ]
+ },
+ {
+  "text": "{0} is a member of {1}. Who takes over {2} has all rights of this group.",
+  "holes": [
+   "from",
+   "to",
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:89"
+  ]
+ },
+ {
+  "text": "{0} speichert die Kerberos-Tickets (TGT) aller Konten, die sich dort anmelden. Wird ein Domänencontroller zur Anmeldung an {1} gezwungen, lässt sich mit seinem Ticket die Domäne übernehmen.",
+  "holes": [
+   "from",
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:90"
+  ]
+ },
+ {
+  "text": "{0} keeps the Kerberos tickets (TGT) of all accounts that log on there. When a domain controller is coerced to authenticate to {1}, its ticket is enough to take over the domain.",
+  "holes": [
+   "from",
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:91"
+  ]
+ },
+ {
+  "text": "{0} darf sich gegenüber einem Dienst von {1} als anderer Benutzer ausgeben, auch als Domänenadministrator, sofern dessen Konto nicht vor Delegierung geschützt ist.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:92"
+  ]
+ },
+ {
+  "text": "{0} may act as another user towards a service of {1}, also as a domain administrator whose account is not protected against delegation.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:93"
+  ]
+ },
+ {
+  "text": "{0} darf Verzeichnisdaten wie ein Domänencontroller replizieren und kann damit alle Kennwort-Hashes der Domäne abrufen, auch den von krbtgt.",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:94"
+  ]
+ },
+ {
+  "text": "{0} may replicate directory data like a domain controller and can read all password hashes of the domain with it, the one of krbtgt too.",
+  "holes": [
+   "from"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:95"
+  ]
+ },
+ {
+  "text": "{0} kann das verwaltete Kennwort von {1} lesen und sich als dieses Dienstkonto anmelden.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:96"
+  ]
+ },
+ {
+  "text": "{0} can read the managed password of {1} and log on as this service account.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:97"
+  ]
+ },
+ {
+  "text": "{0} kann {1} bearbeiten. Die Richtlinie gilt auf den Domänencontrollern und führt dort Code mit SYSTEM-Rechten aus.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:98"
+  ]
+ },
+ {
+  "text": "{0} can edit {1}. The policy applies to the domain controllers and can run code there as SYSTEM.",
+  "holes": [
+   "from",
+   "to"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:99"
+  ]
+ },
+ {
   "text": "manual",
   "holes": [],
   "where": [
@@ -25077,112 +26470,112 @@
   "text": "Keep this state and monitor changes.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:343"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:346"
   ]
  },
  {
   "text": "If it deviates:",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:346"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:349"
   ]
  },
  {
   "text": "titlePassed",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:374"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:377"
   ]
  },
  {
   "text": "collectionNote",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:375"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:378"
   ]
  },
  {
   "text": "remediation",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:379"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:382"
   ]
  },
  {
   "text": "remediationPassed",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:382"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:385"
   ]
  },
  {
   "text": "remediationNote",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:389"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:392"
   ]
  },
  {
   "text": "seeAlso",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:394"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:397"
   ]
  },
  {
   "text": "summary",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:401"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:404"
   ]
  },
  {
   "text": "extendedDescription",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:403"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:406"
   ]
  },
  {
   "text": "detectionGuidance",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:404"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:407"
   ]
  },
  {
   "text": "validationSteps",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:406"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:409"
   ]
  },
  {
   "text": "mitigationGuidance",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:407"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:410"
   ]
  },
  {
   "text": "tierImpact",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:408"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:411"
   ]
  },
  {
   "text": "Standard-Domänenrichtlinie",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:414"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:417"
   ]
  },
  {
   "text": "(?<![„\"'`])Default Domain Policy(?<named> \\(Standard-Domänenrichtlinie\\)|, Standard-Domänenrichtlinie(?=\\)))?(?![“\"'`])",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:418"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:421"
   ]
  },
  {
@@ -25191,7 +26584,7 @@
    "DefaultDomainPolicyGloss"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:444"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:447"
   ]
  },
  {
@@ -25200,45 +26593,45 @@
    "DefaultDomainPolicyGloss"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:444"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:447"
   ]
  },
  {
   "text": "partial",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:457",
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:225"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:460",
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:221"
   ]
  },
  {
   "text": "notReadable",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:458",
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:365"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:461",
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:361"
   ]
  },
  {
   "text": "notPresent",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:459"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:462"
   ]
  },
  {
   "text": "complete",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:460",
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:365"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:463",
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:361"
   ]
  },
  {
   "text": "accepted",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:468",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:471",
    "src/ADSecurityScanner.Core/Reporting/DisplayStatus.cs:15"
   ]
  },
@@ -25246,38 +26639,38 @@
   "text": "thirdParty",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:476"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:479"
   ]
  },
  {
   "text": "planned",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:476"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:479"
   ]
  },
  {
   "text": "learn.microsoft.com",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:486",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:488"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:489",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:491"
   ]
  },
  {
   "text": "support.microsoft.com",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:491",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:493"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:494",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:496"
   ]
  },
  {
   "text": "cisecurity.org",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:496",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:498"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:499",
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:501"
   ]
  },
  {
@@ -25524,35 +26917,35 @@
   ]
  },
  {
-  "text": "Die Angriffspfadanalyse zeigt 1 Pfad zu Tier 0. Er ist für jedes Konto der Domäne erreichbar.",
+  "text": "Die Angriffspfadanalyse zeigt 1 Pfad zur Domänenübernahme. Er ist für jedes Konto der Domäne erreichbar.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ManagementSummary.cs:169"
   ]
  },
  {
-  "text": "The attack path analysis shows 1 path to Tier 0. It is open to every account of the domain.",
+  "text": "The attack path analysis shows 1 path to domain takeover. It is open to every account of the domain.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ManagementSummary.cs:169"
   ]
  },
  {
-  "text": "Die Angriffspfadanalyse zeigt 1 Pfad zu Tier 0. Dieser ist nicht für jedes Konto der Domäne erreichbar.",
+  "text": "Die Angriffspfadanalyse zeigt 1 Pfad zur Domänenübernahme. Dieser ist nicht für jedes Konto der Domäne erreichbar.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ManagementSummary.cs:170"
   ]
  },
  {
-  "text": "The attack path analysis shows 1 path to Tier 0. It is not open to every account of the domain.",
+  "text": "The attack path analysis shows 1 path to domain takeover. It is not open to every account of the domain.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ManagementSummary.cs:170"
   ]
  },
  {
-  "text": "Die Angriffspfadanalyse zeigt {0} Pfade zu Tier 0, keiner davon ist für jedes Konto der Domäne erreichbar.",
+  "text": "Die Angriffspfadanalyse zeigt {0} Pfade zur Domänenübernahme, keiner davon ist für jedes Konto der Domäne erreichbar.",
   "holes": [
    "paths"
   ],
@@ -25561,7 +26954,7 @@
   ]
  },
  {
-  "text": "The attack path analysis shows {0} paths to Tier 0, none of them open to every account of the domain.",
+  "text": "The attack path analysis shows {0} paths to domain takeover, none of them open to every account of the domain.",
   "holes": [
    "paths"
   ],
@@ -25570,7 +26963,7 @@
   ]
  },
  {
-  "text": "Die Angriffspfadanalyse zeigt {0} Pfade zu Tier 0, 1 davon ist für jedes Konto der Domäne erreichbar.",
+  "text": "Die Angriffspfadanalyse zeigt {0} Pfade zur Domänenübernahme, 1 davon ist für jedes Konto der Domäne erreichbar.",
   "holes": [
    "paths"
   ],
@@ -25579,7 +26972,7 @@
   ]
  },
  {
-  "text": "The attack path analysis shows {0} paths to Tier 0, 1 of them open to every account of the domain.",
+  "text": "The attack path analysis shows {0} paths to domain takeover, 1 of them open to every account of the domain.",
   "holes": [
    "paths"
   ],
@@ -25588,7 +26981,7 @@
   ]
  },
  {
-  "text": "Die Angriffspfadanalyse zeigt {0} Pfade zu Tier 0, {1} davon sind für jedes Konto der Domäne erreichbar.",
+  "text": "Die Angriffspfadanalyse zeigt {0} Pfade zur Domänenübernahme, {1} davon sind für jedes Konto der Domäne erreichbar.",
   "holes": [
    "paths",
    "broad"
@@ -25598,7 +26991,7 @@
   ]
  },
  {
-  "text": "The attack path analysis shows {0} paths to Tier 0, {1} of them open to every account of the domain.",
+  "text": "The attack path analysis shows {0} paths to domain takeover, {1} of them open to every account of the domain.",
   "holes": [
    "paths",
    "broad"
@@ -25674,21 +27067,21 @@
   ]
  },
  {
-  "text": ", darunter 1 kritische.",
+  "text": "; 1 Befund ist kritisch.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ManagementSummary.cs:62"
   ]
  },
  {
-  "text": ", including 1 critical one.",
+  "text": "; 1 finding is critical.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ManagementSummary.cs:62"
   ]
  },
  {
-  "text": ", darunter {0} kritische.",
+  "text": "; {0} Befunde sind kritisch.",
   "holes": [
    "n"
   ],
@@ -25697,7 +27090,7 @@
   ]
  },
  {
-  "text": ", including {0} critical ones.",
+  "text": "; {0} findings are critical.",
   "holes": [
    "n"
   ],
@@ -26074,31 +27467,45 @@
   ]
  },
  {
-  "text": "Angriffspfade zu Tier 0",
+  "text": "Angriffspfade zur Domänenübernahme",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:181"
   ]
  },
  {
-  "text": "Attack paths to Tier 0",
+  "text": "Attack paths to domain takeover",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:181"
   ]
  },
  {
-  "text": "Kürzeste Wege von Konten und Gruppen außerhalb von Tier 0 zu Tier 0 (Domänen-Admins, Domänencontroller und gleichwertige Objekte). Jeder Schritt ist eine Berechtigung oder Mitgliedschaft, die ein Angreifer ausnutzen kann.",
+  "text": "Kürzeste Wege von nicht privilegierten Konten und Gruppen zu einem Objekt, mit dem sich die Domäne übernehmen lässt, zum Beispiel Domain root, Domain Admins oder ein Domänencontroller. Diese Objekte tragen im Graphen eine Krone. Jeder Schritt ist eine Berechtigung oder Mitgliedschaft, die ein Angreifer ausnutzen kann.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:182"
   ]
  },
  {
-  "text": "Shortest routes from accounts and groups outside Tier 0 to Tier 0 (domain admins, domain controllers and equivalent objects). Each step is a permission or membership an attacker can abuse.",
+  "text": "Shortest routes from non-privileged accounts and groups to an object that gives control of the domain, for example the domain root, Domain Admins or a domain controller. These objects have a crown in the graph. Each step is a permission or membership an attacker can abuse.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:183"
+  ]
+ },
+ {
+  "text": "Domänenübernahme",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:184"
+  ]
+ },
+ {
+  "text": "domain takeover",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:184"
   ]
  },
  {
@@ -26109,14 +27516,14 @@
   ]
  },
  {
-  "text": "Die Angriffspfadanalyse hat keinen Pfad zu Tier 0 gefunden.",
+  "text": "Die Angriffspfadanalyse hat keinen Pfad zur Domänenübernahme gefunden.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:186"
   ]
  },
  {
-  "text": "The attack path analysis found no path to Tier 0.",
+  "text": "The attack path analysis found no path to domain takeover.",
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:186"
@@ -26137,86 +27544,82 @@
   ]
  },
  {
-  "text": "Die offenen Befunde sind zu Arbeitspaketen mit gemeinsamer Ursache zusammengefasst und in drei Phasen geordnet: zuerst Wege zur Übernahme der Domäne, dann die Angriffsfläche, zuletzt Härtung und Betrieb. Der Index nach jedem Paket zeigt die Wirkung{0}.",
-  "holes": [
-   "today"
-  ],
+  "text": "Die offenen Befunde sind zu Arbeitspaketen mit gemeinsamer Ursache zusammengefasst und in drei Phasen geordnet: zuerst Wege zur Übernahme der Domäne, dann die Angriffsfläche, zuletzt Härtung und Betrieb.",
+  "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:199"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:196"
   ]
  },
  {
-  "text": "The open findings are grouped into work packages with a common cause and ordered in three phases: first the paths to domain takeover, then the attack surface, finally hardening and operations. The index after each package shows the effect{0}.",
-  "holes": [
-   "today"
-  ],
+  "text": "The open findings are grouped into work packages with a common cause and ordered in three phases: first the paths to domain takeover, then the attack surface, finally hardening and operations.",
+  "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:200"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:197"
   ]
  },
  {
   "text": "simulation",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:212"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:208"
   ]
  },
  {
   "text": "Die Ergebnisse stammen aus der Simulation (Demodaten).",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:213"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:209"
   ]
  },
  {
   "text": "The results come from the simulation (demo data).",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:213"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:209"
   ]
  },
  {
   "text": "Simulation – Demodaten",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:214"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:210"
   ]
  },
  {
   "text": "Simulation – demo data",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:214"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:210"
   ]
  },
  {
   "text": "passiveMode",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:219"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:215"
   ]
  },
  {
   "text": "Passiver Modus: Prüfungen, die eine Verbindung zu einzelnen Servern benötigen, wurden übersprungen.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:220",
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:319"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:216",
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:315"
   ]
  },
  {
   "text": "Passive mode: checks that need a connection to individual servers were skipped.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:221",
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:320"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:217",
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:316"
   ]
  },
  {
   "text": "partialAssessment",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:229"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:225"
   ]
  },
  {
@@ -26225,7 +27628,7 @@
    "named"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:231"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:227"
   ]
  },
  {
@@ -26234,7 +27637,7 @@
    "named"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:232"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:228"
   ]
  },
  {
@@ -26243,7 +27646,7 @@
    "named"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:233"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:229"
   ]
  },
  {
@@ -26252,65 +27655,65 @@
    "named"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:234"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:230"
   ]
  },
  {
   "text": "1 Prüfgebiet",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:244"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:240"
   ]
  },
  {
   "text": "{n} Prüfgebiete",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:244"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:240"
   ]
  },
  {
   "text": "1 audit area",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:244"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:240"
   ]
  },
  {
   "text": "{n} audit areas",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:244"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:240"
   ]
  },
  {
   "text": "1 automatisierten Check",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:245"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:241"
   ]
  },
  {
   "text": "{n} automatisierten Checks",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:245"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:241"
   ]
  },
  {
   "text": "1 automated check",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:245",
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:264"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:241",
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:260"
   ]
  },
  {
   "text": "{n} automated checks",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:245",
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:264"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:241",
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:260"
   ]
  },
  {
@@ -26320,7 +27723,7 @@
    "checks"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:246"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:242"
   ]
  },
  {
@@ -26330,329 +27733,329 @@
    "checks"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:247"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:243"
   ]
  },
  {
   "text": "Vorbereitung",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:261"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:257"
   ]
  },
  {
   "text": "Preparation",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:261"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:257"
   ]
  },
  {
   "text": "Festlegung von Domäne und Prüfkonto; Abstimmung mit dem SOC",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:261"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:257"
   ]
  },
  {
   "text": "Domain and reading account agreed; SOC informed",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:261"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:257"
   ]
  },
  {
   "text": "Datenerhebung",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:262"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:258"
   ]
  },
  {
   "text": "Collection",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:262"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:258"
   ]
  },
  {
   "text": "Ausschließlich lesender Zugriff auf LDAP und SYSVOL, optional Registry der DCs und CAs",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:262"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:258"
   ]
  },
  {
   "text": "Read-only access to LDAP and SYSVOL, optionally the registry of DCs and CAs",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:262"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:258"
   ]
  },
  {
   "text": "Analyse",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:263"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:259"
   ]
  },
  {
   "text": "Analysis",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:263"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:259"
   ]
  },
  {
   "text": "1 automatisierter Check",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:264"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:260"
   ]
  },
  {
   "text": "{n} automatisierte Checks",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:264"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:260"
   ]
  },
  {
   "text": " in 1 Prüfgebiet",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:265"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:261"
   ]
  },
  {
   "text": " in {n} Prüfgebieten",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:265"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:261"
   ]
  },
  {
   "text": " in 1 audit area",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:265"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:261"
   ]
  },
  {
   "text": " in {n} audit areas",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:265"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:261"
   ]
  },
  {
   "text": "Bewertung",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:266"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:262"
   ]
  },
  {
   "text": "Rating",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:266"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:262"
   ]
  },
  {
   "text": "CVSS-gewichteter Index je Prüfgebiet und gesamt",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:267"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:263"
   ]
  },
  {
   "text": "CVSS weighted index per audit area and overall",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:267"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:263"
   ]
  },
  {
-  "text": ", Angriffspfade zu Tier 0",
+  "text": ", Angriffspfade zur Domänenübernahme",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:268"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:264"
   ]
  },
  {
-  "text": ", attack paths to Tier 0",
+  "text": ", attack paths to domain takeover",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:268"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:264"
   ]
  },
  {
   "text": "Bericht",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:269"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:265"
   ]
  },
  {
   "text": "Report",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:269"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:265"
   ]
  },
  {
-  "text": "Befunde, Maßnahmenplan und manuelle Prüfpunkte",
+  "text": "Befunde und Maßnahmenplan",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:269"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:265"
   ]
  },
  {
-  "text": "Findings, action plan and manual review items",
+  "text": "Findings and action plan",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:269"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:265"
   ]
  },
  {
   "text": "Anforderung vollständig umgesetzt.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:279"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:275"
   ]
  },
  {
   "text": "Requirement fully implemented.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:279"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:275"
   ]
  },
  {
   "text": "Anforderung nicht oder nur mit Einschränkungen umgesetzt; Handlungsbedarf.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:280"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:276"
   ]
  },
  {
   "text": "Requirement not implemented or only with limitations; action required.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:280"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:276"
   ]
  },
  {
   "text": "Befund bekannt, Risiko bewusst akzeptiert.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:281"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:277"
   ]
  },
  {
   "text": "Finding known, risk deliberately accepted.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:281"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:277"
   ]
  },
  {
   "text": "Im Verzeichnis nicht sichtbar; der Prüfer bewertet den Prüfpunkt im Gespräch oder anhand von Unterlagen.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:282"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:278"
   ]
  },
  {
   "text": "Not visible in the directory; the auditor rates the review item in interviews or from documents.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:283"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:279"
   ]
  },
  {
   "text": "Daten nicht lesbar oder bei dieser Erhebung nicht erfasst.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:284"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:280"
   ]
  },
  {
   "text": "Data not readable or not collected in this run.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:284"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:280"
   ]
  },
  {
   "text": "Die geprüfte Komponente ist in der Umgebung nicht vorhanden.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:285"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:281"
   ]
  },
  {
   "text": "The checked component is not present in the environment.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:285"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:281"
   ]
  },
  {
   "text": "Der Index (0–100) ergibt sich aus den bewerteten Checks, gewichtet nach CVSS; ein offener kritischer Befund begrenzt den Gesamtindex (Deckelung). Noten: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 50, sonst F.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:293"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:289"
   ]
  },
  {
   "text": "The index (0–100) is computed from the assessed checks weighted by CVSS; an open critical finding caps the overall index. Grades: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 50, otherwise F.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:295"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:291"
   ]
  },
  {
   "text": "Nicht bewertbare und nicht zutreffende Checks fließen nicht in den Index ein.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:297"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:293"
   ]
  },
  {
   "text": "Checks that are not assessable or not applicable do not count towards the index.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:298"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:294"
   ]
  },
  {
   "text": "Bei nicht bewertbaren und nicht zutreffenden Checks werden Schwere und CVSS nicht gewertet; sie zählen nicht zu den offenen Befunden nach Schwere.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:299"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:295"
   ]
  },
  {
   "text": "For checks that are not assessable or not applicable, severity and CVSS are not rated; they do not count as open findings by severity.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:301"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:297"
   ]
  },
  {
-  "text": "Konzepte, Prozesse und der installierte Patch-Stand sind im Verzeichnis nicht sichtbar; sie stehen als manuelle Prüfpunkte im jeweiligen Kapitel.",
+  "text": "Konzepte, Prozesse und der installierte Patch-Stand sind im Verzeichnis nicht sichtbar; sie sind nicht Teil der Bewertung.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:303"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:299"
   ]
  },
  {
-  "text": "Concepts, processes and the installed patch level are not visible in the directory; they are listed as manual review items in each chapter.",
+  "text": "Concepts, processes and the installed patch level are not visible in the directory; they are not part of the rating.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:304"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:300"
   ]
  },
  {
@@ -26662,7 +28065,7 @@
    "input.CriticalFindings"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:309"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:305"
   ]
  },
  {
@@ -26672,49 +28075,49 @@
    "input.CriticalFindings"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:312"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:308"
   ]
  },
  {
   "text": "1 Hinweis der Datenerhebung (z. B. ein nicht lesbarer Bereich) liegt in der Befund-JSON vor.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:326"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:322"
   ]
  },
  {
   "text": "{n} Hinweise der Datenerhebung (z. B. nicht lesbare Bereiche) liegen in der Befund-JSON vor.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:327"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:323"
   ]
  },
  {
   "text": "1 collection warning (for example an unreadable part) is listed in the findings JSON.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:328"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:324"
   ]
  },
  {
   "text": "{n} collection warnings (for example unreadable parts) are listed in the findings JSON.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:329"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:325"
   ]
  },
  {
   "text": "AD-0623 bis AD-0626 und AD-0921 bis AD-0928 vergleichen dieselben Gruppenrichtlinien der Domänencontroller mit zwei Baselines, der Microsoft Security Baseline und dem CIS Benchmark. Für einige Einstellungen verlangen beide unterschiedliche Sollwerte, zum Beispiel für die Kontosperrschwelle (Microsoft: 1 bis 10 Fehlversuche, CIS: 1 bis 5). Ein Domänencontroller kann dann nur eine der beiden Vorgaben erfüllen, und dieselbe Einstellung kann in beiden Befunden als Abweichung erscheinen. Solche Einstellungen tragen im Befund einen Hinweis mit dem Sollwert der anderen Baseline. Welche Baseline führend ist, legt die Organisation fest.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:348"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:344"
   ]
  },
  {
   "text": "AD-0623 to AD-0626 and AD-0921 to AD-0928 compare the same Group Policy of the domain controllers with two baselines, the Microsoft Security Baseline and the CIS Benchmark. For some settings the two expect different values, for example for the account lockout threshold (Microsoft: 1 to 10 failed attempts, CIS: 1 to 5). A domain controller can then meet only one of the two, and the same setting can appear as a deviation in both findings. Such settings carry a note in the finding with the value of the other baseline. Which baseline is binding is for the organisation to decide.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:353"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:349"
   ]
  },
  {
@@ -26725,7 +28128,7 @@
    "reason"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:412"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:408"
   ]
  },
  {
@@ -26736,7 +28139,7 @@
    "reason"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:413"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:409"
   ]
  },
  {
@@ -26745,7 +28148,7 @@
    "example"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:434"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:430"
   ]
  },
  {
@@ -26755,7 +28158,7 @@
    "same"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:439"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:435"
   ]
  },
  {
@@ -26764,14 +28167,14 @@
    "exampleEn"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:440"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:436"
   ]
  },
  {
   "text": "bis",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:455"
+   "src/ADSecurityScanner.Core/Reporting/ReportContent.cs:451"
   ]
  },
  {
@@ -26830,6 +28233,139 @@
   "where": [
    "src/ADSecurityScanner.Core/Reporting/ReportTexts.cs:83",
    "src/ADSecurityScanner.Core/Reporting/ReportTexts.cs:83"
+  ]
+ },
+ {
+  "text": "Nicht festgelegt",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:105"
+  ]
+ },
+ {
+  "text": "Not set",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:105"
+  ]
+ },
+ {
+  "text": "Uneingeschränkt",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:109"
+  ]
+ },
+ {
+  "text": "Eingeschränkt, mit Protokollübergang",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:110"
+  ]
+ },
+ {
+  "text": "Constrained, with protocol transition",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:110"
+  ]
+ },
+ {
+  "text": "Eingeschränkt",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:111"
+  ]
+ },
+ {
+  "text": "Constrained",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:111"
+  ]
+ },
+ {
+  "text": "Ressourcenbasiert",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:112"
+  ]
+ },
+ {
+  "text": "Resource-based",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:112"
+  ]
+ },
+ {
+  "text": "^svc|^(?:service|dienst)[-_.]|[-_.](?:svc|service|dienst)$",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:15"
+  ]
+ },
+ {
+  "text": "Benutzer",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:33"
+  ]
+ },
+ {
+  "text": "Verwaltetes Dienstkonto",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:58"
+  ]
+ },
+ {
+  "text": "Managed service account",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:58"
+  ]
+ },
+ {
+  "text": "Die Benutzerkonten waren nicht vollständig lesbar.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:81"
+  ]
+ },
+ {
+  "text": "The user accounts could not be read completely.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:81"
+  ]
+ },
+ {
+  "text": "Die verwalteten Dienstkonten (gMSA, dMSA) waren nicht lesbar.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:82"
+  ]
+ },
+ {
+  "text": "The managed service accounts (gMSA, dMSA) could not be read.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:82"
+  ]
+ },
+ {
+  "text": "Verwaltete Dienstkonten (gMSA, dMSA), Benutzer mit einem Dienstprinzipalnamen (SPN) und Benutzer, deren Name auf ein Dienstkonto hinweist. Dienstkonten ohne diese Merkmale erkennt die Prüfung nicht. Ein Klick auf den Namen zeigt alle Attribute.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:86"
+  ]
+ },
+ {
+  "text": "Managed service accounts (gMSA, dMSA), users with a service principal name (SPN) and users whose name points to a service account. The scan does not recognize service accounts without these signs. A click on the name shows all attributes.",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:87"
   ]
  },
  {

@@ -84,9 +84,9 @@ public sealed class ManagementSummaryTests : IDisposable
     public void The_areas_with_unmet_requirements_and_the_critical_ones_agree_in_number()
     {
         var areas = new[] { Area("A", "fail", 40), Area("B", "fail", 55), Area("C", "pass", 95), Area("D", "pass", 100) };
-        Assert.Contains("2 von 4 Prüfgebieten enthalten nicht erfüllte Anforderungen, darunter 1 kritische.", Text(Input("D", areas, critical: 1), "de"));
-        Assert.Contains("2 of 4 audit areas contain unmet requirements, including 1 critical one.", Text(Input("D", areas, critical: 1), "en"));
-        Assert.Contains("darunter 3 kritische.", Text(Input("F", areas, critical: 3), "de"));
+        Assert.Contains("2 von 4 Prüfgebieten enthalten nicht erfüllte Anforderungen; 1 Befund ist kritisch.", Text(Input("D", areas, critical: 1), "de"));
+        Assert.Contains("2 of 4 audit areas contain unmet requirements; 1 finding is critical.", Text(Input("D", areas, critical: 1), "en"));
+        Assert.Contains("; 3 Befunde sind kritisch.", Text(Input("F", areas, critical: 3), "de"));
         Assert.Contains(", keine davon ist kritisch.", Text(Input("D", areas), "de"));
         Assert.Contains("1 von 2 Prüfgebieten enthält nicht erfüllte Anforderungen", Text(Input("C", new[] { Area("A", "fail", 60), Area("B", "pass", 100) }), "de"));
         Assert.Contains("Kein Prüfgebiet enthält nicht erfüllte Anforderungen.", Text(Input("B", new[] { Area("A", "notAssessed", null), Area("B", "pass", 100) }), "de"));
@@ -143,11 +143,11 @@ public sealed class ManagementSummaryTests : IDisposable
     }
 
     [Theory]
-    [InlineData(1, 0, "Die Angriffspfadanalyse zeigt 1 Pfad zu Tier 0. Dieser ist nicht für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 1 path to Tier 0. It is not open to every account of the domain.")]
-    [InlineData(1, 1, "Die Angriffspfadanalyse zeigt 1 Pfad zu Tier 0. Er ist für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 1 path to Tier 0. It is open to every account of the domain.")]
-    [InlineData(3, 0, "Die Angriffspfadanalyse zeigt 3 Pfade zu Tier 0, keiner davon ist für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 3 paths to Tier 0, none of them open to every account of the domain.")]
-    [InlineData(3, 1, "Die Angriffspfadanalyse zeigt 3 Pfade zu Tier 0, 1 davon ist für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 3 paths to Tier 0, 1 of them open to every account of the domain.")]
-    [InlineData(3, 2, "Die Angriffspfadanalyse zeigt 3 Pfade zu Tier 0, 2 davon sind für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 3 paths to Tier 0, 2 of them open to every account of the domain.")]
+    [InlineData(1, 0, "Die Angriffspfadanalyse zeigt 1 Pfad zur Domänenübernahme. Dieser ist nicht für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 1 path to domain takeover. It is not open to every account of the domain.")]
+    [InlineData(1, 1, "Die Angriffspfadanalyse zeigt 1 Pfad zur Domänenübernahme. Er ist für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 1 path to domain takeover. It is open to every account of the domain.")]
+    [InlineData(3, 0, "Die Angriffspfadanalyse zeigt 3 Pfade zur Domänenübernahme, keiner davon ist für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 3 paths to domain takeover, none of them open to every account of the domain.")]
+    [InlineData(3, 1, "Die Angriffspfadanalyse zeigt 3 Pfade zur Domänenübernahme, 1 davon ist für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 3 paths to domain takeover, 1 of them open to every account of the domain.")]
+    [InlineData(3, 2, "Die Angriffspfadanalyse zeigt 3 Pfade zur Domänenübernahme, 2 davon sind für jedes Konto der Domäne erreichbar.", "The attack path analysis shows 3 paths to domain takeover, 2 of them open to every account of the domain.")]
     public void The_path_sentence_uses_the_right_number(int paths, int broad, string german, string english)
     {
         var list = Enumerable.Range(0, paths).Select(i => i < broad ? Path("Domain Users", "broad") : Path("user" + i)).ToList();
@@ -274,7 +274,9 @@ public sealed class ManagementSummaryTests : IDisposable
         else
         {
             Assert.Contains($"{failing} of {areas.Count} audit area", text);
-            Assert.Contains(critical switch { 0 => ", none of them critical.", 1 => ", including 1 critical one.", var n => $", including {n} critical ones." }, text);
+            // every attack path counts as a finding of its own
+            var paths = root.GetProperty("items").EnumerateArray().Single(i => i.GetProperty("id").GetString() == "AD-1301").GetProperty("check").GetProperty("data").GetProperty("attackPaths").GetArrayLength();
+            Assert.Contains((critical + Math.Max(0, paths - 1)) switch { 0 => ", none of them critical.", 1 => "; 1 finding is critical.", var n => $"; {n} findings are critical." }, text);
         }
 
         var partial = findings.Count(f => f.GetProperty("check").GetProperty("assessment").GetString() == "partial");

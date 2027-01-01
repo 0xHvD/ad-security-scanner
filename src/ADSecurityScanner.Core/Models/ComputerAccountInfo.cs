@@ -11,6 +11,9 @@ public sealed record ComputerAccountInfo
 
     public bool Enabled { get; init; } = true;
 
+    /// <summary><c>true</c> when the account was found, but the scan account may not read its state (userAccountControl).</summary>
+    public bool AccessDenied { get; init; }
+
     /// <summary>
     /// <c>true</c> for domain controllers (writable and read-only).
     /// </summary>

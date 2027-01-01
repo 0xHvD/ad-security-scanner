@@ -1,8 +1,7 @@
 # Action plan
 
 The page **Action plan** (German: *Maßnahmenplan*) turns the list of findings into work: the open findings (failed and warning checks) are grouped
-into **work packages with one root cause**, ordered by what an attacker would use first, and each package says who does it, how much work it is and
-what it does to the posture index.
+into **work packages with one root cause**, ordered by what an attacker would use first, and each package says who does it and how much work it is.
 
 ## Phases
 
@@ -15,11 +14,10 @@ what it does to the posture index.
 Effort: *quick* (hours to days), *medium* (days to weeks), *project* (weeks to months). The owner is a team (Active Directory, Group Policy, PKI,
 server and network, security operations).
 
-## Index after a package
+## No forecast
 
-The page shows the posture index **after** each package. It is computed by setting the checks of the package and of all packages before it to *pass*
-and scoring again, with the same rules as the report (weights, warnings count half, critical gate). The first packages can lift the index less than the
-later ones because failed critical checks cap it until the last of them is fixed.
+The dashboard shows only measured values: the plan does not say how the index would change. How it really changed is in the index dashboard after the
+next scan ([`TIMELINE.md`](TIMELINE.md)). The findings file keeps the computed `scoreBefore` and `scoreAfter` of every package, as format 4.0 requires.
 
 ## Risk area and tier
 

@@ -104,10 +104,10 @@ public class TrackingTests : IDisposable
     [Fact]
     public void The_command_line_takes_the_tracking_file_and_the_history_folder_and_they_need_a_value()
     {
-        var context = AssessmentContext.FromCommandLine(new[] { "--simulate", "--tracking", "t.json", "--history", "reports" });
+        var context = AssessmentContext.FromCommandLine(new[] { "--simulate", "--tracking", "t.json", "--history", "reports", "old.html" });
 
         Assert.Equal("t.json", context.TrackingPath);
-        Assert.Equal("reports", context.HistoryPath);
+        Assert.Equal(new[] { "reports", "old.html" }, context.HistoryPaths);
         Assert.Equal("t.json", context.WithLanguage("de").TrackingPath);
         Assert.Throws<ArgumentException>(() => AssessmentContext.FromCommandLine(new[] { "--tracking" }));
         Assert.Throws<ArgumentException>(() => AssessmentContext.FromCommandLine(new[] { "--history", "--simulate" }));

@@ -36,52 +36,105 @@ public sealed record RunSnapshot(string Source, DateTimeOffset At, string Domain
         PostureScoring.ModelVersion,
         report.Results.Select(r => new SnapshotFinding(r.Definition.Id, r.Definition.Category, r.Definition.Severity, r.Outcome, PostureScoring.Weight(r.Definition))).ToList());
 
+    /// <summary>The newest run of a document (see <see cref="RunFile.Read"/>).</summary>
+    /// <exception cref="InvalidDataException">The file is not a document of the ad-security-scanner.</exception>
+    public static RunSnapshot FromFile(string path) => RunFile.Read(path)[^1];
+
     /// <summary>
-    /// Reads a findings file of the ad-security-scanner: format 4.0 (<c>items[]</c>, a findings document whose <c>metadata.tool.name</c> is the
-    /// ad-security-scanner) or a layout before it (3.x and older, <c>findings[]</c>), so that a history folder with files of both keeps working.
+    /// The runs of a document: an index document has several; a findings file of format 4.0 (<c>items[]</c>) or of a layout before it (3.x and older,
+    /// <c>findings[]</c>) and the data of a dashboard have one.
     /// </summary>
-    /// <exception cref="InvalidDataException">The file is not a findings file of the ad-security-scanner.</exception>
-    public static RunSnapshot FromFile(string path)
+    internal static IReadOnlyList<RunSnapshot> FromDocument(string path, JsonElement root)
     {
-        try
+        var metadata = Child(root, "metadata");
+        return Text(metadata, "documentKind") == RunFile.IndexKind ? FromIndex(path, root, metadata)
+            : Child(root, "meta").ValueKind == JsonValueKind.Object ? new[] { FromDashboard(path, root, Child(root, "meta")) }
+            : new[] { FromFindings(path, root, metadata) };
+    }
+
+    /// <summary>An index document: every run has its findings in the layout of <see cref="Finding"/>.</summary>
+    private static IReadOnlyList<RunSnapshot> FromIndex(string path, JsonElement root, JsonElement metadata)
+    {
+        var runs = new List<RunSnapshot>();
+        foreach (var run in List(root, "runs"))
         {
-            using var document = JsonDocument.Parse(File.ReadAllText(path));
-            var root = document.RootElement;
-            var metadata = root.ValueKind == JsonValueKind.Object && root.TryGetProperty("metadata", out var m) && m.ValueKind == JsonValueKind.Object ? m : default;
-            if (IsFormat4(metadata))
+            if (Date(run, "at") is { } at)
             {
-                return FromFormat4(path, root, metadata);
+                runs.Add(new RunSnapshot(
+                    Text(run, "source") is { Length: > 0 } source ? source : Path.GetFileName(path),
+                    at,
+                    Text(metadata, "domain") ?? string.Empty,
+                    Flag(metadata, "simulation"),
+                    Number(run, "recordedIndex"),
+                    Number(run, "scoringModel"),
+                    List(run, "findings").Select(f => Finding(f, f, Text(f, "outcome"))).OfType<SnapshotFinding>().ToList()));
             }
-
-            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("findings", out var findings) || findings.ValueKind != JsonValueKind.Array)
-            {
-                throw new InvalidDataException($"'{Path.GetFileName(path)}' is not an ad-security-scanner findings file (no \"findings\" list).");
-            }
-
-            var list = new List<SnapshotFinding>();
-            foreach (var item in findings.EnumerateArray())
-            {
-                if (Finding(item, item, Text(item, "outcome")) is { } finding)
-                {
-                    list.Add(finding);
-                }
-            }
-
-            var posture = root.TryGetProperty("posture", out var p) && p.ValueKind == JsonValueKind.Object ? p : default;
-            return new RunSnapshot(
-                Path.GetFileName(path),
-                CompletedAt(path, metadata),
-                Text(metadata, "domain") ?? string.Empty,
-                Flag(metadata, "simulation"),
-                Number(posture, "index"),
-                Number(posture, "scoringModel"),
-                list,
-                Text(metadata, "language"));
         }
-        catch (JsonException ex)
+
+        return Text(Child(metadata, "tool"), "name") == Reporting.ToolInfo.AdName && runs.Count > 0
+            ? runs.OrderBy(r => r.At).ToList()
+            : throw new InvalidDataException($"'{Path.GetFileName(path)}' is not an index document of the ad-security-scanner.");
+    }
+
+    /// <summary>The data of a dashboard page.</summary>
+    private static RunSnapshot FromDashboard(string path, JsonElement root, JsonElement meta)
+    {
+        if (Text(meta, "tool") != Reporting.ToolInfo.AdName)
         {
-            throw new InvalidDataException($"'{Path.GetFileName(path)}' is not valid JSON: {ex.Message}", ex);
+            throw new InvalidDataException($"'{Path.GetFileName(path)}' is not a dashboard of the ad-security-scanner.");
         }
+
+        // the time of the run is not guessed: a wrong one would move the run on the timeline
+        var at = Date(meta, "completedAt")
+            ?? throw new InvalidDataException($"'{Path.GetFileName(path)}' is a dashboard of an earlier version without the data for the index; use its JSON file.");
+        return new RunSnapshot(
+            Path.GetFileName(path),
+            at,
+            Text(meta, "domain") ?? string.Empty,
+            Flag(meta, "simulated"),
+            Number(Child(root, "posture"), "index"),
+            null,
+            List(root, "items").Select(i => Finding(i, i, Text(i, "raw"))).OfType<SnapshotFinding>().DistinctBy(f => f.Id).ToList(),
+            Text(meta, "language"));
+    }
+
+    private static JsonElement Child(JsonElement element, string name) =>
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) ? value : default;
+
+    private static IEnumerable<JsonElement> List(JsonElement element, string name) =>
+        Child(element, name) is { ValueKind: JsonValueKind.Array } list ? list.EnumerateArray() : Enumerable.Empty<JsonElement>();
+
+    private static RunSnapshot FromFindings(string path, JsonElement root, JsonElement metadata)
+    {
+        if (IsFormat4(metadata))
+        {
+            return FromFormat4(path, root, metadata);
+        }
+
+        if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("findings", out var findings) || findings.ValueKind != JsonValueKind.Array)
+        {
+            throw new InvalidDataException($"'{Path.GetFileName(path)}' is not an ad-security-scanner findings file (no \"findings\" list).");
+        }
+
+        var list = new List<SnapshotFinding>();
+        foreach (var item in findings.EnumerateArray())
+        {
+            if (Finding(item, item, Text(item, "outcome")) is { } finding)
+            {
+                list.Add(finding);
+            }
+        }
+
+        var posture = root.TryGetProperty("posture", out var p) && p.ValueKind == JsonValueKind.Object ? p : default;
+        return new RunSnapshot(
+            Path.GetFileName(path),
+            CompletedAt(path, metadata),
+            Text(metadata, "domain") ?? string.Empty,
+            Flag(metadata, "simulation"),
+            Number(posture, "index"),
+            Number(posture, "scoringModel"),
+            list,
+            Text(metadata, "language"));
     }
 
     /// <summary>True for a file of format 4.0 or a later major layout: <c>metadata.schemaVersion</c> 4.x and later.</summary>
@@ -138,8 +191,9 @@ public sealed record RunSnapshot(string Source, DateTimeOffset At, string Domain
             return null;
         }
 
+        // a dashboard has one entry per attack path (AD-1301.2); the timeline compares checks
         return new SnapshotFinding(
-            FormerCheckIds.Current(id),
+            FormerCheckIds.Current(id.Split('.')[0]),
             Text(details, "category") ?? string.Empty,
             Enum.TryParse<CheckSeverity>(Text(item, "severity"), true, out var severity) ? severity : CheckSeverity.Medium,
             Enum.TryParse<CheckOutcome>(outcome, true, out var parsed) ? parsed : CheckOutcome.Error,

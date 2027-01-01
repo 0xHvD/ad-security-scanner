@@ -14,12 +14,13 @@ customer: "Example Ltd"
 domain: "lab.local"
 context: "lab.local"
 contextLine: "Domain: lab.local"
-date: "31 December 2026, 18:05"
+date: "1 January 2027, 15:25"
 mode: "Simulation"
 version: "ad-security-scanner v1.0.0"
 language: "en"
 simulated: true
 anonymized: false
+completedAt: "2027-01-01T14:25:05.153019+00:00"
 kind: "findings"
 ---
 
@@ -29,26 +30,26 @@ kind: "findings"
 
 - index: 49
 - grade: F
-- total: 170
-- assessed: 163
+- total: 178
+- assessed: 171
 - pass: 103
-- fail: 60
+- fail: 68
 - accepted: 0
 - manual: 0
 - notAssessable: 6
 - notApplicable: 1
 - other: 7
 - failBySeverity:
-  - critical: 11
+  - critical: 19
   - high: 23
   - medium: 21
   - low: 5
   - info: 0
-- objects: 1195
+- objects: 1196
 
 ## summary
 
-- summary: The Active Directory environment is insufficiently protected. Urgent action is required. There are weaknesses through which an attacker who controls the entry account of an attack path or a privileged account can take over the domain. 13 of 13 audit areas contain unmet requirements, including 11 critical ones. Weakest: Attack paths (0) and Service accounts (49). The attack path analysis shows 9 paths to Tier 0, none of them open to every account of the domain. The measures of the first phase of the action plan should be implemented immediately. 2 checks were only partly assessed. 6 checks could not be assessed (data not readable or not collected). 1 check concerns a component that is not present in the environment.
+- summary: The Active Directory environment is insufficiently protected. Urgent action is required. There are weaknesses through which an attacker who controls the entry account of an attack path or a privileged account can take over the domain. 13 of 13 audit areas contain unmet requirements; 19 findings are critical. Weakest: Attack paths (0) and Service accounts (49). The attack path analysis shows 9 paths to domain takeover, none of them open to every account of the domain. The measures of the first phase of the action plan should be implemented immediately. 2 checks were only partly assessed. 6 checks could not be assessed (data not readable or not collected). 1 check concerns a component that is not present in the environment.
 
 ## statusLabels
 
@@ -71,9 +72,9 @@ kind: "findings"
 | Audit areas | 13 |
 | Checks | 170 |
 | Assessed | 163 |
-| Findings | 60 |
-| Critical findings | 11 |
-| Affected objects | 1195 |
+| Findings | 68 |
+| Critical findings | 19 |
+| Affected objects | 1196 |
 
 
 ## areas
@@ -113,9 +114,6 @@ kind: "findings"
   - AD-0112
   - AD-0113
   - AD-0601
-- review:
-  - PG01-MR-01
-  - PG01-MR-02
 - basic: false
 
 ### PG02
@@ -152,9 +150,6 @@ kind: "findings"
   - AD-0212
   - AD-0314
   - AD-1106
-- review:
-  - PG02-MR-01
-  - PG02-MR-02
 - basic: false
 
 ### PG03
@@ -199,9 +194,6 @@ kind: "findings"
   - AD-0320
   - AD-0321
   - AD-0704
-- review:
-  - PG03-MR-01
-  - PG03-MR-02
 - basic: false
 
 ### PG04
@@ -231,8 +223,6 @@ kind: "findings"
   - AD-0405
   - AD-0406
   - AD-0306
-- review:
-  - PG04-MR-01
 - basic: false
 
 ### PG05
@@ -260,8 +250,6 @@ kind: "findings"
   - AD-0503
   - AD-0504
   - AD-0808
-- review:
-  - PG05-MR-01
 - basic: false
 
 ### PG06
@@ -310,9 +298,6 @@ kind: "findings"
   - AD-0624
   - AD-0625
   - AD-0626
-- review:
-  - PG06-MR-01
-  - PG06-MR-02
 - basic: false
 
 ### PG07
@@ -339,8 +324,6 @@ kind: "findings"
   - AD-0702
   - AD-0703
   - AD-0704
-- review:
-  - PG07-MR-01
 - basic: false
 
 ### PG08
@@ -374,8 +357,6 @@ kind: "findings"
   - AD-0809
   - AD-0810
   - AD-0811
-- review:
-  - PG08-MR-01
 - basic: false
 
 ### PG09
@@ -434,8 +415,6 @@ kind: "findings"
   - AD-0934
   - AD-0935
   - AD-0936
-- review:
-  - PG09-MR-01
 - basic: false
 
 ### PG10
@@ -480,8 +459,6 @@ kind: "findings"
   - AD-1004
   - AD-1005
   - AD-1006
-- review:
-  - PG10-MR-01
 - basic: false
 
 ### PG11
@@ -511,10 +488,6 @@ kind: "findings"
   - AD-1105
   - AD-1106
   - AD-1107
-- review:
-  - PG11-MR-01
-  - PG11-MR-02
-  - PG11-MR-03
 - basic: false
 
 ### PG12
@@ -545,9 +518,6 @@ kind: "findings"
   - AD-1206
   - AD-1207
   - AD-0603
-- review:
-  - PG12-MR-01
-  - PG12-MR-02
 - basic: false
 
 ### PG13
@@ -560,19 +530,25 @@ kind: "findings"
 - status: fail
 - index: 0
 - grade: F
-- total: 1
-- assessed: 1
+- total: 9
+- assessed: 9
 - pass: 0
-- fail: 1
+- fail: 9
 - accepted: 0
 - manual: 0
 - notAssessable: 0
 - notApplicable: 0
 - other: 0
 - itemIds:
-  - AD-1301
-- review:
-  - PG13-MR-01
+  - AD-1301.1
+  - AD-1301.2
+  - AD-1301.3
+  - AD-1301.4
+  - AD-1301.5
+  - AD-1301.6
+  - AD-1301.7
+  - AD-1301.8
+  - AD-1301.9
 - basic: false
 
 ## items
@@ -627,6 +603,7 @@ kind: "findings"
   - https://attack.mitre.org/techniques/T1078/
   - https://attack.mitre.org/techniques/T1098/
 - category: Account Security
+- postureWeight: 9.1
 
 #### table
 
@@ -689,6 +666,7 @@ kind: "findings"
   - T1558.004
   - T1558
 - category: Account Security
+- postureWeight: 9.0
 
 #### table
 
@@ -734,6 +712,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
 - category: Privileged Access
+- postureWeight: 9.1
 
 #### table
 
@@ -801,6 +780,7 @@ kind: "findings"
   - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/domain-controller-ldap-server-channel-binding-token-requirements
   - https://attack.mitre.org/techniques/T1557/
 - category: Infrastructure Security
+- postureWeight: 9.3
 
 #### table
 
@@ -867,6 +847,7 @@ kind: "findings"
   - https://attack.mitre.org/techniques/T1550/002/
   - https://support.microsoft.com/topic/kb5005413-mitigating-ntlm-relay-attacks-on-active-directory-certificate-services-ad-cs-3612b773-4043-4aa9-b23d-b87910cd3429
 - category: Operations
+- postureWeight: 9.3
 
 #### table
 
@@ -915,6 +896,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/win32/adschema/r-ds-replication-get-changes-all
 - category: Privileged Access
+- postureWeight: 9.1
 
 #### table
 
@@ -978,6 +960,7 @@ kind: "findings"
   - T1003.006
   - T1098
 - category: Privileged Access
+- postureWeight: 9.9
 
 #### table
 
@@ -1027,6 +1010,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/delegating-administration-of-account-ous-and-resource-ous
 - category: Privileged Access
+- postureWeight: 9.9
 
 #### table
 
@@ -1085,6 +1069,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/laps/laps-overview
 - category: Domain Configuration
+- postureWeight: 9.6
 
 #### table
 
@@ -1098,10 +1083,10 @@ kind: "findings"
 
 - more: 0
 
-### AD-1301
+### AD-1301.1
 
-- id: AD-1301
-- title: Attack Paths From Non-Privileged Principals to Tier 0
+- id: AD-1301.1
+- title: Attack path from Exchange Windows Permissions to Domain root through WriteDacl
 - area: PG13
 - areas:
   - PG13
@@ -1110,19 +1095,16 @@ kind: "findings"
 - label: Not met
 - severity: critical
 - severityRank: 4
-- summary: 9 attack paths lead from principals outside Tier 0 to control of the domain.
+- summary: The group Exchange Windows Permissions reaches Domain root in 1 step (WriteDacl) and can take over the domain with it.
+- path: 0
 - cvss: 9.0
-- affected: 9
+- affected: 1
 - moreDetails: 0
-- risk: Every path is a way for an attacker who controls the entry principal, by phishing, a stolen password or a compromised workstation, to gain Domain Admin equivalent rights. A path from a broad group is reachable for every user of the domain.
+- risk: - WriteDacl: Exchange Windows Permissions can change the permissions of the domain object, grant itself replication rights and then read all password hashes (DCSync).
 - mitigation:
-  > - Break each path at the step closest to Tier 0: remove the ACL entry, the GPO edit right, the replication right or the delegation that leads into Tier 0.
-  > - Remove broad groups (Everyone, Authenticated Users, Domain Users) from every step first: these paths are open to every account.
-  > - Move Tier 0 accounts and computers into OUs that only Tier 0 administrators control.
-  > - Repeat the analysis after every change and regularly, for example monthly, with an attack path analysis.
-- remediation:
-  > Break every attack path at the step closest to Tier 0, starting with the paths that begin at broad groups, and move Tier 0 objects into OUs that only Tier 0 administrators control.
-  > See also AD-0801 (replication rights (DCSync) on the domain root).
+  > - WriteDacl: Remove the permission WriteDacl of Exchange Windows Permissions on Domain root. Then check the ACL for entries that were already added with it.
+  > - Repeat the analysis afterwards: a longer path can remain.
+- remediation: Remove the permission WriteDacl of Exchange Windows Permissions on Domain root.
 - references:
   - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
   - https://attack.mitre.org/techniques/T1484/
@@ -1133,6 +1115,299 @@ kind: "findings"
   - T1558
   - T1222.001
 - category: Privileged Access
+- postureWeight: 9.0
+
+### AD-1301.2
+
+- id: AD-1301.2
+- title: Attack path from IAM Connector to Domain Admins through GenericWrite
+- area: PG13
+- areas:
+  - PG13
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: critical
+- severityRank: 4
+- summary: The user IAM Connector reaches Domain Admins in 1 step (GenericWrite) and can take over the domain with it.
+- path: 1
+- cvss: 9.0
+- affected: 1
+- moreDetails: 0
+- risk: - GenericWrite: IAM Connector can change the properties of the group Domain Admins, the attribute member too: any account can be added as a member.
+- mitigation:
+  > - GenericWrite: Remove the permission GenericWrite of IAM Connector on Domain Admins. When a task is delegated, grant only the single right, for example to reset passwords.
+  > - Repeat the analysis afterwards: a longer path can remain.
+- remediation: Remove the permission GenericWrite of IAM Connector on Domain Admins.
+- references:
+  - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
+  - https://attack.mitre.org/techniques/T1484/
+- mitre:
+  - T1484
+  - T1098
+  - T1003.006
+  - T1558
+  - T1222.001
+- category: Privileged Access
+- postureWeight: 9.0
+
+### AD-1301.3
+
+- id: AD-1301.3
+- title: Attack path from Monitoring to Domain root through DCSync
+- area: PG13
+- areas:
+  - PG13
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: critical
+- severityRank: 4
+- summary: The user Monitoring reaches Domain root in 1 step (DCSync) and can take over the domain with it.
+- path: 2
+- cvss: 9.0
+- affected: 1
+- moreDetails: 0
+- risk: - DCSync: Monitoring may replicate directory data like a domain controller and can read all password hashes of the domain with it, the one of krbtgt too.
+- mitigation:
+  > - DCSync: Remove the replication rights of Monitoring on Domain root. Only domain controllers and a documented directory synchronization account need them. If it may have been used, reset the password of krbtgt twice and the passwords of privileged accounts.
+  > - Repeat the analysis afterwards: a longer path can remain.
+- remediation: Remove the replication rights of Monitoring on Domain root. Only domain controllers and a documented directory synchronization account need them.
+- references:
+  - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
+  - https://attack.mitre.org/techniques/T1484/
+- mitre:
+  - T1484
+  - T1098
+  - T1003.006
+  - T1558
+  - T1222.001
+- category: Privileged Access
+- postureWeight: 9.0
+
+### AD-1301.4
+
+- id: AD-1301.4
+- title: Attack path from SRV-ERP01 to Domain Controllers through Unconstrained
+- area: PG13
+- areas:
+  - PG13
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: critical
+- severityRank: 4
+- summary: The computer SRV-ERP01 reaches Domain Controllers in 1 step (Unconstrained) and can take over the domain with it.
+- path: 3
+- cvss: 9.0
+- affected: 1
+- moreDetails: 0
+- risk: - Unconstrained: SRV-ERP01 keeps the Kerberos tickets (TGT) of all accounts that log on there. When a domain controller is coerced to authenticate to SRV-ERP01, its ticket is enough to take over the domain.
+- mitigation:
+  > - Unconstrained: Remove the unconstrained delegation of SRV-ERP01. If the service needs delegation, constrain it to the single target services. Mark privileged accounts as "Account is sensitive and cannot be delegated" and disable the print spooler on domain controllers.
+  > - Repeat the analysis afterwards: a longer path can remain.
+- remediation: Remove the unconstrained delegation of SRV-ERP01. If the service needs delegation, constrain it to the single target services.
+- references:
+  - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
+  - https://attack.mitre.org/techniques/T1484/
+- mitre:
+  - T1484
+  - T1098
+  - T1003.006
+  - T1558
+  - T1222.001
+- category: Privileged Access
+- postureWeight: 9.0
+
+### AD-1301.5
+
+- id: AD-1301.5
+- title: Attack path from SRV-WEB01 to DC01 through AllowedToDelegate
+- area: PG13
+- areas:
+  - PG13
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: critical
+- severityRank: 4
+- summary: The computer SRV-WEB01 reaches DC01 in 1 step (AllowedToDelegate) and can take over the domain with it.
+- path: 4
+- cvss: 9.0
+- affected: 1
+- moreDetails: 0
+- risk: - AllowedToDelegate: SRV-WEB01 may act as another user towards a service of DC01, also as a domain administrator whose account is not protected against delegation.
+- mitigation:
+  > - AllowedToDelegate: Remove the services of DC01 from the delegation targets of SRV-WEB01 (msDS-AllowedToDelegateTo). Add privileged accounts to the group Protected Users or protect them against delegation.
+  > - Repeat the analysis afterwards: a longer path can remain.
+- remediation: Remove the services of DC01 from the delegation targets of SRV-WEB01 (msDS-AllowedToDelegateTo).
+- references:
+  - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
+  - https://attack.mitre.org/techniques/T1484/
+- mitre:
+  - T1484
+  - T1098
+  - T1003.006
+  - T1558
+  - T1222.001
+- category: Privileged Access
+- postureWeight: 9.0
+
+### AD-1301.6
+
+- id: AD-1301.6
+- title: Attack path from Helpdesk to Domain Admins through GenericAll
+- area: PG13
+- areas:
+  - PG13
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: critical
+- severityRank: 4
+- summary: The group Helpdesk reaches Domain Admins in 3 steps (GenericAll → Contains → MemberOf) and can take over the domain with it.
+- path: 5
+- cvss: 9.0
+- affected: 1
+- moreDetails: 0
+- risk:
+  > - GenericAll: Helpdesk has full control of OU=Service and can set permissions that the objects in it inherit.
+  > - Contains: svc_backup is in OU=Service. Who controls OU=Service also reaches svc_backup through inherited permissions or a linked Group Policy object.
+  > - MemberOf: svc_backup is a member of Domain Admins. Who takes over svc_backup has all rights of this group.
+- mitigation:
+  > - GenericAll: Remove the permission GenericAll of Helpdesk on OU=Service. When a task is delegated, grant only the single right, for example to reset passwords.
+  > - Contains: Move svc_backup from OU=Service to an OU that only domain administrators control.
+  > - MemberOf: Remove svc_backup from the group Domain Admins. If the account needs single rights, delegate exactly these.
+  > - Repeat the analysis afterwards: a longer path can remain.
+- remediation: Remove the permission GenericAll of Helpdesk on OU=Service. Also move svc_backup from OU=Service to an OU that only domain administrators control.
+- references:
+  - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
+  - https://attack.mitre.org/techniques/T1484/
+- mitre:
+  - T1484
+  - T1098
+  - T1003.006
+  - T1558
+  - T1222.001
+- category: Privileged Access
+- postureWeight: 9.0
+
+### AD-1301.7
+
+- id: AD-1301.7
+- title: Attack path from Onboarding Service to Domain Admins through GenericWrite
+- area: PG13
+- areas:
+  - PG13
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: critical
+- severityRank: 4
+- summary: The user Onboarding Service reaches Domain Admins in 3 steps (GenericWrite → Contains → MemberOf) and can take over the domain with it.
+- path: 6
+- cvss: 9.0
+- affected: 1
+- moreDetails: 0
+- risk:
+  > - GenericWrite: Onboarding Service can change the properties of OU=Service, for example link a Group Policy object through gPLink that applies to the objects in it.
+  > - Contains: svc_backup is in OU=Service. Who controls OU=Service also reaches svc_backup through inherited permissions or a linked Group Policy object.
+  > - MemberOf: svc_backup is a member of Domain Admins. Who takes over svc_backup has all rights of this group.
+- mitigation:
+  > - GenericWrite: Remove the permission GenericWrite of Onboarding Service on OU=Service. When a task is delegated, grant only the single right, for example to reset passwords.
+  > - Contains: Move svc_backup from OU=Service to an OU that only domain administrators control.
+  > - MemberOf: Remove svc_backup from the group Domain Admins. If the account needs single rights, delegate exactly these.
+  > - Repeat the analysis afterwards: a longer path can remain.
+- remediation: Remove the permission GenericWrite of Onboarding Service on OU=Service. Also move svc_backup from OU=Service to an OU that only domain administrators control.
+- references:
+  - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
+  - https://attack.mitre.org/techniques/T1484/
+- mitre:
+  - T1484
+  - T1098
+  - T1003.006
+  - T1558
+  - T1222.001
+- category: Privileged Access
+- postureWeight: 9.0
+
+### AD-1301.8
+
+- id: AD-1301.8
+- title: Attack path from Server Team to DC01 through GenericAll
+- area: PG13
+- areas:
+  - PG13
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: critical
+- severityRank: 4
+- summary: The group Server Team reaches DC01 in 3 steps (GenericAll → Contains → AllowedToDelegate) and can take over the domain with it.
+- path: 7
+- cvss: 9.0
+- affected: 1
+- moreDetails: 0
+- risk:
+  > - GenericAll: Server Team has full control of OU=Servers and can set permissions that the objects in it inherit.
+  > - Contains: SRV-WEB01 is in OU=Servers. Who controls OU=Servers also reaches SRV-WEB01 through inherited permissions or a linked Group Policy object.
+  > - AllowedToDelegate: SRV-WEB01 may act as another user towards a service of DC01, also as a domain administrator whose account is not protected against delegation.
+- mitigation:
+  > - GenericAll: Remove the permission GenericAll of Server Team on OU=Servers. When a task is delegated, grant only the single right, for example to reset passwords.
+  > - Contains: Move SRV-WEB01 from OU=Servers to an OU that only domain administrators control.
+  > - AllowedToDelegate: Remove the services of DC01 from the delegation targets of SRV-WEB01 (msDS-AllowedToDelegateTo). Add privileged accounts to the group Protected Users or protect them against delegation.
+  > - Repeat the analysis afterwards: a longer path can remain.
+- remediation: Remove the permission GenericAll of Server Team on OU=Servers. Also move SRV-WEB01 from OU=Servers to an OU that only domain administrators control.
+- references:
+  - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
+  - https://attack.mitre.org/techniques/T1484/
+- mitre:
+  - T1484
+  - T1098
+  - T1003.006
+  - T1558
+  - T1222.001
+- category: Privileged Access
+- postureWeight: 9.0
+
+### AD-1301.9
+
+- id: AD-1301.9
+- title: Attack path from SQL Team to DC01 through GenericWrite
+- area: PG13
+- areas:
+  - PG13
+- status: fail
+- raw: Fail
+- label: Not met
+- severity: critical
+- severityRank: 4
+- summary: The group SQL Team reaches DC01 in 3 steps (GenericWrite → Contains → AllowedToDelegate) and can take over the domain with it.
+- path: 8
+- cvss: 9.0
+- affected: 1
+- moreDetails: 0
+- risk:
+  > - GenericWrite: SQL Team can change the properties of OU=Servers, for example link a Group Policy object through gPLink that applies to the objects in it.
+  > - Contains: SRV-WEB01 is in OU=Servers. Who controls OU=Servers also reaches SRV-WEB01 through inherited permissions or a linked Group Policy object.
+  > - AllowedToDelegate: SRV-WEB01 may act as another user towards a service of DC01, also as a domain administrator whose account is not protected against delegation.
+- mitigation:
+  > - GenericWrite: Remove the permission GenericWrite of SQL Team on OU=Servers. When a task is delegated, grant only the single right, for example to reset passwords.
+  > - Contains: Move SRV-WEB01 from OU=Servers to an OU that only domain administrators control.
+  > - AllowedToDelegate: Remove the services of DC01 from the delegation targets of SRV-WEB01 (msDS-AllowedToDelegateTo). Add privileged accounts to the group Protected Users or protect them against delegation.
+  > - Repeat the analysis afterwards: a longer path can remain.
+- remediation: Remove the permission GenericWrite of SQL Team on OU=Servers. Also move SRV-WEB01 from OU=Servers to an OU that only domain administrators control.
+- references:
+  - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
+  - https://attack.mitre.org/techniques/T1484/
+- mitre:
+  - T1484
+  - T1098
+  - T1003.006
+  - T1558
+  - T1222.001
+- category: Privileged Access
+- postureWeight: 9.0
 
 ### PKI-ESC1
 
@@ -1167,6 +1442,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 9.9
 
 #### table
 
@@ -1231,6 +1507,7 @@ kind: "findings"
   - https://learn.microsoft.com/openspecs/windows_protocols/ms-pac/
   - https://attack.mitre.org/techniques/T1134/005/
 - category: Trusts
+- postureWeight: 8.5
 
 #### table
 
@@ -1274,6 +1551,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/troubleshoot/windows-server/identity/default-workstation-numbers-join-domain
 - category: Domain Configuration
+- postureWeight: 8.5
 
 #### table
 
@@ -1295,11 +1573,11 @@ kind: "findings"
 - label: Not met
 - severity: high
 - severityRank: 3
-- summary: The password of the krbtgt account was last set on 2023-06-10 and is 1300 days old (target: at most 365 days).
+- summary: The password of the krbtgt account was last set on 2023-06-11 and is 1300 days old (target: at most 365 days).
 - cvss: 8.0
 - affected: 1
 - details:
-  - krbtgt password last set 2023-06-10 17:05:51Z (1300 days ago).
+  - krbtgt password last set 2023-06-11 14:25:04Z (1300 days ago).
 - moreDetails: 0
 - risk:
   > The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.
@@ -1327,12 +1605,13 @@ kind: "findings"
   - https://attack.mitre.org/techniques/T1558/001/
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/ad-forest-recovery-reset-krbtgt-passwords
 - category: Domain Configuration
+- postureWeight: 8.0
 
 #### table
 
 | Finding |
 | --- |
-| krbtgt password last set 2023-06-10 17:05:51Z (1300 days ago). |
+| krbtgt password last set 2023-06-11 14:25:04Z (1300 days ago). |
 
 - more: 0
 
@@ -1388,6 +1667,7 @@ kind: "findings"
   - https://attack.mitre.org/techniques/T1201/
   - https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final
 - category: Account Security
+- postureWeight: 7.4
 
 #### table
 
@@ -1432,6 +1712,7 @@ kind: "findings"
   - T1110.001
   - T1110.003
 - category: Account Security
+- postureWeight: 7.4
 
 #### table
 
@@ -1479,6 +1760,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/get-started/adac/introduction-to-active-directory-administrative-center-enhancements--level-100-#fine_grained_pswd_policy_mgmt
 - category: Account Security
+- postureWeight: 7.4
 
 #### table
 
@@ -1543,6 +1825,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/manage-group-managed-service-accounts
   - https://attack.mitre.org/techniques/T1098/
 - category: Account Security
+- postureWeight: 8.2
 
 #### table
 
@@ -1601,6 +1884,7 @@ kind: "findings"
   - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-devices
   - https://attack.mitre.org/techniques/T1098/
 - category: Privileged Access
+- postureWeight: 8.5
 
 #### table
 
@@ -1641,6 +1925,7 @@ kind: "findings"
 - mitre:
   - T1078.002
 - category: Privileged Access
+- postureWeight: 7.0
 
 #### table
 
@@ -1684,6 +1969,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/security/credentials-protection-and-management/protected-users-security-group
 - category: Privileged Access
+- postureWeight: 7.4
 
 #### table
 
@@ -1729,6 +2015,7 @@ kind: "findings"
   - T1566
   - T1204
 - category: Privileged Access
+- postureWeight: 7.5
 
 #### table
 
@@ -1755,9 +2042,9 @@ kind: "findings"
 - cvss: 8.7
 - affected: 3
 - details:
-  - extern.meyer last logon: 2025-09-07 17:05:51Z
-  - q.seidel last logon: 2026-01-25 17:05:51Z
-  - p.lang last logon: 2026-06-04 17:05:51Z
+  - extern.meyer last logon: 2025-09-08 14:25:04Z
+  - q.seidel last logon: 2026-01-26 14:25:04Z
+  - p.lang last logon: 2026-06-05 14:25:04Z
 - moreDetails: 0
 - risk: Inactive accounts are no longer maintained and monitored. An attacker can take them over unnoticed, for example by password spraying, and keeps access for good. Orphaned privileged accounts can lead directly to the compromise of the forest; server and administrator accounts enable lateral movement up to Tier 0. Unmanaged identities increase the damage of a breach and endanger traceability.
 - mitigation:
@@ -1792,14 +2079,15 @@ kind: "findings"
   - https://attack.mitre.org/techniques/T1078/
   - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
 - category: Account Security
+- postureWeight: 8.7
 
 #### table
 
 | Object | Finding |
 | --- | --- |
-| extern.meyer | last logon: 2025-09-07 17:05:51Z |
-| q.seidel | last logon: 2026-01-25 17:05:51Z |
-| p.lang | last logon: 2026-06-04 17:05:51Z |
+| extern.meyer | last logon: 2025-09-08 14:25:04Z |
+| q.seidel | last logon: 2026-01-26 14:25:04Z |
+| p.lang | last logon: 2026-06-05 14:25:04Z |
 
 - more: 0
 
@@ -1832,6 +2120,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/lifecycle/products/
 - category: Operations
+- postureWeight: 7.5
 
 #### table
 
@@ -1917,6 +2206,7 @@ kind: "findings"
   - T1558.003
   - T1558
 - category: Account Security
+- postureWeight: 8.5
 
 #### table
 
@@ -1965,6 +2255,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview
 - category: Account Security
+- postureWeight: 8.5
 
 #### table
 
@@ -2021,6 +2312,7 @@ kind: "findings"
 - mitre:
   - T1558
 - category: Account Security
+- postureWeight: 7.5
 
 #### table
 
@@ -2062,6 +2354,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/security/kerberos/kerberos-constrained-delegation-overview
 - category: Account Security
+- postureWeight: 8.8
 
 #### table
 
@@ -2108,6 +2401,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/security/kerberos/kerberos-constrained-delegation-overview
 - category: Privileged Access
+- postureWeight: 7.4
 
 #### table
 
@@ -2151,6 +2445,7 @@ kind: "findings"
   - T1098
   - T1003.006
 - category: Privileged Access
+- postureWeight: 8.8
 
 #### table
 
@@ -2195,6 +2490,7 @@ kind: "findings"
   - T1098
   - T1078.002
 - category: Privileged Access
+- postureWeight: 8.8
 
 #### table
 
@@ -2237,6 +2533,7 @@ kind: "findings"
   - T1222.001
   - T1072
 - category: Privileged Access
+- postureWeight: 8.5
 
 #### table
 
@@ -2278,6 +2575,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 7.4
 
 #### table
 
@@ -2321,6 +2619,7 @@ kind: "findings"
   - T1072
   - T1078.002
 - category: Privileged Access
+- postureWeight: 7.5
 
 #### table
 
@@ -2343,11 +2642,11 @@ kind: "findings"
 - label: Not met
 - severity: medium
 - severityRank: 2
-- summary: 1 of 31 computer accounts (3%) has not signed in for more than 90 days (WKS-023, since 2026-06-24). No further account has a machine password older than 90 days.
+- summary: 1 of 31 computer accounts (3%) has not signed in for more than 90 days (WKS-023, since 2026-06-25). No further account has a machine password older than 90 days.
 - cvss: 5.4
 - affected: 1
 - details:
-  - WKS-023: no logon since 2026-06-24 (190 days)
+  - WKS-023: no logon since 2026-06-25 (190 days)
 - moreDetails: 0
 - risk: Computer accounts that have not signed in for a long time or whose password is not rotated (default: every 30 days) usually belong to decommissioned systems. As trusted accounts they remain usable: an attacker can take over their password or abuse the account for resource-based delegation. A stolen machine password stays valid for good.
 - mitigation:
@@ -2359,12 +2658,13 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/component-updates/machine-account-password-process
 - category: Operations
+- postureWeight: 5.4
 
 #### table
 
 | Object | Finding |
 | --- | --- |
-| WKS-023 | no logon since 2026-06-24 (190 days) |
+| WKS-023 | no logon since 2026-06-25 (190 days) |
 
 - more: 0
 
@@ -2415,6 +2715,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.9
 
 #### table
 
@@ -2475,6 +2776,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.3
 
 #### table
 
@@ -2533,6 +2835,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 6.1
 
 #### table
 
@@ -2604,6 +2907,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 4.8
 
 #### table
 
@@ -2664,6 +2968,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 6.5
 
 #### table
 
@@ -2766,6 +3071,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.9
 
 #### table
 
@@ -2836,6 +3142,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.9
 
 #### table
 
@@ -2906,6 +3213,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.9
 
 #### table
 
@@ -2970,6 +3278,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.9
 
 #### table
 
@@ -3033,6 +3342,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.9
 
 #### table
 
@@ -3104,6 +3414,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.9
 
 #### table
 
@@ -3173,6 +3484,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.4
 
 #### table
 
@@ -3242,6 +3554,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.4
 
 #### table
 
@@ -3312,6 +3625,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.4
 
 #### table
 
@@ -3375,6 +3689,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.4
 
 #### table
 
@@ -3437,6 +3752,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.4
 
 #### table
 
@@ -3506,6 +3822,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 5.4
 
 #### table
 
@@ -3542,11 +3859,12 @@ kind: "findings"
 - label: Not met
 - severity: medium
 - severityRank: 2
-- summary: Silos in audit mode or privileged accounts outside an enforced silo: 3.
+- summary: Silos in audit mode or privileged accounts outside an enforced silo: 4.
 - cvss: 5.5
-- affected: 3
+- affected: 4
 - details:
   - adm.weber: privileged account that is not a member of any authentication silo
+  - Administrator: privileged account that is not a member of any authentication silo
   - e.schulz: privileged account that is not a member of any authentication silo
   - svc_backup: privileged account that is not a member of any authentication silo
 - moreDetails: 0
@@ -3560,12 +3878,14 @@ kind: "findings"
   - T1078.002
   - T1550
 - category: Privileged Access
+- postureWeight: 5.5
 
 #### table
 
 | Object | Finding |
 | --- | --- |
 | adm.weber | privileged account that is not a member of any authentication silo |
+| Administrator | privileged account that is not a member of any authentication silo |
 | e.schulz | privileged account that is not a member of any authentication silo |
 | svc_backup | privileged account that is not a member of any authentication silo |
 
@@ -3587,8 +3907,8 @@ kind: "findings"
 - cvss: 6.4
 - affected: 2
 - details:
-  - adm.weber (groups: Domain Admins; last logon 2026-12-28 17:05:51Z)
-  - e.schulz (groups: Backup Operators; last logon 2026-12-28 17:05:51Z)
+  - adm.weber (groups: Domain Admins; last logon 2026-12-29 14:25:04Z)
+  - e.schulz (groups: Backup Operators; last logon 2026-12-29 14:25:04Z)
 - moreDetails: 0
 - risk:
   > - Tier 0 impact: Permanent Tier 0 membership turns any credential compromise into forest compromise potential.
@@ -3658,13 +3978,14 @@ kind: "findings"
   - https://learn.microsoft.com/en-us/azure/role-based-access-control/pim-integration
   - https://attack.mitre.org/techniques/T1098/
 - category: Privileged Access
+- postureWeight: 6.4
 
 #### table
 
 | Object | Finding |
 | --- | --- |
-| adm.weber | groups: Domain Admins; last logon 2026-12-28 17:05:51Z |
-| e.schulz | groups: Backup Operators; last logon 2026-12-28 17:05:51Z |
+| adm.weber | groups: Domain Admins; last logon 2026-12-29 14:25:04Z |
+| e.schulz | groups: Backup Operators; last logon 2026-12-29 14:25:04Z |
 
 - more: 0
 
@@ -3729,6 +4050,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/ad-forest-recovery
   - https://learn.microsoft.com/windows-server/administration/windows-commands/wbadmin-start-systemstatebackup
 - category: Operations
+- postureWeight: 5.9
 
 #### table
 
@@ -3783,6 +4105,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 3.7
 
 #### table
 
@@ -3852,6 +4175,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 3.7
 
 #### table
 
@@ -3921,6 +4245,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 3.4
 
 #### table
 
@@ -3990,6 +4315,7 @@ kind: "findings"
   - T1562.001
   - T1484.001
 - category: Group Policy
+- postureWeight: 3.4
 
 #### table
 
@@ -4061,6 +4387,7 @@ kind: "findings"
 - mitre:
   - T1005
 - category: Operations
+- postureWeight: 3.3
 
 #### table
 
@@ -4151,6 +4478,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-accounts
 - category: Privileged Access
+- postureWeight: 9.0
 
 ### AD-0320
 
@@ -4183,6 +4511,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-accounts-permissions
 - category: Privileged Access
+- postureWeight: 8.5
 
 ### AD-1105
 
@@ -4215,6 +4544,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/rodc/rodc-guidance
 - category: Privileged Access
+- postureWeight: 8.7
 
 ### AD-0204
 
@@ -4246,6 +4576,7 @@ kind: "findings"
   - T1110.002
   - T1110.003
 - category: Account Security
+- postureWeight: 6.5
 
 ### AD-0404
 
@@ -4272,6 +4603,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/rodc/rodc-guidance
 - category: Operations
+- postureWeight: 5.3
 
 ### AD-1202
 
@@ -4304,6 +4636,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/ad-forest-recovery-guide
 - category: Operations
+- postureWeight: 5.0
 
 ### AD-0103
 
@@ -4356,6 +4689,7 @@ kind: "findings"
   - https://learn.microsoft.com/azure/active-directory/hybrid/how-to-connect-sso-faq
   - https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sso
 - category: Trusts
+- postureWeight: 8.0
 
 ### AD-0104
 
@@ -4385,6 +4719,7 @@ kind: "findings"
 - references:
   - https://attack.mitre.org/techniques/T1134/005/
 - category: Trusts
+- postureWeight: 9.1
 
 ### AD-0205
 
@@ -4438,6 +4773,7 @@ kind: "findings"
   - https://attack.mitre.org/techniques/T1555/
   - https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final
 - category: Account Security
+- postureWeight: 9.6
 
 ### AD-0210
 
@@ -4497,6 +4833,7 @@ kind: "findings"
   - https://learn.microsoft.com/openspecs/windows_protocols/ms-adts/81f19acd-920c-4d30-93f1-22143ec76bab
   - https://learn.microsoft.com/windows-server/identity/laps/laps-overview
 - category: Account Security
+- postureWeight: 9.6
 
 ### AD-0302
 
@@ -4542,6 +4879,7 @@ kind: "findings"
 - mitre:
   - T1098
 - category: Privileged Access
+- postureWeight: 9.1
 
 ### AD-0304
 
@@ -4576,6 +4914,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
 - category: Privileged Access
+- postureWeight: 9.1
 
 ### AD-0318
 
@@ -4621,6 +4960,7 @@ kind: "findings"
 - mitre:
   - T1098
 - category: Privileged Access
+- postureWeight: 9.9
 
 ### AD-0601
 
@@ -4673,6 +5013,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/identity/ad-ds/active-directory-functional-levels
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/active-directory-functional-levels
 - category: Operations
+- postureWeight: 9.8
 
 ### AD-0605
 
@@ -4729,6 +5070,7 @@ kind: "findings"
 - mitre:
   - T1550.003
 - category: Infrastructure Security
+- postureWeight: 9.3
 
 ### AD-0607
 
@@ -4791,6 +5133,7 @@ kind: "findings"
   - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/microsoft-network-client-digitally-sign-communications-always
   - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/microsoft-network-server-digitally-sign-communications-always
 - category: Infrastructure Security
+- postureWeight: 9.6
 
 ### AD-0609
 
@@ -4820,6 +5163,7 @@ kind: "findings"
   - T1210
   - T1068
 - category: Vulnerability Assessment
+- postureWeight: 9.8
 
 ### AD-0610
 
@@ -4895,6 +5239,7 @@ kind: "findings"
   - https://support.microsoft.com/en-us/topic/security-guidance-for-ntlmv1-and-lm-network-authentication-da2168b6-4a31-0088-fb03-f081acde6e73
   - https://support.microsoft.com/en-us/topic/kb5021131-how-to-manage-the-kerberos-protocol-changes-related-to-cve-2022-37966-fd837ac3-cdec-4e76-a6ec-86e67501407d
 - category: Vulnerability Assessment
+- postureWeight: 9.8
 - tag: partially assessable
 
 ### AD-0614
@@ -4955,6 +5300,7 @@ kind: "findings"
 - mitre:
   - T1557.001
 - category: Infrastructure Security
+- postureWeight: 9.3
 - tag: partially assessable
 
 #### table
@@ -5028,6 +5374,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/networking/dns/manage-dns-zones/configure-dns-dynamic-updates
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers
 - category: Infrastructure Security
+- postureWeight: 9.6
 
 ### AD-0702
 
@@ -5086,6 +5433,7 @@ kind: "findings"
   - T1558
   - T1550.003
 - category: Account Security
+- postureWeight: 9.9
 
 ### AD-0803
 
@@ -5123,6 +5471,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/component-updates/adminsdholder-protected-groups-and-security-descriptor
 - category: Privileged Access
+- postureWeight: 9.9
 
 ### AD-0807
 
@@ -5161,6 +5510,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs
 - category: Privileged Access
+- postureWeight: 10.0
 
 ### AD-0810
 
@@ -5213,6 +5563,7 @@ kind: "findings"
 - mitre:
   - T1098
 - category: Account Security
+- postureWeight: 9.9
 
 ### AD-0901
 
@@ -5279,6 +5630,7 @@ kind: "findings"
   - https://attack.mitre.org/techniques/T1484/001/
   - https://learn.microsoft.com/windows-server/storage/dfs-replication/migrate-replication-sysvol
 - category: Group Policy
+- postureWeight: 9.9
 
 ### AD-0902
 
@@ -5343,6 +5695,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/appendix-l-securing-local-administrator-accounts-and-groups
   - https://learn.microsoft.com/windows-server/identity/laps/laps-overview
 - category: Group Policy
+- postureWeight: 9.6
 
 ### AD-0903
 
@@ -5400,6 +5753,7 @@ kind: "findings"
   - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/microsoft-network-client-digitally-sign-communications-always
   - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/microsoft-network-server-digitally-sign-communications-always
 - category: Group Policy
+- postureWeight: 9.6
 
 ### AD-0905
 
@@ -5436,6 +5790,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/security-updates/securitybulletins/2014/ms14-025
 - category: Group Policy
+- postureWeight: 9.9
 
 ### AD-0906
 
@@ -5474,6 +5829,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/troubleshoot/windows-server/group-policy/mismatch-group-policy-object-user-permissions
 - category: Infrastructure Security
+- postureWeight: 9.9
 
 ### AD-1005
 
@@ -5557,6 +5913,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/identity/ad-cs/manage-certificate-templates
   - https://techcommunity.microsoft.com/blog/coreinfrastructureandsecurityblog/secure-configuration-and-hardening-of-active-directory-certificate-services/4463240
 - category: PKI
+- postureWeight: 9.9
 
 ### AD-1104
 
@@ -5632,6 +5989,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows/client-management/mdm/policy-csp-remotedesktopservices
   - https://attack.mitre.org/techniques/T1021/001/
 - category: Group Policy
+- postureWeight: 9.8
 
 ### PKI-ESC2
 
@@ -5665,6 +6023,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 9.9
 
 ### PKI-ESC3
 
@@ -5698,6 +6057,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 9.9
 
 ### PKI-ESC4
 
@@ -5732,6 +6092,7 @@ kind: "findings"
   - T1649
   - T1222.001
 - category: PKI
+- postureWeight: 9.9
 
 ### PKI-ESC5
 
@@ -5766,6 +6127,7 @@ kind: "findings"
   - T1649
   - T1222.001
 - category: PKI
+- postureWeight: 9.9
 
 ### PKI-ESC6
 
@@ -5797,6 +6159,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 9.6
 
 ### PKI-ESC7
 
@@ -5832,6 +6195,7 @@ kind: "findings"
   - T1649
   - T1098
 - category: PKI
+- postureWeight: 9.9
 
 ### PKI-ESC11
 
@@ -5864,6 +6228,7 @@ kind: "findings"
   - T1649
   - T1557
 - category: PKI
+- postureWeight: 9.6
 
 ### AD-0102
 
@@ -5903,6 +6268,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/administration/windows-commands/netdom-trust
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/component-updates/change-the-trust-password
 - category: Trusts
+- postureWeight: 8.0
 
 ### AD-0105
 
@@ -5941,6 +6307,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/win32/adschema/a-sidhistory
 - category: Account Security
+- postureWeight: 8.2
 
 ### AD-0111
 
@@ -6006,6 +6373,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-kdc
   - https://learn.microsoft.com/windows-server/security/kerberos/whats-new-in-kerberos-authentication
 - category: Domain Configuration
+- postureWeight: 7.4
 
 #### table
 
@@ -6050,6 +6418,7 @@ kind: "findings"
   - T1552
   - T1087.002
 - category: Account Security
+- postureWeight: 8.1
 
 ### AD-0211
 
@@ -6084,6 +6453,7 @@ kind: "findings"
   - T1078.002
   - T1110.001
 - category: Account Security
+- postureWeight: 7.5
 
 ### AD-0305
 
@@ -6118,6 +6488,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
 - category: Privileged Access
+- postureWeight: 8.5
 
 ### AD-0306
 
@@ -6152,6 +6523,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory
 - category: Privileged Access
+- postureWeight: 8.7
 
 ### AD-0307
 
@@ -6184,6 +6556,7 @@ kind: "findings"
   - T1078.002
   - T1098
 - category: Privileged Access
+- postureWeight: 7.8
 
 ### AD-0310
 
@@ -6213,6 +6586,7 @@ kind: "findings"
   - T1078.002
   - T1199
 - category: Privileged Access
+- postureWeight: 7.5
 
 ### AD-0311
 
@@ -6242,6 +6616,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/win32/adschema/a-primarygroupid
 - category: Privileged Access
+- postureWeight: 7.2
 
 ### AD-0313
 
@@ -6255,7 +6630,7 @@ kind: "findings"
 - label: Met
 - severity: high
 - severityRank: 3
-- summary: 3 enabled accounts hold Tier 0 membership and their passwords changed within a year.
+- summary: 4 enabled accounts hold Tier 0 membership and their passwords changed within a year.
 - cvss: 7.5
 - affected: 0
 - moreDetails: 0
@@ -6272,6 +6647,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory
 - category: Privileged Access
+- postureWeight: 7.5
 
 ### AD-0317
 
@@ -6302,6 +6678,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/win32/adschema/a-sidhistory
 - category: Account Security
+- postureWeight: 8.8
 
 ### AD-0319
 
@@ -6332,6 +6709,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory
 - category: Domain Configuration
+- postureWeight: 7.2
 
 ### AD-0403
 
@@ -6361,6 +6739,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
 - category: Operations
+- postureWeight: 7.2
 
 ### AD-0503
 
@@ -6414,6 +6793,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/component-updates/spn-and-upn-uniqueness
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/how-to-configure-spn
 - category: Operations
+- postureWeight: 7.7
 
 ### AD-0602
 
@@ -6469,6 +6849,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/administration/windows-server-update-services/deploy/2-configure-wsus
   - https://csrc.nist.gov/publications/detail/sp/800-40/rev-4/final
 - category: Operations
+- postureWeight: 8.1
 
 #### table
 
@@ -6526,6 +6907,7 @@ kind: "findings"
 - mitre:
   - T1557.001
 - category: Infrastructure Security
+- postureWeight: 7.5
 
 #### table
 
@@ -6601,6 +6983,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows/win32/secauthn/tls-10-11-deprecation-in-windows
   - https://support.microsoft.com/en-us/topic/kb5017811-manage-transport-layer-security-tls-1-0-and-1-1-after-default-behavior-change-on-september-20-2022-e95b1b47-9c7c-4d64-9baf-610604a64c3e
 - category: Infrastructure Security
+- postureWeight: 7.4
 
 ### AD-0618
 
@@ -6637,6 +7020,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
 - category: Group Policy
+- postureWeight: 8.8
 
 ### AD-0701
 
@@ -6693,6 +7077,7 @@ kind: "findings"
   - T1558
   - T1550.003
 - category: Account Security
+- postureWeight: 8.5
 
 ### AD-0805
 
@@ -6722,6 +7107,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory
 - category: Privileged Access
+- postureWeight: 8.8
 
 ### AD-0808
 
@@ -6757,6 +7143,7 @@ kind: "findings"
   - T1555
   - T1078.002
 - category: Privileged Access
+- postureWeight: 8.1
 
 ### AD-0907
 
@@ -6789,6 +7176,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/win32/msi/alwaysinstallelevated
 - category: Group Policy
+- postureWeight: 7.8
 
 ### AD-0909
 
@@ -6824,6 +7212,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/powershell/scripting/learn/remoting/winrmsecurity
 - category: Group Policy
+- postureWeight: 8.5
 
 ### AD-0910
 
@@ -6854,6 +7243,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access
 - category: Group Policy
+- postureWeight: 7.5
 
 ### AD-0912
 
@@ -6885,6 +7275,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/security-options
 - category: Group Policy
+- postureWeight: 7.5
 
 ### AD-0913
 
@@ -6914,6 +7305,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/user-rights-assignment
 - category: Group Policy
+- postureWeight: 8.8
 
 ### AD-0914
 
@@ -6943,6 +7335,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/restricted-groups
 - category: Group Policy
+- postureWeight: 8.8
 
 ### AD-0916
 
@@ -7001,6 +7394,7 @@ kind: "findings"
   - https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_logging
   - https://learn.microsoft.com/defender-endpoint/enable-network-protection
 - category: Operations
+- postureWeight: 8.0
 
 #### table
 
@@ -7046,6 +7440,7 @@ kind: "findings"
   - T1053.005
   - T1552.001
 - category: Group Policy
+- postureWeight: 8.4
 
 ### AD-1002
 
@@ -7078,6 +7473,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 7.4
 
 ### AD-1006
 
@@ -7115,6 +7511,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-cs/active-directory-certificate-services-overview
 - category: PKI
+- postureWeight: 8.0
 
 ### PKI-ESC8
 
@@ -7148,6 +7545,7 @@ kind: "findings"
   - T1557
   - T1649
 - category: PKI
+- postureWeight: 8.6
 
 ### PKI-ESC9
 
@@ -7180,6 +7578,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 8.1
 
 ### PKI-ESC10
 
@@ -7208,6 +7607,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 7.5
 
 ### PKI-ESC13
 
@@ -7235,6 +7635,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 8.1
 
 ### PKI-ESC14
 
@@ -7262,6 +7663,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 7.2
 
 ### PKI-ESC15
 
@@ -7290,6 +7692,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 8.1
 
 ### PKI-ESC16
 
@@ -7318,6 +7721,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 8.1
 
 ### AD-0106
 
@@ -7346,6 +7750,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/openspecs/windows_protocols/ms-adts/e5899be4-862e-496f-9a38-33950617d2c5
 - category: Domain Configuration
+- postureWeight: 5.3
 
 ### AD-0107
 
@@ -7383,6 +7788,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/understand-security-groups#pre-windows-2000-compatible-access
 - category: Domain Configuration
+- postureWeight: 4.3
 
 ### AD-0110
 
@@ -7409,6 +7815,7 @@ kind: "findings"
 - mitre:
   - T1558
 - category: Domain Configuration
+- postureWeight: 5.4
 
 ### AD-0112
 
@@ -7438,6 +7845,7 @@ kind: "findings"
 - mitre:
   - T1484.001
 - category: Domain Configuration
+- postureWeight: 5.3
 
 ### AD-0113
 
@@ -7468,6 +7876,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/troubleshoot/windows-server/active-directory/redirect-users-computers-containers
 - category: Domain Configuration
+- postureWeight: 4.3
 
 ### AD-0212
 
@@ -7497,6 +7906,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/security/credentials-protection-and-management/whats-new-in-credential-protection
 - category: Account Security
+- postureWeight: 6.5
 
 ### AD-0308
 
@@ -7525,6 +7935,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
 - category: Privileged Access
+- postureWeight: 6.7
 
 ### AD-0312
 
@@ -7555,6 +7966,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/appendix-d--securing-built-in-administrator-accounts-in-active-directory
 - category: Privileged Access
+- postureWeight: 5.9
 
 ### AD-0405
 
@@ -7583,6 +7995,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/understand-default-user-accounts
 - category: Domain Configuration
+- postureWeight: 5.3
 
 ### AD-0603
 
@@ -7634,6 +8047,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows-server/identity/ad-ds/manage/replication
   - https://learn.microsoft.com/troubleshoot/windows-server/active-directory/manually-remove-lingering-objects
 - category: Domain Controller Health
+- postureWeight: 5.0
 
 ### AD-0611
 
@@ -7675,6 +8089,7 @@ kind: "findings"
   - https://learn.microsoft.com/troubleshoot/windows-server/active-directory/enable-ldap-over-ssl-3rd-certification-authority
   - https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/ldap-channel-binding-and-ldap-signing-requirements
 - category: Infrastructure Security
+- postureWeight: 5.9
 
 ### AD-0613
 
@@ -7709,6 +8124,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/network-access-let-everyone-permissions-apply-to-anonymous-users
 - category: Infrastructure Security
+- postureWeight: 5.3
 
 ### AD-0616
 
@@ -7738,6 +8154,7 @@ kind: "findings"
 - mitre:
   - T1557
 - category: Infrastructure Security
+- postureWeight: 5.9
 
 ### AD-0617
 
@@ -7774,6 +8191,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
 - category: Domain Configuration
+- postureWeight: 5.9
 
 ### AD-0619
 
@@ -7874,6 +8292,7 @@ kind: "findings"
   - https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_group_policy_settings
   - https://attack.mitre.org/techniques/T1562/
 - category: Logging
+- postureWeight: 4.8
 
 ### AD-0620
 
@@ -7935,6 +8354,7 @@ kind: "findings"
   - https://www.powershellgallery.com/packages/NetCease/1.0.3
   - https://csrc.nist.gov/publications/detail/sp/800-92/final
 - category: Logging
+- postureWeight: 4.8
 
 ### AD-0621
 
@@ -7970,6 +8390,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations
 - category: Logging
+- postureWeight: 4.8
 
 ### AD-0622
 
@@ -8006,6 +8427,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations
 - category: Logging
+- postureWeight: 5.9
 
 ### AD-0904
 
@@ -8067,6 +8489,7 @@ kind: "findings"
   - https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/network-security-do-not-store-lan-manager-hash-value-on-next-password-change
   - https://attack.mitre.org/techniques/T1003/
 - category: Group Policy
+- postureWeight: 6.5
 
 ### AD-0908
 
@@ -8096,6 +8519,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/defender-endpoint/attack-surface-reduction-rules-reference
 - category: Group Policy
+- postureWeight: 5.3
 
 ### AD-0911
 
@@ -8124,6 +8548,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/domain-member-disable-machine-account-password-changes
 - category: Group Policy
+- postureWeight: 6.5
 
 ### AD-0915
 
@@ -8154,6 +8579,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_logging_windows
 - category: Logging
+- postureWeight: 5.3
 
 ### AD-0917
 
@@ -8186,6 +8612,7 @@ kind: "findings"
 - mitre:
   - T1484.001
 - category: Group Policy
+- postureWeight: 4.3
 
 ### AD-1001
 
@@ -8218,6 +8645,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 5.3
 
 ### AD-1004
 
@@ -8247,6 +8675,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-cs/active-directory-certificate-services-overview
 - category: PKI
+- postureWeight: 5.9
 
 ### AD-1101
 
@@ -8280,6 +8709,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model
 - category: Group Policy
+- postureWeight: 6.5
 
 #### table
 
@@ -8320,6 +8750,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/get-started/adac/introduction-to-active-directory-administrative-center-enhancements--level-100-
 - category: Domain Configuration
+- postureWeight: 6.5
 
 ### PKI-ESC12
 
@@ -8347,6 +8778,7 @@ kind: "findings"
 - mitre:
   - T1649
 - category: PKI
+- postureWeight: 5.9
 
 ### AD-0309
 
@@ -8376,6 +8808,7 @@ kind: "findings"
 - mitre:
   - T1098
 - category: Privileged Access
+- postureWeight: 3.7
 
 ### AD-0918
 
@@ -8408,6 +8841,7 @@ kind: "findings"
 - mitre:
   - T1484.001
 - category: Group Policy
+- postureWeight: 3.1
 
 ### AD-1204
 
@@ -8436,6 +8870,7 @@ kind: "findings"
 - mitre:
   - T1490
 - category: Domain Configuration
+- postureWeight: 3.7
 
 ### AD-1205
 
@@ -8465,6 +8900,7 @@ kind: "findings"
 - references:
   - https://learn.microsoft.com/windows-server/identity/ad-ds/active-directory-domain-services
 - category: Operations
+- postureWeight: 3.8
 
 ### AD-1206
 
@@ -8493,156 +8929,12 @@ kind: "findings"
 - mitre:
   - T1562
 - category: Operations
-
-## manualReview
-
-
-### PG01-MR-01
-
-- id: PG01-MR-01
-- area: PG01
-- index: 0
-- title: Confirm the business need of every trust with the owner of the other side.
-
-### PG01-MR-02
-
-- id: PG01-MR-02
-- area: PG01
-- index: 1
-- title: Check whether legacy systems block raising the functional level and agree a date.
-
-### PG02-MR-01
-
-- id: PG02-MR-01
-- area: PG02
-- index: 0
-- title: Compare the technical password policy with the written password policy of the organisation.
-
-### PG02-MR-02
-
-- id: PG02-MR-02
-- area: PG02
-- index: 1
-- title: Clarify whether passwords are checked against breached passwords (for example Entra Password Protection on-premises).
-
-### PG03-MR-01
-
-- id: PG03-MR-01
-- area: PG03
-- index: 0
-- title: Assign every member of the highly privileged groups to a named person and a documented task.
-
-### PG03-MR-02
-
-- id: PG03-MR-02
-- area: PG03
-- index: 1
-- title: Have the process for requesting, approving and regularly recertifying privileged access demonstrated.
-
-### PG04-MR-01
-
-- id: PG04-MR-01
-- area: PG04
-- index: 0
-- title: Have the joiner-mover-leaver process and its link to the HR system demonstrated.
-
-### PG05-MR-01
-
-- id: PG05-MR-01
-- area: PG05
-- index: 0
-- title: Have an owner and the application documented for every service account with an SPN and check whether it can move to a gMSA.
-
-### PG06-MR-01
-
-- id: PG06-MR-01
-- area: PG06
-- index: 0
-- title: Compare the installed updates of the domain controllers with the current patch day (WSUS/Intune/ConfigMgr report): the directory holds no patch level.
-
-### PG06-MR-02
-
-- id: PG06-MR-02
-- area: PG06
-- index: 1
-- title: Check that domain controllers run no other roles and applications (file server, print server, third-party agents).
-
-### PG07-MR-01
-
-- id: PG07-MR-01
-- area: PG07
-- index: 0
-- title: Have the purpose and the target services of every delegation confirmed.
-
-### PG08-MR-01
-
-- id: PG08-MR-01
-- area: PG08
-- index: 0
-- title: Compare delegated permissions with a documented delegation model.
-
-### PG09-MR-01
-
-- id: PG09-MR-01
-- area: PG09
-- index: 0
-- title: Have the change process for Group Policy (approval, test, documentation) demonstrated.
-
-### PG10-MR-01
-
-- id: PG10-MR-01
-- area: PG10
-- index: 0
-- title: Review the operating and emergency concept of the PKI (offline root, key backup, CRL availability).
-
-### PG11-MR-01
-
-- id: PG11-MR-01
-- area: PG11
-- index: 0
-- title: Check that privileged access workstations (PAW) or jump hosts exist and are used for Tier 0 administration.
-
-### PG11-MR-02
-
-- id: PG11-MR-02
-- area: PG11
-- index: 1
-- title: Read the written tiering or administration concept and compare it with the technical findings.
-
-### PG11-MR-03
-
-- id: PG11-MR-03
-- area: PG11
-- index: 2
-- title: If Microsoft Configuration Manager (SCCM/MECM) is in use: check automatic client push and its fallback to NTLM, the network access account, the PXE password, the administrator roles and whether domain controllers are managed as clients.
-
-### PG12-MR-01
-
-- id: PG12-MR-01
-- area: PG12
-- index: 0
-- title: Read the written recovery concept (forest recovery) and the record of the last restore test.
-
-### PG12-MR-02
-
-- id: PG12-MR-02
-- area: PG12
-- index: 1
-- title: Check that domain controller backups are kept offline or immutable and separate from the domain.
-
-### PG13-MR-01
-
-- id: PG13-MR-01
-- area: PG13
-- index: 0
-- title: For a complete graph analysis (sessions, local administrators on member servers) additionally collect and analyse sessions and local administrators separately.
+- postureWeight: 3.1
 
 ## plan
 
 - scoreNow: 49
-- scoreAfter: 100
-- course: true
-- note: As long as critical findings are open, they cap the overall index. The overall index therefore rises only when all critical findings are fixed; until then work packages can show no change of the index (for example "49 → 49") although they remove risks.
+- course: false
 
 ### phases
 
@@ -8652,7 +8944,6 @@ kind: "findings"
 - number: 1
 - title: Now: close the paths to domain takeover
 - when: this week
-- scoreAfter: 49
 
 ##### packages
 
@@ -8665,15 +8956,21 @@ kind: "findings"
 - goal: Permissions on the domain root, AdminSDHolder, domain controllers, OUs and key containers are the shortest path to Domain Admin. Remove every entry that is not an administrator or a system account, and fix the inheritance that brought it back.
 - owner: Active Directory team
 - effort: Medium (days–weeks)
-- fail: 8
+- fail: 16
 - objects: 24
-- scoreBefore: 49
-- scoreAfter: 49
 - items:
   - AD-0802
   - AD-0804
   - AD-0801
-  - AD-1301
+  - AD-1301.1
+  - AD-1301.2
+  - AD-1301.3
+  - AD-1301.4
+  - AD-1301.5
+  - AD-1301.6
+  - AD-1301.7
+  - AD-1301.8
+  - AD-1301.9
   - AD-0806
   - AD-0809
   - AD-0811
@@ -8689,8 +8986,6 @@ kind: "findings"
 - effort: Medium (days–weeks)
 - fail: 1
 - objects: 1
-- scoreBefore: 49
-- scoreAfter: 49
 - items:
   - PKI-ESC1
 
@@ -8704,8 +8999,6 @@ kind: "findings"
 - effort: Quick (hours–days)
 - fail: 2
 - objects: 3
-- scoreBefore: 49
-- scoreAfter: 49
 - items:
   - AD-0303
   - AD-0301
@@ -8715,7 +9008,6 @@ kind: "findings"
 - number: 2
 - title: Next: shrink the attack surface
 - when: next weeks
-- scoreAfter: 69
 
 ##### packages
 
@@ -8729,9 +9021,7 @@ kind: "findings"
 - owner: Active Directory team
 - effort: Medium (days–weeks)
 - fail: 7
-- objects: 15
-- scoreBefore: 49
-- scoreAfter: 49
+- objects: 16
 - items:
   - AD-0203
   - AD-0315
@@ -8751,8 +9041,6 @@ kind: "findings"
 - effort: Medium (days–weeks)
 - fail: 6
 - objects: 10
-- scoreBefore: 49
-- scoreAfter: 49
 - items:
   - AD-0703
   - AD-0501
@@ -8771,8 +9059,6 @@ kind: "findings"
 - effort: Medium (days–weeks)
 - fail: 1
 - objects: 1
-- scoreBefore: 49
-- scoreAfter: 49
 - items:
   - AD-0101
 
@@ -8786,8 +9072,6 @@ kind: "findings"
 - effort: Project (weeks–months)
 - fail: 1
 - objects: 1
-- scoreBefore: 49
-- scoreAfter: 69
 - items:
   - AD-0604
 
@@ -8801,8 +9085,6 @@ kind: "findings"
 - effort: Medium (days–weeks)
 - fail: 2
 - objects: 6
-- scoreBefore: 69
-- scoreAfter: 69
 - items:
   - AD-0608
   - AD-1106
@@ -8812,7 +9094,6 @@ kind: "findings"
 - number: 3
 - title: Then: harden, operate and tidy up
 - when: this quarter
-- scoreAfter: 100
 
 ##### packages
 
@@ -8827,8 +9108,6 @@ kind: "findings"
 - effort: Project (weeks–months)
 - fail: 1
 - objects: 1
-- scoreBefore: 69
-- scoreAfter: 69
 - items:
   - AD-1003
 
@@ -8842,8 +9121,6 @@ kind: "findings"
 - effort: Quick (hours–days)
 - fail: 5
 - objects: 8
-- scoreBefore: 69
-- scoreAfter: 93
 - items:
   - AD-0207
   - AD-0206
@@ -8861,8 +9138,6 @@ kind: "findings"
 - effort: Quick (hours–days)
 - fail: 1
 - objects: 1
-- scoreBefore: 93
-- scoreAfter: 94
 - items:
   - AD-0108
 
@@ -8876,8 +9151,6 @@ kind: "findings"
 - effort: Project (weeks–months)
 - fail: 3
 - objects: 24
-- scoreBefore: 94
-- scoreAfter: 94
 - items:
   - AD-0406
   - AD-0402
@@ -8893,8 +9166,6 @@ kind: "findings"
 - effort: Medium (days–weeks)
 - fail: 1
 - objects: 1
-- scoreBefore: 94
-- scoreAfter: 95
 - items:
   - AD-1201
 
@@ -8908,8 +9179,6 @@ kind: "findings"
 - effort: Medium (days–weeks)
 - fail: 1
 - objects: 31
-- scoreBefore: 95
-- scoreAfter: 95
 - items:
   - AD-0920
 
@@ -8923,8 +9192,6 @@ kind: "findings"
 - effort: Project (weeks–months)
 - fail: 12
 - objects: 517
-- scoreBefore: 95
-- scoreAfter: 98
 - items:
   - AD-0623
   - AD-0921
@@ -8949,8 +9216,6 @@ kind: "findings"
 - effort: Project (weeks–months)
 - fail: 8
 - objects: 551
-- scoreBefore: 98
-- scoreAfter: 100
 - items:
   - AD-0929
   - AD-0930
@@ -8979,7 +9244,7 @@ kind: "findings"
   - The index (0–100) is computed from the assessed checks weighted by CVSS; an open critical finding caps the overall index. Grades: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 50, otherwise F.
   - Checks that are not assessable or not applicable do not count towards the index.
   - For checks that are not assessable or not applicable, severity and CVSS are not rated; they do not count as open findings by severity.
-  - Concepts, processes and the installed patch level are not visible in the directory; they are listed as manual review items in each chapter.
+  - Concepts, processes and the installed patch level are not visible in the directory; they are not part of the rating.
   - The cap of the overall index counts only failed checks (no warnings) with a weight of 9.0 or more (CVSS), 9 in this run. The number of critical findings (11) follows the severity instead and includes warnings; the two numbers can therefore differ.
   - The results reflect the state at the time of collection and are confidential.
 - identifierNotes:
@@ -8992,8 +9257,8 @@ kind: "findings"
 | Preparation | Domain and reading account agreed; SOC informed |
 | Collection | Read-only access to LDAP and SYSVOL, optionally the registry of DCs and CAs |
 | Analysis | 170 automated checks in 13 audit areas |
-| Rating | CVSS weighted index per audit area and overall, attack paths to Tier 0 |
-| Report | Findings, action plan and manual review items |
+| Rating | CVSS weighted index per audit area and overall, attack paths to domain takeover |
+| Report | Findings and action plan |
 
 
 ### identifiers
@@ -9012,7 +9277,6 @@ kind: "findings"
 | pass | Met | Requirement fully implemented. |
 | fail | Not met | Requirement not implemented or only with limitations; action required. |
 | accepted | Risk accepted | Finding known, risk deliberately accepted. |
-| manual | Review by hand | Not visible in the directory; the auditor rates the review item in interviews or from documents. |
 | notAssessable | Not assessable | Data not readable or not collected in this run. |
 | notApplicable | Not applicable | The checked component is not present in the environment. |
 
@@ -9023,7 +9287,7 @@ kind: "findings"
 | --- | --- |
 | Customer | Example Ltd |
 | Domain | lab.local |
-| Date | 31 December 2026, 18:05 |
+| Date | 1 January 2027, 15:25 |
 | Profile | AD Security Check |
 | Checks | 170 |
 | Mode | Simulation |
@@ -9041,6 +9305,34 @@ kind: "findings"
 
 #### 1
 
+- entry: Exchange Windows Permissions
+- kind: group
+- exposed: 0
+- length: 1
+
+##### steps
+
+| relation | to |
+| --- | --- |
+| WriteDacl (can change the permissions) | Domain root |
+
+
+#### 2
+
+- entry: IAM Connector
+- kind: user
+- exposed: 0
+- length: 1
+
+##### steps
+
+| relation | to |
+| --- | --- |
+| write access to all properties (GenericWrite) | Domain Admins |
+
+
+#### 3
+
 - entry: Monitoring
 - kind: user
 - exposed: 0
@@ -9048,12 +9340,12 @@ kind: "findings"
 
 ##### steps
 
-| relation | to | tier0 |
-| --- | --- | --- |
-| DCSync (replication rights on the domain) | Tier 0 | true |
+| relation | to |
+| --- | --- |
+| DCSync (replication rights on the domain) | Domain root |
 
 
-#### 2
+#### 4
 
 - entry: SRV-ERP01
 - kind: computer
@@ -9062,12 +9354,12 @@ kind: "findings"
 
 ##### steps
 
-| relation | to | tier0 |
-| --- | --- | --- |
-| unconstrained delegation: captures the TGT of a coerced domain controller | Tier 0 | true |
+| relation | to |
+| --- | --- |
+| unconstrained delegation: captures the TGT of a coerced domain controller | Domain Controllers |
 
 
-#### 3
+#### 5
 
 - entry: SRV-WEB01
 - kind: computer
@@ -9076,54 +9368,25 @@ kind: "findings"
 
 ##### steps
 
-| relation | to | tier0 |
-| --- | --- | --- |
-| constrained delegation to a service of a domain controller | Tier 0 | true |
-
-
-#### 4
-
-- entry: Exchange Windows Permissions
-- kind: group
-- exposed: 0
-- length: 2
-
-##### steps
-
-| relation | to | tier0 |
-| --- | --- | --- |
-| WriteDacl (can change the permissions) | Domain root | false |
-| domain object: control of the domain | Tier 0 | true |
-
-
-#### 5
-
-- entry: Helpdesk
-- kind: group
-- exposed: 0
-- length: 2
-
-##### steps
-
-| relation | to | tier0 |
-| --- | --- | --- |
-| full control (GenericAll) | OU=Service | false |
-| contains protected accounts | Tier 0 | true |
+| relation | to |
+| --- | --- |
+| constrained delegation to a service of a domain controller | DC01 |
 
 
 #### 6
 
-- entry: IAM Connector
-- kind: user
+- entry: Helpdesk
+- kind: group
 - exposed: 0
-- length: 2
+- length: 3
 
 ##### steps
 
-| relation | to | tier0 |
-| --- | --- | --- |
-| write access to all properties (GenericWrite) | Domain Admins | false |
-| is a Tier 0 group | Tier 0 | true |
+| relation | to |
+| --- | --- |
+| full control (GenericAll) | OU=Service |
+| contains the object | svc_backup |
+| group membership | Domain Admins |
 
 
 #### 7
@@ -9131,14 +9394,15 @@ kind: "findings"
 - entry: Onboarding Service
 - kind: user
 - exposed: 0
-- length: 2
+- length: 3
 
 ##### steps
 
-| relation | to | tier0 |
-| --- | --- | --- |
-| write access to all properties (GenericWrite) | OU=Service | false |
-| contains protected accounts | Tier 0 | true |
+| relation | to |
+| --- | --- |
+| write access to all properties (GenericWrite) | OU=Service |
+| contains the object | svc_backup |
+| group membership | Domain Admins |
 
 
 #### 8
@@ -9146,14 +9410,15 @@ kind: "findings"
 - entry: Server Team
 - kind: group
 - exposed: 0
-- length: 2
+- length: 3
 
 ##### steps
 
-| relation | to | tier0 |
-| --- | --- | --- |
-| full control (GenericAll) | OU=Servers | false |
-| contains protected accounts | Tier 0 | true |
+| relation | to |
+| --- | --- |
+| full control (GenericAll) | OU=Servers |
+| contains the object | SRV-WEB01 |
+| constrained delegation to a service of a domain controller | DC01 |
 
 
 #### 9
@@ -9161,22 +9426,26 @@ kind: "findings"
 - entry: SQL Team
 - kind: group
 - exposed: 0
-- length: 2
+- length: 3
 
 ##### steps
 
-| relation | to | tier0 |
-| --- | --- | --- |
-| write access to all properties (GenericWrite) | OU=Servers | false |
-| contains protected accounts | Tier 0 | true |
+| relation | to |
+| --- | --- |
+| write access to all properties (GenericWrite) | OU=Servers |
+| contains the object | SRV-WEB01 |
+| constrained delegation to a service of a domain controller | DC01 |
 
 
 ### chokePoints
 
 | node | paths |
 | --- | --- |
+| Domain root | 2 |
 | OU=Servers | 2 |
 | OU=Service | 2 |
+| SRV-WEB01 | 2 |
+| svc_backup | 2 |
 
 
 ### graph
@@ -9188,57 +9457,69 @@ kind: "findings"
 
 ##### 1
 
-- n: Tier 0
-- k: tier0
-
-##### 2
-
 - n: Account Operators
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
-##### 3
+##### 2
 
 - n: Administrators
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
-##### 4
+##### 3
 
 - n: Backup Operators
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
+
+##### 4
+
+- n: DC01
+- k: computer
+- f:
+  - dc
+  - tier0
+- g: is a domain controller
 
 ##### 5
+
+- n: DC02
+- k: computer
+- f:
+  - dc
+  - tier0
+- g: is a domain controller
+
+##### 6
 
 - n: DnsAdmins
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
-##### 6
+##### 7
 
 - n: Domain Admins
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
-##### 7
+##### 8
 
 - n: Domain Controllers
 - k: group
 - f:
   - tier0
-
-##### 8
-
-- n: e.schulz
-- k: user
-- f:
-  - tier0
+- g: group with control of the domain
 
 ##### 9
 
@@ -9246,6 +9527,7 @@ kind: "findings"
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
 ##### 10
 
@@ -9253,6 +9535,7 @@ kind: "findings"
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
 ##### 11
 
@@ -9260,127 +9543,147 @@ kind: "findings"
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
 ##### 12
 
-- n: Exchange Windows Permissions
+- n: Group Policy Creator Owners
 - k: group
+- f:
+  - tier0
+- g: group with control of the domain
 
 ##### 13
-
-- n: Helpdesk
-- k: group
-
-##### 14
 
 - n: Key Admins
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
-##### 15
+##### 14
 
 - n: CN=a1b2c3d4-0000-4000-8000-1234567890ab
 - k: object
+- g: AD FS key: tokens for any account
 
-##### 16
+##### 15
 
 - n: CN=ADFS
 - k: object
+- g: AD FS key: tokens for any account
 
-##### 17
+##### 16
 
 - n: CN=AdminSDHolder
 - k: object
+- g: AdminSDHolder: its ACL is copied to all protected accounts
 
-##### 18
-
-- n: CN=DC01
-- k: object
-
-##### 19
-
-- n: CN=DC02
-- k: object
-
-##### 20
+##### 17
 
 - n: CN=Policies
 - k: object
+- g: holds all Group Policy objects
 
-##### 21
+##### 18
 
 - n: Domain root
 - k: object
+- g: domain object: control of the domain
 
-##### 22
+##### 19
 
 - n: GPO Default Domain Policy
 - k: object
 - f:
   - policy
+- g: applies to the domain controllers
 
-##### 23
+##### 20
 
 - n: GPO Default Domain Controllers Policy
 - k: object
 - f:
   - policy
+- g: applies to the domain controllers
 
-##### 24
+##### 21
 
 - n: OU=Domain Controllers
 - k: object
+- g: contains the domain controllers
 
-##### 25
-
-- n: OU=Servers
-- k: object
-
-##### 26
-
-- n: OU=Service
-- k: object
-
-##### 27
-
-- n: OU=Staff
-- k: object
-
-##### 28
+##### 22
 
 - n: \\lab.local\NETLOGON
 - k: object
 - f:
   - policy
+- g: SYSVOL: policies and scripts of the domain controllers
 
-##### 29
+##### 23
 
 - n: \\lab.local\SYSVOL\lab.local\Policies
 - k: object
 - f:
   - policy
+- g: SYSVOL: policies and scripts of the domain controllers
 
-##### 30
+##### 24
 
 - n: Print Operators
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
-##### 31
+##### 25
 
 - n: Schema Admins
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
 
-##### 32
+##### 26
 
 - n: Server Operators
 - k: group
 - f:
   - tier0
+- g: group with control of the domain
+
+##### 27
+
+- n: e.schulz
+- k: user
+- f:
+  - tier0
+
+##### 28
+
+- n: Exchange Windows Permissions
+- k: group
+
+##### 29
+
+- n: Helpdesk
+- k: group
+
+##### 30
+
+- n: OU=Servers
+- k: object
+
+##### 31
+
+- n: OU=Service
+- k: object
+
+##### 32
+
+- n: OU=Staff
+- k: object
 
 ##### 33
 
@@ -9394,39 +9697,39 @@ kind: "findings"
 
 ##### 35
 
-- n: scan.copier
-- k: user
-- f:
-  - asrep
-
-##### 36
-
-- n: SRV-ERP01
-- k: computer
-- f:
-  - unconstrained
-
-##### 37
-
 - n: SRV-WEB01
 - k: computer
 - f:
   - constrained
 
-##### 38
-
-- n: svc_app
-- k: user
-- f:
-  - kerberoastable
-
-##### 39
+##### 36
 
 - n: svc_backup
 - k: user
 - f:
   - kerberoastable
   - tier0
+
+##### 37
+
+- n: scan.copier
+- k: user
+- f:
+  - asrep
+
+##### 38
+
+- n: SRV-ERP01
+- k: computer
+- f:
+  - unconstrained
+
+##### 39
+
+- n: svc_app
+- k: user
+- f:
+  - kerberoastable
 
 ##### 40
 
@@ -9475,57 +9778,30 @@ kind: "findings"
 
 | s | t | k | l | r |
 | --- | --- | --- | --- | --- |
-| 1 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 2 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 3 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 4 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 5 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 5 | 2 | memberOf | MemberOf | group membership |
-| 6 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 7 | 3 | memberOf | MemberOf | group membership |
-| 8 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 8 | 2 | memberOf | MemberOf | group membership |
-| 9 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 10 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 11 | 20 | control | WriteDacl | WriteDacl (can change the permissions) |
-| 12 | 25 | control | GenericAll | full control (GenericAll) |
-| 13 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 14 | 0 | tierZero | ControlsDomain | AD FS key: tokens for any account |
-| 15 | 0 | tierZero | ControlsDomain | AD FS key: tokens for any account |
-| 16 | 0 | tierZero | ControlsDomain | AdminSDHolder: its ACL is copied to all protected accounts |
-| 17 | 0 | tierZero | ControlsDomain | is a domain controller |
-| 18 | 0 | tierZero | ControlsDomain | is a domain controller |
-| 19 | 0 | tierZero | ControlsDomain | holds all Group Policy objects |
-| 20 | 0 | tierZero | ControlsDomain | domain object: control of the domain |
-| 21 | 0 | tierZero | ControlsDomain | applies to the domain controllers |
-| 22 | 0 | tierZero | ControlsDomain | applies to the domain controllers |
-| 23 | 0 | tierZero | ControlsDomain | contains the domain controllers |
-| 24 | 0 | tierZero | ControlsDomain | contains protected accounts |
-| 24 | 35 | contains | Contains | contains the object |
-| 24 | 36 | contains | Contains | contains the object |
-| 25 | 0 | tierZero | ControlsDomain | contains protected accounts |
-| 25 | 34 | contains | Contains | contains the object |
-| 25 | 38 | contains | Contains | contains the object |
-| 25 | 39 | contains | Contains | contains the object |
-| 26 | 7 | contains | Contains | contains the object |
-| 26 | 37 | contains | Contains | contains the object |
-| 27 | 0 | tierZero | ControlsDomain | SYSVOL: policies and scripts of the domain controllers |
-| 28 | 0 | tierZero | ControlsDomain | SYSVOL: policies and scripts of the domain controllers |
-| 29 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 30 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 31 | 0 | tierZero | ControlsDomain | is a Tier 0 group |
-| 32 | 24 | control | GenericAll | full control (GenericAll) |
-| 33 | 24 | control | GenericWrite | write access to all properties (GenericWrite) |
-| 35 | 0 | delegation | Unconstrained | unconstrained delegation: captures the TGT of a coerced domain controller |
-| 36 | 0 | delegation | AllowedToDelegate | constrained delegation to a service of a domain controller |
-| 38 | 5 | memberOf | MemberOf | group membership |
+| 6 | 1 | memberOf | MemberOf | group membership |
+| 8 | 1 | memberOf | MemberOf | group membership |
+| 26 | 2 | memberOf | MemberOf | group membership |
+| 27 | 17 | control | WriteDacl | WriteDacl (can change the permissions) |
+| 28 | 30 | control | GenericAll | full control (GenericAll) |
+| 29 | 34 | contains | Contains | contains the object |
+| 29 | 37 | contains | Contains | contains the object |
+| 30 | 35 | contains | Contains | contains the object |
+| 30 | 36 | contains | Contains | contains the object |
+| 30 | 39 | contains | Contains | contains the object |
+| 31 | 26 | contains | Contains | contains the object |
+| 31 | 38 | contains | Contains | contains the object |
+| 32 | 29 | control | GenericAll | full control (GenericAll) |
+| 33 | 29 | control | GenericWrite | write access to all properties (GenericWrite) |
+| 34 | 3 | delegation | AllowedToDelegate | constrained delegation to a service of a domain controller |
+| 35 | 6 | memberOf | MemberOf | group membership |
+| 37 | 7 | delegation | Unconstrained | unconstrained delegation: captures the TGT of a coerced domain controller |
 | 40 | 8 | memberOf | MemberOf | group membership |
-| 41 | 5 | memberOf | MemberOf | group membership |
-| 42 | 2 | memberOf | MemberOf | group membership |
-| 42 | 5 | memberOf | MemberOf | group membership |
-| 43 | 5 | control | GenericWrite | write access to all properties (GenericWrite) |
-| 44 | 0 | credential | DCSync | DCSync (replication rights on the domain) |
-| 45 | 25 | control | GenericWrite | write access to all properties (GenericWrite) |
+| 41 | 6 | memberOf | MemberOf | group membership |
+| 42 | 1 | memberOf | MemberOf | group membership |
+| 42 | 6 | memberOf | MemberOf | group membership |
+| 43 | 6 | control | GenericWrite | write access to all properties (GenericWrite) |
+| 44 | 17 | credential | DCSync | DCSync (replication rights on the domain) |
+| 45 | 30 | control | GenericWrite | write access to all properties (GenericWrite) |
 
 
 ## accounts
@@ -9533,7 +9809,7 @@ kind: "findings"
 
 ### users
 
-- lead: All user accounts of the domain. Disabled accounts have no other marks. The last logon (lastLogonTimestamp) is accurate to about 14 days.
+- lead: All user accounts of the domain. A click on a value shows its users. The last logon (lastLogonTimestamp) is accurate to about 14 days.
 - total: 27
 - enabled: 24
 
@@ -9541,7 +9817,12 @@ kind: "findings"
 
 | key | label | text | risk | checkId | count |
 | --- | --- | --- | --- | --- | --- |
+| enabled | Enabled | The account is enabled. | false |  | 24 |
+| disabled | Disabled | The account is disabled. Only unconstrained delegation and the primary group are marked for it. | false |  | 3 |
+| active | Active | Enabled and not inactive. | false |  | 21 |
 | inactive | Inactive | No logon for more than 90 days. For an account without a logon, the creation date counts. | true | AD-0401 | 3 |
+| accessDenied | Access denied | The account was found, but the scan account could not read its state. It counts neither as enabled nor as disabled. Objects that the scan account cannot see at all are missing from the list. | true |  | 0 |
+| lockedOut | Locked out | The account was locked out after failed logons at the time of the scan. | false |  | 0 |
 | neverLoggedOn | Never logged on | The directory holds no logon for this account. | false |  | 0 |
 | passwordNotRequired | Password may be empty | The flag PASSWD_NOTREQD is set: the account may have an empty password. The directory does not show whether it is empty. | true | AD-0207 | 1 |
 | passwordHint | Password suspected in description | The description or the info field reads like a password. The text is not stored. | true | AD-0209 | 0 |
@@ -9550,49 +9831,50 @@ kind: "findings"
 | reversibleEncryption | Reversible encryption | The password is stored in a form that can be turned back into plain text. | true | AD-0205 | 0 |
 | noPreAuthentication | No Kerberos pre-authentication | The password can be attacked offline without a logon (AS-REP roasting). | true | AD-0208 | 1 |
 | servicePrincipalName | Service account (SPN) | The account has a service principal name. With a weak password, Kerberoasting is possible. | false | AD-0501 | 3 |
-| unconstrainedDelegation | Unconstrained delegation | The account can act as every user who logs on to its service. | true | AD-0701 | 0 |
+| unconstrainedDelegation | Unconstrained delegation (enabled) | The account can act as every user who logs on to its service. | true | AD-0701 | 0 |
+| unconstrainedDelegationDisabled | Unconstrained delegation (disabled) | The account is disabled, but the right is still set and applies again as soon as someone enables it. | true |  | 0 |
+| badPrimaryGroup | Bad primary group | The primary group is neither Domain Users (513) nor Domain Guests (514). | true |  | 0 |
+| desEnabled | DES enabled | The account may use Kerberos tickets with DES. This encryption is broken. | true | AD-0504 | 0 |
 | sidHistory | SID history | The account carries SIDs of an earlier domain and their rights. | false | AD-0105 | 0 |
 | privileged | Privileged | Member of a privileged group, also nested, or protected through adminCount. | false |  | 4 |
-| lockedOut | Locked out | The account was locked out after failed logons at the time of the scan. | false |  | 0 |
-| disabled | Disabled | The account is disabled. It has no other marks. | false |  | 3 |
 
 
 #### list
 
 | name | lastLogon | passwordLastSet | created | location | flags |
 | --- | --- | --- | --- | --- | --- |
-| adm.alice | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Admins | privileged |
-| adm.weber | 2026-12-28 | 2026-06-14 | 2024-07-14 | OU=Admins | privileged |
-| alice | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| bob | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| carol | 2026-06-14 | 2026-12-01 | 2024-07-14 | OU=Staff | disabled |
-| d.weber | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| e.schulz | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff | privileged |
-| extern.meyer | 2025-09-07 | 2025-07-09 | 2024-07-14 | OU=Staff | inactive passwordOld |
-| f.koch | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| g.bauer | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| h.wolf | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| i.neumann | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| j.brandt | 2026-05-05 | 2026-03-06 | 2024-07-14 | OU=Staff | disabled |
-| j.krause | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| k.vogel | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| kiosk.lobby | 2026-12-28 | 2025-11-06 | 2024-07-14 | OU=Staff | passwordNotRequired passwordOld |
-| l.frank | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| m.berger | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| n.roth | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| o.winter | 2026-12-28 | 2026-12-01 | 2024-07-14 | OU=Staff |  |
-| p.lang | 2026-06-04 | 2026-04-05 | 2024-07-14 | OU=Staff | inactive |
-| q.seidel | 2026-01-25 | 2025-11-26 | 2024-07-14 | OU=Staff | inactive passwordOld |
-| r.vogel | 2026-05-05 | 2026-03-06 | 2024-07-14 | OU=Staff | disabled |
-| scan.copier | 2026-12-28 | 2024-07-14 | 2024-07-14 | OU=Service | passwordOld noPreAuthentication |
-| svc_app | 2026-12-28 | 2026-09-22 | 2024-07-14 | OU=Staff | servicePrincipalName |
-| svc_backup | 2026-12-28 | 2023-12-27 | 2024-07-14 | OU=Service | passwordNeverExpires passwordOld servicePrincipalName privileged |
-| svc_sql | 2026-12-28 | 2022-11-22 | 2024-07-14 | OU=Service | passwordNeverExpires passwordOld servicePrincipalName |
+| adm.alice | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Admins | enabled active privileged |
+| adm.weber | 2026-12-29 | 2026-06-15 | 2024-07-15 | OU=Admins | enabled active privileged |
+| alice | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| bob | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| carol | 2026-06-15 | 2026-12-02 | 2024-07-15 | OU=Staff | disabled |
+| d.weber | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| e.schulz | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active privileged |
+| extern.meyer | 2025-09-08 | 2025-07-10 | 2024-07-15 | OU=Staff | enabled inactive passwordOld |
+| f.koch | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| g.bauer | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| h.wolf | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| i.neumann | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| j.brandt | 2026-05-06 | 2026-03-07 | 2024-07-15 | OU=Staff | disabled |
+| j.krause | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| k.vogel | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| kiosk.lobby | 2026-12-29 | 2025-11-07 | 2024-07-15 | OU=Staff | enabled active passwordNotRequired passwordOld |
+| l.frank | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| m.berger | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| n.roth | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| o.winter | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
+| p.lang | 2026-06-05 | 2026-04-06 | 2024-07-15 | OU=Staff | enabled inactive |
+| q.seidel | 2026-01-26 | 2025-11-27 | 2024-07-15 | OU=Staff | enabled inactive passwordOld |
+| r.vogel | 2026-05-06 | 2026-03-07 | 2024-07-15 | OU=Staff | disabled |
+| scan.copier | 2026-12-29 | 2024-07-15 | 2024-07-15 | OU=Service | enabled active passwordOld noPreAuthentication |
+| svc_app | 2026-12-29 | 2026-09-23 | 2024-07-15 | OU=Staff | enabled active servicePrincipalName |
+| svc_backup | 2026-12-29 | 2023-12-28 | 2024-07-15 | OU=Service | enabled active passwordNeverExpires passwordOld servicePrincipalName privileged |
+| svc_sql | 2026-12-29 | 2022-11-23 | 2024-07-15 | OU=Service | enabled active passwordNeverExpires passwordOld servicePrincipalName |
 
 
 ### computers
 
-- lead: All computer accounts of the domain. Disabled accounts have no other marks. The last logon (lastLogonTimestamp) is accurate to about 14 days.
+- lead: All computer accounts of the domain. A click on a value shows its computers. The last logon (lastLogonTimestamp) is accurate to about 14 days.
 - total: 34
 - enabled: 33
 
@@ -9600,54 +9882,306 @@ kind: "findings"
 
 | key | label | text | risk | checkId | count |
 | --- | --- | --- | --- | --- | --- |
+| enabled | Enabled | The account is enabled. | false |  | 33 |
+| disabled | Disabled | The account is disabled. Inactivity, an old password and missing LAPS are not marked for it. | false |  | 1 |
+| active | Active | Enabled and not inactive. Domain controllers always count as active while they are enabled. | false |  | 32 |
 | inactive | Inactive | No logon for more than 90 days, without domain controllers. For an account without a logon, the last password change counts. | true | AD-0402 | 1 |
+| accessDenied | Access denied | The account was found, but the scan account could not read its state. It counts neither as enabled nor as disabled. Objects that the scan account cannot see at all are missing from the list. | true |  | 0 |
 | neverLoggedOn | Never logged on | The directory holds no logon for this account. | false |  | 0 |
 | passwordNotRequired | Password may be empty | The flag PASSWD_NOTREQD is set: the password can be empty or the computer name. The directory does not show whether it is. | true | AD-0211 | 0 |
 | passwordOld | Machine password older than 90 days | Windows changes the password every 30 days. An old one means that the computer is gone or cannot change it. | true | AD-0402 | 1 |
 | unsupportedSystem | Unsupported operating system | Active computer with an operating system that gets no security updates any more. | true | AD-0406 | 1 |
 | noLaps | Without LAPS | Active computer without a LAPS password for its local administrator in the directory. | true | AD-1106 | 5 |
-| unconstrainedDelegation | Unconstrained delegation | The computer can act as every user who logs on to it. This is normal for domain controllers, which are not marked. | true | AD-0703 | 1 |
+| unconstrainedDelegation | Unconstrained delegation (enabled) | The computer can act as every user who logs on to it. This is normal for domain controllers, which are not marked. | true | AD-0703 | 1 |
+| unconstrainedDelegationDisabled | Unconstrained delegation (disabled) | The account is disabled, but the right is still set and applies again as soon as someone enables it. | true |  | 0 |
+| badPrimaryGroup | Bad primary group | The primary group is not the intended one: Domain Computers (515), Domain Controllers (516) or Read-only Domain Controllers (521). | true |  | 0 |
+| reversibleEncryption | Reversible password | The password is stored in a form that can be turned back into plain text. | true |  | 0 |
 | sidHistory | SID history | The account carries SIDs of an earlier domain and their rights. | false | AD-0105 | 0 |
 | domainController | Domain controller | Writable or read-only domain controller. | false |  | 2 |
-| disabled | Disabled | The account is disabled. It has no other marks. | false |  | 1 |
 
 
 #### list
 
 | name | operatingSystem | lastLogon | passwordLastSet | created | location | flags |
 | --- | --- | --- | --- | --- | --- | --- |
-| DC01 | Windows Server 2022 Standard | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Domain Controllers | domainController |
-| DC02 | Windows Server 2022 Standard | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Domain Controllers | domainController |
-| SRV-CM01 | Windows Server 2022 Standard | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Servers |  |
-| SRV-ERP01 | Windows Server 2012 R2 Standard | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Servers | unsupportedSystem noLaps unconstrainedDelegation |
-| SRV-FILE01 | Windows Server 2022 Standard | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Servers |  |
-| SRV-PRINT01 | Windows Server 2022 Standard | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Servers |  |
-| SRV-SCAN01 | Windows Server 2016 Standard | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Servers | noLaps |
-| SRV-SQL01 | Windows Server 2022 Standard | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Servers |  |
-| SRV-WEB01 | Windows Server 2022 Standard | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Servers |  |
-| WKS-001 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-002 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-003 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-004 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-005 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-006 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-007 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations | noLaps |
-| WKS-008 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-009 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-010 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-011 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations | noLaps |
-| WKS-012 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-013 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-014 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-015 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-016 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-017 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-018 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-019 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations | noLaps |
-| WKS-020 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-021 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-022 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-023 | Windows 11 Enterprise | 2026-06-24 | 2026-06-24 | 2024-07-14 | OU=Workstations | inactive passwordOld |
-| WKS-024 | Windows 11 Enterprise | 2026-12-30 | 2026-12-11 | 2024-07-14 | OU=Workstations |  |
-| WKS-OLD07 | Windows 10 Enterprise | 2026-02-24 | 2026-02-14 | 2024-07-14 | OU=Workstations | disabled |
+| DC01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Domain Controllers | enabled active domainController |
+| DC02 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Domain Controllers | enabled active domainController |
+| SRV-CM01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
+| SRV-ERP01 | Windows Server 2012 R2 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active unsupportedSystem noLaps unconstrainedDelegation |
+| SRV-FILE01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
+| SRV-PRINT01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
+| SRV-SCAN01 | Windows Server 2016 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active noLaps |
+| SRV-SQL01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
+| SRV-WEB01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
+| WKS-001 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-002 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-003 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-004 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-005 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-006 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-007 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active noLaps |
+| WKS-008 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-009 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-010 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-011 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active noLaps |
+| WKS-012 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-013 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-014 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-015 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-016 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-017 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-018 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-019 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active noLaps |
+| WKS-020 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-021 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-022 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-023 | Windows 11 Enterprise | 2026-06-25 | 2026-06-25 | 2024-07-15 | OU=Workstations | enabled inactive passwordOld |
+| WKS-024 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
+| WKS-OLD07 | Windows 10 Enterprise | 2026-02-25 | 2026-02-15 | 2024-07-15 | OU=Workstations | disabled |
 
+
+### groups
+
+- lead: The built-in groups with administrative rights and all users in them, directly or through nested groups. A click on the name shows the members.
+- columns:
+  - name
+  - enabled
+  - active
+  - passwordNeverExpires
+  - lockedOut
+  - smartCardRequired
+  - serviceAccount
+  - cannotBeDelegated
+  - created
+  - lastLogon
+  - passwordLastSet
+  - protectedUser
+  - distinguishedName
+
+#### groups
+
+
+##### 1
+
+- name: Account Operators
+- external: 0
+
+##### 2
+
+- name: Administrators
+- nested:
+  - Domain Admins
+  - Enterprise Admins
+- external: 0
+
+###### rows
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| adm.alice | true | true | false | false | true | false | true | 2024-07-15 | 2026-12-29 | 2026-12-02 | true | CN=adm.alice,OU=Admins,DC=lab,DC=local |
+| adm.weber | true | true | false | false | false | false | false | 2024-07-15 | 2026-12-30 | 2026-06-15 | false | CN=adm.weber,OU=Admins,DC=lab,DC=local |
+| Administrator | true | true | false |  | false | false | true | 2024-07-15 | 2026-12-12 | 2026-09-03 | false | CN=Administrator,CN=Users,DC=lab,DC=local |
+| svc_backup | true | true | true | false | false | true | false | 2024-07-15 | 2026-12-30 | 2023-12-28 | false | CN=svc_backup,OU=Admins,DC=lab,DC=local |
+
+
+##### 3
+
+- name: Backup Operators
+- external: 0
+
+###### rows
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| e.schulz | true | true | false | false | false | false | false | 2024-07-15 | 2026-12-30 | 2026-06-15 | false | CN=e.schulz,OU=Staff,DC=lab,DC=local |
+
+
+##### 4
+
+- name: Cert Publishers
+- computers:
+  - CA01$
+- external: 0
+
+##### 5
+
+- name: DnsAdmins
+- external: 0
+
+##### 6
+
+- name: Domain Admins
+- external: 0
+
+###### rows
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| adm.weber | true | true | false | false | false | false | false | 2024-07-15 | 2026-12-30 | 2026-06-15 | false | CN=adm.weber,OU=Admins,DC=lab,DC=local |
+| Administrator | true | true | false |  | false | false | true | 2024-07-15 | 2026-12-12 | 2026-09-03 | false | CN=Administrator,CN=Users,DC=lab,DC=local |
+| svc_backup | true | true | true | false | false | true | false | 2024-07-15 | 2026-12-30 | 2023-12-28 | false | CN=svc_backup,OU=Admins,DC=lab,DC=local |
+
+
+##### 7
+
+- name: Enterprise Admins
+- external: 0
+
+###### rows
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| adm.alice | true | true | false | false | true | false | true | 2024-07-15 | 2026-12-29 | 2026-12-02 | true | CN=adm.alice,OU=Admins,DC=lab,DC=local |
+
+
+##### 8
+
+- name: Enterprise Key Admins
+- external: 0
+
+##### 9
+
+- name: Enterprise Read-only Domain Controllers
+- external: 0
+
+##### 10
+
+- name: Group Policy Creator Owners
+- external: 0
+
+##### 11
+
+- name: Key Admins
+- external: 0
+
+##### 12
+
+- name: Print Operators
+- external: 0
+
+##### 13
+
+- name: Read-only Domain Controllers
+- external: 0
+
+##### 14
+
+- name: Replicator
+- external: 0
+
+##### 15
+
+- name: Schema Admins
+- external: 0
+
+##### 16
+
+- name: Server Operators
+- external: 0
+
+### services
+
+- lead: Managed service accounts (gMSA, dMSA), users with a service principal name (SPN) and users whose name points to a service account. The scan does not recognize service accounts without these signs. A click on the name shows all attributes.
+
+#### accounts
+
+
+##### 1
+
+- name: gmsa_web$
+- type: gMSA
+- recognizedBy: Managed service account
+- enabled: true
+- privileged: false
+- passwordReaders:
+  - SRV-WEB01$
+- distinguishedName: CN=gmsa_web,CN=Managed Service Accounts,DC=lab,DC=local
+
+##### 2
+
+- name: scan.copier
+- type: User
+- recognizedBy: Name
+- enabled: true
+- active: true
+- privileged: false
+- passwordNeverExpires: false
+- passwordLastSet: 2024-07-15
+- lastLogon: 2026-12-29
+- encryption: AES
+- delegation: None
+- noPreAuthentication: true
+- reversibleEncryption: false
+- cannotBeDelegated: false
+- lockedOut: false
+- created: 2024-07-15
+- distinguishedName: CN=scan.copier,OU=Service,DC=lab,DC=local
+
+##### 3
+
+- name: svc_app
+- type: User
+- recognizedBy: SPN
+- enabled: true
+- active: true
+- privileged: false
+- passwordNeverExpires: false
+- passwordLastSet: 2026-09-23
+- lastLogon: 2026-12-29
+- encryption: AES
+- delegation: None
+- servicePrincipalNames:
+  - HTTP/app.lab.local
+- noPreAuthentication: false
+- reversibleEncryption: false
+- cannotBeDelegated: false
+- lockedOut: false
+- created: 2024-07-15
+- distinguishedName: CN=svc_app,OU=Staff,DC=lab,DC=local
+
+##### 4
+
+- name: svc_backup
+- type: User
+- recognizedBy: SPN
+- enabled: true
+- active: true
+- privileged: true
+- passwordNeverExpires: true
+- passwordLastSet: 2023-12-28
+- lastLogon: 2026-12-29
+- encryption: Not set
+- delegation: None
+- servicePrincipalNames:
+  - backup/srv-file01.lab.local
+- privilegedGroups:
+  - Administrators
+  - Domain Admins
+- noPreAuthentication: false
+- reversibleEncryption: false
+- cannotBeDelegated: false
+- lockedOut: false
+- created: 2024-07-15
+- distinguishedName: CN=svc_backup,OU=Service,DC=lab,DC=local
+
+##### 5
+
+- name: svc_sql
+- type: User
+- recognizedBy: SPN
+- enabled: true
+- active: true
+- privileged: false
+- passwordNeverExpires: true
+- passwordLastSet: 2022-11-23
+- lastLogon: 2026-12-29
+- encryption: RC4
+- delegation: None
+- servicePrincipalNames:
+  - MSSQLSvc/srv-sql01.lab.local:1433
+- noPreAuthentication: false
+- reversibleEncryption: false
+- cannotBeDelegated: false
+- lockedOut: false
+- created: 2024-07-15
+- distinguishedName: CN=svc_sql,OU=Service,DC=lab,DC=local

@@ -7,7 +7,7 @@ namespace ADSecurityScanner.Core.Checks.PrivilegedAccess;
 /// <summary>
 /// AD-1301 – attack path analysis. Builds a graph from group memberships, the ACLs of the Tier 0 objects and organizational units,
 /// the permissions of the GPOs that reach the domain controllers, SYSVOL write access, replication rights, Kerberos delegation and the
-/// readers of managed service account passwords, and reports every principal outside Tier 0 that reaches control of the domain through
+/// readers of managed service account passwords, and reports every non-privileged principal that reaches control of the domain through
 /// a chain of these relations. The single relations are findings of the ACL, GPO and delegation checks; this check chains them and shows
 /// how many accounts can walk each path.
 /// </summary>
@@ -32,7 +32,7 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
     // relations of the graph; each is a fragment of templates-de.json so that a path line is translated piece by piece
     internal const string RelMember = "group membership";
     internal const string RelContains = "contains the object";
-    internal const string RelTierZeroGroup = "is a Tier 0 group";
+    internal const string RelTierZeroGroup = "group with control of the domain";
     internal const string RelDomainRoot = "domain object: control of the domain";
     internal const string RelAdminSdHolder = "AdminSDHolder: its ACL is copied to all protected accounts";
     internal const string RelDcOu = "contains the domain controllers";
@@ -52,19 +52,19 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
 
     public CheckDefinition Definition { get; } = new(
         Id: CheckId,
-        Title: "Attack Paths From Non-Privileged Principals to Tier 0",
+        Title: "Attack Paths From Non-Privileged Principals to Domain Takeover",
         Category: "Privileged Access",
-        Description: "Chains group memberships, ACLs on critical objects and OUs, GPO and SYSVOL write access, replication rights, Kerberos delegation and managed password readers into a graph and reports every principal outside Tier 0 that reaches control of the domain.",
+        Description: "Chains group memberships, ACLs on critical objects and OUs, GPO and SYSVOL write access, replication rights, Kerberos delegation and managed password readers into a graph and reports every non-privileged principal that reaches control of the domain.",
         Severity: CheckSeverity.Critical)
     {
         CvssScore = 9.0m,
         CvssVector = "AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
         MitreAttackTechniques = new[] { "T1484", "T1098", "T1003.006", "T1558", "T1222.001" },
-        ExtendedDescription = "Attackers do not look at single misconfigurations, they look for paths: a helpdesk group may reset the password of a service account, the service account may write an OU, the OU contains an administrator. Each step on its own looks like an ordinary delegation, together they hand over the domain. Attackers think in paths like this as a matter of course. This check builds the same kind of graph from the data ad-security-scanner collects anyway: memberships of users and groups, the ACLs of the domain object, AdminSDHolder, the Domain Controllers OU, the privileged groups, the domain controller objects, the Policies container, the AD CS objects and the organizational units, the edit rights on the GPOs that apply to domain controllers, write access to SYSVOL, replication rights (DCSync), unconstrained and constrained delegation and the readers of the passwords of privileged managed service accounts. A breadth-first search finds the shortest path from every principal outside Tier 0 to control of the domain. Paths that start at a broad group such as Domain Users mean that every account of the domain, and so every phished user, can take over the domain.",
-        DetectionGuidance = "Data used: memberOf of the users, member of the privileged groups, nTSecurityDescriptor of the Tier 0 objects and OUs, the GPO permissions and gPLink targets, the NTFS ACLs of SYSVOL, userAccountControl (TRUSTED_FOR_DELEGATION), msDS-AllowedToDelegateTo and msDS-GroupMSAMembership. Expected principals (SYSTEM, Administrators, Domain and Enterprise Admins, domain controllers) are not starting points. Paths that consist only of memberships in privileged groups are reported by the membership checks, not here.\n\nFor a full graph that also contains sessions and local administrator rights on member servers, collect and analyse the sessions and local administrators separately.",
+        ExtendedDescription = "Attackers do not look at single misconfigurations, they look for paths: a helpdesk group may reset the password of a service account, the service account may write an OU, the OU contains an administrator. Each step on its own looks like an ordinary delegation, together they hand over the domain. Attackers think in paths like this as a matter of course. This check builds the same kind of graph from the data ad-security-scanner collects anyway: memberships of users and groups, the ACLs of the domain object, AdminSDHolder, the Domain Controllers OU, the privileged groups, the domain controller objects, the Policies container, the AD CS objects and the organizational units, the edit rights on the GPOs that apply to domain controllers, write access to SYSVOL, replication rights (DCSync), unconstrained and constrained delegation and the readers of the passwords of privileged managed service accounts. A breadth-first search finds the shortest path from every non-privileged principal to control of the domain. Paths that start at a broad group such as Domain Users mean that every account of the domain, and so every phished user, can take over the domain.",
+        DetectionGuidance = "Data used: memberOf of the users, member of the privileged groups, nTSecurityDescriptor of the critical objects and OUs, the GPO permissions and gPLink targets, the NTFS ACLs of SYSVOL, userAccountControl (TRUSTED_FOR_DELEGATION), msDS-AllowedToDelegateTo and msDS-GroupMSAMembership. Expected principals (SYSTEM, Administrators, Domain and Enterprise Admins, domain controllers) are not starting points. Paths that consist only of memberships in privileged groups are reported by the membership checks, not here.\n\nFor a full graph that also contains sessions and local administrator rights on member servers, collect and analyse the sessions and local administrators separately.",
         RiskAndImpact = "Every path is a way for an attacker who controls the entry principal, by phishing, a stolen password or a compromised workstation, to gain Domain Admin equivalent rights. A path from a broad group is reachable for every user of the domain.",
         ValidationSteps = "1. Open the findings JSON (findings[].data.attackPaths) and follow each step.\n2. Confirm each ACL step with (Get-Acl 'AD:<distinguished name>').Access or dsacls <distinguished name>.\n3. Confirm the result independently: shortest paths from the entry principal to Domain Admins.",
-        MitigationGuidance = "1. Break each path at the step closest to Tier 0: remove the ACL entry, the GPO edit right, the replication right or the delegation that leads into Tier 0.\n2. Remove broad groups (Everyone, Authenticated Users, Domain Users) from every step first: these paths are open to every account.\n3. Move Tier 0 accounts and computers into OUs that only Tier 0 administrators control.\n4. Repeat the analysis after every change and regularly, for example monthly, with an attack path analysis.",
+        MitigationGuidance = "1. Break each path at the last step before the domain takeover: remove the ACL entry, the GPO edit right, the replication right or the delegation that leads to the privileged object.\n2. Remove broad groups (Everyone, Authenticated Users, Domain Users) from every step first: these paths are open to every account.\n3. Move privileged accounts and computers into OUs that only domain administrators control.\n4. Repeat the analysis after every change and regularly, for example monthly, with an attack path analysis.",
         TierImpact = "Tier 0",
         AdditionalReferences = new[]
         {
@@ -86,7 +86,7 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
 
         var result = new CheckResult(Definition)
         {
-            Remediation = "Break every attack path at the step closest to Tier 0, starting with the paths that begin at broad groups, and move Tier 0 objects into OUs that only Tier 0 administrators control.",
+            Remediation = "Break every attack path at the last step before the domain takeover, starting with the paths that begin at broad groups, and move privileged accounts and domain controllers into OUs that only domain administrators control.",
             TechnicalBackground = "Single delegations that look harmless can be chained: control of an OU gives control of the accounts in it, control of an account gives its group memberships and rights. The analysis follows these chains up to control of the domain.",
             BestPracticeReference = "https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model"
         };
@@ -141,11 +141,13 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
             {
                 var exposedCount = e.Node.Kind == AttackNodeKind.Broad ? enabledUsers.Count : exposed.TryGetValue(e.Node.Key, out var set) ? set.Count : 0;
                 var sample = e.Node.Kind == AttackNodeKind.Broad ? Array.Empty<string>() : exposed.TryGetValue(e.Node.Key, out var s) ? s.Take(10).ToArray() : Array.Empty<string>();
+                // the last edge only says why the object gives control of the domain; the path ends at that object
+                var steps = e.Path.Where(step => step.Kind != AttackEdgeKind.TierZero).ToList();
                 return new AttackPath(
                     e.Node.Name,
                     KindName(e.Node.Kind),
-                    e.Path.Count,
-                    e.Path.Select(step => new AttackPathStep(step.From.Name, KindName(step.From.Kind), step.Relation, step.To.Name, KindName(step.To.Kind))).ToList(),
+                    steps.Count,
+                    steps.Select(step => new AttackPathStep(step.From.Name, KindName(step.From.Kind), step.Relation, step.To.Name, KindName(step.To.Kind))).ToList(),
                     exposedCount,
                     sample);
             })
@@ -162,7 +164,7 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
         if (paths.Count == 0)
         {
             result.Outcome = CheckOutcome.Pass;
-            result.Summary = $"No principal outside Tier 0 reaches control of the domain through the analysed relations ({graph.NodeCount} nodes, {graph.EdgeCount} edges).";
+            result.Summary = $"No non-privileged principal reaches control of the domain through the analysed relations ({graph.NodeCount} nodes, {graph.EdgeCount} edges).";
             return result;
         }
 
@@ -183,12 +185,12 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
         static string Step(AttackPathStep step) => step.Relation.Contains(" (", StringComparison.Ordinal) ? step.Relation[..step.Relation.IndexOf(" (", StringComparison.Ordinal)] : step.Relation;
         result.Summary = (paths.Count, broad) switch
         {
-            (1, 1) => "1 attack path leads to Tier 0; it starts from a broad group that every account belongs to.",
-            (1, _) when paths[0].Steps.Count == 1 => $"1 attack path leads from a principal outside Tier 0 to control of the domain (entry: {paths[0].Entry}, step: {Step(paths[0].Steps[0])}).",
-            (1, _) => $"1 attack path leads from a principal outside Tier 0 to control of the domain (entry: {paths[0].Entry}, steps: {string.Join(" → ", paths[0].Steps.Select(Step))}).",
-            (_, 0) => $"{paths.Count} attack paths lead from principals outside Tier 0 to control of the domain.",
-            (_, 1) => $"{paths.Count} attack paths lead to Tier 0, 1 of them from a broad group that every account belongs to.",
-            _ => $"{paths.Count} attack paths lead to Tier 0, {broad} of them from broad groups that every account belongs to."
+            (1, 1) => "1 attack path leads to control of the domain; it starts from a broad group that every account belongs to.",
+            (1, _) when paths[0].Steps.Count == 1 => $"1 attack path leads from a non-privileged principal to control of the domain (entry: {paths[0].Entry}, step: {Step(paths[0].Steps[0])}).",
+            (1, _) => $"1 attack path leads from a non-privileged principal to control of the domain (entry: {paths[0].Entry}, steps: {string.Join(" → ", paths[0].Steps.Select(Step))}).",
+            (_, 0) => $"{paths.Count} attack paths lead from non-privileged principals to control of the domain.",
+            (_, 1) => $"{paths.Count} attack paths lead to control of the domain, 1 of them from a broad group that every account belongs to.",
+            _ => $"{paths.Count} attack paths lead to control of the domain, {broad} of them from broad groups that every account belongs to."
         };
         return result;
     }
@@ -349,7 +351,9 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
 
         foreach (var computer in computers.Where(c => c.IsDomainController))
         {
-            tierZeroPrincipals.Add(graph.Principal(computer.Name, AttackNodeKind.Computer).Key);
+            var node = graph.Principal(computer.Name, AttackNodeKind.Computer);
+            tierZeroPrincipals.Add(node.Key);
+            graph.Add(node, graph.TierZero, AttackEdgeKind.TierZero, RelDcObject);
         }
 
         // ---- ACLs of the critical objects and OUs
@@ -386,7 +390,7 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
                     var from = AclAnalysis.Classify(principal.Key, acl.Kind, knownDomains) == PrincipalClass.Broad
                         ? graph.Principal(entry.Principal, AttackNodeKind.Broad)
                         : graph.Principal(string.IsNullOrWhiteSpace(entry.Principal) ? entry.PrincipalSid : entry.Principal);
-                    graph.Add(from, graph.TierZero, AttackEdgeKind.Credential, RelDcSync);
+                    graph.Add(from, target, AttackEdgeKind.Credential, RelDcSync);
                 }
             }
         }
@@ -439,36 +443,30 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
         }
 
         // ---- Kerberos delegation
-        var dcHosts = computers.Where(c => c.IsDomainController)
-            .SelectMany(c => new[] { c.Name, c.DnsHostName ?? string.Empty })
-            .Where(n => !string.IsNullOrWhiteSpace(n))
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        foreach (var computer in computers.Where(c => c.Enabled && !c.IsDomainController))
+        var controllers = computers.Where(c => c.IsDomainController)
+            .Select(c => (Node: graph.Principal(c.Name, AttackNodeKind.Computer), Hosts: new[] { c.Name, c.DnsHostName ?? string.Empty }.Where(n => !string.IsNullOrWhiteSpace(n)).ToHashSet(StringComparer.OrdinalIgnoreCase)))
+            .ToList();
+        void Delegation(AttackNode node, bool unconstrained, IReadOnlyCollection<string> targets)
         {
-            var node = graph.Principal(computer.Name, AttackNodeKind.Computer);
-            if (computer.TrustedForDelegation)
+            if (unconstrained)
             {
-                graph.Add(node, graph.TierZero, AttackEdgeKind.Delegation, RelUnconstrained);
+                graph.Add(node, graph.Principal("Domain Controllers", AttackNodeKind.Group), AttackEdgeKind.Delegation, RelUnconstrained);
             }
 
-            if (computer.DelegationTargets.Any(t => AttackPathGraph.TargetsDomainController(t, dcHosts)))
+            foreach (var controller in controllers.Where(c => targets.Any(t => AttackPathGraph.TargetsDomainController(t, c.Hosts))))
             {
-                graph.Add(node, graph.TierZero, AttackEdgeKind.Delegation, RelConstrainedToDc);
+                graph.Add(node, controller.Node, AttackEdgeKind.Delegation, RelConstrainedToDc);
             }
+        }
+
+        foreach (var computer in computers.Where(c => c.Enabled && !c.IsDomainController))
+        {
+            Delegation(graph.Principal(computer.Name, AttackNodeKind.Computer), computer.TrustedForDelegation, computer.DelegationTargets);
         }
 
         foreach (var user in users.Where(u => u.Enabled))
         {
-            var node = graph.Principal(user.SamAccountName, AttackNodeKind.User);
-            if (user.TrustedForDelegation)
-            {
-                graph.Add(node, graph.TierZero, AttackEdgeKind.Delegation, RelUnconstrained);
-            }
-
-            if (user.DelegationTargets.Any(t => AttackPathGraph.TargetsDomainController(t, dcHosts)))
-            {
-                graph.Add(node, graph.TierZero, AttackEdgeKind.Delegation, RelConstrainedToDc);
-            }
+            Delegation(graph.Principal(user.SamAccountName, AttackNodeKind.User), user.TrustedForDelegation, user.DelegationTargets);
         }
 
         // ---- readers of the passwords of privileged managed service accounts
@@ -486,6 +484,14 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
                 var broad = !string.IsNullOrWhiteSpace(reader.Sid) && AclAnalysis.Classify(reader.Sid, null, knownDomains) == PrincipalClass.Broad;
                 graph.Add(broad ? graph.Principal(reader.Name, AttackNodeKind.Broad) : graph.Principal(reader.Name), node, AttackEdgeKind.Credential, RelGmsaReader);
             }
+        }
+
+        // an OU with protected accounts leads on to these accounts; only when none of them is known it is the end of the path itself
+        var reached = graph.ShortestPathsToTierZero();
+        foreach (var ou in acls.Where(a => a.Kind == DirectoryAclKind.OrganizationalUnit && a.ContainsProtectedObjects)
+                     .Select(a => graph.Object(a.DistinguishedName, CheckHelpers.ShortDn(a.DistinguishedName))).Where(n => !reached.ContainsKey(n.Key)))
+        {
+            graph.Add(ou, graph.TierZero, AttackEdgeKind.TierZero, RelProtectedOu);
         }
 
         return graph;
@@ -514,7 +520,7 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
                 graph.Add(node, graph.TierZero, AttackEdgeKind.TierZero, RelDcOu);
                 return node;
             case DirectoryAclKind.DomainControllerObject:
-                node = graph.Object(dn, shortName);
+                node = graph.Principal(CheckHelpers.GroupName(dn), AttackNodeKind.Computer);
                 graph.Add(node, graph.TierZero, AttackEdgeKind.TierZero, RelDcObject);
                 return node;
             case DirectoryAclKind.GroupPolicyContainer:
@@ -531,11 +537,6 @@ public sealed class AttackPathAnalysisCheck : IHealthCheck
                 return node;
             case DirectoryAclKind.OrganizationalUnit:
                 node = graph.Object(dn, shortName);
-                if (acl.ContainsProtectedObjects)
-                {
-                    graph.Add(node, graph.TierZero, AttackEdgeKind.TierZero, RelProtectedOu);
-                }
-
                 foreach (var account in accounts.Where(a => a.Dn.EndsWith("," + dn, StringComparison.OrdinalIgnoreCase)))
                 {
                     graph.Add(node, account.Node, AttackEdgeKind.Contains, RelContains);

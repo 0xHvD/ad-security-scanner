@@ -4,7 +4,6 @@ function ADSSGraph(api, AD) {
   'use strict';
 
   var L = api.L, esc = api.esc, num = api.num, cnt = api.cnt, G = AD.graph, N = G.nodes, E = G.edges;
-  var T0 = 0;            // the exporter writes Tier 0 first
   var MAX_DRAWN = 250;   // objects drawn at once
   var COL = 210, ROW = 64, R = 19, PER_COLUMN = 14;
   var ICON = {
@@ -22,6 +21,7 @@ function ADSSGraph(api, AD) {
   E.forEach(function (e, i) { out[e.s].push(i); inn[e.t].push(i); });
   function has(n, flag) { return N[n].f.indexOf(flag) >= 0; }
   function shape(n) { return has(n, 'policy') ? 'policy' : ICON[N[n].k] ? N[n].k : 'principal'; }
+  function described(n) { return N[n].n + ' (' + kindOf(n) + ')' + (N[n].g ? ': ' + N[n].g : ''); }
   function kindOf(n) { return L['gk' + api.cap(shape(n))]; }
   function all(test) { return N.map(function (x, i) { return i; }).filter(test); }
   function uniq(list) { return list.filter(function (x, i) { return list.indexOf(x) === i; }); }
@@ -29,25 +29,27 @@ function ADSSGraph(api, AD) {
   function edgesWhere(test) { return E.map(function (e, i) { return i; }).filter(function (i) { return test(E[i]); }); }
   var byName = {};
   N.forEach(function (x, i) { var k = x.n.toLowerCase(); if (!(k in byName) || shape(byName[k]) === 'object') { byName[k] = i; } });
+  /* the objects that give control of the domain: Domain Admins, the domain root, a domain controller ... */
+  var TARGETS = all(function (n) { return N[n].g; });
   function find(name) { var i = byName[String(name || '').trim().toLowerCase()]; return i === undefined ? -1 : i; }
 
-  /* steps from every object to the target, walked backwards; -1 without a way */
-  function distances(target) {
-    var d = N.map(function () { return -1; }), queue = [target], at = 0;
-    d[target] = 0;
+  /* steps from every object to the nearest target, walked backwards; -1 without a way */
+  function distances(targets) {
+    var d = N.map(function () { return -1; }), queue = targets.slice(), at = 0;
+    targets.forEach(function (n) { d[n] = 0; });
     while (at < queue.length) {
       var n = queue[at++];
       inn[n].forEach(function (i) { var s = E[i].s; if (d[s] < 0) { d[s] = d[n] + 1; queue.push(s); } });
     }
     return d;
   }
-  var toT0 = distances(T0);
+  var toT0 = distances(TARGETS);   // steps to domain takeover
   function nextEdges(n, d) { return d[n] <= 0 ? [] : out[n].filter(function (i) { return d[E[i].t] === d[n] - 1; }); }
 
-  // ------------------------------------------------------------ results: { nodes, edges, starts, target }
+  // ------------------------------------------------------------ results: { nodes, edges, starts, targets }
 
-  /* every shortest path from the starts to the target; first: the edges a path has to begin with */
-  function pathsTo(starts, target, d, first) {
+  /* every shortest path from the starts to the targets; first: the edges a path has to begin with */
+  function pathsTo(starts, targets, d, first) {
     var nodes = {}, edges = {}, queue = [];
     function visit(n) { if (!nodes[n]) { nodes[n] = true; queue.push(n); } }
     starts.forEach(function (n) {
@@ -58,14 +60,14 @@ function ADSSGraph(api, AD) {
     while (queue.length) {
       nextEdges(queue.shift(), d).forEach(function (i) { edges[i] = true; visit(E[i].t); });
     }
-    return { nodes: Object.keys(nodes).map(Number), edges: Object.keys(edges).map(Number), starts: starts, target: target };
+    return { nodes: Object.keys(nodes).map(Number), edges: Object.keys(edges).map(Number), starts: starts, targets: targets };
   }
-  function ofStarts(starts) { return pathsTo(starts, T0, toT0); }
-  function ofEdges(edges) { return pathsTo(sources(edges), T0, toT0, edges); }
-  /* who belongs to the Tier 0 groups, through nested groups too */
+  function ofStarts(starts) { return pathsTo(starts, TARGETS, toT0); }
+  function ofEdges(edges) { return pathsTo(sources(edges), TARGETS, toT0, edges); }
+  /* who belongs to the groups that control the domain, through nested groups too */
   function members() {
     var edges = {}, seen = {}, queue = [];
-    inn[T0].forEach(function (i) { if (shape(E[i].s) === 'group') { queue.push(E[i].s); seen[E[i].s] = true; } });
+    TARGETS.forEach(function (n) { if (shape(n) === 'group') { queue.push(n); seen[n] = true; } });
     for (var at = 0; at < queue.length; at++) {
       inn[queue[at]].forEach(function (i) { if (E[i].k === 'memberOf') { edges[i] = true; if (!seen[E[i].s]) { seen[E[i].s] = true; queue.push(E[i].s); } } });
     }
@@ -81,7 +83,7 @@ function ADSSGraph(api, AD) {
     ['asrep', function () { return ofStarts(all(function (n) { return has(n, 'asrep'); })); }],
     ['unconstrained', function () { return ofEdges(edgesWhere(function (e) { return e.k === 'delegation' && has(e.s, 'unconstrained'); })); }],
     ['constrained', function () { return ofEdges(edgesWhere(function (e) { return e.k === 'delegation' && has(e.s, 'constrained'); })); }],
-    ['control', function () { return ofEdges(edgesWhere(function (e) { return e.k === 'control' && toT0[e.t] === 1 && !has(e.t, 'policy'); })); }],
+    ['control', function () { return ofEdges(edgesWhere(function (e) { return e.k === 'control' && (toT0[e.t] === 0 || N[e.t].k === 'object' && toT0[e.t] > 0) && !has(e.t, 'policy'); })); }],
     ['policies', function () { return ofEdges(edgesWhere(function (e) { return e.k === 'control' && has(e.t, 'policy'); })); }]
   ].map(function (q) { return { id: q[0], label: L['q' + api.cap(q[0])], hint: L['q' + api.cap(q[0]) + 'Hint'], result: q[1]() }; });
   function query(id) { return QUERIES.filter(function (q) { return q.id === id; })[0]; }
@@ -92,10 +94,10 @@ function ADSSGraph(api, AD) {
 
   function shorten(s, max) { return s.length <= max ? s : s.slice(0, Math.ceil(max / 2)) + '…' + s.slice(s.length - Math.floor(max / 2) + 1); }
 
-  /* columns by the distance to the target, the target on the right; a long column is folded */
+  /* columns by the distance to the targets, these on the right; a long column is folded */
   function layout() {
     var ids = Object.keys(state.pos).map(Number), depth = {}, queue = [], at = 0;
-    if (state.pos[state.target]) { depth[state.target] = 0; queue.push(state.target); }
+    state.targets.forEach(function (n) { if (state.pos[n]) { depth[n] = 0; queue.push(n); } });
     function walk() {
       while (at < queue.length) {
         var n = queue[at++];
@@ -156,12 +158,12 @@ function ADSSGraph(api, AD) {
       var p = lineOf(i), on = !lit || lit.edges[i];
       return '<g class="bh-edge ' + E[i].k + (on ? '' : ' off') + '" data-edge="' + i + '"><title>' + esc(N[E[i].s].n + ' → ' + N[E[i].t].n + ': ' + E[i].r) + '</title>' +
         '<line x1="' + p.x1 + '" y1="' + p.y1 + '" x2="' + p.x2 + '" y2="' + p.y2 + '" marker-end="url(#bh-arrow)"/>' +
-        (on && (lit || labels && E[i].k !== 'tierZero') ? '<text x="' + p.mx + '" y="' + (p.my - 5) + '">' + esc(E[i].l) + '</text>' : '') + '</g>';
+        (on && (lit || labels) ? '<text x="' + p.mx + '" y="' + (p.my - 5) + '">' + esc(E[i].l) + '</text>' : '') + '</g>';
     }).join('') + ids.map(function (n) {
       var p = state.pos[n], on = !lit || lit.nodes[n], start = state.starts.indexOf(n) >= 0;
-      return '<g class="bh-node ' + shape(n) + (on ? '' : ' off') + (start ? ' start' : '') + (n === state.selected ? ' sel' : '') + '" data-node="' + n + '" transform="translate(' + p.x + ' ' + p.y + ')" tabindex="0" role="button" aria-label="' +
-        esc(N[n].n + ', ' + kindOf(n)) + '"><title>' + esc(N[n].n + ' (' + kindOf(n) + ')') + '</title><circle class="ring" r="' + (R + 4) + '"/><circle class="disc" r="' + R + '"/><g class="icon">' + ICON[shape(n)] + '</g>' +
-        (has(n, 'tier0') ? '<circle class="badge" cx="14" cy="-14" r="6.5"/><text class="badge-t" x="14" y="-11">0</text>' : '') +
+      return '<g class="bh-node ' + shape(n) + (N[n].g ? ' target' : '') + (on ? '' : ' off') + (start ? ' start' : '') + (n === state.selected ? ' sel' : '') + '" data-node="' + n + '" transform="translate(' + p.x + ' ' + p.y + ')" tabindex="0" role="button" aria-label="' +
+        esc(described(n)) + '"><title>' + esc(described(n)) + '</title><circle class="ring" r="' + (R + 4) + '"/><circle class="disc" r="' + R + '"/><g class="icon">' + ICON[shape(n)] + '</g>' +
+        (N[n].g ? '<circle class="badge" cx="15" cy="-15" r="10"/><g class="icon" transform="translate(15 -15) scale(.55)">' + ICON.tier0 + '</g>' : '') +
         '<text class="name" y="' + (R + 15) + '">' + esc(shorten(N[n].n, 26)) + '</text></g>';
     }).join('');
   }
@@ -195,7 +197,7 @@ function ADSSGraph(api, AD) {
     if (keep.length > MAX_DRAWN) {
       keep = keep.slice().sort(function (a, b) { return (toT0[a] < 0 ? 1e6 : toT0[a]) - (toT0[b] < 0 ? 1e6 : toT0[b]); }).slice(0, MAX_DRAWN);
     }
-    state = { pos: {}, edges: {}, starts: result.starts, target: result.target, selected: -1, view: { x: 0, y: 0, k: 1 } };
+    state = { pos: {}, edges: {}, starts: result.starts, targets: result.targets, selected: -1, view: { x: 0, y: 0, k: 1 } };
     keep.forEach(function (n) { state.pos[n] = { x: 0, y: 0 }; });
     result.edges.forEach(function (i) { if (state.pos[E[i].s] && state.pos[E[i].t]) { state.edges[i] = true; } });
     layout(); paint(); fit(); details();
@@ -216,10 +218,10 @@ function ADSSGraph(api, AD) {
     var n = state.selected;
     panel.hidden = n < 0;
     if (n < 0) { panel.innerHTML = ''; return; }
-    var flags = N[n].f.filter(function (f) { return L['gf' + api.cap(f)]; }).map(function (f) { return '<span class="tag">' + esc(L['gf' + api.cap(f)]) + '</span>'; }).join('');
+    var flags = N[n].f.filter(function (f) { return L['gf' + api.cap(f)] && !(f === 'tier0' && N[n].g); }).map(function (f) { return '<span class="tag">' + esc(L['gf' + api.cap(f)]) + '</span>'; }).join('');
     function act(name, label) { return '<button type="button" class="toggle" data-act="' + name + '">' + esc(label) + '</button>'; }
     panel.innerHTML = '<button type="button" class="bh-close" data-act="close" aria-label="' + esc(L.clearSelection) + '">×</button><h4>' + esc(N[n].n) + '</h4>' +
-      '<p class="mono">' + esc(kindOf(n)) + (n === T0 ? '' : ' · ' + esc(toT0[n] > 0 ? L.gToTier0.replace('{0}', cnt(toT0[n], 'steps')) : L.gNoWay)) + '</p>' + (flags ? '<p class="tags">' + flags + '</p>' : '') +
+      '<p class="mono">' + esc(kindOf(n)) + (N[n].g ? '' : ' · ' + esc(toT0[n] > 0 ? L.gToTier0.replace('{0}', cnt(toT0[n], 'steps')) : L.gNoWay)) + '</p>' + (N[n].g ? '<p class="takeover"><b>' + esc(api.cap(L.gkTier0)) + '</b><br>' + esc(N[n].g) + '</p>' : '') + (flags ? '<p class="tags">' + flags + '</p>' : '') +
       '<div class="acts">' + (toT0[n] > 0 ? act('path', L.gPathToTier0) : '') + (inn[n].length ? act('in', L.gExpandIn) : '') + (out[n].length ? act('out', L.gExpandOut) : '') +
       act('from', L.gAsStart) + act('to', L.gAsTarget) + (state.pos[n] ? act('hide', L.gHide) : '') + '</div>' + relations(L.gOut, out[n], 't') + relations(L.gIn, inn[n], 's');
   }
@@ -244,7 +246,7 @@ function ADSSGraph(api, AD) {
   var current = {};
   function remember() {
     var p = new URLSearchParams();
-    if (current.from) { p.set('from', current.from); p.set('to', current.to); } else if (current.q !== 'paths') { p.set('q', current.q); }
+    if (current.from) { p.set('from', current.from); if (current.to) { p.set('to', current.to); } } else if (current.q !== 'paths') { p.set('q', current.q); }
     if (state.selected >= 0) { p.set('node', N[state.selected].n); }
     api.replace('paths', p);
   }
@@ -259,16 +261,16 @@ function ADSSGraph(api, AD) {
   }
   function field(name) { return root.querySelector('[name=' + name + ']'); }
   function between(fromName, toName) {
-    var from = find(fromName), to = toName ? find(toName) : T0, note = root.querySelector('.bh-note');
-    note.textContent = from < 0 || to < 0 ? L.gUnknown.replace('{0}', from < 0 ? fromName : toName) : '';
-    if (from < 0 || to < 0) { return false; }
-    var d = to === T0 ? toT0 : distances(to), found = d[from] >= 0;
-    current = { from: N[from].n, to: N[to].n };
-    field('from').value = N[from].n; field('to').value = N[to].n;
+    var from = find(fromName), to = toName ? find(toName) : -2, note = root.querySelector('.bh-note');
+    note.textContent = from < 0 || to === -1 ? L.gUnknown.replace('{0}', from < 0 ? fromName : toName) : '';
+    if (from < 0 || to === -1) { return false; }
+    var targets = to < 0 ? TARGETS : [to], d = to < 0 ? toT0 : distances(targets), end = to < 0 ? '' : N[to].n, found = d[from] >= 0;
+    current = { from: N[from].n, to: end };
+    field('from').value = N[from].n; field('to').value = end;
     mark();
-    var result = pathsTo([from], to, d);
-    if (!found) { result.nodes = uniq([from, to]); note.textContent = L.gNoPathBetween; }
-    show(result, N[from].n + ' → ' + N[to].n, found ? cnt(d[from], 'steps') : L.gNoWay);
+    var result = pathsTo([from], targets, d);
+    if (!found) { result.nodes = uniq([from].concat(to < 0 ? [] : to)); note.textContent = L.gNoPathBetween; }
+    show(result, end ? N[from].n + ' → ' + end : N[from].n + ': ' + L.gPathToTier0, found ? cnt(d[from], 'steps') : L.gNoWay);
     return true;
   }
   function exportSvg() {
@@ -292,7 +294,7 @@ function ADSSGraph(api, AD) {
     else if (name === 'svg') { exportSvg(); }
     else if (name === 'full') { if (document.fullscreenElement) { document.exitFullscreen(); } else { root.querySelector('.bh-stage').requestFullscreen(); } }
     else if (name === 'close') { select(-1); }
-    else if (name === 'path') { between(N[n].n, N[T0].n); select(n); }
+    else if (name === 'path') { between(N[n].n, ''); select(n); }
     else if (name === 'in') { expand(inn[n].map(function (i) { return E[i].s; })); }
     else if (name === 'out') { expand(out[n].map(function (i) { return E[i].t; })); }
     else if (name === 'from' || name === 'to') { field(name).value = N[n].n; field(name === 'from' ? 'to' : 'from').focus(); }
@@ -355,16 +357,16 @@ function ADSSGraph(api, AD) {
 
   return {
     queries: QUERIES,
-    /* draws the explorer into the element; the address decides what it shows first */
+    /* draws the explorer into the element; the address decides what it shows first. */
     mount: function (el, params) {
       root = el;
       function tool(name, text, label) { return '<button type="button" class="toggle" data-act="' + name + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + esc(text) + '</button>'; }
-      var kinds = uniq(N.map(function (x, i) { return shape(i); }));
+      var kinds = uniq(N.map(function (x, i) { return shape(i); })).concat(TARGETS.length ? 'tier0' : []);
       root.innerHTML = '<div class="bh"><div class="bh-side"><div class="k">' + esc(L.gQueries) + '</div>' + QUERIES.map(function (q, i) {
         var n = q.result.starts.length;
         return '<button type="button" data-q="' + q.id + '" title="' + esc(q.hint) + '"><i>' + (i + 1) + '</i><span>' + esc(q.label) + '</span><b class="' + (n && q.id !== 'members' ? 'crit' : '') + '">' + num(n) + '</b></button>';
       }).join('') + '</div><div class="bh-main"><form class="bh-find"><input type="search" name="from" list="bh-names" placeholder="' + esc(L.gFrom) + '" aria-label="' + esc(L.gFrom) + '" autocomplete="off"><span aria-hidden="true">→</span>' +
-        '<input type="search" name="to" list="bh-names" placeholder="' + esc(N[T0].n) + '" aria-label="' + esc(L.gTo) + '" autocomplete="off"><button type="submit" class="toggle">' + esc(L.gFindPath) + '</button>' +
+        '<input type="search" name="to" list="bh-names" placeholder="' + esc(L.gTo) + '" aria-label="' + esc(L.gTo) + '" autocomplete="off"><button type="submit" class="toggle">' + esc(L.gFindPath) + '</button>' +
         '<datalist id="bh-names">' + N.slice(0, 2000).map(function (x) { return '<option value="' + esc(x.n) + '">'; }).join('') + '</datalist></form><p class="bh-note" role="status"></p>' +
         '<div class="bh-stage"><div class="bh-title"></div><svg class="bh-svg" tabindex="0" role="group" aria-label="' + esc(L.navPaths) + '"><defs><marker id="bh-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><g></g></svg>' +
         '<p class="bh-none" hidden>' + esc(L.gNothing) + '</p><aside class="bh-panel" hidden></aside><div class="bh-tools">' +

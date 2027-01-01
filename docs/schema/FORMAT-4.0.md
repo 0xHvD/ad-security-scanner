@@ -296,7 +296,7 @@ the same. The open settings (Deviates, NotConfigured) are grouped by where they 
   could be read, with the text in `note`), `total`, `enabled`, `flags[] { key, label, text, risk, checkId, count }` and `accounts[] { name, enabled, operatingSystem,
   lastLogon, passwordLastSet, created, location, flags[] }`. The dates are `yyyy-MM-dd`; `flags` holds keys of the list above it.
 
-`History/RunSnapshot.cs` reads AD files of format 4.0 and of layout 3.x for `--history`. It refuses a baseline document.
+`History/RunSnapshot.cs` reads AD files of format 4.0 and of layout 3.x for the index dashboard. It refuses a baseline document.
 
 ### security-baseline-scanner (`$defs/baselineSecurityScanner`)
 

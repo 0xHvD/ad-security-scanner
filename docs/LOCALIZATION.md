@@ -18,7 +18,7 @@ Each language gets its own findings file; the first language is also the languag
 | one | `name.json` |
 | several | `name-en.json`, `name-de.json` |
 
-The findings files of one run differ only in `metadata.language`. The timeline (`--history`) counts them as one run.
+The findings files of one run differ only in `metadata.language`. The index dashboard counts them as one run.
 
 The texts of a findings file (`*.json`) are in the language of the file (`metadata.language`). The dashboard (HTML and Markdown) takes them as they are; only the labels of their layout are in `Rendering/` (`DashboardRenderer.L(german, english)`); the structural fields (ids, outcomes, severities) are the same in every language.
 

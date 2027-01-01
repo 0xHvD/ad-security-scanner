@@ -127,6 +127,9 @@ public sealed record UserAccountInfo
     /// <summary>UF_USE_DES_KEY_ONLY (userAccountControl 0x200000): the account only gets DES keys, whatever msDS-SupportedEncryptionTypes says.</summary>
     public bool UseDesKeyOnly { get; init; }
 
+    /// <summary><c>true</c> when the account was found, but the scan account may not read its state (userAccountControl).</summary>
+    public bool AccessDenied { get; init; }
+
     /// <summary>
     /// Explicit certificate mappings (altSecurityIdentities), for example <c>X509:&lt;RFC822&gt;user@contoso.com</c>.
     /// </summary>

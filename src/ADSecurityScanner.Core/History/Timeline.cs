@@ -136,12 +136,12 @@ public sealed class Timeline
 
     public FindingTrend? TrendOf(string checkId) => Trends.GetValueOrDefault(checkId);
 
-    /// <summary>Reads the findings files in <paramref name="historyPath"/> and builds the timeline of this report.</summary>
-    /// <exception cref="FileNotFoundException">The folder or file does not exist.</exception>
-    public static Timeline For(AssessmentReport report, string historyPath)
+    /// <summary>Reads the documents of earlier runs (files or folders) and builds the timeline of this report.</summary>
+    /// <exception cref="FileNotFoundException">A folder or file does not exist.</exception>
+    public static Timeline For(AssessmentReport report, params string[] historyPaths)
     {
         var current = RunSnapshot.FromReport(report);
-        return Build(current, RunHistory.Load(historyPath, current));
+        return Build(current, RunHistory.Load(historyPaths, current));
     }
 
     public static Timeline Build(RunSnapshot current, HistoryLoad history)

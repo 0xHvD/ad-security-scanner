@@ -15,15 +15,15 @@ public sealed class StartMenuTests : IDisposable
 
     private const string FindingsJson = """{"metadata":{"domain":"corp.example.com","completedAt":"2026-09-01T10:00:00+00:00"},"findings":[{"id":"AD-0501","category":"Accounts","severity":"High","outcome":"Pass"}]}""";
 
-    private (StartSelection? Selection, string Output) Run(string input, string? detected = "corp.example.com", params string[] folders) =>
-        RunWithLanguage("en", input, detected, folders);
+    private (StartSelection? Selection, string Output) Run(string input, string? detected = "corp.example.com") =>
+        RunWithLanguage("en", input, detected);
 
-    private (StartSelection? Selection, string Output) RunWithLanguage(string language, string input, string? detected = "corp.example.com", params string[] folders)
+    private (StartSelection? Selection, string Output) RunWithLanguage(string language, string input, string? detected = "corp.example.com")
     {
         // tests that run in parallel change the language of the process (ScanRunner), so the menu gets its own
         using var scope = Loc.Use(language);
         var output = new StringWriter();
-        var menu = new StartMenu(new StringReader(input), output, () => detected, folders, language);
+        var menu = new StartMenu(new StringReader(input), output, () => detected, language);
         return (menu.Run(), output.ToString());
     }
 
@@ -81,58 +81,27 @@ public sealed class StartMenuTests : IDisposable
     }
 
     [Fact]
-    public void The_timeline_uses_the_folder_when_it_holds_a_findings_file()
+    public void The_menu_asks_for_earlier_reports_until_every_path_holds_one()
     {
-        WriteFindings(_folder);
-
-        var (selection, output) = Run("3\n2\n1\n", "x", _folder);
-
-        Assert.Equal(_folder, selection!.HistoryPath);
-        Assert.Contains("Found 1 findings file(s)", output);
-        Assert.Equal(new[] { "--simulate", "--history", _folder, "--language", "en" }, selection.ToArguments());
-    }
-
-    [Fact]
-    public void Without_a_findings_file_the_menu_asks_for_a_path_until_it_is_valid()
-    {
-        var empty = Path.Combine(_folder, "empty");
-        Directory.CreateDirectory(empty);
         var file = WriteFindings(Path.Combine(_folder, "elsewhere"), "old.json");
+        var folder = Path.GetDirectoryName(WriteFindings(Path.Combine(_folder, "more")))!;
         var notFindings = Path.Combine(_folder, "other.json");
         File.WriteAllText(notFindings, "{}");
 
-        var (selection, output) = Run($"2\n3\n{notFindings}\n\"{file}\"\n1\n", "x", empty);
+        var (selection, output) = Run($"2\n3\n{notFindings}\n\"{file}\"; {folder}\n1\n");
 
-        Assert.Equal(file, selection!.HistoryPath);
-        Assert.Contains("There is no findings file", output);
-        Assert.Contains("is not an ad-security-scanner findings file", output);
+        Assert.Contains("is not a report of the ad-security-scanner", output);
+        Assert.Equal(new[] { "--simulate", "--history", file, folder, "--language", "en" }, selection!.ToArguments());
     }
 
-    [Fact]
-    public void Cancelling_the_path_leaves_the_timeline_off()
+    [Theory]
+    [InlineData("2\n3\n\n1\n")]          // cancelled
+    [InlineData("2\n3\n{0}\n3\n1\n")]     // switched off again
+    public void Without_chosen_reports_there_is_no_history_option(string input)
     {
-        var (selection, _) = Run("2\n3\n\n1\n", "x", Path.Combine(_folder, "missing"));
+        var (selection, _) = Run(string.Format(input, WriteFindings(_folder)));
 
-        Assert.Null(selection!.HistoryPath);
-    }
-
-    [Fact]
-    public void Option_four_a_second_time_turns_the_timeline_off()
-    {
-        WriteFindings(_folder);
-
-        var (selection, _) = Run("2\n3\n3\n1\n", "x", _folder);
-
-        Assert.Null(selection!.HistoryPath);
-    }
-
-    [Fact]
-    public void A_file_that_only_looks_like_a_findings_file_is_not_counted()
-    {
-        File.WriteAllText(Path.Combine(_folder, "x.json"), "not json");
-
-        Assert.Equal(0, StartMenu.CountFindingsFiles(_folder));
-        Assert.Equal(0, StartMenu.CountFindingsFiles(Path.Combine(_folder, "missing")));
+        Assert.Null(selection!.HistoryPaths);
     }
 
     [Theory]

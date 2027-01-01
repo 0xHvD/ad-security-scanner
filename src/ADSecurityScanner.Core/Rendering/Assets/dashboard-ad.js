@@ -83,65 +83,20 @@ ADSSDashboardModules.push(function (api) {
 
   // ------------------------------------------------------------ attack paths
 
-  function kindLabel(kind) { return L['kind' + api.cap(kind)] || L.kindPrincipal; }
-
-  function pathRow(p) {
-    var exposure = p.kind !== 'broad' && p.exposed > 0 ? ' · ' + cnt(p.exposed, 'viaMembership') : '';
-    return '<div class="path"><div class="entry"><b>' + esc(p.entry) + '</b><span>' + esc(kindLabel(p.kind) + exposure) + ' · ' + esc(cnt(p.length, 'steps')) + '</span></div>' +
-      '<div class="chain"><span class="node' + (p.kind === 'broad' ? ' broad' : '') + '">' + esc(p.entry) + '</span>' + p.steps.map(function (s) {
-        return '<span class="rel">' + esc(s.relation) + '</span><span class="node' + (s.tier0 ? ' t0' : '') + '">' + esc(s.to) + '</span>';
-      }).join('') + '</div></div>';
+  function pathHref(p) { var q = new URLSearchParams(); q.set('from', p.entry); return api.hrefWith('paths', q); }
+  /* the steps of a path from the entry to the object that gives control of the domain */
+  function chain(p) {
+    return '<span class="chain"><span class="node' + (p.kind === 'broad' ? ' broad' : '') + '">' + esc(p.entry) + '</span>' + p.steps.map(function (s, i) {
+      return '<span class="rel">' + esc(s.relation) + '</span><span class="node' + (i === p.steps.length - 1 ? ' t0' : '') + '">' + esc(s.to) + '</span>';
+    }).join('') + '</span>';
   }
 
-  /* does the path lead through the object (entry included)? */
-  function through(p, node) { return p.entry === node || p.steps.some(function (s) { return !s.tier0 && s.to === node; }); }
-
-  /*
-   * The paths as one graph that ends at Tier 0 on the right. Every path is a shortest one, so an object has one next step and the graph is a tree:
-   * an object stands in the column of its distance to Tier 0, in the middle of what leads to it, and no line crosses another.
-   */
-  function pathGraph(paths, node, kind) {
-    var W = 212, H = 28, ROW = 40, T0 = 92, tree = { kids: [], depth: 0 }, byKey = {}, all = [], rows = 0;
-    paths.forEach(function (p) {
-      [{ to: p.entry }].concat(p.steps).slice(0, -1).map(function (s, i) {
-        var depth = p.steps.length - i, key = depth + '|' + s.to;
-        if (!byKey[key]) { all.push(byKey[key] = { name: s.to, depth: depth, kids: [], paths: 0, step: p.steps[i], linked: false }); }
-        var n = byKey[key];
-        n.paths++;
-        if (i === 0) { n.entry = p.kind; }
-        return n;
-      }).forEach(function (n, i, chain) {
-        if (!n.linked) { n.linked = true; n.next = chain[i + 1] || tree; n.next.kids.push(n); }
-      });
-    });
-    function weight(n) { return (n.entry === 'broad' || n.kids.some(function (k) { return weight(k) >= 1e6; }) ? 1e6 : 0) + n.paths; }
-    (function place(n) {
-      if (!n.kids.length) { n.y = ROW * rows++ + ROW / 2; return; }
-      n.kids.sort(function (a, b) { return weight(b) - weight(a); }).forEach(place);
-      n.y = (n.kids[0].y + n.kids[n.kids.length - 1].y) / 2;
-    })(tree);
-    var columns = Math.max.apply(null, all.map(function (n) { return n.depth; }));
-    var GAP = Math.max(56, Math.min(200, 948 / columns - W));   // up to three columns fill the panel, more of them scroll
-    var width = columns * (W + GAP) + T0 + 2, height = rows * ROW;
-    function x(n) { return 1 + (columns - n.depth) * (W + GAP); }
-    function at(p, i) { return i < 0 ? null : i === 0 ? p.entry : p.steps[i - 1].to; }
-    function lit(n) { return !node || paths.some(function (p) { return through(p, node) && at(p, p.steps.length - n.depth) === n.name; }); }
-    var lines = '', boxes = '';
-    all.forEach(function (n) {
-      var x1 = x(n) + W, x2 = x(n.next), mid = (x1 + x2) / 2, off = lit(n) ? '' : ' off', q = new URLSearchParams();
-      if (kind) { q.set('kind', kind); }
-      if (n.name !== node) { q.set('node', n.name); }
-      lines += '<path class="g-line' + off + '" d="M' + x1 + ',' + n.y + 'C' + mid + ',' + n.y + ' ' + mid + ',' + n.next.y + ' ' + x2 + ',' + n.next.y + '" stroke-width="' + Math.min(1.5 + (n.paths - 1), 6) + '"/>';
-      boxes += '<a class="g-node' + (n.entry === 'broad' ? ' broad' : '') + (n.paths > 1 ? ' shared' : '') + (n.name === node ? ' sel' : '') + off + '" href="' + esc(api.hrefWith('paths', q)) + '"' +
-        api.tip(n.name, n.step.relation + ' → ' + (n.next.name || n.step.to) + ' · ' + cnt(n.paths, 'nPaths')) + ' aria-label="' + esc(n.name + ': ' + n.step.relation + ' → ' + (n.next.name || n.step.to) + ', ' + cnt(n.paths, 'nPaths')) + '">' +
-        '<rect x="' + x(n) + '" y="' + (n.y - H / 2) + '" width="' + W + '" height="' + H + '"/><text x="' + (x(n) + 9) + '" y="' + (n.y + 4) + '">' + esc(shorten(n.name, n.paths > 1 ? 25 : 28)) + '</text>' +
-        (n.paths > 1 ? '<text class="n" x="' + (x(n) + W - 9) + '" y="' + (n.y + 4) + '" text-anchor="end">' + n.paths + '</text>' : '') + '</a>';
-    });
-    return '<div class="path-graph"><svg viewBox="0 0 ' + width + ' ' + height + '" style="width:100%;min-width:' + Math.round(width * 0.8) + 'px;max-width:' + width + 'px" role="group" aria-label="' + esc(L.navPaths) + '">' + lines + boxes +
-      '<g class="g-t0"><rect x="' + x(tree) + '" y="' + (tree.y - 22) + '" width="' + T0 + '" height="44"/><text x="' + (x(tree) + T0 / 2) + '" y="' + (tree.y + 5) + '" text-anchor="middle">Tier 0</text></g></svg></div>';
+  /* the area of the path check has one finding per path; here the way to the graph and the other queries */
+  var PATH_AREA = D.areas.filter(function (a) { return a.itemIds.some(function (id) { return id.split('.')[0] === PATH_ID; }); })[0];
+  function areaPaths(a) {
+    if (a !== PATH_AREA || !GRAPH) { return ''; }
+    return '<section class="panel" style="margin-top:18px"><a class="link-btn" href="#/paths">' + esc(L.pathsOpen) + ' →</a><div class="sub-head">' + esc(L.gQueries) + '</div>' + queryLinks() + '</section>';
   }
-  /* the end of a long path or name says more than its middle */
-  function shorten(s, max) { return s.length <= max ? s : s.slice(0, 8) + '…' + s.slice(s.length - max + 9); }
 
   /* objects that several paths share: securing one of them closes all of these paths */
   function chokePoints() {
@@ -164,13 +119,13 @@ ADSSDashboardModules.push(function (api) {
       '<div class="kpi static"><div class="k">' + esc(L.shortest) + '</div><div class="v">' + esc(cnt(Math.min.apply(null, PATHS.map(function (p) { return p.length; })), 'steps')) + '</div></div>' +
       '<div class="kpi static"><div class="k">' + esc(L.qMembers) + '</div><div class="v">' + num(reach) + '</div></div></div></section>' : L.noPaths ? '<p class="empty">' + esc(L.noPaths) + '</p>' : '') +
       '<section class="panel" id="path-explorer"></section>' + (AD.chokePoints.length ? '<section class="panel" style="margin-top:18px">' + chokePoints() + '</section>' : '') +
-      '<p style="margin-top:14px"><button type="button" class="link-btn" data-finding="' + esc(PATH_ID) + '">' + esc(PATH_ID) + ' · ' + esc((api.getFinding(PATH_ID) || {}).title || '') + ' →</button></p>';
+      '<p style="margin-top:14px">' + (PATH_AREA ? '<a class="link-btn" href="#/area/' + encodeURIComponent(PATH_AREA.id) + '">' + esc(PATH_AREA.code + ' · ' + PATH_AREA.title) + ' →</a>' : '') + '</p>';
     main.innerHTML = html;
     GRAPH.mount(document.getElementById('path-explorer'), params);
-    api.setList([PATH_ID]);
+    api.setList([]);
   }
 
-  // ------------------------------------------------------------ start page: what to do first, attack paths, timeline, areas
+  // ------------------------------------------------------------ start page: what to do first, attack paths, areas
 
   function panel(cls, title, sub, link, body) {
     return '<section class="panel ' + cls + '"><div class="panel-head"><div><h3>' + esc(title) + '</h3>' + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + '</div>' +
@@ -181,68 +136,27 @@ ADSSDashboardModules.push(function (api) {
     return href ? '<a class="kpi" href="' + esc(href) + '">' + inner + '</a>' : '<div class="kpi static">' + inner + '</div>';
   }
 
-  /* the first work packages in the order of the plan, with the index before and after each */
+  /* the first work packages in the order of the plan */
   function firstPackages() {
     var list = [];
     D.plan.phases.forEach(function (ph) { ph.packages.forEach(function (p) { list.push({ p: p, when: ph.when }); }); });
     if (!list.length) { return '<p class="empty">' + esc(L.noPlan) + '</p>'; }
     return '<ol class="todo">' + list.slice(0, 5).map(function (x) {
-      var p = x.p, known = p.scoreBefore != null && p.scoreAfter != null, gain = known ? p.scoreAfter - p.scoreBefore : 0;
+      var p = x.p;
       return '<li><a href="#/plan"><span class="no">' + esc(p.no) + '</span><span class="what"><b>' + esc(p.title) + '</b><span>' +
-        [x.when, cnt(p.fail, 'nFindings'), p.effort].filter(Boolean).map(esc).join(' · ') + '</span></span>' +
-        (known ? '<span class="gain"><b>' + (gain > 0 ? '+' + gain : '±0') + '</b><span>' + p.scoreBefore + ' → ' + p.scoreAfter + '</span></span>' : '') + '</a></li>';
-    }).join('') + '</ol>' + (D.plan.note && list.slice(0, 5).some(function (x) { return x.p.scoreBefore != null && x.p.scoreBefore === x.p.scoreAfter; }) ? '<p class="muted cap-note">' + esc(D.plan.note) + '</p>' : '') + (D.plan.course ? '<div class="sub-head">' + esc(L.scoreCourseSub) + '</div><div class="chart">' + api.scoreCourse(620, 130, true) + '</div>' : '');
+        [x.when, cnt(p.fail, 'nFindings'), p.effort].filter(Boolean).map(esc).join(' · ') + '</span></span></a></li>';
+    }).join('') + '</ol>';
   }
 
-  function pathPreview() {
-    if (!AD.pathCheck || !PATHS.length) { return '<p class="empty">' + esc((AD.pathCheck ? L.noPaths : L.pathsAdvancedOnly) || '–') + '</p>'; }
-    var broad = PATHS.filter(function (p) { return p.kind === 'broad'; }).length;
-    var first = PATHS.slice().sort(function (a, b) { return (b.kind === 'broad') - (a.kind === 'broad') || a.length - b.length; }).slice(0, 14);
-    return '<div class="kpis flat">' + kpi(L.paths, PATHS.length, true, '#/paths') + kpi(L.broadPaths, broad, broad > 0, '#/paths?kind=broad') +
-      kpi(L.shortest, cnt(Math.min.apply(null, PATHS.map(function (p) { return p.length; })), 'steps'), false, '#/paths') + '</div>' + pathGraph(first, '', '') +
-      (first.length < PATHS.length ? '<p class="muted">' + esc(L.graphPart.replace('{0}', num(first.length)).replace('{1}', num(PATHS.length))) + '</p>' : '') + chokePoints();
+  /* the titles of the queries; the drawing is on the page of the paths */
+  function queryLinks() {
+    if (!GRAPH) { return '<p class="empty">' + esc(L.pathsAdvancedOnly || '–') + '</p>'; }
+    return '<ul class="query-links">' + GRAPH.queries.map(function (q) {
+      return '<li><a href="#/paths?q=' + q.id + '" title="' + esc(q.hint) + '">' + esc(q.label) + '</a></li>';
+    }).join('') + '</ul>';
   }
 
-  /* the index of every compared run over the time; the runs stand at their date */
-  function runChart(runs) {
-    var W = 620, H = 190, l = 30, r = 14, t = 16, b = 26, first = runs[0].time, span = runs[runs.length - 1].time - first;
-    function x(i) { return l + (W - l - r) * (span > 0 ? (runs[i].time - first) / span : i / Math.max(1, runs.length - 1)); }
-    function y(v) { return t + (H - t - b) * (1 - v / 100); }
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(L.timeline + ': ' + runs.map(function (q) { return q.date + ' ' + q.index; }).join(', ')) + '">';
-    [0, 50, 100].forEach(function (g) {
-      s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#e8e6e1"/><text class="axis-label" x="' + (l - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + '</text>';
-    });
-    s += '<path d="' + runs.map(function (q, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(q.index).toFixed(1); }).join('') + '" fill="none" stroke="#6e2dc8" stroke-width="2" stroke-linejoin="round"/>';
-    runs.forEach(function (q, i) {
-      var last = i === runs.length - 1;
-      s += '<g class="hit"' + api.tip(q.date, L.index + ' ' + q.index + ' · ' + cnt(q.open, 'nFindings')) + '><circle cx="' + x(i).toFixed(1) + '" cy="' + y(q.index).toFixed(1) + '" r="14" fill="transparent"/>' +
-        '<circle class="mark" cx="' + x(i).toFixed(1) + '" cy="' + y(q.index).toFixed(1) + '" r="5" fill="' + (last ? '#b40f82' : '#6e2dc8') + '" stroke="#fff" stroke-width="2"/></g>';
-      if (i === 0 || last) {
-        s += '<text class="axis-label" x="' + x(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (last ? 'end' : 'start') + '">' + esc(q.date) + '</text>' +
-          '<text x="' + x(i).toFixed(1) + '" y="' + (y(q.index) - 11).toFixed(1) + '" text-anchor="' + (last ? 'end' : 'start') + '" font-family="DM Mono, monospace" font-size="12" fill="#1a1a1a">' + q.index + '</text>';
-      }
-    });
-    return s + '</svg>';
-  }
-  function trendList(label, ids) {
-    if (!ids.length) { return ''; }
-    return '<div class="sub-head">' + esc(label) + '</div><div class="trend-ids">' + ids.slice(0, 12).map(function (id) {
-      var f = api.getFinding(id);
-      return f ? '<button type="button" class="chip" data-finding="' + esc(id) + '"' + api.tip(f.title) + '>' + esc(id) + '</button>' : '<span class="chip">' + esc(id) + '</span>';
-    }).join('') + (ids.length > 12 ? '<span class="muted">+ ' + num(ids.length - 12) + '</span>' : '') + '</div>';
-  }
-  function timelinePanel() {
-    var h = AD.history;
-    if (!h) { return ''; }
-    var body = '<div class="timeline"><div class="chart">' + runChart(h.runs) + '</div><div><div class="kpis flat">' +
-      kpi(L.trendNew, num(h.newFindings.length), h.newFindings.length > 0) + kpi(L.trendBack, num(h.backAgain.length), h.backAgain.length > 0) +
-      kpi(L.trendFixed, num(h.fixed.length)) + kpi(L.trendOverdue, num(h.overdue), h.overdue > 0) + kpi(L.trendMedian, h.medianDays == null ? '–' : num(h.medianDays)) + '</div>' +
-      trendList(L.trendNew, h.newFindings) + trendList(L.trendBack, h.backAgain) + trendList(L.trendFixed, h.fixed) + '</div></div>';
-    var sub = h.before == null || h.now == null ? '' : L.trendSub.replace('{0}', h.before).replace('{1}', h.now);
-    return panel('span-12', L.timeline, sub, '', body);
-  }
-
-  /* the audit areas, the weakest first: index, grade and the open findings by severity */
+  /* the audit areas in the order of their numbers: index, grade and the open findings by severity */
   function areaRanking() {
     var by = {};
     // the entries of the area itself: a check can also count in a second area
@@ -250,10 +164,9 @@ ADSSDashboardModules.push(function (api) {
       var c = by[a.id] = {};
       a.itemIds.map(api.getFinding).filter(function (f) { return f && api.isOpen(f); }).forEach(function (f) { c[f.severity] = (c[f.severity] || 0) + 1; });
     });
-    var critical = function (a) { return (by[a.id] || {}).critical || 0; };
     var max = Math.max.apply(null, D.areas.map(function (a) { return a.fail; }).concat([1]));
     return '<div class="rank rank-head"><span>' + esc(L.area) + '</span><span>' + esc(L.areaScore) + '</span><span>' + esc(L.openBySeverity) + '</span><span></span></div>' +
-      D.areas.slice().sort(function (a, b) { return (a.index == null ? 101 : a.index) - (b.index == null ? 101 : b.index) || critical(b) - critical(a); }).map(function (a) {
+      D.areas.map(function (a) {
         var c = by[a.id] || {};
         return '<button type="button" class="rank" data-go="area/' + esc(a.id) + '" aria-label="' + esc(a.title + ': ' + L.areaScore + ' ' + api.areaScore(a) + ', ' + cnt(a.fail, 'nFindings')) + '">' +
           '<span class="lbl"><b>' + esc(a.code) + '</b>' + esc(a.short) + '</span><span class="idx"><span class="bar"><i style="width:' + (a.index || 0) + '%"></i></span><span>' + esc(api.areaScore(a)) + '</span></span>' +
@@ -261,11 +174,6 @@ ADSSDashboardModules.push(function (api) {
             return '<i style="width:' + (100 * c[s] / max).toFixed(2) + '%;background:var(--sev-' + s + ')"' + api.tip(a.title, api.sevLabel(s) + ': ' + c[s]) + '></i>';
           }).join('') + '</span><span class="val">' + num(a.fail) + '</span></button>';
       }).join('');
-  }
-
-  function manualProgress() {
-    var b = api.manualBadge();
-    return b ? '<div class="sub-head"><a href="#/manual">' + esc(L.navManual) + ': ' + esc(b) + '</a></div>' : '';
   }
 
   function viewStart() {
@@ -277,12 +185,150 @@ ADSSDashboardModules.push(function (api) {
       panel('span-5', L.openBySeverity, cnt(api.P.fail, 'nFindings'), api.itemsHref({ status: 'fail' }), '<div class="chart">' + api.severityBars() + '</div><div class="sub-head">' + esc(L.statusSplit) + '</div>' +
         '<table class="data-table">' + D.statusShown.map(function (k) {
           return '<tr class="click" tabindex="0" data-href="' + esc(api.itemsHref({ status: k })) + '"><td><span class="status-chip">' + api.sq(k, true) + esc(api.SL[k]) + '</span></td><td class="num">' + num(api.P[k] || 0) + '</td></tr>';
-        }).join('') + '</table>' + manualProgress()) +
-      panel('span-12', L.navPaths, L.startPathsSub, PATHS.length ? '#/paths' : '', pathPreview()) +
-      timelinePanel() +
+        }).join('') + '</table>') +
+      panel('span-12', L.navPaths, L.startPathsSub, '', queryLinks()) +
       panel('span-12', L.areas, L.startAreasSub, '#/areas', areaRanking()) +
       panel('span-12', L.topItems, L.topItemsSub, api.itemsHref({ status: 'fail' }), api.itemTable(top, false)) + '</div>';
     api.setList(top.map(function (f) { return f.id; }));
+  }
+
+  // ------------------------------------------------------------ privileged groups and their members
+
+  /* the value that is the safe one: shown green, the other one red */
+  var SAFE = { enabled: true, active: true, passwordNeverExpires: false, lockedOut: false, smartCardRequired: true, serviceAccount: false, cannotBeDelegated: true, protectedUser: true, privileged: false, noPreAuthentication: false, reversibleEncryption: false };
+
+  /* the text of a value */
+  function cellText(type, v) { return v == null || v === '' ? '–' : type === 'flag' ? (v ? L.yes : L.no) : type === 'date' ? accDate(v) : type === 'num' ? num(v) : String(v); }
+  function flagClass(key, v) { return v == null ? '' : v === SAFE[key] ? ' good' : ' bad'; }
+
+  /* a table with search, sort and export. column: { key, type: name, num, date, flag or text }; link(row): the address behind the first cell, if it has one */
+  function grid(el, id, title, columns, rows, link, none) {
+    var state = { q: '', sort: 0, dir: 1, shown: 200 }, list = rows;
+    function text(c, v) { return cellText(c.type, v); }
+    el.innerHTML = '<div class="filters" role="search"><input type="search" placeholder="' + esc(L.pgSearch) + '" aria-label="' + esc(L.pgSearch) + '"></div>' +
+      '<div class="export-bar"><span class="lbl">' + esc(L.export) + '</span>' + ADSSExport.formats.map(function (x) {
+        return '<button type="button" class="toggle" data-grid-export="' + x + '">' + (x === 'md' ? 'Markdown' : x.toUpperCase()) + '</button>';
+      }).join('') + '</div><p class="result-count" aria-live="polite"></p><section class="panel grid-scroll"></section>';
+    function draw() {
+      el.querySelector('.result-count').textContent = L.pgShown.replace('{0}', num(list.length)).replace('{1}', num(rows.length));
+      el.querySelector('.grid-scroll').innerHTML = !list.length ? '<p class="empty">' + esc(rows.length ? L.accNoMatch : none || L.pgNone) + '</p>' :
+        '<table class="data-table pg-table"><thead><tr>' + columns.map(function (c, i) {
+          var on = state.sort === i;
+          return '<th class="' + c.type + '" aria-sort="' + (on ? (state.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" class="link-btn" style="color:inherit" data-grid-sort="' + i + '"' +
+            ' title="' + esc(L['pgt_' + c.key] || '') + '"' + '>' + esc(c.label || L['pg_' + c.key]) + (on ? (state.dir > 0 ? ' ↑' : ' ↓') : '') + '</button></th>';
+        }).join('') + '</tr></thead><tbody>' + list.slice(0, state.shown).map(function (r) {
+          return '<tr>' + columns.map(function (c, i) {
+            var v = text(c, r[i]), to = i === 0 && link(r);
+            return '<td data-label="' + esc(c.label || L['pg_' + c.key]) + '" class="' + c.type + (c.type === 'flag' ? flagClass(c.key, r[i]) : '') + '">' + (to ? '<a href="' + esc(to) + '">' + esc(v) + '</a>' : esc(v)) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table>' + (list.length > state.shown ? '<p style="margin-top:14px"><button type="button" class="toggle" data-grid-more>' + esc(L.accMore) + ' (' + num(state.shown) + ' / ' + num(list.length) + ')</button></p>' : '');
+    }
+    function update() {
+      var needle = state.q.trim().toLowerCase(), at = state.sort, kind = columns[at].type;
+      list = rows.filter(function (r) { return !needle || columns.some(function (c, i) { return c.type !== 'flag' && text(c, r[i]).toLowerCase().indexOf(needle) >= 0; }); });
+      list = list.slice().sort(function (x, y) {
+        var a = x[at], b = y[at];
+        return (kind === 'name' || kind === 'text' ? String(a || '').localeCompare(String(b || ''), M.language) : kind === 'date' ? ((a || '') < (b || '') ? -1 : (a || '') > (b || '') ? 1 : 0) : Number(a) - Number(b)) * state.dir;
+      });
+      draw();
+    }
+    el.addEventListener('input', function (e) { if (e.target.type === 'search') { state.q = e.target.value; state.shown = 200; update(); } });
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) { return; }
+      if (b.hasAttribute('data-grid-more')) { state.shown += 200; draw(); return; }
+      var format = b.getAttribute('data-grid-export'), sort = b.getAttribute('data-grid-sort');
+      if (format) {
+        var out = ADSSExport.buildTable(format, { meta: M, labels: L, exportedAt: new Date().toISOString() }, { id: '', title: title, columns: columns.map(function (c) { return c.label || L['pg_' + c.key]; }),
+          rows: list.map(function (r) { return columns.map(function (c, i) { return text(c, r[i]); }); }), omitted: 0 });
+        api.saveFile(id.replace(/[^A-Za-z0-9._-]+/g, '_') + '.' + out.ext, out.content, out.mime);
+      } else if (sort != null) {
+        state.dir = state.sort === Number(sort) ? -state.dir : columns[sort].type === 'name' || columns[sort].type === 'text' ? 1 : -1;
+        state.sort = Number(sort);
+        update();
+        el.querySelector('[data-grid-sort="' + sort + '"]').focus();
+      }
+    });
+    update();
+  }
+
+  /* every user of the groups once */
+  function allMembers(groups) {
+    var seen = {};
+    groups.forEach(function (g) { g.rows.forEach(function (r) { seen['$' + String(r[0]).toLowerCase()] = r; }); });
+    return Object.keys(seen).map(function (k) { return seen[k]; });
+  }
+
+  /* the privileged groups and the service accounts; a click on a name opens a window: the members of the group (?group=, * for all groups) or the attributes of the account (?account=) */
+  function viewPrivileged(params) {
+    var G = ACC && ACC.groups, main = api.main();
+    if (!G) { api.go('overview'); return; }
+    var all = allMembers(G.groups), at = {};
+    G.columns.forEach(function (c, i) { at[c] = i; });
+    var S = ACC.services;
+    var address = function (key, name) { var q = new URLSearchParams(); if (name) { q.set(key, name); } return q; };
+    var hrefOf = function (name) { return api.hrefWith('privileged', address('group', name)); };
+    api.setList([]);
+
+    function open(name) {
+      var group = G.groups.filter(function (g) { return g.name === name; })[0] || (name === '*' ? { name: L.pgAll, rows: all, nested: [], computers: [], external: 0 } : null);
+      if (!group) { return; }
+      var facts = [[L.pgNested, group.nested.join(', ')], [L.pgComputers, group.computers.join(', ')], [L.pgExternal, group.external ? num(group.external) : '']].filter(function (f) { return f[1]; });
+      var box = openWindow(group.name, facts.map(function (f) { return '<p class="acc-info"><b>' + esc(f[0]) + ':</b> ' + esc(f[1]) + '</p>'; }).join('') + '<div class="pg-members"></div>', address('group', name));
+      grid(box.querySelector('.pg-members'), group.name, group.name, G.columns.map(function (c) {
+        return { key: c, type: c === 'name' ? 'name' : c === 'distinguishedName' ? 'text' : SAFE[c] === undefined ? 'date' : 'flag' };
+      }), group.rows, function () { return ''; });
+    }
+
+    function openAccount(name) {
+      var a = S && S.accounts.filter(function (x) { return x.name === name; })[0];
+      if (!a) { return; }
+      openWindow(a.name, '<dl class="pg-facts">' + Object.keys(a).filter(function (k) { return k !== 'name'; }).map(function (k) {
+        var v = a[k], type = SAFE[k] !== undefined ? 'flag' : k === 'created' || k === 'lastLogon' || k === 'passwordLastSet' ? 'date' : 'text';
+        return '<div><dt>' + esc(L['pg_' + k]) + '</dt><dd class="' + type + (type === 'flag' ? flagClass(k, v) : '') + '">' + (Array.isArray(v) ? v.map(esc).join('<br>') || '–' : esc(cellText(type, v))) + '</dd></div>';
+      }).join('') + '</dl>', address('account', name));
+    }
+
+    function openWindow(title, body, params) {
+      // the browser keeps the focus inside, closes with Esc and gives the focus back
+      var box = document.createElement('dialog');
+      box.className = 'pg-dialog';
+      box.setAttribute('aria-labelledby', 'pg-title');
+      box.innerHTML = '<header><h2 id="pg-title">' + esc(title) + '</h2><button type="button" class="pg-close" aria-label="' + esc(L.close) + '">×</button></header><div class="pg-body">' +
+        body + '</div>';
+      main.appendChild(box);
+      box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.pg-close')) { box.close(); } });
+      box.addEventListener('close', function () { box.remove(); api.replace('privileged', address()); });
+      box.showModal();
+      api.replace('privileged', params);
+      return box;
+    }
+
+    var count = function (rows, test) { return rows.filter(test).length; };
+    var is = function (key, value) { return function (r) { return r[at[key]] === value; }; };
+    main.innerHTML = api.head(M.profileTitle, L.navPrivileged, api.metaRight()) + '<h2 class="pg-heading">' + esc(L.pgBuiltIn) + '</h2><p class="lead">' + esc(G.lead) + '</p>' + (G.note ? '<p class="acc-note">' + esc(G.note) + '</p>' : '') +
+      '<div id="pg-page"><div id="pg-grid"></div><p style="margin-top:14px"><a class="link-btn" href="' + esc(hrefOf('*')) + '">' + esc(L.pgAll) + ' (' + num(all.length) + ') →</a></p>' +
+      (S ? '<h2 class="pg-heading">' + esc(L.pgServices) + '</h2><p class="lead">' + esc(S.lead) + '</p>' + (S.note ? '<p class="acc-note">' + esc(S.note) + '</p>' : '') + '<div id="pg-services"></div>' : '') + '</div>';
+    grid(document.getElementById('pg-grid'), L.pgBuiltIn, L.pgBuiltIn,
+      [{ key: 'group', type: 'name', label: L.pgGroup }].concat(['total', 'nEnabled', 'nDisabled', 'nInactive', 'passwordNeverExpires', 'smartCardRequired', 'serviceAccount', 'nDelegable', 'external', 'nProtected'].map(function (k) { return { key: k, type: 'num' }; })),
+      G.groups.map(function (g) {
+        var r = g.rows;
+        return [g.name, r.length, count(r, is('enabled', true)), count(r, is('enabled', false)), count(r, function (m) { return m[at.enabled] && !m[at.active]; }), count(r, is('passwordNeverExpires', true)),
+          count(r, is('smartCardRequired', true)), count(r, is('serviceAccount', true)), count(r, is('cannotBeDelegated', false)), g.external, count(r, is('protectedUser', true)),
+          r.length + g.nested.length + g.computers.length + g.external];
+      }), function (r) { return r[11] ? hrefOf(r[0]) : ''; });
+    if (S) {
+      var fields = ['name', 'type', 'recognizedBy', 'enabled', 'active', 'privileged', 'passwordNeverExpires', 'passwordLastSet', 'lastLogon', 'encryption', 'delegation'];
+      grid(document.getElementById('pg-services'), L.pgServices, L.pgServices, fields.map(function (c) {
+        return { key: c, type: c === 'name' ? 'name' : SAFE[c] !== undefined ? 'flag' : c === 'passwordLastSet' || c === 'lastLogon' ? 'date' : 'text' };
+      }), S.accounts.map(function (a) { return fields.map(function (c) { return a[c]; }); }), function (r) { return api.hrefWith('privileged', address('account', r[0])); }, L.pgNoServices);
+    }
+    document.getElementById('pg-page').addEventListener('click', function (e) {
+      var a = e.target.closest('a[href*="privileged?"]');
+      if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openFrom(new URLSearchParams(a.getAttribute('href').split('?')[1])); }
+    });
+    function openFrom(q) { if (q.get('group')) { open(q.get('group')); } else if (q.get('account')) { openAccount(q.get('account')); } }
+    openFrom(params);
   }
 
   // ------------------------------------------------------------ user and computer accounts
@@ -305,13 +351,13 @@ ADSSDashboardModules.push(function (api) {
       var list = [];
       var label = function (c) { return c === 'flags' ? L.accFlags : L['acc' + api.cap(c)]; };
       var isDate = function (c) { return c === 'lastLogon' || c === 'passwordLastSet' || c === 'created'; };
-      var small = function (c) { return c === 'passwordLastSet' || c === 'created' || c === 'location' ? 'hide-sm' : ''; };
+      var small = function (c) { return c === 'created' || c === 'location' ? 'hide-sm' : ''; };
       var kpi = function (name, value, key) {
         return '<a class="kpi" href="' + esc(api.hrefWith(kind, new URLSearchParams(key ? { flags: key } : {}))) + '"><div class="k">' + esc(name) + '</div><div class="v' + (key && flagOf[key].risk && value ? ' crit' : '') + '">' + num(value) + '</div></a>';
       };
       var main = api.main();
       main.innerHTML = api.head(M.profileTitle, title, api.metaRight()) + '<p class="lead">' + esc(A.lead) + '</p>' + (A.note ? '<p class="acc-note">' + esc(A.note) + '</p>' : '') +
-        '<section class="panel" style="margin-bottom:18px"><div class="kpis flat">' + kpi(L.accTotal, A.total) + '<div class="kpi static"><div class="k">' + esc(L.accEnabled) + '</div><div class="v">' + num(A.enabled) + '</div></div>' +
+        '<section class="panel" style="margin-bottom:18px"><div class="kpis flat">' + kpi(L.accTotal, A.total) + (flagOf.enabled ? '' : '<div class="kpi static"><div class="k">' + esc(L.accEnabled) + '</div><div class="v">' + num(A.enabled) + '</div></div>') +
         tiles.map(function (k) { return kpi(flagOf[k].label, flagOf[k].count, k); }).join('') + '</div></section>' +
         '<div class="filters" role="search"><input type="search" id="a-q" placeholder="' + esc(L.accSearch) + '" aria-label="' + esc(L.accSearch) + '" value="' + esc(state.q) + '">' +
         '<button type="button" class="toggle" id="a-reset">' + esc(L.resetFilters) + '</button></div>' +
@@ -395,24 +441,27 @@ ADSSDashboardModules.push(function (api) {
   // ------------------------------------------------------------ hooks
 
   return {
-    icons: { users: '<circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c.6-3.4 3-5 6.5-5s5.9 1.6 6.5 5"/>', computers: '<path d="M3 4h14v9H3zM7 17h6M10 13v4"/>', paths: '<circle cx="4" cy="15" r="2"/><circle cx="16" cy="5" r="2"/><path d="M5.5 13.5L9 10h2l3.5-3.5"/>' },
+    icons: { privileged: '<path d="M10 2.5l6 2.3v4.4c0 4-2.5 6.8-6 8.3-3.5-1.500-6-4.300-6-8.300V4.800z"/><path d="M7.500 10l1.800 1.800 3.400-3.600"/>', users: '<circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c.6-3.4 3-5 6.5-5s5.9 1.6 6.5 5"/>', computers: '<path d="M3 4h14v9H3zM7 17h6M10 13v4"/>', paths: '<circle cx="4" cy="15" r="2"/><circle cx="16" cy="5" r="2"/><path d="M5.5 13.5L9 10h2l3.5-3.5"/>' },
     nav: function () {
-      return (ACC ? api.navItem('users', 'users', L.navUsers, num(ACC.users.total)) + api.navItem('computers', 'computers', L.navComputers, num(ACC.computers.total)) : '') + (AD.pathCheck ? api.navItem('paths', 'paths', L.navPaths, '') : '');
+      return (ACC ? api.navItem('users', 'users', L.navUsers, num(ACC.users.total)) + api.navItem('computers', 'computers', L.navComputers, num(ACC.computers.total)) : '') +
+        (ACC && ACC.groups ? api.navItem('privileged', 'privileged', L.navPrivileged, num(allMembers(ACC.groups.groups).length)) : '') + (AD.pathCheck ? api.navItem('paths', 'paths', L.navPaths, '') : '');
     },
-    views: { paths: viewPaths, users: viewAccounts('users', L.navUsers, ['inactive', 'passwordNotRequired', 'passwordNeverExpires', 'disabled']),
-      computers: viewAccounts('computers', L.navComputers, ['inactive', 'passwordNotRequired', 'unsupportedSystem', 'disabled']) },
+    views: { paths: viewPaths, privileged: viewPrivileged, users: viewAccounts('users', L.navUsers, ['enabled', 'disabled', 'active', 'inactive', 'accessDenied', 'lockedOut', 'passwordNeverExpires', 'sidHistory', 'badPrimaryGroup', 'passwordNotRequired', 'desEnabled', 'unconstrainedDelegation', 'unconstrainedDelegationDisabled', 'reversibleEncryption']),
+      computers: viewAccounts('computers', L.navComputers, ['enabled', 'disabled', 'active', 'inactive', 'accessDenied', 'sidHistory', 'badPrimaryGroup', 'unconstrainedDelegation', 'unconstrainedDelegationDisabled', 'reversibleEncryption']) },
     overview: viewStart,
-    titles: { paths: L.navPaths, users: L.navUsers, computers: L.navComputers },
+    areaExtra: areaPaths,
+    titles: { paths: L.navPaths, privileged: L.navPrivileged, users: L.navUsers, computers: L.navComputers },
     planKpi: function () {
       return AD.pathCheck ? '<a class="kpi" href="#/paths"><div class="k">' + esc(L.navPaths) + '</div><div class="v' + (PATHS.length ? ' crit' : '') + '">' + PATHS.length + '</div></a>' : '';
     },
     /* the first affected objects under the summary of a finding */
     rowDetail: function (f) {
+      if (f.path != null) { return '<p class="desc">' + esc(f.summary) + '</p>' + chain(PATHS[f.path]); }
       var details = (f.details || []).slice(0, 3).map(esc).join('<br>');
       var more = (f.details || []).length + (f.moreDetails || 0) - 3;
       return '<p class="desc">' + esc(f.summary) + '</p>' + (details ? '<p class="desc mono" style="font-size:12px">' + details + (more > 0 ? '<br>… +' + more : '') + '</p>' : '');
     },
-    rowFacts: function (f) { return f.affected ? '<span>' + esc(cnt(f.affected, 'nObjects')) + '</span>' : ''; },
+    rowFacts: function (f) { return f.path != null ? '<span>' + esc(cnt(PATHS[f.path].length, 'steps')) + '</span>' : f.affected ? '<span>' + esc(cnt(f.affected, 'nObjects')) + '</span>' : ''; },
     column: { key: 'objects', label: L.objects, cls: 'num hide-sm', cell: function (f) { return f.affected ? num(f.affected) : '–'; }, sort: function (f) { return -(f.affected || 0); } },
     hay: function (f) { return (f.category || '') + ' ' + (f.details || []).join(' '); },
     drawerScore: function (f) { return f.cvss > 0 ? '<span class="pill">CVSS ' + Number(f.cvss).toFixed(1) + '</span>' : ''; },
@@ -429,9 +478,8 @@ ADSSDashboardModules.push(function (api) {
             (objects.more > 0 ? '<p class="obj-more">… ' + esc(cnt(objects.more, 'moreInJson')) + '</p>' : '') +
           (nameCount(f) ? '<p style="margin-top:8px"><button type="button" class="link-btn" data-dr-tab="objects">' + esc(L.showNames.replace('{0}', num(nameCount(f)))) + ' →</button></p>' : '');
       }
-      if (f.id === PATH_ID && PATHS.length) {
-        html += '<div class="k">' + esc(L.navPaths) + ' (' + PATHS.length + ')</div>' + PATHS.slice(0, 5).map(pathRow).join('') +
-          '<p style="margin-top:8px"><a class="link-btn" href="#/paths">' + esc(L.showAll) + ' →</a></p>';
+      if (f.path != null) {
+        html += '<div class="k">' + esc(L.pathOne) + '</div><p>' + chain(PATHS[f.path]) + '</p><p style="margin-top:8px"><a class="link-btn" href="' + esc(pathHref(PATHS[f.path])) + '">' + esc(L.pathOpen) + ' →</a></p>';
       }
       if (f.riskHtml) { html += '<div class="k">' + esc(passed ? L.riskIfDeviates : L.risk) + '</div><div class="md">' + f.riskHtml + '</div>'; }
       if (f.collectionNoteHtml) { html += '<div class="k">' + esc(L.collectionNote) + '</div><div class="md">' + f.collectionNoteHtml + '</div>'; }

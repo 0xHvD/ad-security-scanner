@@ -53,7 +53,7 @@ public sealed class ReportContentTests : IDisposable
         var de = Build(Input(), "de").Method;
         Assert.Equal(new[] { "Vorbereitung", "Datenerhebung", "Analyse", "Bewertung", "Bericht" }, de.Steps.Select(s => s.Title));
         Assert.Equal("Festlegung von Domäne und Prüfkonto; Abstimmung mit dem SOC", de.Steps[0].Text);
-        Assert.Equal("Befunde, Maßnahmenplan und manuelle Prüfpunkte", de.Steps[4].Text);
+        Assert.Equal("Befunde und Maßnahmenplan", de.Steps[4].Text);
         // one line per display status: a warning is not met and a partly assessed check is rated by its outcome, so neither has a line
         Assert.Equal(new[] { "pass", "fail", "accepted", "manual", "notAssessable", "notApplicable" }, de.Scale.Select(s => s.Status));
         Assert.Equal("Anforderung vollständig umgesetzt.", de.Scale[0].Text);
@@ -84,8 +84,8 @@ public sealed class ReportContentTests : IDisposable
         Assert.Equal("CVSS-gewichteter Index je Prüfgebiet und gesamt", Build(Input(), "de").Method.Steps[3].Text);
         Assert.Equal("CVSS weighted index per audit area and overall", Build(Input(), "en").Method.Steps[3].Text);
         var advanced = Input(new[] { F("AD-0501"), F("ad-1301") });
-        Assert.Equal("CVSS-gewichteter Index je Prüfgebiet und gesamt, Angriffspfade zu Tier 0", Build(advanced, "de").Method.Steps[3].Text);
-        Assert.Equal("CVSS weighted index per audit area and overall, attack paths to Tier 0", Build(advanced, "en").Method.Steps[3].Text);
+        Assert.Equal("CVSS-gewichteter Index je Prüfgebiet und gesamt, Angriffspfade zur Domänenübernahme", Build(advanced, "de").Method.Steps[3].Text);
+        Assert.Equal("CVSS weighted index per audit area and overall, attack paths to domain takeover", Build(advanced, "en").Method.Steps[3].Text);
     }
 
     [Fact]
@@ -244,12 +244,11 @@ public sealed class ReportContentTests : IDisposable
     }
 
     [Fact]
-    public void The_plan_lead_names_the_index_of_today_and_the_manual_review_lead_is_one_sentence()
+    public void The_plan_lead_has_no_forecast_and_the_manual_review_lead_is_one_sentence()
     {
-        Assert.EndsWith("Der Index nach jedem Paket zeigt die Wirkung (heute 62).", Build(Input(indexNow: 62), "de").PlanLead);
         Assert.StartsWith("Die offenen Befunde sind zu Arbeitspaketen mit gemeinsamer Ursache zusammengefasst", Build(Input(), "de").PlanLead);
         Assert.Equal("The open findings are grouped into work packages with a common cause and ordered in three phases: first the paths to domain takeover, then the attack surface, "
-                     + "finally hardening and operations. The index after each package shows the effect (today 49).", Build(Input(), "en").PlanLead);
+                     + "finally hardening and operations.", Build(Input(), "en").PlanLead);
         Assert.Equal("Konzepte, Prozesse und der installierte Patch-Stand sind im Verzeichnis nicht sichtbar.", Build(Input(), "de").ManualReviewLead);
         Assert.Equal("Concepts, processes and the installed patch level are not visible in the directory.", Build(Input(), "en").ManualReviewLead);
     }
@@ -258,18 +257,18 @@ public sealed class ReportContentTests : IDisposable
     public void The_attack_path_texts_are_written()
     {
         var de = Build(Input(), "de").AttackPaths;
-        Assert.Equal("Angriffspfade zu Tier 0", de.Title);
-        Assert.StartsWith("Kürzeste Wege von Konten und Gruppen außerhalb von Tier 0 zu Tier 0", de.Lead);
-        Assert.Equal("Tier 0", de.Target);
+        Assert.Equal("Angriffspfade zur Domänenübernahme", de.Title);
+        Assert.StartsWith("Kürzeste Wege von nicht privilegierten Konten und Gruppen zu einem Objekt", de.Lead);
+        Assert.Equal("Domänenübernahme", de.Target);
         Assert.Equal("jedes Konto der Domäne", de.BroadEntry);
-        Assert.Equal("Die Angriffspfadanalyse hat keinen Pfad zu Tier 0 gefunden.", de.None);
+        Assert.Equal("Die Angriffspfadanalyse hat keinen Pfad zur Domänenübernahme gefunden.", de.None);
         Assert.Equal("Die Angriffspfadanalyse wurde nicht ausgeführt.", de.NotRun);
         var en = Build(Input(), "en").AttackPaths;
-        Assert.Equal("Attack paths to Tier 0", en.Title);
+        Assert.Equal("Attack paths to domain takeover", en.Title);
         Assert.EndsWith("Each step is a permission or membership an attacker can abuse.", en.Lead);
-        Assert.Equal("Tier 0", en.Target);
+        Assert.Equal("domain takeover", en.Target);
         Assert.Equal("every account of the domain", en.BroadEntry);
-        Assert.Equal("The attack path analysis found no path to Tier 0.", en.None);
+        Assert.Equal("The attack path analysis found no path to domain takeover.", en.None);
         Assert.Equal("The attack path analysis was not run.", en.NotRun);
     }
 
@@ -302,7 +301,7 @@ public sealed class ReportContentTests : IDisposable
         Assert.Equal(language == "de" ? $"{findings.Count} automatisierte Checks in {areas} Prüfgebieten" : $"{findings.Count} automated checks in {areas} audit areas",
             steps[2].GetProperty("text").GetString());
         Assert.Contains(findings, f => f.GetProperty("id").GetString() == "AD-1301");
-        Assert.Contains("Tier 0", steps[3].GetProperty("text").GetString());
+        Assert.Contains(language == "de" ? "Domänenübernahme" : "domain takeover", steps[3].GetProperty("text").GetString());
 
         // the collective notes (notes[], key "collective") quote the summaries as they are written to the file
         Assert.False(content.TryGetProperty("collectiveNotes", out _));
@@ -330,8 +329,6 @@ public sealed class ReportContentTests : IDisposable
         Assert.Equal("Simulation", content.GetProperty("mode").GetString());
         Assert.StartsWith(language == "de" ? $"Der Check bewertet {areas} Prüfgebiete mit {findings.Count} automatisierten Checks." : $"The check rates {areas} audit areas with {findings.Count} automated checks.",
             content.GetProperty("areasLead").GetString());
-        var indexNow = root.GetProperty("actionPlan").GetProperty("scoreNow").GetInt32();
-        Assert.EndsWith(language == "de" ? $"(heute {indexNow})." : $"(today {indexNow}).", content.GetProperty("planLead").GetString());
         Assert.Equal(6, content.GetProperty("attackPaths").EnumerateObject().Count());
     }
 }
