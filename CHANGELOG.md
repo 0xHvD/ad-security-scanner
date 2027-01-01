@@ -2,7 +2,13 @@
 
 All notable changes to the Security Scanner. The version is set in `Directory.Build.props`.
 
-## Unreleased
+## 1.0.0 (pre-release) — 2027-01-01
+
+### Program for Windows
+
+- The release has a ZIP file with the program for 64-bit Windows (x64) and the license texts. A release build has no debug data, so it does not contain the folder names
+  of the computer that built it.
+- `README.md`, `HOW-TO.md` and `--help` describe the index dashboard, the new pages of the dashboard and `--history` with several paths.
 
 ### No leftovers of earlier versions
 
@@ -494,7 +500,7 @@ Each of these findings is now about one subject. The old id keeps the first part
 - New catalog `microsoft-server2022-ms` (313 settings) for member servers; `--benchmark microsoft` now fits a member server of Server 2022.
 - An action plan package that the local Group Policy overrides no longer names a Group Policy object (`gpo`).
 
-## 1.0.0 — 2026-12-24
+## Before the first release — 2026-12-24
 
 ### Findings file format 4.0
 

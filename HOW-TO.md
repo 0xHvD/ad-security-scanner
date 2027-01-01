@@ -3,11 +3,22 @@
 Every option with examples. For an overview of the tool see [`README.md`](README.md).
 
 **Contents:** [Starting the program](#starting-the-program) · [Start menu](#start-menu) · [Options](#options) · [Combining options](#combining-options) ·
-[Typical tasks](#typical-tasks) · [Exit codes](#exit-codes) · [Troubleshooting](#troubleshooting)
+[Dashboard](#dashboard) · [Typical tasks](#typical-tasks) · [Exit codes](#exit-codes) · [Troubleshooting](#troubleshooting)
 
 ## Starting the program
 
-### Build the program
+### Download the program
+
+Download `ad-security-scanner-<version>-win-x64.zip` from the [releases](https://github.com/0xHvD/ad-security-scanner/releases) and unpack it on a computer with 64-bit Windows
+(x64) that can reach the domain. The program needs no installation and no .NET.
+
+The program has no digital signature, so Windows may warn before the first start. Compare the checksum of the ZIP file with the one on the release page first:
+
+```powershell
+Get-FileHash .\ad-security-scanner-*-win-x64.zip -Algorithm SHA256
+```
+
+### Build the program yourself
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). This works on Windows, macOS and Linux and writes a program for 64-bit Windows that needs
 no installed .NET:
@@ -24,7 +35,7 @@ The examples use the name `ad-security-scanner`. Replace it with the way you sta
 
 | You have | Write |
 | --- | --- |
-| the published program, PowerShell | `.\ad-security-scanner.exe --simulate` |
+| the program for Windows, PowerShell | `.\ad-security-scanner.exe --simulate` |
 | the source code, any system | `dotnet run --project src/ADSecurityScanner -- --simulate` (the `--` before the options is needed) |
 
 Rules of the command line:
@@ -32,6 +43,7 @@ Rules of the command line:
 - Options are written in lower case. A value follows after a space: `--language de`.
 - Put a value with spaces in quotes: `--customer "Example Ltd"`.
 - The order does not matter.
+- Only `--history` takes several values, with spaces between them.
 - An unknown option or a missing value stops the program with exit code 2 before anything is read.
 
 A run writes these files. `<name>` is `ad-security_<domain>_<yyyyMMdd-HHmm>` in local time, for example `ad-security_corp.local_20261227-1430`, unless `--output` says otherwise.
@@ -41,6 +53,7 @@ A run writes these files. `<name>` is `ad-security_<domain>_<yyyyMMdd-HHmm>` in 
 | `<name>.html` | the dashboard: filter, search, export; opens in every browser, without a network |
 | `<name>.md` | the content of the dashboard in a [machine-readable form](#markdown-file) |
 | `<name>.json` | all results, format 4.0; the other two files are made from it |
+| `<name>-index.html`, `.json`, `.md` | the index dashboard over all scans of the domain, from the second scan on; see [`--history`](#--history-path) |
 
 ### Markdown file
 
@@ -48,7 +61,8 @@ A run writes these files. `<name>` is `ad-security_<domain>_<yyyyMMdd-HHmm>` in 
 texts are in the language of the file.
 
 - The front matter (YAML) has the data of the run: title, date, version, mode.
-- `## <section>`: `posture` (score), `summary`, `areas`, `items`, `plan`, `method` and more; `ad` has the attack paths and the timeline.
+- `## <section>`: `posture` (score), `summary`, `areas`, `items`, `plan`, `method` and more; `ad` has the attack paths, and `accounts`, `certificateTemplates` and
+  `domainInformation` have the lists of the pages with these names.
 - `### <id>`: one entry of a section, for example one check below `## items`.
 - `- <field>: <value>`: one field. Fields without a value are left out. The lines of a longer text start with `>`.
 - Lists of equal rows are tables. A list that is nested too deeply for a heading stands on one line, as JSON.
@@ -75,7 +89,7 @@ Started without any option in a terminal, the program shows its logo, asks for t
 What do you want to do?
   [1] Start the assessment
   [2] Simulation mode (demo data instead of the live directory)  [switched off]
-  [3] Merge earlier findings files into a timeline  [switched off]
+  [3] Choose earlier reports for the index dashboard  [switched off]
   [4] Languages of the findings file  [English]
   [0] Quit the program
 ```
@@ -84,7 +98,7 @@ What do you want to do?
 | --- | --- | --- |
 | 1 | asks for the domain (Enter takes the detected one) and starts | `--domain` |
 | 2 | switches the demo data on or off | `--simulate` |
-| 3 | compares with earlier runs; looks in `reports` and the current folder, otherwise asks for a path | `--history` |
+| 3 | asks for earlier reports or folders, separated by `;`. Only needed when they are not in the folder of the results | `--history` |
 | 4 | one set of files per checked language | `--language` |
 
 All other options exist only on the command line. When the console cannot show the logo, set the variable `ADSECSCAN_ASCII` for a plain heading:
@@ -100,7 +114,7 @@ $env:ADSECSCAN_ASCII = "1"; .\ad-security-scanner.exe
 | [`--domain`](#--domain-name) | [`--output`](#--output-path) | [`--exceptions`](#--exceptions-filejson) | [`--diagnostics`](#--diagnostics) |
 | [`--passive`](#--passive) | [`--language`](#--language-endeendeall) | [`--tracking`](#--tracking-filejson) | [`--help`](#--help) |
 | [`--simulate`](#--simulate) | [`--customer`, `--author`](#--customer-name-and---author-name) | [`--evidence`](#--evidence-filejson) | |
-| [`--data-seed`](#--data-seed-seedjson) | [`--no-report`](#--no-report) | [`--history`](#--history-folder) | |
+| [`--data-seed`](#--data-seed-seedjson) | [`--no-report`](#--no-report) | [`--history`](#--history-path) | |
 | [`--fail-on`](#--fail-on-criticalhighmediumany) | [`--anonymize`](#--anonymize) | | |
 
 ### `--domain <name>`
@@ -150,7 +164,8 @@ ad-security-scanner --simulate --language all
 ### `--passive`
 
 Reads only LDAP and SYSVOL. The program opens no connection to individual servers: no remote registry, no TLS or HTTP probes, no unsigned LDAP bind, no
-replication RPC. Checks that need such a connection are skipped, and the end of the run says how many.
+WMI, no replication RPC. Checks that need such a connection are skipped, and the end of the run says how many. The page "Domain information" then has no last restart
+and no installed updates of the domain controllers.
 
 ```bash
 ad-security-scanner --domain corp.example.com --passive
@@ -217,19 +232,33 @@ ad-security-scanner --simulate --evidence data/sample-evidence.json
 
 All fields: [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 
-### `--history <folder>`
+### `--history <path>`
 
-Compares this run with earlier ones. The start page of the dashboard then shows the index over time and
-which findings are new, fixed or back again, and how many are overdue; the findings file has the details.
+From the second scan of a domain on, the scanner writes an index dashboard (`<name>-index.html`, `.json`, `.md`): the index of every scan, and which findings are new,
+fixed, back again or overdue. Without this option it looks for earlier reports in the folder of the results:
 
 ```bash
-# the first run writes to reports/, the second one compares with it
+# the second run finds the first one in reports/ and writes the index dashboard
 ad-security-scanner --simulate --output reports/
-ad-security-scanner --simulate --history reports --output reports/
+ad-security-scanner --simulate --output reports/
 ```
 
-The value is a folder with findings files (`*.json`), or one such file. Only runs of the same domain and the same mode (live or simulated) are compared; the
-others are listed with the reason. Method: [`docs/TIMELINE.md`](docs/TIMELINE.md).
+Use `--history` when the earlier reports are somewhere else. Then only the given paths are used. Several paths are separated by spaces. A path is a report (JSON or HTML), an index document (JSON or HTML)
+or a folder:
+
+```bash
+# chosen reports
+ad-security-scanner --history january.json february.html
+
+# continue an index document; the older reports are not needed any more
+ad-security-scanner --history ad-security_corp.example.com_20270101-0900-index.html
+
+# all reports of a folder
+ad-security-scanner --history archive
+```
+
+Only runs of the same domain and the same mode (live or simulated) are compared; the others are listed with the reason. The option cannot be combined with
+`--anonymize`. Method: [`docs/TIMELINE.md`](docs/TIMELINE.md).
 
 ### `--customer <name>` and `--author <name>`
 
@@ -243,7 +272,7 @@ They cannot be combined with `--no-report`.
 
 ### `--no-report`
 
-Writes the findings file only, without the dashboard and its Markdown file.
+Writes the findings file only, without the dashboard, its Markdown file and the index dashboard.
 
 ```bash
 ad-security-scanner --simulate --no-report --output results/corp.json
@@ -251,7 +280,7 @@ ad-security-scanner --simulate --no-report --output results/corp.json
 
 ### `--fail-on critical|high|medium|any`
 
-Ends with exit code 4 when a finding of at least that severity is open. Accepted risks (`--exceptions`) and checks that could not be assessed do not count. Without
+Ends with exit code 4 when a finding of at least that severity is open. A check that ends with a warning counts as open too. Accepted risks (`--exceptions`) and checks that could not be assessed do not count. Without
 the option, findings do not change the exit code. The files are written in any case.
 
 ```bash
@@ -267,7 +296,8 @@ contains `anonymous` instead of the domain.
 ad-security-scanner --simulate --anonymize --output results/anonymous.json
 ```
 
-A name that you give yourself, with `--customer` or in the file name, is not replaced. Check the files before you share them.
+A name that you give yourself, with `--customer` or in the file name, is not replaced. Check the files before you share them. An anonymized run has no domain name to
+compare: it writes no index dashboard and cannot be combined with `--history`.
 
 ### `--simulate`
 
@@ -315,10 +345,28 @@ ad-security-scanner --help
 | Combination | Result |
 | --- | --- |
 | `--no-report` with `--customer` or `--author` | error, exit code 2 |
+| `--history` with `--anonymize` | error, exit code 2 |
+| `--history` with `--no-report` | the findings file has the comparison, but there is no index dashboard |
 | `--data-seed` without `--simulate` | the seed is ignored, the run is live |
 | `--diagnostics` with output options | the output options have no effect |
 | `--passive` with `--simulate` | works, and shows which checks a passive run skips |
 | `--exceptions`, `--tracking`, `--evidence`, `--history` | can all be used in one run |
+
+## Dashboard
+
+`<name>.html` opens in every browser. These are its pages:
+
+| Page | Content |
+| --- | --- |
+| Overview | index and grade, the first work packages, attack paths, the audit areas with their open findings |
+| Audit areas | the 13 areas with their grade and findings; the area of the certificate services also lists the active templates |
+| All findings | every check, with filter, search and export |
+| User accounts, Computer accounts | every account of the domain, with marks such as *inactive* as filters |
+| Privileged accounts | built-in privileged groups with all their users, and the service accounts |
+| Attack paths | interactive graph with ten ready-made queries ([`docs/ATTACK-PATHS.md`](docs/ATTACK-PATHS.md)) |
+| Action plan | open findings as work packages ([`docs/ACTION-PLAN.md`](docs/ACTION-PLAN.md)) |
+| Domain information | facts about the domain, the forest and their services. A grey tab has no data and says why |
+| Method & info | how the index is computed, and the data of the run |
 
 ## Typical tasks
 
@@ -336,19 +384,20 @@ ad-security-scanner --help
 ad-security-scanner --domain corp.example.com --language en,de --customer "Example Ltd" --author "Jane Doe" --output results/
 ```
 
-**Monthly run with timeline, accepted risks and status:**
+**Monthly run with index dashboard, accepted risks and status.** Keep the reports in one folder, then every run finds the earlier ones:
 
 ```bash
-ad-security-scanner --domain corp.example.com --language en --history reports --exceptions exceptions.json --tracking tracking.json --output reports/
+ad-security-scanner --domain corp.example.com --language en --exceptions exceptions.json --tracking tracking.json --output reports/
 ```
 
 **Scheduled task that reacts to the result (PowerShell):**
 
 ```powershell
-.\ad-security-scanner.exe --domain corp.example.com --language en --output C:\assessment\
+.\ad-security-scanner.exe --domain corp.example.com --language en --fail-on high --output C:\assessment\
 switch ($LASTEXITCODE) {
     0 { "Done" }
     3 { "Done, but too little could be read for a grade: check the rights" }
+    4 { "Done, findings of severity high or critical are open" }
     default { "Failed with exit code $LASTEXITCODE" }
 }
 ```
@@ -363,17 +412,18 @@ switch ($LASTEXITCODE) {
 | 3 | done, but too little could be assessed for a grade |
 | 4 | done, and `--fail-on` found open findings |
 
-Without `--fail-on`, findings do not change the exit code.
+Without `--fail-on`, findings do not change the exit code. Code 3 comes before code 4: without a grade, `--fail-on` is not evaluated.
 
 ## Troubleshooting
 
 | Message or symptom | What to do |
 | --- | --- |
-| `You must install or update .NET to run this application` | only a newer .NET than 10 is installed: set `DOTNET_ROLL_FORWARD=LatestMajor` (PowerShell: `$env:DOTNET_ROLL_FORWARD = "LatestMajor"`), or use the published program |
+| `You must install or update .NET to run this application` | only a newer .NET than 10 is installed: set `DOTNET_ROLL_FORWARD=LatestMajor` (PowerShell: `$env:DOTNET_ROLL_FORWARD = "LatestMajor"`), or use the [program for Windows](#download-the-program) |
 | `Live collection needs Windows` | run it on Windows, or add `--simulate` |
 | `Unknown option '...'` | check the spelling; options are written in lower case |
 | `Option '...' needs a value` | the value is missing, or it starts with `--` |
 | Exit code 3, many checks *not applicable* | run `--diagnostics` and compare with [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md) |
 | `SACL of '...' not readable` | the account lacks the security privilege; the auditing checks then say so |
 | The logo shows wrong characters | set `ADSECSCAN_ASCII`, see [Start menu](#start-menu) |
-| `The history folder '...' was not found` | the path must exist before the run |
+| `The earlier report or folder '...' was not found` | a path after `--history` does not exist |
+| `None of the given reports can be compared with this run` | the reports are of another domain or mode, or not older than this run; the warnings above the message name the reason |

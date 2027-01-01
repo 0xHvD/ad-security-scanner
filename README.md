@@ -22,13 +22,15 @@
 ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝
 ```
 
-The scanner reads a domain through LDAP and SYSVOL, rates what it finds and writes three files. It changes nothing in the directory, and the
-dashboard needs no network and no other tool.
+The scanner reads a domain through LDAP and SYSVOL, asks domain controllers and certification authorities for what the directory does not hold, rates
+what it finds and writes three files. It changes nothing in the directory, and the dashboard needs no network and no other tool.
 
 ```text
 ad-security-scanner  ──►  *.json  ──►  *.html   dashboard: filter, search, export
                                   ──►  *.md     the same content, machine-readable
 ```
+
+From the second scan of a domain on, it also writes an index dashboard that shows whether the domain gets better.
 
 > [!IMPORTANT]
 > This is a pre-release. The checks are tested against simulated data; the live collectors are **not yet fully verified** on real domains.
@@ -52,6 +54,9 @@ ad-security-scanner  ──►  *.json  ──►  *.html   dashboard: filter, s
 - **Index dashboard**: from the second scan of a domain on, a document of its own shows the measured index over all scans and what is new, fixed, back again or overdue.
 - **Accepted risks and status**: record decisions and planned fixes in JSON files next to the scan.
 - **All accounts**: lists of every user and computer account, with inactive ones, passwords that may be empty and more as filters.
+- **Privileged and service accounts**: the built-in privileged groups with all direct and nested users, and the service accounts with their attributes.
+- **Domain information**: domain, forest, trusts, domain controllers, backup, DNS, DHCP, AD CS, Entra Connect, AD FS, Exchange, Configuration Manager, WSUS and event forwarding on one page.
+- **Certificate templates**: all active templates with purposes, enrollment rights and key size.
 - **For automation**: `--fail-on` sets the exit code when findings are open.
 - **Passive mode**: LDAP and SYSVOL only, no connection to individual servers.
 - **Anonymization**: pseudonyms for account, computer and domain names.
@@ -61,25 +66,22 @@ ad-security-scanner  ──►  *.json  ──►  *.html   dashboard: filter, s
 
 ## Quick start
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). Try it on any system, without a domain:
+**On Windows (64-bit, x64):** download the ZIP file from the [releases](https://github.com/0xHvD/ad-security-scanner/releases), unpack it and start the program.
+It needs no installation and no .NET. Without options it opens a menu that asks for everything it needs.
+
+```powershell
+.\ad-security-scanner.exe --simulate --language en   # demo data, no domain needed
+.\ad-security-scanner.exe                            # start menu, for a real domain
+```
+
+**From the source code, on any system:** with the [.NET 10 SDK](https://dotnet.microsoft.com/download) you can try it without a domain. When only a newer .NET than 10 is
+installed, set `DOTNET_ROLL_FORWARD=LatestMajor` first.
 
 ```bash
 dotnet run --project src/ADSecurityScanner -- --simulate --language en
 ```
 
-Open the `*.html` from the folder `reports/`. When only a newer .NET than 10 is installed, set `DOTNET_ROLL_FORWARD=LatestMajor` first. The folder [`example/`](example/README.md) holds the result of such a run.
-
-To assess a real domain, build the single-file program and run it on a Windows computer that can reach the domain:
-
-```bash
-dotnet publish src/ADSecurityScanner -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true -o publish/win-x64
-```
-
-```powershell
-.\ad-security-scanner.exe
-```
-
-`ad-security-scanner.exe` needs no installed .NET. Without options it opens a menu that asks for everything it needs.
+Open the `*.html` from the folder `reports/`. The folder [`example/`](example/README.md) holds the result of such a run. [`docs/Run.md`](docs/Run.md) says how to build the program yourself.
 
 ## Usage
 
@@ -111,7 +113,7 @@ ad-security-scanner --history old.html index.json              # index dashboard
 
 | For | You need |
 | --- | --- |
-| Live assessment | Windows, joined to the domain or able to reach it, and a domain account. A standard user covers most collectors; [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md) lists what needs more. |
+| Live assessment | 64-bit Windows (x64), joined to the domain or able to reach it, and a domain account. A standard user covers most collectors; [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md) lists what needs more. |
 | Simulation | any system that runs .NET 10 |
 | Building | .NET 10 SDK |
 
