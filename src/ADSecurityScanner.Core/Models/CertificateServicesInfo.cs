@@ -71,7 +71,7 @@ public sealed record IssuancePolicyInfo
     public string? WellKnownGroupName { get; init; }
 
     /// <summary>Name of the linked group: the well-known name, otherwise the CN of the DN.</summary>
-    public string? LinkedGroupName => WellKnownGroupName ?? (LinkedGroupDn is null ? null : LinkedGroupDn.Split(',')[0].Replace("CN=", string.Empty, StringComparison.OrdinalIgnoreCase));
+    public string? LinkedGroupName => WellKnownGroupName ?? (LinkedGroupDn is null ? null : DistinguishedName.CommonName(LinkedGroupDn));
 }
 
 /// <summary>

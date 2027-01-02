@@ -58,7 +58,7 @@ public sealed class KerberosTicketPolicyCheck : IHealthCheck
             }
 
             // a negative value, and 0 for service tickets, means "does not expire"
-            if (n < 0 || (n == 0 && name == "maxserviceage"))
+            if (n < 0 || (n == 0 && name is "maxserviceage" or "maxticketage"))
             {
                 warnings.Add($"{label} is unlimited (limit {max} {unit}) via {PolicyValues.Source(value)}");
             }

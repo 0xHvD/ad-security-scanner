@@ -110,4 +110,12 @@ public class FoundBugsTests
         Assert.Equal(new[] { "Administrators", "Backup Operators" }, actions.Select(a => a.GroupName).ToArray());
         Assert.Equal("CONTOSO\\ops", Assert.Single(actions.First().Members));
     }
+
+    [Fact]
+    public void Members_of_a_group_preference_have_their_english_name()
+    {
+        const string xml = """<Groups><Group name="Administratoren"><Properties action="U" groupSid="S-1-5-32-544" groupName="Administratoren"><Members><Member name="X\Domänen-Admins" action="ADD" sid="S-1-5-21-1-2-3-512"/><Member name="X\Domänen-Benutzer" action="ADD" sid="S-1-5-21-1-2-3-513"/><Member name="X\Helpdesk" action="ADD" sid=""/></Members></Properties></Group></Groups>""";
+
+        Assert.Equal(new[] { @"X\Domain Admins", @"X\Domain Users", @"X\Helpdesk" }, Assert.Single(LocalGroupPreferenceParser.Parse(System.Xml.Linq.XDocument.Parse(xml), AdministrativeTier.Tier0)).Members);
+    }
 }

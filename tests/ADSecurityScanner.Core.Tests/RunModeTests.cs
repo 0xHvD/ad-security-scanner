@@ -192,6 +192,34 @@ public class RunModeTests : IDisposable
 
     // ---------------------------------------------------------------- anonymization and output protection
 
+    private sealed class SmallDomain : ForwardingAdapter
+    {
+        private static GroupPolicyObject Policy(string name) => new(Guid.NewGuid(), name, AdministrativeTier.Tier0, Array.Empty<string>(),
+            Array.Empty<GpoPermissionEntry>(), Array.Empty<GpoPermissionEntry>(), Array.Empty<LocalGroupPolicyAction>());
+
+        public override async Task<ExtendedDirectoryInfo> GetExtendedDirectoryInfoAsync(CancellationToken cancellationToken = default) =>
+            await base.GetExtendedDirectoryInfoAsync(cancellationToken) with
+            {
+                OrganizationalUnits = new[] { new OrganizationalUnitInfo { Name = "Server" }, new OrganizationalUnitInfo { Name = "Plant 7" } },
+                Printers = new[] { new PrinterInfo { Name = "PRN-Board" } }
+            };
+
+        public override Task<IReadOnlyCollection<UserAccountInfo>> GetUserAccountsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyCollection<UserAccountInfo>>(new[] { new UserAccountInfo("is", true, false, false, false, null), new UserAccountInfo("anna", true, false, false, false, null), new UserAccountInfo("anna.b", true, false, false, false, null) });
+
+        public override Task<IReadOnlyCollection<GroupPolicyObject>> GetGroupPolicyObjectsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyCollection<GroupPolicyObject>>(new[] { Policy("Default Domain Policy"), Policy("Contoso Baseline") });
+    }
+
+    [Theory]
+    [InlineData("ANNA.B and anna, not annabel or x-anna", "user-0003 and user-0002, not annabel or x-anna")]
+    [InlineData("This is CN=is,OU=Server", "This is CN=user-0001,OU=ou-0001")]
+    [InlineData("Server in Plant 7 prints on PRN-Board", "Server in ou-0002 prints on printer-0001")]
+    [InlineData("Contoso Baseline, Default Domain Policy", "gpo-0001, Default Domain Policy")]
+    [InlineData("anna", "user-0002")]
+    public async Task The_anonymizer_replaces_whole_names_only_and_the_longest_first(string text, string expected) =>
+        Assert.Equal(expected, (await Anonymizer.BuildAsync(new SmallDomain())).Apply(text));
+
     [Fact]
     public async Task The_anonymizer_keeps_names_of_the_operating_system_and_short_names()
     {

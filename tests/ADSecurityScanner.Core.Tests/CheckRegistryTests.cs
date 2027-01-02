@@ -70,7 +70,7 @@ public class CheckRegistryTests
         ["AD-0604"] = (CheckOutcome.Fail, 3),
         ["AD-0301"] = (CheckOutcome.Fail, 7),
         ["AD-0318"] = (CheckOutcome.Warning, 8),
-        ["AD-1103"] = (CheckOutcome.Warning, 5),
+        ["AD-1103"] = (CheckOutcome.Warning, 6),
         ["AD-0610"] = (CheckOutcome.Fail, 2),
         ["AD-0109"] = (CheckOutcome.Fail, 1),
         ["AD-0405"] = (CheckOutcome.Fail, 1),

@@ -48,9 +48,8 @@ internal static class LocalGroupPreferenceParser
             var members = props.Elements("Members")
                 .SelectMany(m => m.Elements("Member"))
                 .Where(m => !string.Equals(m.Attribute("action")?.Value, "REMOVE", StringComparison.OrdinalIgnoreCase))
-                .Select(m => m.Attribute("name")?.Value)
+                .Select(m => WellKnownGroup.EnglishName(m.Attribute("sid")?.Value ?? string.Empty, m.Attribute("name")?.Value ?? string.Empty))
                 .Where(n => !string.IsNullOrWhiteSpace(n))
-                .Select(n => n!)
                 .ToArray();
 
             if (members.Length == 0)

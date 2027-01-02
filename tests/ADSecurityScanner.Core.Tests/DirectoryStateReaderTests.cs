@@ -52,6 +52,38 @@ public class DirectoryStateReaderTests
     public void The_replication_of_sysvol_follows_from_the_objects_of_both_services(int? state, bool dfsr, bool frs, bool? usesDfsr) =>
         Assert.Equal(usesDfsr, SysvolReplicationMode.Evaluate(state, dfsr, frs)?.UsesDfsr);
 
+    [Theory]
+    [InlineData(@"CN=Doe\, Jane,OU=Staff,DC=x", 1, "OU=Staff,DC=x")]
+    [InlineData(@"CN=NTDS Settings,CN=DC1,CN=Servers,CN=Plant\, North,CN=Sites,DC=x", 3, @"CN=Plant\, North,CN=Sites,DC=x")]
+    [InlineData("DC=x", 1, "")]
+    public void A_comma_inside_a_name_does_not_end_it(string dn, int levels, string parent) => Assert.Equal(parent, DistinguishedName.Parent(dn, levels));
+
+    [Theory]
+    [InlineData("S-1-5-21-1-2-3-512", @"CONTOSO\Domänen-Admins", @"CONTOSO\Domain Admins")]
+    [InlineData("S-1-5-32-544", @"VORDEFINIERT\Administratoren", @"BUILTIN\Administrators")]
+    [InlineData("S-1-5-11", @"NT-AUTORITÄT\Authentifizierte Benutzer", @"NT AUTHORITY\Authenticated Users")]
+    [InlineData("S-1-5-21-1-2-3-500", @"CONTOSO\Chef", @"CONTOSO\Chef")]
+    [InlineData("S-1-5-21-1-2-3-1105", @"CONTOSO\Helpdesk", @"CONTOSO\Helpdesk")]
+    [InlineData("S-1-5-21-9-9-9-512", "S-1-5-21-9-9-9-512", "S-1-5-21-9-9-9-512")]
+    public void Built_in_groups_have_their_english_name_in_a_domain_of_any_language(string sid, string name, string expected) =>
+        Assert.Equal(expected, WellKnownGroup.EnglishName(sid, name));
+
+    private sealed class NestedAdmin : ForwardingAdapter
+    {
+        public override Task<IReadOnlyCollection<UserAccountInfo>> GetUserAccountsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyCollection<UserAccountInfo>>(new[] { new UserAccountInfo("nested", true, false, false, false, Now, new[] { "CN=Role,DC=x" }, doNotRequirePreAuthentication: true) });
+
+        public override Task<IReadOnlyCollection<PrivilegedGroupInfo>> GetPrivilegedGroupsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyCollection<PrivilegedGroupInfo>>(new[] { new PrivilegedGroupInfo { Name = "Domain Admins", EffectiveUsers = new[] { new PrivilegedGroupMember { SamAccountName = "nested" } } } });
+    }
+
+    [Fact]
+    public async Task An_administrator_through_a_nested_group_counts_as_tier_0()
+    {
+        Assert.Equal(CheckOutcome.Fail, (await new Core.Checks.AccountSecurity.AsRepRoastableAccountsCheck().ExecuteAsync(Context, new NestedAdmin())).Outcome);
+        Assert.Equal(CheckOutcome.Warning, (await new Core.Checks.PrivilegedAccess.TemporaryAdministratorUsageCheck().ExecuteAsync(Context, new NestedAdmin())).Outcome);
+    }
+
     private static string MetaData(string attribute, string time) =>
         $"<DS_REPL_ATTR_META_DATA>\n\t<pszAttributeName>{attribute}</pszAttributeName>\n\t<ftimeLastOriginatingChange>{time}</ftimeLastOriginatingChange>\n"
         + "\t<pszLastOriginatingDsaDN>CN=NTDS Settings,CN=DC2,CN=Servers,CN=Site,CN=Sites,CN=Configuration,DC=x</pszLastOriginatingDsaDN>\n</DS_REPL_ATTR_META_DATA>\n\0";

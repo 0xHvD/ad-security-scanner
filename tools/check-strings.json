@@ -1033,43 +1033,28 @@
   ]
  },
  {
-  "text": "Failed to count subnets for site {0}: {1}",
+  "text": "The subnets or domain controllers of the sites could not be read: {0}",
   "holes": [
-   "siteName",
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:105"
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:104"
   ]
  },
  {
-  "text": "Failed to count DCs for site {0}: {1}",
-  "holes": [
-   "siteName",
-   "ex.Message"
-  ],
+  "text": "siteObject",
+  "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:155"
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:48",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:48"
   ]
  },
  {
   "text": "msDS-isRODC",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:173",
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:180",
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:180",
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:181"
-  ]
- },
- {
-  "text": "Failed to read the domain controller state of {0}: {1}",
-  "holes": [
-   "serverDn",
-   "ex.Message"
-  ],
-  "where": [
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:187"
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:52",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:53"
   ]
  },
  {
@@ -1078,7 +1063,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:77"
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:86"
   ]
  },
  {
@@ -1130,6 +1115,90 @@
   "where": [
    "src/ADSecurityScanner.Core/Adapters/Helpers/TokenPrivilege.cs:80",
    "src/ADSecurityScanner.Core/Adapters/Helpers/TokenPrivilege.cs:95"
+  ]
+ },
+ {
+  "text": "NT AUTHORITY\\NETWORK",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:12"
+  ]
+ },
+ {
+  "text": "NT AUTHORITY\\INTERACTIVE",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:13"
+  ]
+ },
+ {
+  "text": "NT AUTHORITY\\ANONYMOUS LOGON",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:14"
+  ]
+ },
+ {
+  "text": "NT AUTHORITY\\SELF",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:16"
+  ]
+ },
+ {
+  "text": "BUILTIN\\Users",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:20"
+  ]
+ },
+ {
+  "text": "BUILTIN\\Guests",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:21"
+  ]
+ },
+ {
+  "text": "BUILTIN\\Account Operators",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:22"
+  ]
+ },
+ {
+  "text": "BUILTIN\\Server Operators",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:23"
+  ]
+ },
+ {
+  "text": "BUILTIN\\Print Operators",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:24"
+  ]
+ },
+ {
+  "text": "BUILTIN\\Backup Operators",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:25"
+  ]
+ },
+ {
+  "text": "BUILTIN\\Replicator",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:26"
+  ]
+ },
+ {
+  "text": "BUILTIN\\Pre-Windows 2000 Compatible Access",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:27"
   ]
  },
  {
@@ -1216,8 +1285,8 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1088",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:938",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1002"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:936",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1000"
   ]
  },
  {
@@ -1269,9 +1338,9 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1102",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:978",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1123",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1195"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:976",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1121",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1193"
   ]
  },
  {
@@ -1682,8 +1751,9 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1322",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1209",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1221",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1207",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1219",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:38",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184"
   ]
  },
@@ -1753,7 +1823,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1415",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1599"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1597"
   ]
  },
  {
@@ -1761,7 +1831,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1415",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1600"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1598"
   ]
  },
  {
@@ -1769,7 +1839,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1415",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1601"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1599"
   ]
  },
  {
@@ -1777,7 +1847,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1415",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1602"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1600"
   ]
  },
  {
@@ -1785,7 +1855,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1415",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1603"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1601"
   ]
  },
  {
@@ -1820,7 +1890,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1438",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1401"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1399"
   ]
  },
  {
@@ -1828,7 +1898,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1444",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1402"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1400"
   ]
  },
  {
@@ -1836,7 +1906,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1450",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1403"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1401"
   ]
  },
  {
@@ -1844,7 +1914,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1456",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1404"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1402"
   ]
  },
  {
@@ -1998,7 +2068,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1740",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2179"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2177"
   ]
  },
  {
@@ -2145,7 +2215,7 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1844",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1845",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1849",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:123"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:124"
   ]
  },
  {
@@ -2167,7 +2237,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1846",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:123"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:124"
   ]
  },
  {
@@ -2183,7 +2253,7 @@
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1847",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1848",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:123"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:124"
   ]
  },
  {
@@ -2415,7 +2485,8 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:543",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:554",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:565",
-   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:776"
+   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:776",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:18"
   ]
  },
  {
@@ -2475,7 +2546,8 @@
   "text": "NT AUTHORITY\\ENTERPRISE DOMAIN CONTROLLERS",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:423"
+   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:423",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:15"
   ]
  },
  {
@@ -2703,7 +2775,8 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:631",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:789",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:900",
-   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:442"
+   "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:442",
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:20"
   ]
  },
  {
@@ -2747,7 +2820,8 @@
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:648",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:790",
-   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:912"
+   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:912",
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:20"
   ]
  },
  {
@@ -3071,22 +3145,22 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.DomainServices.cs:85",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.DomainServices.cs:99",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.DomainServices.cs:103",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:291",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:313",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:361",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:362",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:743",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:782",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:934",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1008",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1348",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1374",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1430",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1451",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1497",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1526",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:98",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:105",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:289",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:311",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:359",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:360",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:741",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:780",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:932",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1006",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1346",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1372",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1428",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1449",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1495",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1524",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:99",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:106",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:139",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:144",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:280",
@@ -3099,8 +3173,8 @@
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.DomainServices.cs:49",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.DomainServices.cs:54",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:655",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:656"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:653",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:654"
   ]
  },
  {
@@ -3141,59 +3215,61 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Hosts.cs:163",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GroupPolicyContent.cs:111",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GroupPolicyContent.cs:121",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:48",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:71",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:565",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:574",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:579",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:743",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:783",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:816",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:825",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:935",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1009",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1163",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1168",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:49",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:72",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:563",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:572",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:577",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:741",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:781",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:814",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:823",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:933",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1007",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1161",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1166",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1270",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1272",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1274",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1297",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1298",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1348",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1375",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1430",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1456",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1498",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1532",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1563",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1568",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1581",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1585",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1878",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1882",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1897",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1902",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1950",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1958",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1977",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1996",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2305",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2309",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2328",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2329",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:38",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1295",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1296",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1346",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1373",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1428",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1454",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1496",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1530",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1561",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1566",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1579",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1583",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1876",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1880",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1895",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1900",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1948",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1956",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1975",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1994",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2303",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2307",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2326",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2327",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:39",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:64",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:69",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:98",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:102",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:115",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:122",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:40",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:65",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:70",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:99",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:103",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:116",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:123",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:190",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:201",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:280",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:281",
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:123",
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:132",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:45",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:52",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:69",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:98",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:68",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:77",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:107",
@@ -3231,9 +3307,8 @@
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.DomainServices.cs:99",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.DomainServices.cs:102",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1531",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:942",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1006",
-   "src/ADSecurityScanner.Core/Adapters/Helpers/SiteTopologyEnumerator.cs:45",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:940",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1004",
    "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:406"
   ]
  },
@@ -3241,29 +3316,22 @@
   "text": "groupType",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:115",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:118"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:116",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:119"
   ]
  },
  {
   "text": "Builtin local",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:123"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:124"
   ]
  },
  {
   "text": "Unknown",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:123"
-  ]
- },
- {
-  "text": "member;range",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:126"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:124"
   ]
  },
  {
@@ -3362,27 +3430,34 @@
   ]
  },
  {
+  "text": "member;range",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:352"
+  ]
+ },
+ {
   "text": "{0} could not be collected: {1}",
   "holes": [
    "name",
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:37"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:38"
   ]
  },
  {
   "text": "Organizational units",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:43"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:44"
   ]
  },
  {
   "text": "Groups",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:44",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:45",
    "src/ADSecurityScanner.Core/Adapters/Helpers/GpoEnumerator.cs:318"
   ]
  },
@@ -3390,28 +3465,28 @@
   "text": "Schema objects",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:45"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:46"
   ]
  },
  {
   "text": "DNS records",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:46"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:47"
   ]
  },
  {
   "text": "Printers",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:47"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:48"
   ]
  },
  {
   "text": "Authentication policies",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:51"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:52"
   ]
  },
  {
@@ -3421,15 +3496,15 @@
    "max"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:87"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:88"
   ]
  },
  {
   "text": "gPLink",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:98",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:103",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:99",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:104",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:68",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:90",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:108",
@@ -3442,8 +3517,8 @@
   "text": "gPOptions",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:98",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:104",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:99",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:105",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:68",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:83",
    "src/ADSecurityScanner.Core/Adapters/Helpers/PolicySettingsCollector.cs:83",
@@ -3457,7 +3532,7 @@
    "MaxFilterGroupMembers"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:76"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:77"
   ]
  },
  {
@@ -3467,7 +3542,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:86"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:87"
   ]
  },
  {
@@ -3477,7 +3552,7 @@
    "sids.Count"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:90"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:91"
   ]
  },
  {
@@ -3486,7 +3561,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:94"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:95"
   ]
  },
  {
@@ -3495,10 +3570,10 @@
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GroupPolicyContent.cs:111",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GroupPolicyContent.cs:146",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1977",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2006",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2033",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2044",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1975",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2004",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2031",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2042",
    "src/ADSecurityScanner.Core/Adapters/Helpers/GpoEntry.cs:21",
    "src/ADSecurityScanner.Core/Adapters/Helpers/GpoEntry.cs:35"
   ]
@@ -3588,7 +3663,7 @@
   ],
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Hosts.cs:103",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:833"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:831"
   ]
  },
  {
@@ -3746,7 +3821,7 @@
    "accounts.Count"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:123"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:124"
   ]
  },
  {
@@ -3755,14 +3830,14 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:127"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:128"
   ]
  },
  {
   "text": "protected by AdminSDHolder (adminCount)",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:150"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:151"
   ]
  },
  {
@@ -3772,30 +3847,30 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:155"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:156"
   ]
  },
  {
   "text": "Cryptographic Operators",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:20"
   ]
  },
  {
   "text": "memberOf",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:48",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:111",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:146",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:49",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:112",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:147",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:924",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:969",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1348",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1373",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1430",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1455"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:148",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:922",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:967",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1346",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1371",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1428",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1453"
   ]
  },
  {
@@ -3804,7 +3879,7 @@
    "MaxManagedAccounts"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:63"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:64"
   ]
  },
  {
@@ -3814,7 +3889,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:92"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:93"
   ]
  },
  {
@@ -3840,12 +3915,12 @@
   "where": [
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.PrincipalKinds.cs:33",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.PrincipalKinds.cs:34",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:48",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:72",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1317",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1320",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:38",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:40",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:49",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:73",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1315",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1318",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:39",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:41",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:139",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:143"
   ]
@@ -3864,40 +3939,40 @@
   "text": "pwdProperties",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1046",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1056"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1044",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1054"
   ]
  },
  {
   "text": "lockoutThreshold",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1047",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1070",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1070"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1045",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1068",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1068"
   ]
  },
  {
   "text": "lockoutDuration",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1048",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1071",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1071"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1046",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1069",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1069"
   ]
  },
  {
   "text": "LDAP server signing requirement",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1090"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1088"
   ]
  },
  {
   "text": "LDAP channel binding",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1091"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1089"
   ]
  },
  {
@@ -3906,21 +3981,21 @@
    "(string.IsNullOrWhiteSpace(policy.Detail) ? string.Empty : \": \" + policy.Detail)"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1095"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1093"
   ]
  },
  {
   "text": "Passive mode: the unsigned LDAP bind probe was not run.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1100"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1098"
   ]
  },
  {
   "text": "Pre-Windows 2000 Compatible Access",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1131"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1129"
   ]
  },
  {
@@ -3929,42 +4004,42 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1183"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1181"
   ]
  },
  {
   "text": "{domain}-512",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1200"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1198"
   ]
  },
  {
   "text": "{domain}-520",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1208"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1206"
   ]
  },
  {
   "text": "{domain}-517",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1209"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1207"
   ]
  },
  {
   "text": "{domain}-521",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1211"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1209"
   ]
  },
  {
   "text": "{domain}-526",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1213"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1211"
   ]
  },
  {
@@ -3973,14 +4048,14 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1245"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1243"
   ]
  },
  {
   "text": "{domain}",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1257"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1255"
   ]
  },
  {
@@ -3991,7 +4066,7 @@
    "memberDns.Count"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1308"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1306"
   ]
  },
  {
@@ -4001,7 +4076,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1394"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1392"
   ]
  },
  {
@@ -4010,7 +4085,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:144"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:142"
   ]
  },
  {
@@ -4019,14 +4094,14 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1467"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1465"
   ]
  },
  {
   "text": "No domain controller was returned by System.DirectoryServices; replication was not assessed.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:149"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:147"
   ]
  },
  {
@@ -4035,7 +4110,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1538"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1536"
   ]
  },
  {
@@ -4044,7 +4119,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1594"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1592"
   ]
  },
  {
@@ -4054,7 +4129,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1625"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1623"
   ]
  },
  {
@@ -4067,7 +4142,7 @@
    "neighbor.ConsecutiveFailureCount"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:166"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:164"
   ]
  },
  {
@@ -4077,7 +4152,7 @@
    "Describe(ex)"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1739"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1737"
   ]
  },
  {
@@ -4086,14 +4161,14 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:176"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:174"
   ]
  },
  {
   "text": "1 GPO could not be read from SYSVOL; settings in it count as \"not configured\".",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1763"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1761"
   ]
  },
  {
@@ -4102,14 +4177,14 @@
    "snapshot.UnreadableGpoCount"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1764"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1762"
   ]
  },
  {
   "text": "The Group Policy collection stopped at its GPO limit; the remaining GPOs were not assessed.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1769"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1767"
   ]
  },
  {
@@ -4118,7 +4193,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1781"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1779"
   ]
  },
  {
@@ -4127,7 +4202,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1799"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1797"
   ]
  },
  {
@@ -4136,7 +4211,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1848"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1846"
   ]
  },
  {
@@ -4145,7 +4220,7 @@
    "MaxOrganizationalUnits"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1910"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1908"
   ]
  },
  {
@@ -4154,103 +4229,94 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1919"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1917"
   ]
  },
  {
   "text": "The Public Key Services container does not exist.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1941"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1939"
   ]
  },
  {
   "text": "certificateTemplates",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1950",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1964"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1948",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1962"
   ]
  },
  {
   "text": "msPKI-Template-Schema-Version",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1977",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2008"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1975",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2006"
   ]
  },
  {
   "text": "msPKI-Certificate-Name-Flag",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1977",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2009"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1975",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2007"
   ]
  },
  {
   "text": "msPKI-Enrollment-Flag",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1978",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2010"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1976",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2008"
   ]
  },
  {
   "text": "msPKI-Private-Key-Flag",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1978",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2011"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1976",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2009"
   ]
  },
  {
   "text": "msPKI-RA-Signature",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1978",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2012"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1976",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2010"
   ]
  },
  {
   "text": "msPKI-Minimal-Key-Size",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1978",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2013"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1976",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2011"
   ]
  },
  {
   "text": "msPKI-Certificate-Application-Policy",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1979",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1997"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1977",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1995"
   ]
  },
  {
   "text": "msPKI-Certificate-Policy",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1979",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2016"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1977",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2014"
   ]
  },
  {
   "text": "msPKI-RA-Application-Policies",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1979",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2017"
-  ]
- },
- {
-  "text": "Certificate template collection was limited to {0}; further templates were not assessed.",
-  "holes": [
-   "MaxCertificateTemplates"
-  ],
-  "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1991"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1977",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2015"
   ]
  },
  {
@@ -4259,15 +4325,24 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:200"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:198"
+  ]
+ },
+ {
+  "text": "Certificate template collection was limited to {0}; further templates were not assessed.",
+  "holes": [
+   "MaxCertificateTemplates"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1989"
   ]
  },
  {
   "text": "msPKI-Cert-Template-OID",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2033",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2043"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2031",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2041"
   ]
  },
  {
@@ -4276,7 +4351,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2052"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2050"
   ]
  },
  {
@@ -4286,7 +4361,7 @@
    "templates.Count"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2081"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2079"
   ]
  },
  {
@@ -4295,7 +4370,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2086"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2084"
   ]
  },
  {
@@ -4304,16 +4379,16 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2087"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2085"
   ]
  },
  {
   "text": "cACertificate",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2193",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2198",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2203"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2191",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2196",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2201"
   ]
  },
  {
@@ -4323,7 +4398,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2216"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2214"
   ]
  },
  {
@@ -4333,7 +4408,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2223"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2221"
   ]
  },
  {
@@ -4342,7 +4417,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2229"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2227"
   ]
  },
  {
@@ -4351,7 +4426,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:227"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:225"
   ]
  },
  {
@@ -4361,8 +4436,8 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2293",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2413"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2291",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2411"
   ]
  },
  {
@@ -4371,7 +4446,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2317"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2315"
   ]
  },
  {
@@ -4380,7 +4455,7 @@
    "dnsName"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2386"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2384"
   ]
  },
  {
@@ -4389,7 +4464,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2419"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2417"
   ]
  },
  {
@@ -4398,7 +4473,14 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:249"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:247"
+  ]
+ },
+ {
+  "text": "member;range=",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2540"
   ]
  },
  {
@@ -4407,7 +4489,7 @@
    "dc.Name"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2691"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2696"
   ]
  },
  {
@@ -4416,7 +4498,7 @@
    "dc.Name"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2696"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2701"
   ]
  },
  {
@@ -4426,7 +4508,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2700"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2705"
   ]
  },
  {
@@ -4435,7 +4517,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2706"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2711"
   ]
  },
  {
@@ -4444,14 +4526,14 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2707"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2712"
   ]
  },
  {
   "text": "No domain controller could be probed for LDAP signing",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2713"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2718"
   ]
  },
  {
@@ -4460,47 +4542,47 @@
    "reached"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2716"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2721"
   ]
  },
  {
   "text": "trustPartner",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:290",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:302"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:288",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:300"
   ]
  },
  {
   "text": "trustAttributes",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:290",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:312"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:288",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:310"
   ]
  },
  {
   "text": "trustDirection",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:290",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:310"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:288",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:308"
   ]
  },
  {
   "text": "trustType",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:290",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:311"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:288",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:309"
   ]
  },
  {
   "text": "whenChanged",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:291",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:314",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:289",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:312",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:139",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:145"
   ]
@@ -4511,40 +4593,40 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:336"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:334"
   ]
  },
  {
   "text": "domainFunctionality",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:351",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:352"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:349",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:350"
   ]
  },
  {
   "text": "forestFunctionality",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:351",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:353"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:349",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:351"
   ]
  },
  {
   "text": "objectSid",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:361",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:367",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:743",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:787",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1164",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1168",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2145",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2146",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2429",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2430",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:115",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:359",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:365",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:741",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:785",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1162",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1166",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2143",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2144",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2427",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:2428",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:116",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:128",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:128"
   ]
@@ -4555,15 +4637,15 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:400"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:398"
   ]
  },
  {
   "text": "nETBIOSName",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:412",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:414"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:410",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:412"
   ]
  },
  {
@@ -4572,7 +4654,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:418"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:416"
   ]
  },
  {
@@ -4581,7 +4663,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:441"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:439"
   ]
  },
  {
@@ -4590,7 +4672,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:459"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:457"
   ]
  },
  {
@@ -4599,21 +4681,21 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:482"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:480"
   ]
  },
  {
   "text": "AA312825768811D1ADED00C04FD8D5CD",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:503"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:501"
   ]
  },
  {
   "text": "A9D1CA15768811D1ADED00C04FD8D5CD",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:507"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:505"
   ]
  },
  {
@@ -4622,7 +4704,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:516"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:514"
   ]
  },
  {
@@ -4631,23 +4713,20 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:541"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:539"
   ]
  },
  {
   "text": "member",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:557",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:558",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:606",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:607",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1297",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1299",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:115",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:555",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:604",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1295",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:116",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:126",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:126",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:150"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:200"
   ]
  },
  {
@@ -4656,7 +4735,7 @@
    "EscapeLdapFilterValue(groupDn)"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:571"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:569"
   ]
  },
  {
@@ -4665,7 +4744,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:589"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:587"
   ]
  },
  {
@@ -4674,14 +4753,14 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:596"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:594"
   ]
  },
  {
   "text": "<SID=S-1-5-32-554>",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:605"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:603"
   ]
  },
  {
@@ -4690,23 +4769,23 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:629"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:627"
   ]
  },
  {
   "text": "dSHeuristics",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:637",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:638"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:635",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:636"
   ]
  },
  {
   "text": "tombstoneLifetime",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:639",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:641"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:637",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:639"
   ]
  },
  {
@@ -4715,7 +4794,7 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:646"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:644"
   ]
  },
  {
@@ -4724,15 +4803,15 @@
    "wanted"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:662"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:660"
   ]
  },
  {
   "text": "schemaIDGUID",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:666",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:670"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:664",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:668"
   ]
  },
  {
@@ -4741,49 +4820,49 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:681"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:679"
   ]
  },
  {
   "text": "operatingSystem",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:739",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:764",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1497",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1520"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:737",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:762",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1495",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1518"
   ]
  },
  {
   "text": "sIDHistory",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:740",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:775",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:930",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:972"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:738",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:773",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:928",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:970"
   ]
  },
  {
   "text": "dNSProperty",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:816",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:828"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:814",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:826"
   ]
  },
  {
   "text": "No DNS zone was found in the directory, or the zones are not readable.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:837"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:835"
   ]
  },
  {
   "text": "Group Policy settings could not be read.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:853"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:851"
   ]
  },
  {
@@ -4793,36 +4872,36 @@
    "(client is null ? \"not configured by GPO (default: not required)\" : $\"{client.GpoName} = {client.Value.Number}\")"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:868"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:866"
   ]
  },
  {
   "text": "not configured by GPO (domain controller default: required)",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:868"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:866"
   ]
  },
  {
   "text": "not configured by GPO (default: not required)",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:868"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:866"
   ]
  },
  {
   "text": "msDFSR-Flags",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:881",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:882"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:879",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:880"
   ]
  },
  {
   "text": "The directory does not show which service replicates SYSVOL.",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:888"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:886"
   ]
  },
  {
@@ -4831,31 +4910,31 @@
    "ex.Message"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:892"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:890"
   ]
  },
  {
   "text": "msDS-User-Account-Control-Computed",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:937",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1010"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:935",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1008"
   ]
  },
  {
   "text": "msSFU30Password",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:940",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1002"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:938",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1000"
   ]
  },
  {
   "text": "homeMDB",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:945",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1016"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:943",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1014"
   ]
  },
  {
@@ -5708,7 +5787,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordInDescriptionCheck.cs:47",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:107"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:125"
   ]
  },
  {
@@ -5787,7 +5866,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordNeverExpiresCheck.cs:62",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:245"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:246"
   ]
  },
  {
@@ -5795,7 +5874,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordNeverExpiresCheck.cs:62",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:245"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:246"
   ]
  },
  {
@@ -9387,6 +9466,15 @@
   ]
  },
  {
+  "text": "maxticketage",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Checks/DomainConfiguration/KerberosTicketPolicyCheck.cs:61",
+   "src/ADSecurityScanner.Core/Checks/DomainConfiguration/KerberosTicketPolicyCheck.cs:71",
+   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:635"
+  ]
+ },
+ {
   "text": "{0} is unlimited (limit {1} {2}) via {3}",
   "holes": [
    "label",
@@ -9409,14 +9497,6 @@
   ],
   "where": [
    "src/ADSecurityScanner.Core/Checks/DomainConfiguration/KerberosTicketPolicyCheck.cs:67"
-  ]
- },
- {
-  "text": "maxticketage",
-  "holes": [],
-  "where": [
-   "src/ADSecurityScanner.Core/Checks/DomainConfiguration/KerberosTicketPolicyCheck.cs:71",
-   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:635"
   ]
  },
  {
@@ -11577,7 +11657,7 @@
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PreCreatedComputerAccountCheck.cs:43",
    "src/ADSecurityScanner.Core/Checks/DomainConfiguration/LapsCoverageCheck.cs:51",
    "src/ADSecurityScanner.Core/Checks/Operations/BitLockerKeyCoverageCheck.cs:76",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:113"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:131"
   ]
  },
  {
@@ -15008,7 +15088,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/Operations/BitLockerKeyCoverageCheck.cs:39",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:48"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:49"
   ]
  },
  {
@@ -16750,7 +16830,7 @@
   "where": [
    "src/ADSecurityScanner.Core/Checks/Operations/SiteLinkIntervalCheck.cs:35",
    "src/ADSecurityScanner.Core/Checks/Operations/SiteLinkTopologyCheck.cs:36",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:49"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:50"
   ]
  },
  {
@@ -17236,7 +17316,7 @@
    "src/ADSecurityScanner.Core/Checks/Support/ControlGraph.cs:49",
    "src/ADSecurityScanner.Core/Models/DomainInfo.cs:196",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1450",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:18",
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:19",
    "src/ADSecurityScanner.Core/Reporting/ServiceAccountList.cs:95"
   ]
  },
@@ -17626,7 +17706,7 @@
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:178",
    "src/ADSecurityScanner.Core/Checks/GroupPolicy/GpoTamperingSurfaceCheck.cs:75",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:95"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:96"
   ]
  },
  {
@@ -17721,8 +17801,8 @@
    "src/ADSecurityScanner.Core/Checks/Support/AclAnalysis.cs:51",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.PrincipalKinds.cs:37",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1858",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1326",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:46",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1324",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.GpoFilter.cs:47",
    "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:39",
    "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:171",
    "src/ADSecurityScanner.Core/Reporting/DomainInformation.cs:236"
@@ -17822,7 +17902,8 @@
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:12",
    "src/ADSecurityScanner.Core/Execution/BaselineEvaluator.cs:22",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:330",
-   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:497"
+   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:497",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:10"
   ]
  },
  {
@@ -17871,7 +17952,8 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1139",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1141",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1844",
-   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1930"
+   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1930",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:34"
   ]
  },
  {
@@ -17880,7 +17962,8 @@
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:333",
    "src/ADSecurityScanner.Core/Checks/Support/GpoAnalysis.cs:24",
-   "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:38"
+   "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:38",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:36"
   ]
  },
  {
@@ -18109,7 +18192,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AuthenticationSiloCoverageCheck.cs:36",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:50"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:51"
   ]
  },
  {
@@ -18494,7 +18577,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/ComputersInPrivilegedGroupsCheck.cs:46",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:120"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:138"
   ]
  },
  {
@@ -19260,15 +19343,15 @@
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordInDescriptionCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/AsRepRoastableAccountsCheck.cs:20",
    "src/ADSecurityScanner.Core/Checks/DomainConfiguration/AdminSdHolderExemptionCheck.cs:17",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:226",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:227",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:13",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:23",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:18",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1118",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1316",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1127",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1204"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1125",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1202"
   ]
  },
  {
@@ -19286,7 +19369,7 @@
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordInDescriptionCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/AsRepRoastableAccountsCheck.cs:19",
    "src/ADSecurityScanner.Core/Checks/DomainConfiguration/AdminSdHolderExemptionCheck.cs:17",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:227",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:228",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:16",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:26",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:19",
@@ -19295,9 +19378,9 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1077",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1135",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1325",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1130",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1207",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1128",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1205",
    "src/ADSecurityScanner.Core/Adapters/Helpers/LocalGroupPreferenceParser.cs:92"
   ]
  },
@@ -19316,16 +19399,16 @@
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordInDescriptionCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/AsRepRoastableAccountsCheck.cs:18",
    "src/ADSecurityScanner.Core/Checks/DomainConfiguration/AdminSdHolderExemptionCheck.cs:17",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:228",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:229",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:14",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:24",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:18",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:918",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1093",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1310",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1128",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1205"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1126",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1203"
   ]
  },
  {
@@ -19340,14 +19423,14 @@
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/FineGrainedPasswordPolicyCheck.cs:20",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordInDescriptionCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/DomainConfiguration/AdminSdHolderExemptionCheck.cs:17",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:229",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:230",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:15",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:25",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:19",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1320",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1129",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1206"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:20",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1127",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1204"
   ]
  },
  {
@@ -19357,12 +19440,13 @@
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/EntraConnectAccountCheck.cs:116",
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/PrimaryGroupMembershipCheck.cs:19",
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:24",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:230",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:231",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:30",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1124",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1213"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:20",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1122",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1211",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:43"
   ]
  },
  {
@@ -19372,12 +19456,13 @@
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/EntraConnectAccountCheck.cs:116",
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/PrimaryGroupMembershipCheck.cs:20",
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/AttackPathAnalysisCheck.cs:24",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:231",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:232",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:31",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1125",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1214"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:20",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1123",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1212",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:44"
   ]
  },
  {
@@ -20076,9 +20161,10 @@
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/PrimaryGroupMembershipCheck.cs:18",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:28",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1122",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1208",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:20",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1120",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1206",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:41",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184"
   ]
  },
@@ -20087,8 +20173,9 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/PrimaryGroupMembershipCheck.cs:26",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1212",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1221"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1210",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1219",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:32"
   ]
  },
  {
@@ -20101,7 +20188,9 @@
    "src/ADSecurityScanner.Core/Checks/GroupPolicy/LocalAdminAbuseViaGpoCheck.cs:17",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:25",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:39",
-   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1833"
+   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1833",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:37",
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:20"
   ]
  },
  {
@@ -20110,8 +20199,9 @@
   "where": [
    "src/ADSecurityScanner.Core/Checks/PrivilegedAccess/PrimaryGroupMembershipCheck.cs:28",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:29",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1211",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1221"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1209",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1219",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:42"
   ]
  },
  {
@@ -20363,7 +20453,7 @@
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PrivilegedPasswordBaselineCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordInDescriptionCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/AsRepRoastableAccountsCheck.cs:15",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:222",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:223",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:24",
    "src/ADSecurityScanner.Core/Checks/Support/GpoAnalysis.cs:35",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:35",
@@ -20404,11 +20494,12 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1305",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1358",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1843",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1119",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1200",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1117",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1198",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:33",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:18"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:19"
   ]
  },
  {
@@ -20433,7 +20524,7 @@
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PrivilegedPasswordBaselineCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordInDescriptionCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/AsRepRoastableAccountsCheck.cs:14",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:223",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:224",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:27",
    "src/ADSecurityScanner.Core/Checks/Support/GpoAnalysis.cs:35",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:41",
@@ -20443,11 +20534,12 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1291",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1304",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1305",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1121",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1201",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1119",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1199",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:40",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:18"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:19"
   ]
  },
  {
@@ -20468,17 +20560,18 @@
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/UnconstrainedDelegationCheck.cs:16",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordInDescriptionCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/AsRepRoastableAccountsCheck.cs:16",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:224",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:225",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:26",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:40",
    "src/ADSecurityScanner.Core/Checks/CertificateServices/PkiCheckSupport.cs:18",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1128",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1297",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1120",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1202",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1118",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1200",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:39",
    "src/ADSecurityScanner.Core/Reporting/AccountInventory.cs:184",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:18"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:19"
   ]
  },
  {
@@ -20515,7 +20608,7 @@
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/UnconstrainedDelegationCheck.cs:17",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/PasswordInDescriptionCheck.cs:15",
    "src/ADSecurityScanner.Core/Checks/AccountSecurity/AsRepRoastableAccountsCheck.cs:17",
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:225",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:226",
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:12",
    "src/ADSecurityScanner.Core/Checks/Support/GpoAnalysis.cs:35",
    "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:19",
@@ -20526,9 +20619,9 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1031",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1128",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1303",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:18",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1126",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1203",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1124",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1201",
    "src/ADSecurityScanner.Core/Adapters/Helpers/LocalGroupPreferenceParser.cs:89"
   ]
  },
@@ -21936,7 +22029,7 @@
   "text": "Domain root",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:176",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:177",
    "src/ADSecurityScanner.Core/Reporting/AttackPathTexts.cs:172"
   ]
  },
@@ -21944,47 +22037,47 @@
   "text": "Privileged through",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:245"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:246"
   ]
  },
  {
   "text": "In Protected Users",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:245"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:246"
   ]
  },
  {
   "text": "Marked as sensitive",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:245"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:246"
   ]
  },
  {
   "text": "Service account",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:249"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:250"
   ]
  },
  {
   "text": "User account",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:249"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:250"
   ]
  },
  {
   "text": "adminCount",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:250",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:146",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:148",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:931",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:976",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:115",
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:251",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:147",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:149",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:929",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:974",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:116",
    "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.Extended.cs:127"
   ]
  },
@@ -21994,14 +22087,14 @@
    "what"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:35"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:36"
   ]
  },
  {
   "text": "permissions of the Group Policy objects",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:59"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:60"
   ]
  },
  {
@@ -22012,7 +22105,7 @@
    "Preview(unreadable, 10)"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:62"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:63"
   ]
  },
  {
@@ -22022,7 +22115,7 @@
    "gpos.Count"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:66"
+   "src/ADSecurityScanner.Core/Checks/Support/CheckHelpers.cs:67"
   ]
  },
  {
@@ -22301,7 +22394,8 @@
   "text": "CREATOR OWNER",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/GpoAnalysis.cs:35"
+   "src/ADSecurityScanner.Core/Checks/Support/GpoAnalysis.cs:35",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:11"
   ]
  },
  {
@@ -22401,7 +22495,8 @@
   "text": "Domain Guests",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:37"
+   "src/ADSecurityScanner.Core/Checks/Support/PolicyAccounts.cs:37",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:35"
   ]
  },
  {
@@ -22489,9 +22584,9 @@
   "where": [
    "src/ADSecurityScanner.Core/Checks/Support/PrivilegedSids.cs:17",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1321",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:19",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1210",
-   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1221"
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.ManagedAccounts.cs:20",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1208",
+   "src/ADSecurityScanner.Core/Adapters/SystemDirectoryServicesAdapter.cs:1219"
   ]
  },
  {
@@ -22514,7 +22609,7 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1395",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1438",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1573",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:18"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:19"
   ]
  },
  {
@@ -23391,7 +23486,8 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:566",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:775",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1707",
-   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1907"
+   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1907",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:19"
   ]
  },
  {
@@ -23447,7 +23543,8 @@
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:567",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1600",
    "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1709",
-   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1910"
+   "src/ADSecurityScanner.Core/Adapters/SimulationActiveDirectoryAdapter.cs:1910",
+   "src/ADSecurityScanner.Core/Adapters/Helpers/WellKnownGroup.cs:17"
   ]
  },
  {
@@ -24158,7 +24255,7 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Models/DomainServicesInfo.cs:6",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:100",
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:118",
    "src/ADSecurityScanner.Core/Reporting/DomainInformation.cs:111",
    "src/ADSecurityScanner.Core/Reporting/DomainInformation.cs:115"
   ]
@@ -25321,88 +25418,126 @@
   "text": "netbios",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:101"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:119"
   ]
  },
  {
   "text": "groups",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:129"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:147"
   ]
  },
  {
   "text": "managed service accounts",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:135"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:153"
   ]
  },
  {
   "text": "service",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:137"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:155"
   ]
  },
  {
   "text": "trusts",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:140",
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:158",
    "src/ADSecurityScanner.Core/Reporting/DomainInformation.cs:131",
    "src/ADSecurityScanner.Core/Reporting/DomainInformation.cs:132"
+  ]
+ },
+ {
+  "text": "Group Policy Objects",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:163"
+  ]
+ },
+ {
+  "text": "certification authorities",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:173"
+  ]
+ },
+ {
+  "text": "printer",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:180",
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:181"
+  ]
+ },
+ {
+  "text": "Default-First-Site-Name",
+  "holes": [],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:20"
   ]
  },
  {
   "text": "status",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:24"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:26"
   ]
  },
  {
   "text": "displayStatus",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:24"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:26"
   ]
  },
  {
   "text": "severity",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:24"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:26"
   ]
  },
  {
   "text": "documentKind",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:24"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:26"
   ]
  },
  {
   "text": "language",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:24"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:26"
   ]
  },
  {
   "text": "schemaVersion",
   "holes": [],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:24"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:26"
   ]
  },
  {
-  "text": "(?<![A-Za-z0-9_-])(?:{0})(?![A-Za-z0-9_-])",
+  "text": "DOMAIN\\{0}",
   "holes": [
-   "alternatives"
+   "pseudonymOfShort"
   ],
   "where": [
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:40"
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:74"
+  ]
+ },
+ {
+  "text": "{0}@domain",
+  "holes": [
+   "pseudonymOfShort"
+  ],
+  "where": [
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:75"
   ]
  },
  {
@@ -28543,8 +28678,8 @@
   "holes": [],
   "where": [
    "src/ADSecurityScanner.Core/Reporting/JsonFindingsExporter.cs:90",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:98",
-   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:99",
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:116",
+   "src/ADSecurityScanner.Core/Reporting/Anonymizer.cs:117",
    "src/ADSecurityScanner.Core/Reporting/DomainInformation.cs:90",
    "src/ADSecurityScanner.Core/Reporting/DomainInformation.cs:93"
   ]

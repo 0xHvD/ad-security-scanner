@@ -358,7 +358,7 @@ internal sealed class GpoEnumerator
             name = sid;
         }
 
-        return _names[sid] = name;
+        return _names[sid] = WellKnownGroup.EnglishName(sid, name);
     }
 
     /// <summary>The extended right "Apply Group Policy" ([MS-ADTS] 5.1.3.2.1): without it a GPO is not applied to the principal.</summary>

@@ -3,6 +3,7 @@ using System.Net;
 using System.Security.Principal;
 using System.Text.RegularExpressions;
 using ADSecurityScanner.Core.Models;
+using static ADSecurityScanner.Core.Models.DistinguishedName;
 
 namespace ADSecurityScanner.Core.Adapters;
 
@@ -122,8 +123,7 @@ public sealed partial class SystemDirectoryServicesAdapter
                     DistinguishedName = ReadString(r, "distinguishedName") ?? string.Empty,
                     Scope = (type & BuiltinGroup) != 0 ? "Builtin local" : (type & UniversalGroup) != 0 ? "Universal" : (type & DomainLocalGroup) != 0 ? "Domain local" : (type & GlobalGroup) != 0 ? "Global" : "Unknown",
                     IsSecurity = (type & SecurityEnabled) != 0,
-                    // a group with more than 1500 members returns a ranged "member;range=0-1499" property instead
-                    MemberCount = r.Properties.Contains("member") ? r.Properties["member"].Count : r.Properties.PropertyNames.Cast<string>().Any(n => n.StartsWith("member;range", StringComparison.OrdinalIgnoreCase)) ? 1500 : 0,
+                    MemberCount = r.Properties.Contains("member") ? r.Properties["member"].Count : MemberCountOfLargeGroup(r),
                     IsAdminCount = ReadInt(r, "adminCount") > 0,
                     Sid = r.Properties.Contains("objectSid") && r.Properties["objectSid"][0] is byte[] sid ? new SecurityIdentifier(sid, 0).Value : string.Empty
                 };
@@ -297,7 +297,7 @@ public sealed partial class SystemDirectoryServicesAdapter
                 Name = ReadString(r, "cn") ?? string.Empty,
                 Cost = ReadInt(r, "cost"),
                 IntervalMinutes = ReadInt(r, "replInterval"),
-                Sites = ReadStringCollection(r, "siteList").Select(CommonNameOf).ToList(),
+                Sites = ReadStringCollection(r, "siteList").Select(CommonName).ToList(),
                 ChangeNotification = (ReadInt(r, "options") & 1) != 0
             })
             .OrderBy(l => l.Name, StringComparer.OrdinalIgnoreCase)
@@ -346,15 +346,18 @@ public sealed partial class SystemDirectoryServicesAdapter
             .ToList();
     }
 
-    private static string CommonNameOf(string dn)
+    /// <summary>A group with more than 1500 members has no "member" in a search result, but the first range of it.</summary>
+    private static int MemberCountOfLargeGroup(SearchResult result)
     {
-        var first = dn.Split(',')[0];
-        return first.StartsWith("CN=", StringComparison.OrdinalIgnoreCase) ? first[3..] : first;
+        if (!result.Properties.PropertyNames.Cast<string>().Any(n => n.StartsWith("member;range", StringComparison.OrdinalIgnoreCase)))
+        {
+            return 0;
+        }
+
+        using var group = result.GetDirectoryEntry();
+        return ReadMembers(group).Count;
     }
 
-    private static string ComputerOfRecoveryObject(string dn)
-    {
-        var parts = dn.Split(',');
-        return parts.Length > 1 && parts[1].StartsWith("CN=", StringComparison.OrdinalIgnoreCase) ? parts[1][3..] : string.Empty;
-    }
+    private static string ComputerOfRecoveryObject(string dn) =>
+        Parent(dn) is var computer && computer.StartsWith("CN=", StringComparison.OrdinalIgnoreCase) ? CommonName(computer) : string.Empty;
 }

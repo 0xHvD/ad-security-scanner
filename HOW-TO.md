@@ -289,14 +289,16 @@ ad-security-scanner --simulate --fail-on critical
 
 ### `--anonymize`
 
-Replaces account, computer and domain names by pseudonyms, in the findings file and in the dashboard made from it. The default file name then
+Replaces the names of accounts, computers, groups, domains, Group Policy Objects, organizational units, sites, printers and certification authorities by pseudonyms, in the
+findings file and in the dashboard made from it. The default file name then
 contains `anonymous` instead of the domain.
 
 ```bash
 ad-security-scanner --simulate --anonymize --output results/anonymous.json
 ```
 
-A name that you give yourself, with `--customer` or in the file name, is not replaced. Check the files before you share them. An anonymized run has no domain name to
+A name that you give yourself, with `--customer` or in the file name, is not replaced. Names of one or two characters and names of organizational units that are a
+single word can remain in sentences; names of certificate templates, descriptions and IP addresses are not replaced. Check the files before you share them. An anonymized run has no domain name to
 compare: it writes no index dashboard and cannot be combined with `--history`.
 
 ### `--simulate`

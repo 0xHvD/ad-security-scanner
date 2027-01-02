@@ -190,6 +190,7 @@ public sealed class RobustnessTests : IDisposable
     [Theory]
     [InlineData("maxserviceage", 0, CheckOutcome.Warning)]
     [InlineData("maxticketage", -1, CheckOutcome.Warning)]
+    [InlineData("maxticketage", 0, CheckOutcome.Warning)]
     [InlineData("maxclockskew", 0, CheckOutcome.Pass)]
     [InlineData("maxserviceage", 600, CheckOutcome.Pass)]
     public async Task A_ticket_that_never_expires_is_weaker_than_the_default(string name, long number, CheckOutcome expected)

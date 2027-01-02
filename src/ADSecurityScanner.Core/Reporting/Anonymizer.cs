@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using ADSecurityScanner.Core.Abstractions;
@@ -15,7 +16,8 @@ public sealed class Anonymizer
 {
     private static readonly HashSet<string> Kept = new(StringComparer.OrdinalIgnoreCase)
     {
-        "Administrator", "Guest", "krbtgt", "DefaultAccount", "WDAGUtilityAccount", "Domain Admins", "Enterprise Admins", "Schema Admins"
+        "Administrator", "Guest", "krbtgt", "DefaultAccount", "WDAGUtilityAccount", "Domain Admins", "Enterprise Admins", "Schema Admins",
+        "Default Domain Policy", "Default Domain Controllers Policy", "Domain Controllers", "Default-First-Site-Name"
     };
 
     /// <summary>Fields of the findings file with fixed values. A computer called "open" must not change a status.</summary>
@@ -25,7 +27,10 @@ public sealed class Anonymizer
     };
 
     private readonly Dictionary<string, string> _map;
-    private readonly Regex? _pattern;
+    private readonly Dictionary<string, string>.AlternateLookup<ReadOnlySpan<char>> _names;
+
+    /// <summary>The lengths of the names, longest first, so that "dc01.lab.local" wins over "dc01" and "lab.local".</summary>
+    private readonly int[] _lengths;
 
     /// <summary>The first part of a distinguished name; a comma in the name is written as <c>\,</c>.</summary>
     private static readonly Regex CommonName = new(@"^CN=((?:\\.|[^,\\])+)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -33,12 +38,8 @@ public sealed class Anonymizer
     private Anonymizer(Dictionary<string, string> map)
     {
         _map = map;
-        if (map.Count > 0)
-        {
-            // longest names first so that "dc01.lab.local" wins over "dc01" and "lab.local"
-            var alternatives = string.Join('|', map.Keys.OrderByDescending(k => k.Length).Select(Regex.Escape));
-            _pattern = new Regex($@"(?<![A-Za-z0-9_-])(?:{alternatives})(?![A-Za-z0-9_-])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled, TimeSpan.FromSeconds(30));
-        }
+        _names = map.GetAlternateLookup<ReadOnlySpan<char>>();
+        _lengths = map.Keys.Select(k => k.Length).Distinct().OrderDescending().ToArray();
     }
 
     public int NameCount => _map.Count;
@@ -51,10 +52,27 @@ public sealed class Anonymizer
     {
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         var counters = new Dictionary<string, int>(StringComparer.Ordinal);
+        var domain = new DomainInfo();
         void Add(string? name, string prefix)
         {
-            if (string.IsNullOrWhiteSpace(name) || name.Length < 3 || Kept.Contains(name) || map.ContainsKey(name))
+            if (string.IsNullOrWhiteSpace(name) || Kept.Contains(name) || map.ContainsKey(name))
             {
+                return;
+            }
+
+            if (name.Length < 3)
+            {
+                // a short name is often a word of the text as well: replace it only where the notation shows that it is a name
+                if (map.ContainsKey($"CN={name}"))
+                {
+                    return;
+                }
+
+                counters[prefix] = counters.GetValueOrDefault(prefix) + 1;
+                var pseudonymOfShort = $"{prefix}-{counters[prefix]:0000}";
+                map[$"CN={name}"] = $"CN={pseudonymOfShort}";
+                map.TryAdd($"{domain.NetBiosName}\\{name}", $"DOMAIN\\{pseudonymOfShort}");
+                map.TryAdd($"{name}@{domain.DomainName}", $"{pseudonymOfShort}@domain");
                 return;
             }
 
@@ -95,7 +113,7 @@ public sealed class Anonymizer
             }
         }
 
-        var domain = await Read("domain", adapter.GetDomainInfoAsync, new DomainInfo());
+        domain = await Read("domain", adapter.GetDomainInfoAsync, new DomainInfo());
         Add(domain.DomainName, "domain");
         Add(domain.ForestName, "forest");
         Add(domain.NetBiosName, "netbios");
@@ -140,6 +158,38 @@ public sealed class Anonymizer
         foreach (var trust in await Read("trusts", adapter.GetDomainTrustsAsync, Array.Empty<DomainTrustInfo>()))
         {
             Add(trust.TargetName, "trust");
+        }
+
+        foreach (var policy in await Read("Group Policy Objects", adapter.GetGroupPolicyObjectsAsync, Array.Empty<GroupPolicyObject>()))
+        {
+            Add(policy.Name, "gpo");
+        }
+
+        foreach (var site in await Read("sites", adapter.GetActiveDirectorySitesAsync, Array.Empty<ActiveDirectorySiteInfo>()))
+        {
+            Add(site.Name, "site");
+        }
+
+        foreach (var authority in (await Read("certification authorities", adapter.GetCertificateServicesAsync, new CertificateServicesInfo())).Authorities)
+        {
+            Add(authority.Name, "ca");
+        }
+
+        foreach (var printer in extended.Printers)
+        {
+            Add(printer.Name, "printer");
+            Add(printer.ShareName, "printer");
+        }
+
+        // the name of an OU is often a common word ("Server"): without "OU=" it is replaced only when it cannot be one
+        foreach (var unit in extended.OrganizationalUnits.Where(u => !Kept.Contains(u.Name) && u.Name.Length > 0))
+        {
+            counters["ou"] = counters.GetValueOrDefault("ou") + 1;
+            var pseudonym = $"ou-{counters["ou"]:0000}";
+            if (map.TryAdd($"OU={unit.Name}", $"OU={pseudonym}") && unit.Name.Length >= 3 && unit.Name.Any(c => !char.IsLetter(c)))
+            {
+                map.TryAdd(unit.Name, pseudonym);
+            }
         }
 
         // members that are known by their distinguished name only
@@ -198,6 +248,34 @@ public sealed class Anonymizer
     }
 
     /// <summary>Applies the pseudonyms to a plain text.</summary>
-    public string Apply(string text) =>
-        _pattern is null ? text : _pattern.Replace(text, match => _map.TryGetValue(match.Value, out var pseudonym) ? pseudonym : match.Value);
+    public string Apply(string text)
+    {
+        StringBuilder? result = null;
+        var copied = 0;
+        for (var start = 0; start < text.Length; start++)
+        {
+            if (start > 0 && IsNamePart(text[start - 1]))
+            {
+                continue;
+            }
+
+            foreach (var length in _lengths)
+            {
+                var end = start + length;
+                if (end > text.Length || (end < text.Length && IsNamePart(text[end])) || !_names.TryGetValue(text.AsSpan(start, length), out var pseudonym))
+                {
+                    continue;
+                }
+
+                (result ??= new StringBuilder()).Append(text, copied, start - copied).Append(pseudonym);
+                copied = end;
+                start = end - 1;
+                break;
+            }
+        }
+
+        return result is null ? text : result.Append(text, copied, text.Length - copied).ToString();
+    }
+
+    private static bool IsNamePart(char c) => char.IsAsciiLetterOrDigit(c) || c is '_' or '-';
 }

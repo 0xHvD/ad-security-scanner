@@ -65,7 +65,7 @@ public sealed record UserAccountInfo
 
     public DateTimeOffset? LastLogon { get; }
 
-    public IReadOnlyCollection<string> GroupMembership { get; }
+    public IReadOnlyCollection<string> GroupMembership { get; init; }
 
     public bool DoNotRequirePreAuthentication { get; }
 

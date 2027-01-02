@@ -14,7 +14,7 @@ public sealed class LocalAdminAbuseViaGpoCheck : IHealthCheck
         var name = member[(member.LastIndexOf('\\') + 1)..].Trim();
         return PolicyAccounts.IsDomainGroup(member, 512) || PolicyAccounts.IsDomainGroup(member, 519) || PolicyAccounts.IsDomainGroup(member, 518)
                || name.Equals("Administrators", StringComparison.OrdinalIgnoreCase)
-               || name.Equals("Domain Controllers", StringComparison.OrdinalIgnoreCase)
+               || PolicyAccounts.IsDomainGroup(member, 516)
                || name.Contains("tier0", StringComparison.OrdinalIgnoreCase)
                || name.Contains("tier 0", StringComparison.OrdinalIgnoreCase);
     }

@@ -59,7 +59,7 @@ From the second scan of a domain on, it also writes an index dashboard that show
 - **Certificate templates**: all active templates with purposes, enrollment rights and key size.
 - **For automation**: `--fail-on` sets the exit code when findings are open.
 - **Passive mode**: LDAP and SYSVOL only, no connection to individual servers.
-- **Anonymization**: pseudonyms for account, computer and domain names.
+- **Anonymization**: pseudonyms for the names of accounts, computers, domains, Group Policy Objects and more.
 - **Machine-readable**: the dashboard also as Markdown, and all results as JSON with a schema.
 - **English and German**, also both in one run.
 - **Simulation mode**: a demo domain for trying the tool on Windows, macOS and Linux.

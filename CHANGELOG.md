@@ -36,6 +36,23 @@ These checks had data only in the simulation. The new readers are tested with sa
 - The names of the domain controllers come from the directory, so that a controller that does not answer no longer holds up the other probes.
 - The dashboard no longer slows down with the square of the number of attack paths.
 
+### Corrected checks
+
+- Built-in groups are recognized by their SID in the permissions of Group Policy Objects, SYSVOL and the directory. In a domain that is not in English, `AD-0901` reported
+  the domain administrators as unexpected editors and did not see broad groups; the attack paths (`AD-1301`) had the same problem.
+- `AD-0902` recognizes the members of a local group by their SID as well. Before, it reported the domain administrators of a German domain and missed its domain users.
+- `AD-0208`, `AD-0501`, `AD-0701` and `AD-1103` also count administrators that are in a privileged group through another group.
+- `AD-0110` reports a user ticket lifetime of 0, which means that the ticket never expires.
+- `AD-0909` reads the trusted hosts of the WinRM client from the value that the policy writes (`TrustedHostsList`). Before, a wildcard was never found.
+
+### Anonymization, large groups and names
+
+- `--anonymize` also replaces the names of Group Policy Objects, organizational units, sites, printers and certification authorities, and names of one or two characters
+  where the notation shows that they are names (`CN=`, `DOMAIN\name`, `name@domain`). With 60,000 accounts it takes about one second instead of 25.
+- Groups with more than 1500 members are read completely. Before, only the first 1500 members of a privileged group were seen.
+- A comma in the name of an object no longer cuts the name.
+- The sites are read with three queries in total instead of several for each site and server.
+
 ### Command line
 
 - `--data-seed` without `--simulate` is an error (exit code 2). Before, the seed was ignored and the run read the live domain.

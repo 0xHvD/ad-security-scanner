@@ -1,6 +1,7 @@
 using System.DirectoryServices;
 using System.Security.Principal;
 using ADSecurityScanner.Core.Models;
+using static ADSecurityScanner.Core.Models.DistinguishedName;
 
 namespace ADSecurityScanner.Core.Adapters;
 

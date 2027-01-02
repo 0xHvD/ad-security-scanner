@@ -11,8 +11,8 @@
     "profileTitle": "AD Security Check",
     "profile": "ad",
     "language": "de",
-    "startedAt": "2027-01-02T15:24:42.114982+00:00",
-    "completedAt": "2027-01-02T15:24:42.874716+00:00",
+    "startedAt": "2027-01-02T15:45:54.221996+00:00",
+    "completedAt": "2027-01-02T15:45:54.918684+00:00",
     "simulation": true,
     "anonymized": false,
     "target": {
@@ -1111,7 +1111,7 @@
             "owner": "Team Active Directory",
             "effort": "medium",
             "fail": 12,
-            "objects": 70,
+            "objects": 71,
             "scoreBefore": 44,
             "scoreAfter": 49,
             "itemIds": [
@@ -1522,10 +1522,10 @@
         "riskAndImpact": "Inaktive Konten werden nicht mehr gepflegt und überwacht. Ein Angreifer kann sie unbemerkt übernehmen, z. B. per Password Spraying, und behält dauerhaft Zugriff. Verwaiste privilegierte Konten können unmittelbar zur Kompromittierung der Gesamtstruktur führen, Server- und Administratorkonten ermöglichen laterale Bewegung bis nach Tier 0. Nicht verwaltete Identitäten vergrößern den Schaden bei einem Einbruch und gefährden die Nachvollziehbarkeit.",
         "collectionNote": "",
         "details": [
-          "MSOL_77c1d002 letzte Anmeldung: 2025-11-08 15:24:42Z",
-          "legacyapp letzte Anmeldung: 2026-06-16 15:24:42Z",
-          "Administrator letzte Anmeldung: 2026-06-16 15:24:42Z",
-          "bob letzte Anmeldung: 2026-09-04 15:24:42Z"
+          "MSOL_77c1d002 letzte Anmeldung: 2025-11-08 15:45:54Z",
+          "legacyapp letzte Anmeldung: 2026-06-16 15:45:54Z",
+          "Administrator letzte Anmeldung: 2026-06-16 15:45:54Z",
+          "bob letzte Anmeldung: 2026-09-04 15:45:54Z"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -2741,7 +2741,7 @@
         "riskAndImpact": "- **Auswirkung auf Tier 0:** Erhöhtes Risiko, dass jede Kompromittierung mit Zugriff auf NTDS.dit oder Replikation eine schnellere Wiederherstellung von Anmeldeinformationen privilegierter Konten ermöglicht und damit eine rasche Domänenherrschaft.\n- **Auswirkung auf Tier 1/2:** Höhere Erfolgsquote beim Knacken von Kennwörtern und bei der Wiederverwendung von Anmeldeinformationen über Systeme hinweg, was laterale Bewegung und die Ausbreitung von Ransomware ermöglicht.\n- **Geschäftliche Auswirkung:** Kürzere Zeit bis zur Wirkung beim Angreifer; höhere Wahrscheinlichkeit einer vollständigen Kompromittierung der Umgebung nach dem ersten Zugriff.",
         "collectionNote": "",
         "details": [
-          "legacyapp erlaubt umkehrbare Kennwortspeicherung (letzte Anmeldung 2026-06-16 15:24:42Z).",
+          "legacyapp erlaubt umkehrbare Kennwortspeicherung (letzte Anmeldung 2026-06-16 15:45:54Z).",
           "Die Richtlinie erlaubt die Speicherung von LM-Hashes; „Keine LAN-Manager-Hashwerte speichern“ wird nicht durchgesetzt.",
           "Die Kennwortrichtlinie der Domäne erlaubt die Speicherung von Kennwörtern mit umkehrbarer Verschlüsselung."
         ],
@@ -3679,7 +3679,7 @@
       "severity": "Medium",
       "status": "Warning",
       "displayStatus": "fail",
-      "summary": "5 aktivierte Tier-0-Konten sind dauerhaft privilegiert und nicht durch Just-in-Time-Erhöhung, Protected Users oder PAW-Durchsetzung geschützt (Dienstkonten ausgenommen).",
+      "summary": "6 aktivierte Tier-0-Konten sind dauerhaft privilegiert und nicht durch Just-in-Time-Erhöhung, Protected Users oder PAW-Durchsetzung geschützt (Dienstkonten ausgenommen).",
       "description": "Erkennt aktivierte Benutzerkonten mit Tier-0-Mitgliedschaft, die weder Dienstkonten noch Protected Users sind – ein Hinweis auf fehlende Just-in-Time-Rechteerhöhung und fehlende Isolierung der Administrationsarbeitsplätze.",
       "recommendation": "Ein Just-in-Time-Modell für privilegierten Zugriff einführen (z. B. Microsoft Entra Privileged Identity Management (PIM) oder eigene Workflows), Tier-0-Konten zu Protected Users verschieben, Smartcard-Anmeldung erzwingen und für alle Admin-Sitzungen Privileged Access Workstations (PAWs) verlangen.\n\nSiehe auch AD-0301 (Mitglieder der Gruppe Domänen-Admins), AD-0313 (Anzahl der Konten mit Tier-0-Mitgliedschaft), AD-0312 (integriertes Administratorkonto (RID 500)).",
       "controls": [
@@ -3696,18 +3696,19 @@
         "riskAndImpact": "- **Auswirkung auf Tier 0:** Ständige Tier-0-Mitgliedschaft macht aus jeder Kompromittierung von Anmeldeinformationen das Potenzial einer Kompromittierung der Gesamtstruktur.\n- **Auswirkung auf Tier 1:** Ständige Serveradministratorrechte sind ein häufiges Sprungbrett nach Tier 0 durch laterale Bewegung, Auslesen von Anmeldeinformationen auf Servern und Missbrauch delegierter Rechte.\n- **Geschäftliche Auswirkung:** Größerer Wirkungsradius von Ransomware, längere Verweildauer und die Unfähigkeit, einen Angreifer sicher zu vertreiben, weil Rechtewege offen bleiben.",
         "collectionNote": "",
         "details": [
-          "Administrator (Gruppen: Domain Admins, Enterprise Admins, Schema Admins; letzte Anmeldung 2026-06-16 15:24:42Z) [Kennwort läuft nie ab]",
-          "bob (Gruppen: Backup Operators; letzte Anmeldung 2026-09-04 15:24:42Z) [Kennwort läuft nie ab]",
-          "breakglass01 (Gruppen: Domain Admins; letzte Anmeldung 2026-12-13 15:24:42Z) [Kennwort läuft nie ab]",
-          "shadowadmin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-18 15:24:42Z) [Kennwort läuft nie ab]",
-          "smart.admin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-31 15:24:42Z) [Kennwort läuft nie ab]"
+          "Administrator (Gruppen: Domain Admins, Enterprise Admins, Schema Admins; letzte Anmeldung 2026-06-16 15:45:54Z) [Kennwort läuft nie ab]",
+          "bob (Gruppen: Backup Operators; letzte Anmeldung 2026-09-04 15:45:54Z) [Kennwort läuft nie ab]",
+          "breakglass01 (Gruppen: Domain Admins; letzte Anmeldung 2026-12-13 15:45:54Z) [Kennwort läuft nie ab]",
+          "shadowadmin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-18 15:45:54Z) [Kennwort läuft nie ab]",
+          "smart.admin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-31 15:45:54Z) [Kennwort läuft nie ab]",
+          "helpdesk.lead (Gruppen: Domain Admins; letzte Anmeldung 2026-12-30 15:45:54Z)"
         ],
         "table": null,
         "mitreAttackTechniques": [],
         "cvssScore": 6.4,
         "cvssVector": "AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
         "riskScore": 65,
-        "affectedCount": 5,
+        "affectedCount": 6,
         "postureWeight": 6.4,
         "cisControls": [
           {
@@ -3865,7 +3866,7 @@
         "riskAndImpact": "Das Konto krbtgt ist das Dienstkonto des Kerberos-Schlüsselverteilungscenters (KDC). Mit seinem Schlüssel werden alle Ticket Granting Tickets (TGTs) der Domäne signiert. Wer den Schlüssel kennt, kann beliebige Tickets fälschen („Golden Ticket“): für jedes Konto, mit beliebigen Gruppenmitgliedschaften und ohne ein Kennwort zu kennen.\n\n**Wie ein Angreifer an das krbtgt-Geheimnis gelangt:** Er benötigt dafür bereits weitreichende Rechte. Typische Wege sind (1) DCSync, also der Abruf der Kennwort-Hashes über die AD-Replikation mit dem Recht „Verzeichnisänderungen replizieren (alle)“, etwa als Domänen-Admin oder über ein fehlerhaft berechtigtes Konto (MITRE T1003.006, siehe AD-0801); (2) das Auslesen der Datenbank NTDS.dit auf einem Domänencontroller oder aus einer DC-Sicherung bzw. einem VM-Snapshot (T1003.003, siehe AD-0303); (3) die Kompromittierung eines Domänencontrollers selbst.\n\n**Auswirkung auf Tier 0:** Die Kompromittierung von krbtgt ist faktisch die Kompromittierung der Domäne, in der Stammdomäne einer Gesamtstruktur ggf. der gesamten Gesamtstruktur. Gefälschte Tickets überstehen Kennwortzurücksetzungen aller anderen Konten und bleiben gültig, bis krbtgt zweimal rotiert wurde. Ein altes Kennwort verlängert den Zeitraum, in dem ein früher entwendetes Geheimnis noch nutzbar ist. Das untergräbt Vorfallsbehandlung und Bereinigung.",
         "collectionNote": "",
         "details": [
-          "Das krbtgt-Kennwort wurde zuletzt am 2024-07-16 15:24:42Z gesetzt (vor 900 Tagen)."
+          "Das krbtgt-Kennwort wurde zuletzt am 2024-07-16 15:45:54Z gesetzt (vor 900 Tagen)."
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -5336,7 +5337,7 @@
         "riskAndImpact": "Das Computerkonto AZUREADSSOACC stellt in der Domäne den Kerberos-Schlüssel für Seamless SSO bereit. Wird dieser Schlüssel nicht regelmäßig erneuert, bleibt ein einmal erbeuteter Schlüssel dauerhaft nutzbar: Ein Angreifer kann damit Kerberos-Tickets für Entra-ID-Anmeldungen synchronisierter Benutzer fälschen, bei privilegierten Konten auch für Administratoren. Das Risiko entfällt, solange Seamless SSO nicht eingerichtet ist.",
         "collectionNote": "",
         "details": [
-          "Das Kennwort von AZUREADSSOACC wurde zuletzt am 2025-11-28 15:24:42Z gesetzt (vor 400 Tagen)."
+          "Das Kennwort von AZUREADSSOACC wurde zuletzt am 2025-11-28 15:45:54Z gesetzt (vor 400 Tagen)."
         ],
         "table": null,
         "mitreAttackTechniques": [],

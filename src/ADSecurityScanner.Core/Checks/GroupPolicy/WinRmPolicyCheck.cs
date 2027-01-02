@@ -59,7 +59,7 @@ public sealed class WinRmPolicyCheck : IHealthCheck
             }
         }
 
-        foreach (var trusted in policy.FindAnywhere(PolicyHive.Machine, PolicyKeys.WinRmClient, "TrustedHosts").Where(v => v.Value.Text?.Trim() == "*"))
+        foreach (var trusted in policy.FindAnywhere(PolicyHive.Machine, PolicyKeys.WinRmClient, "TrustedHostsList").Where(v => v.Value.Text?.Trim() == "*"))
         {
             warnings.Add($"TrustedHosts is a wildcard via {PolicyValues.Source(trusted)} (the client authenticates to any host without verifying it)");
         }

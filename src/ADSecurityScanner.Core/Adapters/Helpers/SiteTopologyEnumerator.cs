@@ -42,7 +42,17 @@ internal sealed class SiteTopologyEnumerator
         };
 
         searcher.PropertiesToLoad.Add("cn");
-        searcher.PropertiesToLoad.Add("description");
+        searcher.PropertiesToLoad.Add("distinguishedName");
+
+        // one query each for all sites: a query per site and server takes minutes over a WAN
+        var subnets = Query($"CN=Subnets,{sitesContainer}", "(objectClass=subnet)", "siteObject", r => ReadString(r, "siteObject"))
+            .ToLookup(site => site, StringComparer.OrdinalIgnoreCase);
+        // only a server with an "NTDS Settings" object is a domain controller (a decommissioned one leaves the server object behind);
+        // msDS-isRODC lives on that object in the configuration partition, so child-domain RODCs are found as well
+        var controllers = Query(sitesContainer, "(objectClass=nTDSDSA)", "msDS-isRODC", r => ReadString(r, "distinguishedName") is { } dn
+                ? new { Site = DistinguishedName.Parent(dn, 3), ReadOnly = bool.TryParse(ReadString(r, "msDS-isRODC"), out var rodc) && rodc }
+                : null)
+            .ToLookup(c => c.Site, StringComparer.OrdinalIgnoreCase);
 
         using var results = searcher.FindAll();
 
@@ -56,11 +66,10 @@ internal sealed class SiteTopologyEnumerator
                     continue;
                 }
 
-                // Get subnet count for this site
-                var subnetCount = CountSubnetsForSite(siteName);
-
-                // Get DC counts (writable and RODC)
-                var (writableDcs, rodcs) = CountDomainControllersForSite(siteName);
+                var siteDn = ReadString(result, "distinguishedName") ?? string.Empty;
+                var subnetCount = subnets[siteDn].Count();
+                var rodcs = controllers[siteDn].Count(c => c.ReadOnly);
+                var writableDcs = controllers[siteDn].Count() - rodcs;
 
                 // Determine if critical (has DCs or multiple subnets)
                 var isCritical = writableDcs > 0 || subnetCount > 1;
@@ -81,116 +90,21 @@ internal sealed class SiteTopologyEnumerator
         return sites;
     }
 
-    private int CountSubnetsForSite(string siteName)
+    private List<T> Query<T>(string container, string filter, string attribute, Func<SearchResult, T?> read) where T : class
     {
         try
         {
-            var subnetsContainer = $"CN=Subnets,CN=Sites,{_configurationNamingContext}";
-            var siteObjectDn = $"CN={siteName},CN=Sites,{_configurationNamingContext}";
-
-            using var entry = _bind(subnetsContainer);
-            using var searcher = new DirectorySearcher(entry)
-            {
-                Filter = $"(&(objectClass=subnet)(siteObject={EscapeFilter(siteObjectDn)}))",
-                SearchScope = SearchScope.OneLevel
-            };
-
-            searcher.PropertiesToLoad.Add("cn");
-
+            using var entry = _bind(container);
+            using var searcher = new DirectorySearcher(entry, filter, new[] { "distinguishedName", attribute }, SearchScope.Subtree) { PageSize = 1000 };
             using var results = searcher.FindAll();
-            return results.Count;
+            return results.Cast<SearchResult>().Select(read).OfType<T>().ToList();
         }
         catch (Exception ex)
         {
-            _warn($"Failed to count subnets for site {siteName}: {ex.Message}");
-            return 0;
+            _warn($"The subnets or domain controllers of the sites could not be read: {ex.Message}");
+            return new List<T>();
         }
     }
-
-    private (int writable, int readonly_) CountDomainControllersForSite(string siteName)
-    {
-        try
-        {
-            var serversContainer = $"CN=Servers,CN={siteName},CN=Sites,{_configurationNamingContext}";
-
-            using var entry = _bind(serversContainer);
-            using var searcher = new DirectorySearcher(entry)
-            {
-                Filter = "(objectClass=server)",
-                SearchScope = SearchScope.OneLevel
-            };
-
-            searcher.PropertiesToLoad.Add("distinguishedName");
-
-            using var results = searcher.FindAll();
-
-            int writable = 0;
-            int readonly_ = 0;
-
-            foreach (SearchResult result in results)
-            {
-                var serverDn = ReadString(result, "distinguishedName");
-                if (string.IsNullOrWhiteSpace(serverDn))
-                {
-                    continue;
-                }
-
-                // only a server with an "NTDS Settings" child is a domain controller (a decommissioned one leaves the server object behind);
-                // msDS-isRODC lives on that child in the configuration partition, so child-domain RODCs are found as well
-                var kind = ReadDomainControllerKind(serverDn);
-                if (kind == ServerKind.Writable)
-                {
-                    writable++;
-                }
-                else if (kind == ServerKind.ReadOnly)
-                {
-                    readonly_++;
-                }
-            }
-
-            return (writable, readonly_);
-        }
-        catch (Exception ex)
-        {
-            _warn($"Failed to count DCs for site {siteName}: {ex.Message}");
-            return (0, 0);
-        }
-    }
-
-    private enum ServerKind { NotADomainController, Writable, ReadOnly }
-
-    private ServerKind ReadDomainControllerKind(string serverDn)
-    {
-        try
-        {
-            using var entry = _bind(serverDn);
-            using var searcher = new DirectorySearcher(entry)
-            {
-                Filter = "(objectClass=nTDSDSA)",
-                SearchScope = SearchScope.OneLevel
-            };
-
-            searcher.PropertiesToLoad.Add("msDS-isRODC");
-            var ntds = searcher.FindOne();
-            if (ntds is null)
-            {
-                return ServerKind.NotADomainController;
-            }
-
-            return ntds.Properties.Contains("msDS-isRODC") && ntds.Properties["msDS-isRODC"].Count > 0
-                   && Convert.ToBoolean(ntds.Properties["msDS-isRODC"][0], System.Globalization.CultureInfo.InvariantCulture)
-                ? ServerKind.ReadOnly
-                : ServerKind.Writable;
-        }
-        catch (Exception ex)
-        {
-            _warn($"Failed to read the domain controller state of {serverDn}: {ex.Message}");
-            return ServerKind.NotADomainController;
-        }
-    }
-
-    private static string EscapeFilter(string value) =>
-        value.Replace("\\", "\\5c").Replace("*", "\\2a").Replace("(", "\\28").Replace(")", "\\29").Replace("\0", "\\00");
 
     private static string? ReadString(SearchResult result, string property)
     {

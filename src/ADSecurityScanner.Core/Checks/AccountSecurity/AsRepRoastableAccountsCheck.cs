@@ -70,7 +70,7 @@ Business impact: Compromise of service accounts, data access, privilege escalati
 
     public async Task<CheckResult> ExecuteAsync(AssessmentContext context, IActiveDirectoryAdapter adapter, CancellationToken cancellationToken = default)
     {
-        var users = await adapter.GetUserAccountsAsync(cancellationToken);
+        var users = await adapter.GetUsersWithNestedGroupsAsync(cancellationToken);
 
         var result = new CheckResult(Definition)
         {

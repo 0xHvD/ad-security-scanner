@@ -10,6 +10,7 @@ using ADSecurityScanner.Core.Abstractions;
 using ADSecurityScanner.Core.Adapters.Helpers;
 using ADSecurityScanner.Core.Checks.Support;
 using ADSecurityScanner.Core.Models;
+using static ADSecurityScanner.Core.Models.DistinguishedName;
 
 namespace ADSecurityScanner.Core.Adapters;
 
@@ -552,7 +553,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
                 forestRootSid = ReadObjectSid(rootNc);
                 using var group = Bind($"<SID={forestRootSid}-518>");
                 group.RefreshCache(new[] { "member" });
-                var directDns = ReadDirectoryEntryStrings(group, "member").ToList();
+                var directDns = ReadMembers(group).ToList();
                 schemaAdmins.AddRange(directDns.Select(CommonName));
 
                 // members that belong to the group only through nested groups: the server resolves the chain
@@ -601,7 +602,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         {
             using var preWin = Bind("<SID=S-1-5-32-554>");
             preWin.RefreshCache(new[] { "member" });
-            foreach (var member in ReadDirectoryEntryStrings(preWin, "member"))
+            foreach (var member in ReadMembers(preWin))
             {
                 // foreign security principals are named after their SID: S-1-5-7 anonymous, S-1-1-0 everyone, S-1-5-11 authenticated users
                 var rdn = CommonName(member);
@@ -1293,7 +1294,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             using var group = Bind(bindPath);
             group.RefreshCache(new[] { "member", "distinguishedName" });
             var groupDn = group.Properties["distinguishedName"]?.Value?.ToString();
-            var memberDns = ReadDirectoryEntryStrings(group, "member");
+            var memberDns = ReadMembers(group);
 
             var directMembers = new List<string>();
             var nestedGroups = new List<string>();
@@ -2341,11 +2342,11 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         string name;
         try
         {
-            name = sid.Translate(typeof(NTAccount)).Value;
+            name = WellKnownGroup.EnglishName(sid.Value, sid.Translate(typeof(NTAccount)).Value);
         }
         catch (Exception)
         {
-            name = sid.Value;
+            name = WellKnownGroup.EnglishName(sid.Value, sid.Value);
         }
 
         _sidNames[sid.Value] = name;
@@ -2427,22 +2428,6 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         return entry.Properties["objectSid"]?.Value is byte[] bytes
             ? new SecurityIdentifier(bytes, 0).Value
             : throw new InvalidOperationException($"objectSid of {distinguishedName} is not readable.");
-    }
-
-    private static string CommonName(string distinguishedName)
-    {
-        if (!distinguishedName.StartsWith("CN=", StringComparison.OrdinalIgnoreCase))
-        {
-            return distinguishedName;
-        }
-
-        var end = 3;
-        while (end < distinguishedName.Length && distinguishedName[end] != ',')
-        {
-            end += distinguishedName[end] == '\\' ? 2 : 1;
-        }
-
-        return distinguishedName[3..Math.Min(end, distinguishedName.Length)].Replace("\\,", ",");
     }
 
     private static string EscapeLdapFilterValue(string value) =>
@@ -2547,6 +2532,29 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }
 
         return sids;
+    }
+
+    /// <summary>All members of a group. The directory returns at most 1500 values at once, so a large group is read in ranges.</summary>
+    private static IReadOnlyCollection<string> ReadMembers(DirectoryEntry group)
+    {
+        const string range = "member;range=";
+        var members = new List<string>();
+        while (true)
+        {
+            using var searcher = new DirectorySearcher(group, "(objectClass=*)", new[] { $"{range}{members.Count}-*" }, System.DirectoryServices.SearchScope.Base);
+            var found = searcher.FindOne()?.Properties;
+            var name = found?.PropertyNames.Cast<string>().FirstOrDefault(n => n.StartsWith(range, StringComparison.OrdinalIgnoreCase));
+            if (name is null || found![name].Count == 0)
+            {
+                return members;
+            }
+
+            members.AddRange(found[name].Cast<object>().Select(v => v.ToString()!));
+            if (name.EndsWith("-*", StringComparison.Ordinal))
+            {
+                return members;
+            }
+        }
     }
 
     private static IReadOnlyCollection<string> ReadDirectoryEntryStrings(DirectoryEntry entry, string property)

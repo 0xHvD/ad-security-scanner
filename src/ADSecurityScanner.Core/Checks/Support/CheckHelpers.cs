@@ -1,3 +1,4 @@
+using ADSecurityScanner.Core.Abstractions;
 using ADSecurityScanner.Core.Models;
 using ADSecurityScanner.Core.Narratives;
 
@@ -261,6 +262,19 @@ internal static class PrivilegedAccounts
 /// </summary>
 internal static class PrivilegedGroupExtensions
 {
+    /// <summary>The user accounts with the privileged groups they are in through other groups as well: memberOf has only the direct ones.</summary>
+    public static async Task<IReadOnlyCollection<UserAccountInfo>> GetUsersWithNestedGroupsAsync(this IActiveDirectoryAdapter adapter, CancellationToken cancellationToken)
+    {
+        var users = await adapter.GetUserAccountsAsync(cancellationToken);
+        var groups = (await adapter.GetPrivilegedGroupsAsync(cancellationToken))
+            .SelectMany(g => g.EffectiveUsers.Select(u => (Group: g.Name, User: u.SamAccountName)))
+            .ToLookup(m => m.User, m => m.Group, StringComparer.OrdinalIgnoreCase);
+        return users
+            .Select(u => (User: u, Nested: groups[u.SamAccountName].Except(u.GroupMembership.Select(CheckHelpers.GroupName), StringComparer.OrdinalIgnoreCase).ToList()))
+            .Select(x => x.Nested.Count == 0 ? x.User : x.User with { GroupMembership = x.User.GroupMembership.Concat(x.Nested).ToList() })
+            .ToList();
+    }
+
     public static PrivilegedGroupInfo? Find(this IEnumerable<PrivilegedGroupInfo> groups, string name) =>
         groups.FirstOrDefault(g => string.Equals(g.Name, name, StringComparison.OrdinalIgnoreCase));
 
