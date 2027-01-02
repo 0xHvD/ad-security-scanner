@@ -51,6 +51,7 @@ public sealed class DuplicateSpnCheck : IHealthCheck
 
         var failures = owners.Select(o => $"SPN {o.Spn} is registered on {string.Join(", ", o.Owners)}").ToList();
 
-        return result.Conclude(failures, Array.Empty<string>(), "No duplicate SPNs found.", (f, _) => $"Duplicate SPNs: {f}.");
+        return result.Conclude(failures, Array.Empty<string>(), "No duplicate SPNs found.", (f, _) => $"Duplicate SPNs: {f}.")
+            .NoPassWithout("account data", users.Count, computers.Count);
     }
 }

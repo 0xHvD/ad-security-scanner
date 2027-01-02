@@ -62,7 +62,7 @@ public sealed class SidHistorySameDomainCheck : IHealthCheck
         {
             result.Outcome = CheckOutcome.Pass;
             result.Summary = "No sIDHistory entry references the own domain.";
-            return result;
+            return result.NoPassWithout("account data", users.Count, computers.Count);
         }
 
         result.AddDetails(hits);

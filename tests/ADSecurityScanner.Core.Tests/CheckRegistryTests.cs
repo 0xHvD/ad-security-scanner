@@ -67,7 +67,7 @@ public class CheckRegistryTests
         ["AD-1202"] = (CheckOutcome.NotApplicable, 0),
         ["AD-0916"] = (CheckOutcome.Warning, 3),   // outbound internet access and application control cannot be judged from Group Policy: only the missing protected event logging is a finding
         ["AD-0608"] = (CheckOutcome.Fail, 3),
-        ["AD-0604"] = (CheckOutcome.Fail, 8),
+        ["AD-0604"] = (CheckOutcome.Fail, 3),
         ["AD-0301"] = (CheckOutcome.Fail, 7),
         ["AD-0318"] = (CheckOutcome.Warning, 8),
         ["AD-1103"] = (CheckOutcome.Warning, 5),

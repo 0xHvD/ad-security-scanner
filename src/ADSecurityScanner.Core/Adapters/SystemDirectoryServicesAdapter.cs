@@ -8,6 +8,7 @@ using System.Security.AccessControl;
 using System.Security.Principal;
 using ADSecurityScanner.Core.Abstractions;
 using ADSecurityScanner.Core.Adapters.Helpers;
+using ADSecurityScanner.Core.Checks.Support;
 using ADSecurityScanner.Core.Models;
 
 namespace ADSecurityScanner.Core.Adapters;
@@ -44,13 +45,34 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
     /// </summary>
     public IReadOnlyCollection<string> CollectionWarnings => _warnings.Distinct(StringComparer.Ordinal).ToList();
 
-    /// <summary>Start of the collection warning when the Password Settings Container could not be read; checks use it to tell "none defined" from "not readable".</summary>
-    public const string FineGrainedPoliciesUnreadable = "Fine-grained password policies could not be read";
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _brokenOff = new();
+    private int _incompleteReads;
+
+    public int IncompleteReads => Volatile.Read(ref _incompleteReads);
+
+    /// <summary>Warns and marks a cached collection (by its key) as broken off: what was read so far is still returned.</summary>
+    private void WarnBrokenOff(string key, string message)
+    {
+        _brokenOff[key] = true;
+        Warn(message);
+    }
 
     private void Warn(string message)
     {
         _warnings.Enqueue(message);
         Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] {message}");
+    }
+
+    /// <summary>A problem that the report must name, unless the object does not exist: then nothing was lost (for example Key Admins before Windows Server 2016).</summary>
+    private void WarnUnlessMissing(Exception ex, string message)
+    {
+        if (ex is System.Runtime.InteropServices.COMException { ErrorCode: unchecked((int)0x80072030) })   // ERROR_DS_NO_SUCH_OBJECT
+        {
+            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] {message}");
+            return;
+        }
+
+        Warn(message);
     }
 
     /// <summary>
@@ -59,7 +81,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
     /// leave a cancelled or half-filled result for the others); a caller stops waiting when its own token is cancelled. A failed
     /// collection is not kept, the next caller tries again.
     /// </summary>
-    private Task<T> Cached<T>(string key, Func<CancellationToken, Task<T>> collect, CancellationToken cancellationToken)
+    private async Task<T> Cached<T>(string key, Func<CancellationToken, Task<T>> collect, CancellationToken cancellationToken)
     {
         Task<T> task;
         lock (_collected)
@@ -74,7 +96,13 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             }
         }
 
-        return task.WaitAsync(cancellationToken);
+        var collected = await task.WaitAsync(cancellationToken);
+        if (_brokenOff.ContainsKey(key))
+        {
+            Interlocked.Increment(ref _incompleteReads);
+        }
+
+        return collected;
     }
 
     private readonly bool _passive;
@@ -87,64 +115,71 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         _defaultNamingContext = new Lazy<string>(() => ReadNamingContext("defaultNamingContext"), LazyThreadSafetyMode.PublicationOnly);
         _configurationNamingContext = new Lazy<string>(() => ReadNamingContext("configurationNamingContext"), LazyThreadSafetyMode.PublicationOnly);
         _policySettings = new Lazy<Task<PolicySettingsSnapshot>>(LoadPolicySettingsAsync);
+        _gpoEntries = new Lazy<IReadOnlyList<GpoEntry>>(() => GpoEntry.ReadAll(Bind, _defaultNamingContext.Value), LazyThreadSafetyMode.PublicationOnly);
     }
+
+    /// <summary>The GPO objects of the directory, read once for the four collectors that work on the GPOs.</summary>
+    private readonly Lazy<IReadOnlyList<GpoEntry>> _gpoEntries;
 
     public Task<IReadOnlyCollection<DomainControllerReplicationStatus>> GetDomainControllerReplicationStatusAsync(CancellationToken cancellationToken = default) =>
         Cached("GetDomainControllerReplicationStatusAsync", CollectDomainControllerReplicationStatusAsync, cancellationToken);
 
-    private Task<IReadOnlyCollection<DomainControllerReplicationStatus>> CollectDomainControllerReplicationStatusAsync(CancellationToken cancellationToken)
+    private async Task<IReadOnlyCollection<DomainControllerReplicationStatus>> CollectDomainControllerReplicationStatusAsync(CancellationToken cancellationToken)
     {
-        return Task.Run(() =>
+        var statuses = new List<DomainControllerReplicationStatus>();
+        try
         {
-            var statuses = new List<DomainControllerReplicationStatus>();
+            using var domain = await Task.Run(GetDomainContext, cancellationToken);
+            var controllers = await Task.Run(() => domain.DomainControllers.Cast<DomainController>().ToList(), cancellationToken);
 
-            try
+            // every query is an RPC call to another server: one that does not answer must not hold up the rest
+            statuses = await LimitedParallel.SelectAsync(controllers, dc => Task.Run(() => ReadReplicationStatus(dc), cancellationToken), MaxParallelProbes, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // a failed enumeration is not a replication problem: no domain controllers means "not assessed"
+            Warn($"Domain controllers could not be enumerated, replication was not assessed: {ex.Message}");
+        }
+
+        if (statuses.Count == 0)
+        {
+            Warn("No domain controller was returned by System.DirectoryServices; replication was not assessed.");
+        }
+
+        return statuses;
+    }
+
+    private static DomainControllerReplicationStatus ReadReplicationStatus(DomainController controller)
+    {
+        using var dc = controller;
+        try
+        {
+            // the inbound replication partners report the result of their last synchronisation
+            var failures = new List<string>();
+            foreach (ReplicationNeighbor neighbor in dc.GetAllReplicationNeighbors())
             {
-                using var domain = GetDomainContext();
-                foreach (DomainController controller in domain.DomainControllers)
+                if (neighbor.LastSyncResult != 0 || neighbor.ConsecutiveFailureCount > 0)
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
-                    using var dc = controller;
-                    var failures = new List<string>();
-                    string? detail = null;
-
-                    try
-                    {
-                        // the inbound replication partners report the result of their last synchronisation
-                        foreach (ReplicationNeighbor neighbor in dc.GetAllReplicationNeighbors())
-                        {
-                            if (neighbor.LastSyncResult != 0 || neighbor.ConsecutiveFailureCount > 0)
-                            {
-                                failures.Add($"{neighbor.PartitionName} from {neighbor.SourceServer}: result {neighbor.LastSyncResult} ({neighbor.LastSyncMessage?.Trim()}), consecutive failures: {neighbor.ConsecutiveFailureCount}");
-                            }
-                        }
-
-                        detail = failures.Count == 0 ? null : string.Join("; ", failures.Take(3)) + (failures.Count > 3 ? $"; {failures.Count - 3} more" : string.Empty);
-                    }
-                    catch (Exception ex) when (ex is ActiveDirectoryOperationException or ActiveDirectoryServerDownException or UnauthorizedAccessException)
-                    {
-                        failures.Add(ex.Message);
-                        detail = $"The replication state of the controller could not be read: {ex.Message}";
-                    }
-
-                    statuses.Add(new DomainControllerReplicationStatus(dc.Name, failures.Count > 0, detail));
+                    failures.Add($"{neighbor.PartitionName} from {neighbor.SourceServer}: result {neighbor.LastSyncResult} ({neighbor.LastSyncMessage?.Trim()}), consecutive failures: {neighbor.ConsecutiveFailureCount}");
                 }
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
-            {
-                // a failed enumeration is not a replication problem: no domain controllers means "not assessed"
-                Warn($"Domain controllers could not be enumerated, replication was not assessed: {ex.Message}");
-                statuses.Clear();
-            }
 
-            if (statuses.Count == 0)
-            {
-                Warn("No domain controller was returned by System.DirectoryServices; replication was not assessed.");
-            }
-
-            return (IReadOnlyCollection<DomainControllerReplicationStatus>)statuses;
-        }, cancellationToken);
+            return new DomainControllerReplicationStatus(dc.Name, failures.Count > 0,
+                failures.Count == 0 ? null : string.Join("; ", failures.Take(3)) + (failures.Count > 3 ? $"; {failures.Count - 3} more" : string.Empty));
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // missing rights or a controller that does not answer say nothing about the replication itself
+            return new DomainControllerReplicationStatus(dc.Name, false, $"The replication state of the controller could not be read: {ex.Message}") { IsKnown = false };
+        }
     }
+
+    /// <summary>The DNS names of the domain controllers (the short name when there is none), read over LDAP without a connection to each server.</summary>
+    private async Task<IReadOnlyList<string>> GetDomainControllerNamesAsync(CancellationToken cancellationToken) =>
+        (await GetDomainControllersAsync(cancellationToken)).Select(HostName).Where(name => name.Length > 0).ToList();
+
+    private static string HostName(DomainControllerInfo controller) =>
+        string.IsNullOrWhiteSpace(controller.DnsHostName) ? controller.Name : controller.DnsHostName;
 
     public Task<IReadOnlyCollection<GroupPolicyObject>> GetGroupPolicyObjectsAsync(CancellationToken cancellationToken = default) =>
         Cached("GetGroupPolicyObjectsAsync", CollectGroupPolicyObjectsAsync, cancellationToken);
@@ -155,12 +190,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         {
             try
             {
-                var policiesContainer = $"CN=Policies,CN=System,{_defaultNamingContext.Value}";
-                using var entry = Bind(policiesContainer);
-
-                var enumerator = new GpoEnumerator(_domain);
-
-                return enumerator.EnumerateGroupPolicies(entry);
+                return new GpoEnumerator(_domain, Warn).EnumerateGroupPolicies(_defaultNamingContext.Value, _gpoEntries.Value);
             }
             catch (Exception ex)
             {
@@ -170,64 +200,44 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }, cancellationToken);
     }
 
-    public Task<IReadOnlyCollection<DomainControllerBackupStatus>> GetDomainControllerBackupsAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyCollection<DomainControllerBackupStatus>> GetDomainControllerBackupsAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetDomainControllerBackupsAsync", CollectDomainControllerBackupsAsync, cancellationToken);
+
+    /// <summary>
+    /// The directory holds the time of the last backup of the domain and the controller that made it, not one time per controller. An old backup
+    /// therefore is known for every controller, a current one only for the controller that made it. Read over LDAP, also in passive mode.
+    /// </summary>
+    private async Task<IReadOnlyCollection<DomainControllerBackupStatus>> CollectDomainControllerBackupsAsync(CancellationToken cancellationToken)
     {
-        return Task.Run(() =>
+        (DateTimeOffset Time, string Controller)? last = null;
+        try
         {
-            var backups = new List<DomainControllerBackupStatus>();
-
-            try
+            last = await Task.Run(() =>
             {
-                using var domain = GetDomainContext();
-                var rodcNames = GetRodcPoliciesAsync(cancellationToken).GetAwaiter().GetResult()
-                    .Select(r => r.Name)
-                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                using var root = Bind(_defaultNamingContext.Value);
+                root.RefreshCache(new[] { "msDS-ReplAttributeMetaData" });
+                return BackupMetadata.LastBackup(ReadDirectoryEntryStrings(root, "msDS-ReplAttributeMetaData").ToList());
+            }, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            Warn($"The time of the last backup could not be read: {ex.Message}");
+        }
 
-                foreach (DomainController controller in domain.DomainControllers)
-                {
-                    using var dc = controller;
-
-                    var siteName = dc.SiteName;
-
-                    // a read-only domain controller is not a writable one (computer objects with primaryGroupID 521)
-                    var isWritable = !rodcNames.Contains(dc.Name.Split('.')[0]);
-
-                    // The directory does not hold the time of the last system state backup; it comes from the backup product
-                    // or the host. The state is reported as unknown so that checks do not mistake it for "never backed up".
-                    const bool hasBackup = false;
-                    DateTimeOffset? lastBackupTime = null;
-
-                    backups.Add(new DomainControllerBackupStatus(
-                        dc.Name,
-                        hasBackup,
-                        lastBackupTime,
-                        isWritable,
-                        siteName)
-                    {
-                        IsKnown = false
-                    });
-                }
-            }
-            catch (Exception ex) when (ex is not OperationCanceledException)
-            {
-                Warn($"Domain controllers could not be enumerated for the backup state: {ex.Message}");
-            }
-
-            return (IReadOnlyCollection<DomainControllerBackupStatus>)backups;
-        }, cancellationToken);
+        return DomainControllerBackupStatus.FromLastBackup(await GetDomainControllersAsync(cancellationToken), last, DateTimeOffset.UtcNow);
     }
 
-    public Task<IReadOnlyCollection<ActiveDirectorySiteInfo>> GetActiveDirectorySitesAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyCollection<ActiveDirectorySiteInfo>> GetActiveDirectorySitesAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetActiveDirectorySitesAsync", CollectActiveDirectorySitesAsync, cancellationToken);
+
+    private Task<IReadOnlyCollection<ActiveDirectorySiteInfo>> CollectActiveDirectorySitesAsync(CancellationToken cancellationToken)
     {
         return Task.Run(() =>
         {
             try
             {
-                var domain = _domain;
                 var enumerator = new SiteTopologyEnumerator(
-                    _configurationNamingContext.Value,
-                    _defaultNamingContext.Value,
-                    domain);
+                    _configurationNamingContext.Value, Bind, Warn);
 
                 return enumerator.EnumerateSites();
             }
@@ -239,7 +249,10 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }, cancellationToken);
     }
 
-    public Task<IReadOnlyCollection<DomainTrustInfo>> GetDomainTrustsAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyCollection<DomainTrustInfo>> GetDomainTrustsAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetDomainTrustsAsync", CollectDomainTrustsAsync, cancellationToken);
+
+    private Task<IReadOnlyCollection<DomainTrustInfo>> CollectDomainTrustsAsync(CancellationToken cancellationToken)
     {
         return Task.Run(() =>
         {
@@ -381,7 +394,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Unable to resolve domain/forest names: {ex.Message}");
+            Warn($"Unable to resolve domain/forest names: {ex.Message}");
         }
 
         var netBiosName = string.Empty;
@@ -399,7 +412,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Unable to read the NetBIOS domain name: {ex.Message}");
+            Warn($"Unable to read the NetBIOS domain name: {ex.Message}");
         }
 
         // krbtgt password age
@@ -775,19 +788,58 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 // AccountInventory recognizes an incomplete list by the first words of this sentence
-                Warn($"Computer accounts could not be enumerated completely: {ex.Message}");
+                WarnBrokenOff(nameof(GetComputerAccountsAsync), $"Computer accounts could not be enumerated completely: {ex.Message}");
             }
 
             return (IReadOnlyCollection<ComputerAccountInfo>)computers;
         }, cancellationToken);
     }
 
-    public Task<DnsZoneSecurityStatus> GetDnsZoneSecurityStatusAsync(CancellationToken cancellationToken = default)
+    public Task<DnsZoneSecurityStatus> GetDnsZoneSecurityStatusAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetDnsZoneSecurityStatusAsync", CollectDnsZoneSecurityStatusAsync, cancellationToken);
+
+    private async Task<DnsZoneSecurityStatus> CollectDnsZoneSecurityStatusAsync(CancellationToken cancellationToken)
     {
-        return Task.FromResult(new DnsZoneSecurityStatus(
-            HasData: false,
-            Zones: Array.Empty<DnsZoneSecurityInfo>(),
-            Detail: "The security settings of the DNS zones are not collected by this version of the scanner."));
+        var acls = (await GetDirectoryAclsAsync(cancellationToken)).Where(a => a.Kind == DirectoryAclKind.DnsZone)
+            .GroupBy(a => a.DistinguishedName, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        return await Task.Run(() =>
+        {
+            var zones = new List<DnsZoneSecurityInfo>();
+            foreach (var container in DnsContainers())
+            {
+                try
+                {
+                    foreach (var zone in Search(container, "(objectClass=dnsZone)", new[] { "name", "distinguishedName", "dNSProperty" }, 100, MaxDnsZones, cancellationToken, System.DirectoryServices.SearchScope.OneLevel))
+                    {
+                        var name = ReadString(zone, "name");
+                        if (name is null || name.StartsWith("..", StringComparison.Ordinal) || name.Equals("RootDNSServers", StringComparison.OrdinalIgnoreCase))
+                        {
+                            continue;
+                        }
+
+                        // the default right of Authenticated Users to create records is no control over the zone
+                        bool? broad = acls.TryGetValue(ReadString(zone, "distinguishedName") ?? string.Empty, out var acl)
+                            ? acl.Entries.Any(e => e.IsAllow && PolicyAccounts.IsBroad(e.PrincipalSid) && AclAnalysis.DescribeControl(e, includeChildManagement: false) is not null)
+                            : null;
+                        zones.Add(new DnsZoneSecurityInfo(name, DnsZoneProperties.SecureUpdatesOnly(zone.Properties["dNSProperty"].OfType<byte[]>()), TransfersRestricted: null, broad));
+                    }
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    WarnUnlessMissing(ex, $"DNS zones in '{container}' skipped: {Describe(ex)}");
+                }
+            }
+
+            return new DnsZoneSecurityStatus(zones.Count > 0, zones, zones.Count > 0 ? null : "No DNS zone was found in the directory, or the zones are not readable.");
+        }, cancellationToken);
+    }
+
+    /// <summary>The containers of AD-integrated zones: replicated in the domain, in the forest (for example _msdcs), and the old place in the domain partition.</summary>
+    private IReadOnlyList<string> DnsContainers()
+    {
+        var domain = _defaultNamingContext.Value;
+        return new[] { $"CN=MicrosoftDNS,DC=DomainDnsZones,{domain}", $"CN=MicrosoftDNS,DC=ForestDnsZones,{ReadNamingContext("rootDomainNamingContext")}", $"CN=MicrosoftDNS,CN=System,{domain}" };
     }
 
     public async Task<SmbSigningStatus> GetSmbSigningStatusAsync(CancellationToken cancellationToken = default)
@@ -814,27 +866,35 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
                     $"client: {(client is null ? "not configured by GPO (default: not required)" : $"{client.GpoName} = {client.Value.Number}")}.");
     }
 
-    public Task<SysvolReplicationStatus> GetSysvolReplicationStatusAsync(CancellationToken cancellationToken = default)
+    public Task<SysvolReplicationStatus> GetSysvolReplicationStatusAsync(CancellationToken cancellationToken = default) => Task.Run(() =>
     {
-        return Task.FromResult(new SysvolReplicationStatus(
-            HasData: false,
-            UsesDfsr: false,
-            Detail: "The SYSVOL replication mode is not collected by this version of the scanner."));
-    }
+        try
+        {
+            var system = $"CN=System,{_defaultNamingContext.Value}";
+            int? state = null;
+            if (Exists($"CN=DFSR-GlobalSettings,{system}"))
+            {
+                using var settings = Bind($"CN=DFSR-GlobalSettings,{system}");
+                settings.RefreshCache(new[] { "msDFSR-Flags" });
+                state = settings.Properties["msDFSR-Flags"]?.Value as int?;
+            }
 
-    public Task<LdapClientDiscoveryStatus> GetLdapClientDiscoveryStatusAsync(CancellationToken cancellationToken = default)
+            var mode = SysvolReplicationMode.Evaluate(state,
+                Exists($"CN=Domain System Volume,CN=DFSR-GlobalSettings,{system}"),
+                Exists($"CN=Domain System Volume (SYSVOL share),CN=File Replication Service,{system}"));
+            return new SysvolReplicationStatus(mode is not null, mode?.UsesDfsr ?? false, mode?.Detail ?? "The directory does not show which service replicates SYSVOL.");
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            Warn($"The SYSVOL replication mode could not be read: {ex.Message}");
+            return new SysvolReplicationStatus(HasData: false, UsesDfsr: false, Detail: ex.Message);
+        }
+    }, cancellationToken);
+
+    private bool Exists(string distinguishedName)
     {
-        // Open feature: read Directory Service event log on every DC via System.Diagnostics.Eventing.Reader.EventLogReader
-        // ("Directory Service", source "ActiveDirectory_DomainService"), aggregate events 2886 (LDAP signing not enforced
-        // summary) and 2887 (count of unsigned/clear-text binds in the last 24 h) for the overall posture, and events 3039
-        // (unsigned bind) and 3040 (summary) for individual clients. The client IP, binding user and port are in the event
-        // XML EventData/Data nodes; map to LdapDiscoveryIssue { Client, Issue, Detail }. Guard with OperatingSystem.IsWindows()
-        // and requires at least audit level "Basic" via diagnostic registry value LDAP Interface Events.
-        return Task.FromResult(new LdapClientDiscoveryStatus(
-            HasData: false,
-            UnsignedBinds: Array.Empty<LdapDiscoveryIssue>(),
-            MissingChannelBinding: Array.Empty<LdapDiscoveryIssue>(),
-            Detail: "LDAP discovery telemetry not collected yet."));
+        using var entry = Bind(distinguishedName);
+        return DirectoryEntry.Exists(entry.Path);
     }
 
     public Task<IReadOnlyCollection<UserAccountInfo>> GetUserAccountsAsync(CancellationToken cancellationToken = default) =>
@@ -958,14 +1018,17 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 // AccountInventory recognizes an incomplete list by the first words of this sentence
-                Warn($"User accounts could not be enumerated completely: {ex.Message}");
+                WarnBrokenOff(nameof(GetUserAccountsAsync), $"User accounts could not be enumerated completely: {ex.Message}");
             }
 
             return (IReadOnlyCollection<UserAccountInfo>)users;
         }, cancellationToken);
     }
 
-    public Task<PasswordPolicyInfo> GetPasswordPolicyAsync(CancellationToken cancellationToken = default)
+    public Task<PasswordPolicyInfo> GetPasswordPolicyAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetPasswordPolicyAsync", CollectPasswordPolicyAsync, cancellationToken);
+
+    private Task<PasswordPolicyInfo> CollectPasswordPolicyAsync(CancellationToken cancellationToken)
     {
         return Task.Run(() =>
         {
@@ -1122,6 +1185,13 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }
     }
 
+    /// <summary>Recognized by the SID of the group: its name depends on the language of the domain.</summary>
+    private bool IsInProtectedUsers(IEnumerable<string> memberOf)
+    {
+        var names = WellKnownGroupNames;
+        return memberOf.Any(dn => names.GetValueOrDefault(dn) == "Protected Users");
+    }
+
     private static readonly (string Name, string Sid, bool RootDomain)[] PrivilegedGroupDefinitions =
     {
         ("Domain Admins", "{domain}-512", false),
@@ -1169,7 +1239,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
                 }
                 catch (Exception ex)
                 {
-                    Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Unable to resolve the forest root domain SID: {ex.Message}");
+                    Warn($"Unable to resolve the forest root domain SID: {ex.Message}");
                 }
 
                 foreach (var (name, template, rootDomain) in PrivilegedGroupDefinitions)
@@ -1209,7 +1279,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Failed to enumerate privileged groups: {ex.Message}");
+                WarnBrokenOff(nameof(GetPrivilegedGroupsAsync), $"Failed to enumerate privileged groups: {ex.Message}");
             }
 
             return (IReadOnlyCollection<PrivilegedGroupInfo>)groups;
@@ -1297,8 +1367,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
                         PasswordNeverExpires = (memberUac & PasswordNeverExpiresFlag) == PasswordNeverExpiresFlag,
                         SmartCardRequired = (memberUac & SmartCardRequiredFlag) == SmartCardRequiredFlag,
                         CanBeDelegated = (memberUac & SensitiveAndNotDelegatedFlag) == 0,
-                        IsProtectedUser = ReadStringCollection(result, "memberOf")
-                            .Any(m => m.Contains("CN=Protected Users", StringComparison.OrdinalIgnoreCase)),
+                        IsProtectedUser = IsInProtectedUsers(ReadStringCollection(result, "memberOf")),
                         WhenCreated = ReadDirectoryDate(result, "whenCreated"),
                         DistinguishedName = ReadString(result, "distinguishedName")
                     });
@@ -1319,7 +1388,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         catch (Exception ex)
         {
             // the group does not exist in this domain (for example Schema Admins outside the forest root) or is not readable
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Group '{name}' skipped: {ex.Message}");
+            WarnUnlessMissing(ex, $"Group '{name}' skipped: {ex.Message}");
             return null;
         }
     }
@@ -1380,8 +1449,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
                             PasswordNeverExpires = (uac & PasswordNeverExpiresFlag) == PasswordNeverExpiresFlag,
                             SmartCardRequired = (uac & SmartCardRequiredFlag) == SmartCardRequiredFlag,
                             CanBeDelegated = (uac & SensitiveAndNotDelegatedFlag) == 0,
-                            IsProtectedUser = ReadStringCollection(account, "memberOf")
-                                .Any(m => m.Contains("CN=Protected Users", StringComparison.OrdinalIgnoreCase)),
+                            IsProtectedUser = IsInProtectedUsers(ReadStringCollection(account, "memberOf")),
                             DistinguishedName = ReadString(account, "distinguishedName")
                         });
                     }
@@ -1393,14 +1461,17 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Failed to read the well-known accounts: {ex.Message}");
+                Warn($"Failed to read the well-known accounts: {ex.Message}");
             }
 
             return (IReadOnlyCollection<WellKnownAccountInfo>)accounts;
         }, cancellationToken);
     }
 
-    public Task<IReadOnlyCollection<DomainControllerInfo>> GetDomainControllersAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyCollection<DomainControllerInfo>> GetDomainControllersAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetDomainControllersAsync", CollectDomainControllersAsync, cancellationToken);
+
+    private Task<IReadOnlyCollection<DomainControllerInfo>> CollectDomainControllersAsync(CancellationToken cancellationToken)
     {
         return Task.Run(() =>
         {
@@ -1461,7 +1532,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Failed to enumerate domain controllers: {ex.Message}");
+                Warn($"Failed to enumerate domain controllers: {ex.Message}");
             }
 
             return (IReadOnlyCollection<DomainControllerInfo>)controllers.OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase).ToList();
@@ -1517,7 +1588,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Unable to read the site topology: {ex.Message}");
+            Warn($"Unable to read the site topology: {ex.Message}");
         }
 
         foreach (var (path, role) in new[]
@@ -1548,7 +1619,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Unable to read the {role} holder: {ex.Message}");
+                Warn($"Unable to read the {role} holder: {ex.Message}");
             }
         }
     }
@@ -1614,7 +1685,10 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         return (equals < 0 ? relativeDistinguishedName : relativeDistinguishedName[(equals + 1)..]).Replace("\\,", ",");
     }
 
-    public Task<IReadOnlyCollection<FinePasswordPolicyInfo>> GetFineGrainedPasswordPoliciesAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyCollection<FinePasswordPolicyInfo>> GetFineGrainedPasswordPoliciesAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetFineGrainedPasswordPoliciesAsync", CollectFineGrainedPasswordPoliciesAsync, cancellationToken);
+
+    private Task<IReadOnlyCollection<FinePasswordPolicyInfo>> CollectFineGrainedPasswordPoliciesAsync(CancellationToken cancellationToken)
     {
         return Task.Run(() =>
         {
@@ -1659,7 +1733,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 // non-administrators cannot read the Password Settings Container: an empty list then means "not readable"
-                Warn($"{FineGrainedPoliciesUnreadable} (the Password Settings Container needs read access): {Describe(ex)}");
+                Warn($"{CollectionMessages.FineGrainedPoliciesUnreadable} (the Password Settings Container needs read access): {Describe(ex)}");
             }
 
             return (IReadOnlyCollection<FinePasswordPolicyInfo>)policies;
@@ -1679,7 +1753,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
     {
         try
         {
-            var snapshot = new PolicySettingsCollector(Bind, _defaultNamingContext.Value, _configurationNamingContext.Value).Collect(CancellationToken.None);
+            var snapshot = new PolicySettingsCollector(Bind, _defaultNamingContext.Value, _configurationNamingContext.Value, Warn).Collect(_gpoEntries.Value, CancellationToken.None);
             if (snapshot.HasData && snapshot.UnreadableGpoCount > 0)
             {
                 Warn(snapshot.UnreadableGpoCount == 1
@@ -1701,22 +1775,25 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Failed to collect policy settings: {ex.Message}");
+            Warn($"Failed to collect policy settings: {ex.Message}");
             return new PolicySettingsSnapshot { HasData = false, Detail = ex.Message };
         }
     });
 
-    public Task<GppScanResult> GetGppCredentialsAsync(CancellationToken cancellationToken = default)
+    public Task<GppScanResult> GetGppCredentialsAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetGppCredentialsAsync", CollectGppCredentialsAsync, cancellationToken);
+
+    private Task<GppScanResult> CollectGppCredentialsAsync(CancellationToken cancellationToken)
     {
         return Task.Run(() =>
         {
             try
             {
-                return new GppPasswordScanner(Bind, _defaultNamingContext.Value).Scan(cancellationToken);
+                return GppPasswordScanner.Scan(_gpoEntries.Value, cancellationToken);
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] GPP scan failed: {ex.Message}");
+                Warn($"GPP scan failed: {ex.Message}");
                 return new GppScanResult { HasData = false, Detail = ex.Message };
             }
         }, cancellationToken);
@@ -2003,13 +2080,16 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Failed to collect certificate services: {ex.Message}");
+                Warn($"Failed to collect certificate services: {ex.Message}");
                 return CertificateServicesInfo.NoData($"The Public Key Services container could not be read: {ex.Message}");
             }
         }, cancellationToken);
     }
 
-    public Task<IReadOnlyCollection<RodcPolicyInfo>> GetRodcPoliciesAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyCollection<RodcPolicyInfo>> GetRodcPoliciesAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetRodcPoliciesAsync", CollectRodcPoliciesAsync, cancellationToken);
+
+    private Task<IReadOnlyCollection<RodcPolicyInfo>> CollectRodcPoliciesAsync(CancellationToken cancellationToken)
     {
         return Task.Run(() =>
         {
@@ -2047,7 +2127,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Failed to collect RODC policies: {ex.Message}");
+                Warn($"{CollectionMessages.RodcsUnreadable}: {ex.Message}");
             }
 
             return (IReadOnlyCollection<RodcPolicyInfo>)rodcs;
@@ -2080,7 +2160,10 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         return principal.Name;
     }
 
-    public Task<IReadOnlyCollection<CaCertificateInfo>> GetCaCertificatesAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyCollection<CaCertificateInfo>> GetCaCertificatesAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetCaCertificatesAsync", CollectCaCertificatesAsync, cancellationToken);
+
+    private Task<IReadOnlyCollection<CaCertificateInfo>> CollectCaCertificatesAsync(CancellationToken cancellationToken)
     {
         return Task.Run(() =>
         {
@@ -2127,20 +2210,20 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
                                 }
                                 catch (Exception ex) when (ex is System.Security.Cryptography.CryptographicException or ArgumentException)
                                 {
-                                    Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] A certificate in '{store}' could not be parsed: {ex.Message}");
+                                    Warn($"A certificate in '{store}' could not be parsed: {ex.Message}");
                                 }
                             }
                         }
                     }
                     catch (Exception ex) when (ex is not OperationCanceledException)
                     {
-                        Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Certificates of '{store}' skipped: {ex.Message}");
+                        WarnUnlessMissing(ex, $"Certificates of '{store}' skipped: {ex.Message}");
                     }
                 }
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Failed to collect CA certificates: {ex.Message}");
+                Warn($"Failed to collect CA certificates: {ex.Message}");
             }
 
             return (IReadOnlyCollection<CaCertificateInfo>)certificates
@@ -2204,7 +2287,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] ACL of '{dn}' skipped: {ex.Message}");
+            WarnUnlessMissing(ex, $"ACL of '{dn}' skipped: {ex.Message}");
             return null;
         }
     }
@@ -2228,7 +2311,7 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Unable to list protected objects: {ex.Message}");
+            Warn($"Unable to list protected objects: {ex.Message}");
         }
 
         return dns;
@@ -2277,7 +2360,10 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
         | System.Security.AccessControl.FileSystemRights.ChangePermissions
         | System.Security.AccessControl.FileSystemRights.TakeOwnership;
 
-    public Task<IReadOnlyCollection<FileSystemAclInfo>> GetSysvolAclsAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyCollection<FileSystemAclInfo>> GetSysvolAclsAsync(CancellationToken cancellationToken = default) =>
+        Cached("GetSysvolAclsAsync", CollectSysvolAclsAsync, cancellationToken);
+
+    private Task<IReadOnlyCollection<FileSystemAclInfo>> CollectSysvolAclsAsync(CancellationToken cancellationToken)
     {
         return Task.Run(() =>
         {
@@ -2321,13 +2407,13 @@ public sealed partial class SystemDirectoryServicesAdapter : IActiveDirectoryAda
                     }
                     catch (Exception ex)
                     {
-                        Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] ACL of '{path}' skipped: {ex.Message}");
+                        Warn($"ACL of '{path}' skipped: {ex.Message}");
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Failed to collect SYSVOL ACLs: {ex.Message}");
+                Warn($"Failed to collect SYSVOL ACLs: {ex.Message}");
             }
 
             return (IReadOnlyCollection<FileSystemAclInfo>)acls;

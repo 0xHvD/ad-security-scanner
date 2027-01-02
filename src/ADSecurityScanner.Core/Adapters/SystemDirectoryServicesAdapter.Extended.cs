@@ -43,7 +43,7 @@ public sealed partial class SystemDirectoryServicesAdapter
         var ous = Part("Organizational units", () => CollectOrganizationalUnits(domainNc, cancellationToken));
         var groups = Part("Groups", () => CollectDirectoryGroups(domainNc, cancellationToken));
         var schema = Part("Schema objects", () => CollectSchemaObjects(cancellationToken));
-        var dns = Part("DNS records", () => CollectDnsRecords(domainNc, cancellationToken));
+        var dns = Part("DNS records", () => CollectDnsRecords(cancellationToken));
         var printers = Part("Printers", () => CollectPrinters(domainNc, cancellationToken));
         var keys = Part("BitLocker recovery keys", () => CollectBitLockerKeys(domainNc, cancellationToken));
         var siteLinks = Part("Site links", () => CollectSiteLinks(cancellationToken));
@@ -178,11 +178,11 @@ public sealed partial class SystemDirectoryServicesAdapter
         return true;
     }
 
-    private List<DnsRecordInfo> CollectDnsRecords(string domainNc, CancellationToken cancellationToken)
+    private List<DnsRecordInfo> CollectDnsRecords(CancellationToken cancellationToken)
     {
         var records = new List<DnsRecordInfo>();
         var capped = false;
-        foreach (var container in new[] { $"CN=MicrosoftDNS,DC=DomainDnsZones,{domainNc}", $"CN=MicrosoftDNS,CN=System,{domainNc}" })
+        foreach (var container in DnsContainers())
         {
             List<SearchResult> zones;
             try
@@ -191,7 +191,7 @@ public sealed partial class SystemDirectoryServicesAdapter
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] DNS records in '{container}' skipped: {ex.Message}");
+                WarnUnlessMissing(ex, $"DNS records in '{container}' skipped: {ex.Message}");
                 continue;
             }
 

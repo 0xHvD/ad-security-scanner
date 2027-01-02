@@ -19,71 +19,41 @@ internal sealed class PolicySettingsCollector
     private readonly Func<string, DirectoryEntry> _bind;
     private readonly string _domainDn;
     private readonly string? _configurationDn;
+    private readonly Action<string>? _warn;
 
     /// <param name="bind">Binds to a directory object by distinguished name.</param>
     /// <param name="domainDn">Distinguished name of the domain.</param>
     /// <param name="configurationDn">Configuration naming context; the GPOs linked to sites are read from it. <c>null</c> skips the sites.</param>
-    public PolicySettingsCollector(Func<string, DirectoryEntry> bind, string domainDn, string? configurationDn = null)
+    /// <param name="warn">Takes the problems that the report must name.</param>
+    public PolicySettingsCollector(Func<string, DirectoryEntry> bind, string domainDn, string? configurationDn = null, Action<string>? warn = null)
     {
+        _warn = warn;
         _bind = bind;
         _domainDn = domainDn;
         _configurationDn = configurationDn;
     }
 
-    public PolicySettingsSnapshot Collect(CancellationToken cancellationToken)
+    public PolicySettingsSnapshot Collect(IReadOnlyList<GpoEntry> entries, CancellationToken cancellationToken)
     {
-        var gpos = new List<GpoPolicySettings>();
-        var unreadable = 0;
-        var truncated = false;
-
-        using (var policies = _bind($"CN=Policies,CN=System,{_domainDn}"))
-        using (var searcher = new DirectorySearcher(policies)
-               {
-                   Filter = "(objectClass=groupPolicyContainer)",
-                   SearchScope = System.DirectoryServices.SearchScope.OneLevel,
-                   PageSize = 500
-               })
-        {
-            foreach (var attribute in new[] { "cn", "displayName", "gPCFileSysPath", "flags" })
+        var truncated = entries.Count > MaxGpos;
+        var read = entries.Take(MaxGpos)
+            .AsParallel().AsOrdered().WithCancellation(cancellationToken).WithDegreeOfParallelism(GpoFolderReader.ParallelFolders)
+            .Select(entry =>
             {
-                searcher.PropertiesToLoad.Add(attribute);
-            }
-
-            using var results = searcher.FindAll();
-            foreach (SearchResult result in results)
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                if (gpos.Count >= MaxGpos)
-                {
-                    truncated = true;
-                    break;
-                }
-
-                if (!Guid.TryParse(Read(result, "cn"), out var id))
-                {
-                    continue;
-                }
-
-                var flags = result.Properties.Contains("flags") && result.Properties["flags"].Count > 0
-                    ? Convert.ToInt32(result.Properties["flags"][0])
-                    : 0;
-                var path = Read(result, "gPCFileSysPath");
                 var values = new List<PolicyValue>();
-                if (string.IsNullOrWhiteSpace(path) || !GpoFolderReader.TryReadValues(path, values))
+                var readable = entry.Path.Length > 0 && GpoFolderReader.TryReadValues(entry.Path, values);
+                return (Readable: readable, Gpo: new GpoPolicySettings
                 {
-                    unreadable++;
-                }
-
-                gpos.Add(new GpoPolicySettings
-                {
-                    Id = id,
-                    Name = Read(result, "displayName") ?? id.ToString("B"),
-                    ComputerConfigurationEnabled = (flags & ComputerConfigurationDisabledFlag) == 0,
-                    UserConfigurationEnabled = (flags & UserConfigurationDisabledFlag) == 0,
+                    Id = entry.Id,
+                    Name = entry.Name,
+                    ComputerConfigurationEnabled = (entry.Flags & ComputerConfigurationDisabledFlag) == 0,
+                    UserConfigurationEnabled = (entry.Flags & UserConfigurationDisabledFlag) == 0,
                     Values = values
                 });
-            }
-        }
+            })
+            .ToList();
+        var gpos = read.Select(r => r.Gpo).ToList();
+        var unreadable = read.Count(r => !r.Readable);
 
         var containers = new List<GpoContainer>();
         using (var root = _bind(_domainDn))
@@ -148,7 +118,7 @@ internal sealed class PolicySettingsCollector
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                Console.Error.WriteLine($"[PolicySettingsCollector] GPO links of the sites not read: {ex.Message}");
+                _warn?.Invoke($"GPO links of the sites not read: {ex.Message}");
             }
         }
 

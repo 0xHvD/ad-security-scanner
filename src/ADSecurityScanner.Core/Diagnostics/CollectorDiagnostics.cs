@@ -169,7 +169,7 @@ public static class CollectorDiagnostics
         await Probe("Domain controller replication", async () =>
         {
             var r = await adapter.GetDomainControllerReplicationStatusAsync(cancellationToken);
-            return $"{r.Count} domain controller(s), {r.Count(x => x.HasReplicationErrors)} with replication errors";
+            return $"{r.Count} domain controller(s), {r.Count(x => x.HasReplicationErrors)} with replication errors, {r.Count(x => !x.IsKnown)} not readable";
         });
         await Probe("Password policy", async () =>
         {
@@ -193,7 +193,6 @@ public static class CollectorDiagnostics
         await Probe("Name resolution policy", async () => { var n = await adapter.GetNameResolutionPolicyStatusAsync(cancellationToken); return State(n.HasData, n.Detail); });
         await Probe("DNS zones", async () => { var d = await adapter.GetDnsZoneSecurityStatusAsync(cancellationToken); return d.HasData ? $"{d.Zones.Count} zone(s)" + Tail(d.Detail) : "no data" + Tail(d.Detail); });
         await Probe("SYSVOL replication", async () => { var s = await adapter.GetSysvolReplicationStatusAsync(cancellationToken); return State(s.HasData, s.Detail); });
-        await Probe("LDAP client discovery", async () => { var l = await adapter.GetLdapClientDiscoveryStatusAsync(cancellationToken); return State(l.HasData, l.Detail); });
         await Probe("Domain controller backups", async () => $"{(await adapter.GetDomainControllerBackupsAsync(cancellationToken)).Count} domain controller(s)");
         await Probe("AD sites", async () => $"{(await adapter.GetActiveDirectorySitesAsync(cancellationToken)).Count} site(s)");
         await Probe("Domain controller services", async () => $"{(await adapter.GetDomainControllerServiceStatusAsync(cancellationToken)).Count} domain controller(s) reachable");

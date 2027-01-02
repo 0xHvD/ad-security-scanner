@@ -40,7 +40,7 @@ public class CisControlTests
         Assert.All(CisControlCatalog.Safeguards, s =>
         {
             Assert.Matches(@"^\d{1,2}\.\d{1,2}$", s.Id);
-            Assert.NotNull(CisControlCatalog.FindControl(s.Control));
+            Assert.Contains(CisControlCatalog.Controls, c => c.Number == s.Control);
             Assert.False(string.IsNullOrWhiteSpace(s.Title));
         });
     }

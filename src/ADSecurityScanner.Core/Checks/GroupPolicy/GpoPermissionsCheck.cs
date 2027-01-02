@@ -61,6 +61,7 @@ public sealed class GpoPermissionsCheck : IHealthCheck
             gpos.Count == 1
                 ? "The only GPO can be read by Authenticated Users or Domain Computers and applied by the intended computers or users."
                 : $"All {gpos.Count} GPOs can be read by Authenticated Users or Domain Computers and applied by the intended computers or users.",
-            (f, w) => $"Linked GPOs that their targets cannot read: {f}; further GPOs that cannot be applied or read: {w}.", warningRisk: 40);
+            (f, w) => $"Linked GPOs that their targets cannot read: {f}; further GPOs that cannot be applied or read: {w}.", warningRisk: 40)
+            .NoteUnreadableGpos(gpos);
     }
 }

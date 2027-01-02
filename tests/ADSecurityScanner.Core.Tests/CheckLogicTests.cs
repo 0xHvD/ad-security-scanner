@@ -286,7 +286,7 @@ public class CheckLogicTests
         var warn = await RunAsync(new WeakKerberosEncryptionCheck(), new StubAdapter { Users = new[] { User("rc4.svc", supportedTypes: 0, spns: new[] { "x/z" }) }, Computers = Array.Empty<ComputerAccountInfo>() });
         Assert.Equal(CheckOutcome.Warning, warn.Outcome);
 
-        var pass = await RunAsync(new WeakKerberosEncryptionCheck(), new StubAdapter { Users = new[] { User("aes.svc", supportedTypes: 0x18, spns: new[] { "x/a" }) }, Computers = Array.Empty<ComputerAccountInfo>() });
+        var pass = await RunAsync(new WeakKerberosEncryptionCheck(), new StubAdapter { Users = new[] { User("aes.svc", supportedTypes: 0x18, spns: new[] { "x/a" }) }, Computers = new[] { new ComputerAccountInfo { Name = "DC1" } } });
         Assert.Equal(CheckOutcome.Pass, pass.Outcome);
 
         var none = await RunAsync(new WeakKerberosEncryptionCheck(), new StubAdapter { Users = Array.Empty<UserAccountInfo>(), Computers = Array.Empty<ComputerAccountInfo>() });
@@ -723,7 +723,7 @@ public class CheckLogicTests
         Assert.Equal(CheckOutcome.Fail, fail.Outcome);
         Assert.Contains("including privileged", fail.Summary);
 
-        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new SidHistoryCheck(), new StubAdapter { Domain = Domain(), Users = new[] { users[2] }, Computers = Array.Empty<ComputerAccountInfo>() })).Outcome);
+        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new SidHistoryCheck(), new StubAdapter { Domain = Domain(), Users = new[] { users[2] }, Computers = new[] { new ComputerAccountInfo { Name = "DC1" } } })).Outcome);
     }
 
     [Fact]

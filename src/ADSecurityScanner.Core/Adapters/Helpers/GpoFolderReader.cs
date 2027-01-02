@@ -8,6 +8,9 @@ namespace ADSecurityScanner.Core.Adapters.Helpers;
 /// </summary>
 internal static class GpoFolderReader
 {
+    /// <summary>GPO folders read at the same time: each one costs several round trips to the file server.</summary>
+    public const int ParallelFolders = 8;
+
     /// <summary>
     /// Reads the three policy files of a GPO; returns <c>false</c> when the GPO folder could not be read at all.
     /// </summary>

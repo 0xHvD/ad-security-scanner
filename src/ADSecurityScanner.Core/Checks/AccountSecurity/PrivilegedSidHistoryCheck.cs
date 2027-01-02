@@ -58,7 +58,7 @@ public sealed class PrivilegedSidHistoryCheck : IHealthCheck
         {
             result.Outcome = CheckOutcome.Pass;
             result.Summary = "No account carries a privileged SID in its sIDHistory.";
-            return result;
+            return result.NoPassWithout("account data", users.Count, computers.Count);
         }
 
         result.AddDetails(findings.OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToList());

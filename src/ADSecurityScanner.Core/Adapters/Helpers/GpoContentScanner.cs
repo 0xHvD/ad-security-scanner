@@ -77,12 +77,14 @@ internal static class GpoContentScanner
                 }
             }
 
-            hasSettings = Directory.EnumerateFiles(gpoPath, "*", SearchOption.AllDirectories)
-                .Any(f => !Path.GetFileName(f).Equals("GPT.INI", StringComparison.OrdinalIgnoreCase));
-
-            foreach (var entry in Directory.EnumerateFileSystemEntries(gpoPath, "*NtFrs*", SearchOption.AllDirectories).Take(MaxMorphed))
+            // one pass over the folder: every further one costs the same round trips to the file server again
+            foreach (var entry in new DirectoryInfo(gpoPath).EnumerateFileSystemInfos("*", SearchOption.AllDirectories))
             {
-                morphed.Add($"{name}: {Path.GetRelativePath(gpoPath, entry)}");
+                hasSettings |= entry is FileInfo && !entry.Name.Equals("GPT.INI", StringComparison.OrdinalIgnoreCase);
+                if (morphed.Count < MaxMorphed && entry.Name.Contains("NtFrs", StringComparison.OrdinalIgnoreCase))
+                {
+                    morphed.Add($"{name}: {Path.GetRelativePath(gpoPath, entry.FullName)}");
+                }
             }
 
             var aclCache = new Dictionary<string, FileSystemAclInfo?>(StringComparer.OrdinalIgnoreCase);

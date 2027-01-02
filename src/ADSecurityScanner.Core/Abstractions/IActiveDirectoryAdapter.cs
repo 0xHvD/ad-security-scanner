@@ -43,8 +43,6 @@ public interface IActiveDirectoryAdapter
 
     Task<IReadOnlyCollection<DomainTrustInfo>> GetDomainTrustsAsync(CancellationToken cancellationToken = default);
 
-    Task<LdapClientDiscoveryStatus> GetLdapClientDiscoveryStatusAsync(CancellationToken cancellationToken = default);
-
     /// <summary>
     /// Domain- and forest-level facts (functional levels, KRBTGT age, Guest account, MachineAccountQuota, ...).
     /// </summary>
@@ -170,4 +168,10 @@ public interface IActiveDirectoryAdapter
     /// rest on incomplete data. Adapters that cannot lose data report none.
     /// </summary>
     IReadOnlyCollection<string> CollectionWarnings => Array.Empty<string>();
+
+    /// <summary>
+    /// How often a caller was given a list whose collection broke off. The engine compares it before and after each check: a check that
+    /// read such a list cannot prove that there is no finding.
+    /// </summary>
+    int IncompleteReads => 0;
 }

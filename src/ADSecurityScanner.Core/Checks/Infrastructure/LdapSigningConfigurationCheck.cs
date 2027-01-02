@@ -18,7 +18,6 @@ public sealed class LdapSigningConfigurationCheck : IHealthCheck
     public async Task<CheckResult> ExecuteAsync(AssessmentContext context, IActiveDirectoryAdapter adapter, CancellationToken cancellationToken = default)
     {
         var settings = await adapter.GetLdapSecuritySettingsAsync(cancellationToken);
-        var discovery = await adapter.GetLdapClientDiscoveryStatusAsync(cancellationToken);
 
         var result = new CheckResult(Definition)
         {
@@ -64,43 +63,6 @@ public sealed class LdapSigningConfigurationCheck : IHealthCheck
             result.AddFindingDetail(settings.Detail);
         }
 
-        if (discovery.HasData)
-        {
-            foreach (var issue in discovery.UnsignedBinds.Take(15))
-            {
-                result.AddFindingDetail($"Unsigned bind client: {issue.Client} ({issue.Detail ?? issue.Issue})");
-            }
-
-            if (discovery.UnsignedBinds.Count > 15)
-            {
-                result.AddFindingDetail($"... {discovery.UnsignedBinds.Count - 15} additional unsigned clients");
-            }
-
-            foreach (var issue in discovery.MissingChannelBinding.Take(15))
-            {
-                result.AddFindingDetail($"Missing channel binding: {issue.Client} ({issue.Detail ?? issue.Issue})");
-            }
-
-            if (discovery.MissingChannelBinding.Count > 15)
-            {
-                result.AddFindingDetail($"... {discovery.MissingChannelBinding.Count - 15} additional clients missing channel binding");
-            }
-
-            if (!string.IsNullOrWhiteSpace(discovery.Detail))
-            {
-                result.AddFindingDetail(discovery.Detail);
-            }
-
-            if (discovery.UnsignedBinds.Count > 0 || discovery.MissingChannelBinding.Count > 0)
-            {
-                issues.Add("LDAP discovery found clients requiring remediation before enforcement.");
-            }
-        }
-        else
-        {
-            result.AddFindingDetail("LDAP discovery telemetry not available; unable to list non-compliant clients.");
-        }
-
         if (issues.Count == 0)
         {
             result.Outcome = CheckOutcome.Pass;
@@ -137,11 +99,6 @@ public sealed class LdapSigningConfigurationCheck : IHealthCheck
         if (!settings.LdapChannelBindingEnabled)
         {
             parts.Add("channel binding is not enforced");
-        }
-
-        if (issues.Contains("LDAP discovery found clients requiring remediation before enforcement."))
-        {
-            parts.Add("clients that need remediation before enforcement were found");
         }
 
         result.Summary = parts.Count == 0 ? "LDAP hardening is incomplete." : $"LDAP hardening is incomplete: {string.Join("; ", parts)}.";

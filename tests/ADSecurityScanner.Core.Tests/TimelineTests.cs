@@ -170,7 +170,7 @@ public class TimelineTests : IDisposable
         Assert.Equal(2, change.CommonChecks);
         Assert.Equal(50, change.IndexBefore);
         Assert.Equal(100, change.IndexNow);
-        Assert.Equal(50, change.IndexChange);
+        Assert.Equal(50, change.IndexNow - change.IndexBefore);
         Assert.Equal(new[] { "NEW" }, change.NewChecks);
         Assert.Equal(new[] { "A" }, change.Resolved);
     }
@@ -224,9 +224,9 @@ public class TimelineTests : IDisposable
     }
 
     [Fact]
-    public void Each_point_rates_the_risk_areas_with_the_same_model_and_the_areas_cover_all_checks()
+    public async Task Each_point_rates_the_risk_areas_with_the_same_model_and_the_areas_cover_all_checks()
     {
-        var report = RunAsync().GetAwaiter().GetResult();
+        var report = await RunAsync();
         var current = RunSnapshot.FromReport(report);
 
         var point = Build(current, Run(7, current.Findings.ToArray())).Points[^1];

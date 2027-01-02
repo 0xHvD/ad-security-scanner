@@ -11,8 +11,8 @@
     "profileTitle": "AD Security Check",
     "profile": "ad",
     "language": "en",
-    "startedAt": "2027-01-02T00:38:03.52733+00:00",
-    "completedAt": "2027-01-02T00:38:04.293401+00:00",
+    "startedAt": "2027-01-02T15:24:42.114982+00:00",
+    "completedAt": "2027-01-02T15:24:42.874716+00:00",
     "simulation": true,
     "anonymized": false,
     "target": {
@@ -1176,7 +1176,7 @@
             "owner": "Server and network team",
             "effort": "project",
             "fail": 13,
-            "objects": 35,
+            "objects": 30,
             "scoreBefore": 49,
             "scoreAfter": 49,
             "itemIds": [
@@ -1522,10 +1522,10 @@
         "riskAndImpact": "Inactive accounts are no longer maintained and monitored. An attacker can take them over unnoticed, for example by password spraying, and keeps access for good. Orphaned privileged accounts can lead directly to the compromise of the forest; server and administrator accounts enable lateral movement up to Tier 0. Unmanaged identities increase the damage of a breach and endanger traceability.",
         "collectionNote": "",
         "details": [
-          "MSOL_77c1d002 last logon: 2025-11-08 00:38:03Z",
-          "legacyapp last logon: 2026-06-16 00:38:03Z",
-          "Administrator last logon: 2026-06-16 00:38:03Z",
-          "bob last logon: 2026-09-04 00:38:03Z"
+          "MSOL_77c1d002 last logon: 2025-11-08 15:24:42Z",
+          "legacyapp last logon: 2026-06-16 15:24:42Z",
+          "Administrator last logon: 2026-06-16 15:24:42Z",
+          "bob last logon: 2026-09-04 15:24:42Z"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -2741,7 +2741,7 @@
         "riskAndImpact": "- **Tier 0 impact:** Elevated risk that any compromise involving NTDS.dit access or replication yields faster credential recovery for privileged accounts, enabling rapid domain dominance.\n- **Tier 1/2 impact:** Increased success rate for password cracking and credential reuse across systems, enabling lateral movement and ransomware spread.\n- **Business impact:** Shorter attacker time-to-impact; higher probability of full environment compromise following initial foothold.",
         "collectionNote": "",
         "details": [
-          "legacyapp allows reversible password storage (last logon 2026-06-16 00:38:03Z).",
+          "legacyapp allows reversible password storage (last logon 2026-06-16 15:24:42Z).",
           "Policy allows LM hash storage; 'Do not store LAN Manager hash value' is not enforced.",
           "Domain password policy permits storing passwords using reversible encryption."
         ],
@@ -3440,7 +3440,7 @@
       "severity": "Critical",
       "status": "Fail",
       "displayStatus": "fail",
-      "summary": "LDAP hardening is incomplete: LDAP signing is not required; channel binding is not enforced; clients that need remediation before enforcement were found.",
+      "summary": "LDAP hardening is incomplete: LDAP signing is not required; channel binding is not enforced.",
       "description": "Ensures LDAP signing and channel binding are enforced on domain controllers.",
       "recommendation": "Set the LDAP server signing requirement to 'Require signing' and enable channel binding tokens on all domain controllers.",
       "controls": [
@@ -3457,20 +3457,15 @@
         "collectionNote": "",
         "details": [
           "GPO 'Domain Controller: LDAP server signing requirements' set to None.",
-          "Unsigned bind client: legacyapp01 (EventID 2886)",
-          "Unsigned bind client: printer01 (Unsigned SASL bind)",
-          "Missing channel binding: middleware01 (EventID 3039)",
-          "Simulation: LDAP discovery events captured for legacy clients.",
           "LDAP signing is not enforced on domain controllers.",
-          "LDAP channel binding tokens are not required.",
-          "LDAP discovery found clients requiring remediation before enforcement."
+          "LDAP channel binding tokens are not required."
         ],
         "table": null,
         "mitreAttackTechniques": [],
         "cvssScore": 9.3,
         "cvssVector": "AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
         "riskScore": 90,
-        "affectedCount": 8,
+        "affectedCount": 3,
         "postureWeight": 9.3,
         "cisControls": [
           {
@@ -3701,11 +3696,11 @@
         "riskAndImpact": "- **Tier 0 impact:** Permanent Tier 0 membership turns any credential compromise into forest compromise potential.\n- **Tier 1 impact:** Persistent server admin rights are a common stepping stone to Tier 0 via lateral movement, credential dumping on servers, and abuse of delegated rights.\n- **Business impact:** Increased likelihood of ransomware blast radius, extended dwell time, and inability to confidently evict an adversary because privilege pathways remain open.",
         "collectionNote": "",
         "details": [
-          "Administrator (groups: Domain Admins, Enterprise Admins, Schema Admins; last logon 2026-06-16 00:38:03Z) [password never expires]",
-          "bob (groups: Backup Operators; last logon 2026-09-04 00:38:03Z) [password never expires]",
-          "breakglass01 (groups: Domain Admins; last logon 2026-12-13 00:38:03Z) [password never expires]",
-          "shadowadmin (groups: Domain Admins; last logon 2026-12-18 00:38:03Z) [password never expires]",
-          "smart.admin (groups: Domain Admins; last logon 2026-12-31 00:38:03Z) [password never expires]"
+          "Administrator (groups: Domain Admins, Enterprise Admins, Schema Admins; last logon 2026-06-16 15:24:42Z) [password never expires]",
+          "bob (groups: Backup Operators; last logon 2026-09-04 15:24:42Z) [password never expires]",
+          "breakglass01 (groups: Domain Admins; last logon 2026-12-13 15:24:42Z) [password never expires]",
+          "shadowadmin (groups: Domain Admins; last logon 2026-12-18 15:24:42Z) [password never expires]",
+          "smart.admin (groups: Domain Admins; last logon 2026-12-31 15:24:42Z) [password never expires]"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -3870,7 +3865,7 @@
         "riskAndImpact": "The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.\n\n**How an attacker obtains the krbtgt secret:** It already requires far-reaching rights. Typical ways are (1) DCSync, i.e. retrieving the password hashes through AD replication with the right “Replicating Directory Changes All”, for example as a Domain Admin or through a wrongly privileged account (MITRE T1003.006, see AD-0801); (2) reading the NTDS.dit database on a domain controller or from a DC backup or VM snapshot (T1003.003, see AD-0303); (3) compromising a domain controller itself.\n\n**Impact on Tier 0:** Compromise of krbtgt is in effect compromise of the domain, in the root domain of a forest possibly of the whole forest. Forged tickets survive password resets of all other accounts and stay valid until krbtgt has been rotated twice. An old password extends the period in which a secret stolen earlier can still be used. This undermines incident response and clean-up.",
         "collectionNote": "",
         "details": [
-          "krbtgt password last set 2024-07-16 00:38:03Z (900 days ago)."
+          "krbtgt password last set 2024-07-16 15:24:42Z (900 days ago)."
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -5341,7 +5336,7 @@
         "riskAndImpact": "The computer account AZUREADSSOACC provides the Kerberos key for Seamless SSO in the domain. If this key is not renewed regularly, a key that was stolen once stays usable for good: an attacker can forge Kerberos tickets for Entra ID sign-ins of synchronised users with it, for privileged accounts also for administrators. The risk does not exist as long as Seamless SSO is not set up.",
         "collectionNote": "",
         "details": [
-          "AZUREADSSOACC password last set 2025-11-28 00:38:03Z (400 days ago)."
+          "AZUREADSSOACC password last set 2025-11-28 15:24:42Z (400 days ago)."
         ],
         "table": null,
         "mitreAttackTechniques": [],

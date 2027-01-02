@@ -58,7 +58,8 @@ public sealed class WeakExplicitCertificateMappingCheck : IHealthCheck
         var mapped = users.Count(u => u.AltSecurityIdentities.Count > 0);
         return result.Conclude(failures, warnings,
             mapped == 0 ? "No account has an explicit certificate mapping." : $"Accounts with explicit certificate mappings: {mapped}. All mappings are strong.",
-            (f, w) => $"Accounts with weak explicit certificate mappings: {f} privileged, {w} other.", warningRisk: 55);
+            (f, w) => $"Accounts with weak explicit certificate mappings: {f} privileged, {w} other.", warningRisk: 55)
+            .NoPassWithout("account data", users.Count);
     }
 
     /// <summary>

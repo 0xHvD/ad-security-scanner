@@ -105,4 +105,8 @@ public class AssessmentContextTests
 
         Assert.InRange(context.StartedAt, before, DateTimeOffset.UtcNow);
     }
+
+    [Fact]
+    public void A_seed_without_the_simulation_is_refused_because_the_run_would_be_live() =>
+        Assert.Throws<ArgumentException>(() => AssessmentContext.FromCommandLine(new[] { "--data-seed", "seed.json" }));
 }

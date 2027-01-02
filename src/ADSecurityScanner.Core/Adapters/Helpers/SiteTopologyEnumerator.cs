@@ -12,14 +12,17 @@ namespace ADSecurityScanner.Core.Adapters.Helpers;
 internal sealed class SiteTopologyEnumerator
 {
     private readonly string _configurationNamingContext;
-    private readonly string _defaultNamingContext;
-    private readonly string? _domain;
+    private readonly Func<string, DirectoryEntry> _bind;
+    private readonly Action<string> _warn;
 
-    public SiteTopologyEnumerator(string configurationNamingContext, string defaultNamingContext, string? domain)
+    /// <param name="configurationNamingContext">Distinguished name of the configuration partition.</param>
+    /// <param name="bind">Binds to a directory object by distinguished name.</param>
+    /// <param name="warn">Takes the problems that the report must name.</param>
+    public SiteTopologyEnumerator(string configurationNamingContext, Func<string, DirectoryEntry> bind, Action<string> warn)
     {
-        _configurationNamingContext = configurationNamingContext ?? throw new ArgumentNullException(nameof(configurationNamingContext));
-        _defaultNamingContext = defaultNamingContext ?? throw new ArgumentNullException(nameof(defaultNamingContext));
-        _domain = domain;
+        _configurationNamingContext = configurationNamingContext;
+        _bind = bind;
+        _warn = warn;
     }
 
     /// <summary>
@@ -29,57 +32,50 @@ internal sealed class SiteTopologyEnumerator
     {
         var sites = new List<ActiveDirectorySiteInfo>();
 
-        try
+        var sitesContainer = $"CN=Sites,{_configurationNamingContext}";
+        using var entry = _bind(sitesContainer);
+        using var searcher = new DirectorySearcher(entry)
         {
-            var sitesContainer = $"CN=Sites,{_configurationNamingContext}";
-            using var entry = Bind(sitesContainer);
-            using var searcher = new DirectorySearcher(entry)
+            Filter = "(objectClass=site)",
+            SearchScope = SearchScope.OneLevel,
+            PageSize = 100
+        };
+
+        searcher.PropertiesToLoad.Add("cn");
+        searcher.PropertiesToLoad.Add("description");
+
+        using var results = searcher.FindAll();
+
+        foreach (SearchResult result in results)
+        {
+            try
             {
-                Filter = "(objectClass=site)",
-                SearchScope = SearchScope.OneLevel,
-                PageSize = 100
-            };
-
-            searcher.PropertiesToLoad.Add("cn");
-            searcher.PropertiesToLoad.Add("description");
-
-            using var results = searcher.FindAll();
-
-            foreach (SearchResult result in results)
-            {
-                try
+                var siteName = ReadString(result, "cn");
+                if (string.IsNullOrWhiteSpace(siteName))
                 {
-                    var siteName = ReadString(result, "cn");
-                    if (string.IsNullOrWhiteSpace(siteName))
-                    {
-                        continue;
-                    }
-
-                    // Get subnet count for this site
-                    var subnetCount = CountSubnetsForSite(siteName);
-
-                    // Get DC counts (writable and RODC)
-                    var (writableDcs, rodcs) = CountDomainControllersForSite(siteName);
-
-                    // Determine if critical (has DCs or multiple subnets)
-                    var isCritical = writableDcs > 0 || subnetCount > 1;
-
-                    sites.Add(new ActiveDirectorySiteInfo(
-                        siteName,
-                        isCritical,
-                        subnetCount,
-                        writableDcs,
-                        rodcs));
+                    continue;
                 }
-                catch (Exception ex)
-                {
-                    Console.Error.WriteLine($"[SiteTopologyEnumerator] Failed to parse site: {ex.Message}");
-                }
+
+                // Get subnet count for this site
+                var subnetCount = CountSubnetsForSite(siteName);
+
+                // Get DC counts (writable and RODC)
+                var (writableDcs, rodcs) = CountDomainControllersForSite(siteName);
+
+                // Determine if critical (has DCs or multiple subnets)
+                var isCritical = writableDcs > 0 || subnetCount > 1;
+
+                sites.Add(new ActiveDirectorySiteInfo(
+                    siteName,
+                    isCritical,
+                    subnetCount,
+                    writableDcs,
+                    rodcs));
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"[SiteTopologyEnumerator] Site enumeration failed: {ex.Message}");
+            catch (Exception ex)
+            {
+                _warn($"Failed to parse site: {ex.Message}");
+            }
         }
 
         return sites;
@@ -92,7 +88,7 @@ internal sealed class SiteTopologyEnumerator
             var subnetsContainer = $"CN=Subnets,CN=Sites,{_configurationNamingContext}";
             var siteObjectDn = $"CN={siteName},CN=Sites,{_configurationNamingContext}";
 
-            using var entry = Bind(subnetsContainer);
+            using var entry = _bind(subnetsContainer);
             using var searcher = new DirectorySearcher(entry)
             {
                 Filter = $"(&(objectClass=subnet)(siteObject={EscapeFilter(siteObjectDn)}))",
@@ -106,7 +102,7 @@ internal sealed class SiteTopologyEnumerator
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[SiteTopologyEnumerator] Failed to count subnets for site {siteName}: {ex.Message}");
+            _warn($"Failed to count subnets for site {siteName}: {ex.Message}");
             return 0;
         }
     }
@@ -117,7 +113,7 @@ internal sealed class SiteTopologyEnumerator
         {
             var serversContainer = $"CN=Servers,CN={siteName},CN=Sites,{_configurationNamingContext}";
 
-            using var entry = Bind(serversContainer);
+            using var entry = _bind(serversContainer);
             using var searcher = new DirectorySearcher(entry)
             {
                 Filter = "(objectClass=server)",
@@ -156,7 +152,7 @@ internal sealed class SiteTopologyEnumerator
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[SiteTopologyEnumerator] Failed to count DCs for site {siteName}: {ex.Message}");
+            _warn($"Failed to count DCs for site {siteName}: {ex.Message}");
             return (0, 0);
         }
     }
@@ -167,7 +163,7 @@ internal sealed class SiteTopologyEnumerator
     {
         try
         {
-            using var entry = Bind(serverDn);
+            using var entry = _bind(serverDn);
             using var searcher = new DirectorySearcher(entry)
             {
                 Filter = "(objectClass=nTDSDSA)",
@@ -188,32 +184,13 @@ internal sealed class SiteTopologyEnumerator
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[SiteTopologyEnumerator] Failed to read the domain controller state of {serverDn}: {ex.Message}");
+            _warn($"Failed to read the domain controller state of {serverDn}: {ex.Message}");
             return ServerKind.NotADomainController;
         }
     }
 
     private static string EscapeFilter(string value) =>
         value.Replace("\\", "\\5c").Replace("*", "\\2a").Replace("(", "\\28").Replace(")", "\\29").Replace("\0", "\\00");
-
-    private DirectoryEntry Bind(string? relativePath = null)
-    {
-        if (string.IsNullOrWhiteSpace(relativePath))
-        {
-            return string.IsNullOrWhiteSpace(_domain)
-                ? new DirectoryEntry()
-                : new DirectoryEntry($"LDAP://{_domain}");
-        }
-
-        if (relativePath.StartsWith("LDAP://", StringComparison.OrdinalIgnoreCase))
-        {
-            return new DirectoryEntry(relativePath);
-        }
-
-        return string.IsNullOrWhiteSpace(_domain)
-            ? new DirectoryEntry($"LDAP://{relativePath}")
-            : new DirectoryEntry($"LDAP://{_domain}/{relativePath}");
-    }
 
     private static string? ReadString(SearchResult result, string property)
     {

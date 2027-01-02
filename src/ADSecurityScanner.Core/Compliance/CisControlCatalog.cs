@@ -86,7 +86,5 @@ public static class CisControlCatalog
     private static readonly Dictionary<string, CisSafeguard> SafeguardIndex =
         Safeguards.ToDictionary(s => s.Id, StringComparer.Ordinal);
 
-    public static CisControl? FindControl(int number) => Controls.FirstOrDefault(c => c.Number == number);
-
     public static CisSafeguard? FindSafeguard(string id) => SafeguardIndex.GetValueOrDefault(id);
 }

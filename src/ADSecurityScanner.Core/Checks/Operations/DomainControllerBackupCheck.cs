@@ -6,7 +6,6 @@ namespace ADSecurityScanner.Core.Checks.Operations;
 /// <summary>AD-1201 – recent system state backups of the domain controllers.</summary>
 public sealed class DomainControllerBackupCheck : IHealthCheck
 {
-    private static readonly TimeSpan MaxBackupAge = TimeSpan.FromDays(7);
 
     public CheckDefinition Definition { get; } = new(
         Id: "AD-1201",
@@ -40,17 +39,24 @@ public sealed class DomainControllerBackupCheck : IHealthCheck
         }
 
         var now = DateTimeOffset.UtcNow;
-        var stale = known.Where(dc => !dc.HasRecentSystemStateBackup || (dc.LastBackupTime.HasValue && now - dc.LastBackupTime > MaxBackupAge)).ToList();
+        var stale = known.Where(dc => !dc.HasRecentSystemStateBackup || (dc.LastBackupTime.HasValue && now - dc.LastBackupTime > DomainControllerBackupStatus.MaxAge)).ToList();
         if (stale.Count == 0)
         {
             result.Outcome = CheckOutcome.Pass;
             result.Summary = "DC backups are current.";
+            if (known.Count < backups.Count)
+            {
+                result.Assessment = CheckAssessment.Partial;
+                result.AddFindingDetail($"Last backup of the domain: {known[0].Name}, {known[0].LastBackupTime:yyyy-MM-dd}");
+                result.Summary = "The domain has a current backup. The directory does not show which other domain controllers are backed up.";
+            }
+
             return result;
         }
 
         foreach (var dc in stale.Take(10))
         {
-            var age = dc.LastBackupTime.HasValue ? $"{(now - dc.LastBackupTime.Value).TotalDays:0} days old" : "never backed up";
+            var age = dc.LastBackupTime.HasValue ? $"{(dc.IsDomainWide ? "at least " : string.Empty)}{(now - dc.LastBackupTime.Value).TotalDays:0} days old" : "never backed up";
             result.AddFindingDetail($"{dc.Name}: {age} (site: {dc.SiteName ?? "unknown"})");
         }
 

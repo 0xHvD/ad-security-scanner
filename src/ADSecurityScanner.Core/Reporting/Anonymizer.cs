@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using ADSecurityScanner.Core.Abstractions;
+using ADSecurityScanner.Core.Models;
 
 namespace ADSecurityScanner.Core.Reporting;
 
@@ -42,6 +43,9 @@ public sealed class Anonymizer
 
     public int NameCount => _map.Count;
 
+    /// <summary>What could not be read: names from there can still be in the files.</summary>
+    public IReadOnlyList<string> Unread { get; private init; } = Array.Empty<string>();
+
     /// <summary>Collects the names that occur in the directory data.</summary>
     public static async Task<Anonymizer> BuildAsync(IActiveDirectoryAdapter adapter, CancellationToken cancellationToken = default)
     {
@@ -76,7 +80,22 @@ public sealed class Anonymizer
             }
         }
 
-        var domain = await adapter.GetDomainInfoAsync(cancellationToken);
+        // a collector that fails (the live adapter throws for unreadable trusts) must not cost the findings of the whole run
+        var unread = new List<string>();
+        async Task<T> Read<T>(string what, Func<CancellationToken, Task<T>> read, T empty)
+        {
+            try
+            {
+                return await read(cancellationToken);
+            }
+            catch (Exception) when (!cancellationToken.IsCancellationRequested)
+            {
+                unread.Add(what);
+                return empty;
+            }
+        }
+
+        var domain = await Read("domain", adapter.GetDomainInfoAsync, new DomainInfo());
         Add(domain.DomainName, "domain");
         Add(domain.ForestName, "forest");
         Add(domain.NetBiosName, "netbios");
@@ -85,20 +104,20 @@ public sealed class Anonymizer
             AddAlias("DC=" + name.Replace(".", ",DC="), name, "DC={0}");
         }
 
-        foreach (var user in await adapter.GetUserAccountsAsync(cancellationToken))
+        foreach (var user in await Read("user accounts", adapter.GetUserAccountsAsync, Array.Empty<UserAccountInfo>()))
         {
             Add(user.SamAccountName, "user");
             AddCommonName(user.DistinguishedName, user.SamAccountName);
         }
 
-        foreach (var computer in await adapter.GetComputerAccountsAsync(cancellationToken))
+        foreach (var computer in await Read("computer accounts", adapter.GetComputerAccountsAsync, Array.Empty<ComputerAccountInfo>()))
         {
             var name = computer.Name.Split('\n')[0];
             Add(computer.DnsHostName, "host");
             Add(name, "host");
         }
 
-        foreach (var group in await adapter.GetPrivilegedGroupsAsync(cancellationToken))
+        foreach (var group in await Read("privileged groups", adapter.GetPrivilegedGroupsAsync, Array.Empty<PrivilegedGroupInfo>()))
         {
             foreach (var member in group.EffectiveUsers)
             {
@@ -107,18 +126,18 @@ public sealed class Anonymizer
             }
         }
 
-        var extended = await adapter.GetExtendedDirectoryInfoAsync(cancellationToken);
+        var extended = await Read("groups", adapter.GetExtendedDirectoryInfoAsync, new ExtendedDirectoryInfo());
         foreach (var group in extended.Groups.Where(g => !g.IsWellKnown))
         {
             Add(group.Name, "group");
         }
 
-        foreach (var account in (await adapter.GetManagedServiceAccountsAsync(cancellationToken)).Accounts)
+        foreach (var account in (await Read("managed service accounts", adapter.GetManagedServiceAccountsAsync, new ManagedServiceAccountScan())).Accounts)
         {
             Add(account.Name.TrimEnd('$'), "service");
         }
 
-        foreach (var trust in await adapter.GetDomainTrustsAsync(cancellationToken))
+        foreach (var trust in await Read("trusts", adapter.GetDomainTrustsAsync, Array.Empty<DomainTrustInfo>()))
         {
             Add(trust.TargetName, "trust");
         }
@@ -132,7 +151,7 @@ public sealed class Anonymizer
             }
         }
 
-        return new Anonymizer(map);
+        return new Anonymizer(map) { Unread = unread };
     }
 
     /// <summary>

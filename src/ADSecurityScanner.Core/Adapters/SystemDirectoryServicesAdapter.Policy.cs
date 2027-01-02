@@ -28,12 +28,12 @@ public sealed partial class SystemDirectoryServicesAdapter
 
     public async Task<IReadOnlyCollection<DomainControllerServiceStatus>> GetDomainControllerServiceStatusAsync(CancellationToken cancellationToken = default)
     {
-        var controllers = (await GetDomainControllerReplicationStatusAsync(cancellationToken)).Where(c => c.Name.Contains('.')).ToList();
+        var controllers = (await GetDomainControllerNamesAsync(cancellationToken)).Where(name => name.Contains('.')).ToList();
         var statuses = await LimitedParallel.SelectAsync(controllers, controller => Task.Run(() =>
         {
             try
             {
-                using var hklm = RemoteRegistry.Open(controller.Name);
+                using var hklm = RemoteRegistry.Open(controller);
 
                 // a service runs unless its Start value is 4 (disabled); a missing service key means it is not installed
                 bool Enabled(string service)
@@ -42,14 +42,20 @@ public sealed partial class SystemDirectoryServicesAdapter
                     return key is not null && key.GetValue("Start") is not 4;
                 }
 
-                return new DomainControllerServiceStatus(controller.Name, Enabled("Spooler"), Enabled("WebClient"));
+                return new DomainControllerServiceStatus(controller, Enabled("Spooler"), Enabled("WebClient"));
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Service state of {controller.Name} not readable (Remote Registry service and rights are required): {ex.Message}");
+                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Service state of {controller} not readable: {ex.Message}");
                 return null;
             }
         }, cancellationToken), 6, cancellationToken);
+
+        var unreadable = statuses.Count(s => s is null);
+        if (unreadable > 0)
+        {
+            Warn($"Service state not readable on {unreadable} of {controllers.Count} domain controllers (Remote Registry service and rights are required).");
+        }
 
         return statuses.OfType<DomainControllerServiceStatus>().ToList();
     }

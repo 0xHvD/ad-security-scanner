@@ -175,17 +175,6 @@
     "UsesDfsr": false,
     "Detail": "Simulation seed: SYSVOL still replicates with FRS."
   },
-  "LdapDiscovery": {
-    "HasData": true,
-    "UnsignedBinds": [
-      { "Client": "legacyapp01", "Issue": "Unsigned simple bind", "Detail": "EventID 2886" },
-      { "Client": "printer01", "Issue": "Unsigned SASL bind", "Detail": null }
-    ],
-    "MissingChannelBinding": [
-      { "Client": "middleware01", "Issue": "Channel binding not enforced", "Detail": "EventID 3039" }
-    ],
-    "Detail": "Simulation seed: LDAP discovery telemetry captured for several clients."
-  },
   "Laps": {
     "HasData": true,
     "TotalComputers": 50,

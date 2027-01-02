@@ -4,6 +4,42 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 
 ## Unreleased
 
+### Data that could not be read
+
+- A check no longer passes when the data behind it is missing. This concerns empty or broken-off lists of accounts, unreadable directory permissions and unreadable
+  read-only domain controllers. Findings in the part that was read stay, and the check counts as partly assessed.
+- The permissions of the GPOs are read without the audit entries, so that an account without special rights should get them. GPOs whose permissions are still
+  missing are named in `AD-0901` and `AD-0917`.
+- `AD-0603` no longer reports missing rights or an unreachable domain controller as a replication failure.
+- Problems of the collection that were only shown on the console are now in the report.
+- `--anonymize` no longer loses the run when a part of the directory cannot be read. The report then names the part whose names can remain.
+- The first run with this version can show more checks as not assessed and more notes on the collection than before, and the posture index can change. This does not
+  mean that the domain changed: these checks passed before without data. The timeline compares only the checks that both runs assessed.
+- `--passive` takes the list of domain controllers for the backup check from the directory and opens no connection to them.
+
+### New data from a live domain
+
+These checks had data only in the simulation. The new readers are tested with sample values, not yet in a live domain.
+
+- `AD-0615` reads the AD-integrated DNS zones: dynamic updates and write permissions. Zone transfers are configured on each DNS server, not in the directory, so the
+  check counts as partly assessed.
+- `AD-0629` reads from the directory whether SYSVOL is replicated with DFSR and in which state a migration stopped.
+- `AD-1201` reads the last backup of the domain from the replication metadata (the source of `repadmin /showbackup`). The directory knows one time for the domain, not one
+  for each domain controller.
+- The DNS checks also read the zones that are replicated in the whole forest (`ForestDnsZones`).
+- Members of Protected Users are recognized in domains of every language.
+- Removed: the list of LDAP clients without signing in `AD-0604`. The scanner never collected it in a live domain.
+
+### Speed
+
+- Each collection runs once per scan. The GPO objects are read once instead of four times, and GPO folders and replication states are read in parallel.
+- The names of the domain controllers come from the directory, so that a controller that does not answer no longer holds up the other probes.
+- The dashboard no longer slows down with the square of the number of attack paths.
+
+### Command line
+
+- `--data-seed` without `--simulate` is an error (exit code 2). Before, the seed was ignored and the run read the live domain.
+
 ### Automatic build
 
 - A GitHub Action tests every change on Windows, builds the program and starts it with simulated data. A tag with the version prepares a draft of the release with the

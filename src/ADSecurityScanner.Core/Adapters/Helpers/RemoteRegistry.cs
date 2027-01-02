@@ -19,9 +19,10 @@ internal static class RemoteRegistry
     internal static RegistryKey Open(string host, Func<RegistryKey> open, TimeSpan timeout)
     {
         var task = Task.Run(open);
-        if (task.Wait(timeout))
+        // WaitAny does not throw: GetResult then gives the error of the connection itself, not an AggregateException around it
+        if (Task.WaitAny(new Task[] { task }, timeout) == 0)
         {
-            return task.Result;
+            return task.GetAwaiter().GetResult();
         }
 
         // the connection attempt is abandoned; a key that still arrives later is closed so that no handle leaks

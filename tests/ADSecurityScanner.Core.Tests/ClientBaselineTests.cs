@@ -71,7 +71,7 @@ public class ClientBaselineTests
     }
 
     [Fact]
-    public void Every_build_with_computers_gets_its_own_report_and_other_builds_are_counted_as_uncovered()
+    public void Every_build_with_computers_gets_its_own_report_and_other_builds_get_none()
     {
         var computers = new[]
         {
@@ -83,7 +83,7 @@ public class ClientBaselineTests
 
         Assert.Equal(new[] { "Windows 11 25H2", "Windows 11 24H2", "Windows 11 23H2", "Windows 11 22H2" }, reports.Select(r => r.Label));
         Assert.Equal(2, reports.Single(r => r.Label.EndsWith("23H2")).Targets.Sum(t => t.ComputerCount));
-        Assert.Equal(1, ClientBaselineBuilder.CountUncovered(computers));
+        Assert.Equal(5, reports.Sum(r => r.Targets.Sum(t => t.ComputerCount)));   // not build 22000
     }
 
     [Fact]

@@ -16,6 +16,8 @@ public sealed class PassiveActiveDirectoryAdapter : IActiveDirectoryAdapter
 
     public IReadOnlyCollection<string> CollectionWarnings => _inner.CollectionWarnings;
 
+    public int IncompleteReads => _inner.IncompleteReads;
+
     public Task<IReadOnlyCollection<DomainControllerReplicationStatus>> GetDomainControllerReplicationStatusAsync(CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyCollection<DomainControllerReplicationStatus>>(Array.Empty<DomainControllerReplicationStatus>());
     public Task<IReadOnlyCollection<UserAccountInfo>> GetUserAccountsAsync(CancellationToken cancellationToken = default) => _inner.GetUserAccountsAsync(cancellationToken);
     public Task<PasswordPolicyInfo> GetPasswordPolicyAsync(CancellationToken cancellationToken = default) => _inner.GetPasswordPolicyAsync(cancellationToken);
@@ -34,7 +36,6 @@ public sealed class PassiveActiveDirectoryAdapter : IActiveDirectoryAdapter
     public Task<SmbSigningStatus> GetSmbSigningStatusAsync(CancellationToken cancellationToken = default) => _inner.GetSmbSigningStatusAsync(cancellationToken);
     public Task<SysvolReplicationStatus> GetSysvolReplicationStatusAsync(CancellationToken cancellationToken = default) => _inner.GetSysvolReplicationStatusAsync(cancellationToken);
     public Task<IReadOnlyCollection<DomainTrustInfo>> GetDomainTrustsAsync(CancellationToken cancellationToken = default) => _inner.GetDomainTrustsAsync(cancellationToken);
-    public Task<LdapClientDiscoveryStatus> GetLdapClientDiscoveryStatusAsync(CancellationToken cancellationToken = default) => _inner.GetLdapClientDiscoveryStatusAsync(cancellationToken);
     public Task<DomainInfo> GetDomainInfoAsync(CancellationToken cancellationToken = default) => _inner.GetDomainInfoAsync(cancellationToken);
     public Task<IReadOnlyCollection<ComputerAccountInfo>> GetComputerAccountsAsync(CancellationToken cancellationToken = default) => _inner.GetComputerAccountsAsync(cancellationToken);
     public Task<IReadOnlyCollection<PrivilegedGroupInfo>> GetPrivilegedGroupsAsync(CancellationToken cancellationToken = default) => _inner.GetPrivilegedGroupsAsync(cancellationToken);

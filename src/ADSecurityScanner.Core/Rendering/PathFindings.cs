@@ -24,6 +24,8 @@ internal static class PathFindings
         var ids = new List<string>();
         var at = items.IndexOf(check);
         items.RemoveAt(at);
+        var data = check["check"]!["data"];
+        check["check"]!["data"] = new JsonObject();   // not copied with every item: the time would grow with the square of the paths
         for (var n = 0; n < paths.Count; n++)
         {
             var item = check.DeepClone().AsObject();
@@ -37,9 +39,9 @@ internal static class PathFindings
             item["check"]!["riskAndImpact"] = (string?)paths[n]!["risk"];
             item["check"]!["mitigationGuidance"] = (string?)paths[n]!["mitigation"];
             item["check"]!["affectedCount"] = 1;
-            if (n > 0)
+            if (n == 0)
             {
-                item["check"]!["data"] = new JsonObject();
+                item["check"]!["data"] = data;
             }
 
             items.Insert(at + n, item);

@@ -11,8 +11,8 @@
     "profileTitle": "AD Security Check",
     "profile": "ad",
     "language": "en",
-    "startedAt": "2027-01-02T00:38:06.100131+00:00",
-    "completedAt": "2027-01-02T00:38:06.650029+00:00",
+    "startedAt": "2027-01-02T15:24:44.574733+00:00",
+    "completedAt": "2027-01-02T15:24:45.109645+00:00",
     "simulation": true,
     "anonymized": false,
     "target": {
@@ -1245,9 +1245,9 @@
         "riskAndImpact": "Inactive accounts are no longer maintained and monitored. An attacker can take them over unnoticed, for example by password spraying, and keeps access for good. Orphaned privileged accounts can lead directly to the compromise of the forest; server and administrator accounts enable lateral movement up to Tier 0. Unmanaged identities increase the damage of a breach and endanger traceability.",
         "collectionNote": "",
         "details": [
-          "extern.meyer last logon: 2025-09-09 00:38:06Z",
-          "q.seidel last logon: 2026-01-27 00:38:06Z",
-          "p.lang last logon: 2026-06-06 00:38:06Z"
+          "extern.meyer last logon: 2025-09-09 15:24:44Z",
+          "q.seidel last logon: 2026-01-27 15:24:44Z",
+          "p.lang last logon: 2026-06-06 15:24:44Z"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -3263,8 +3263,8 @@
         "riskAndImpact": "- **Tier 0 impact:** Permanent Tier 0 membership turns any credential compromise into forest compromise potential.\n- **Tier 1 impact:** Persistent server admin rights are a common stepping stone to Tier 0 via lateral movement, credential dumping on servers, and abuse of delegated rights.\n- **Business impact:** Increased likelihood of ransomware blast radius, extended dwell time, and inability to confidently evict an adversary because privilege pathways remain open.",
         "collectionNote": "",
         "details": [
-          "adm.weber (groups: Domain Admins; last logon 2026-12-30 00:38:06Z)",
-          "e.schulz (groups: Backup Operators; last logon 2026-12-30 00:38:06Z)"
+          "adm.weber (groups: Domain Admins; last logon 2026-12-30 15:24:44Z)",
+          "e.schulz (groups: Backup Operators; last logon 2026-12-30 15:24:44Z)"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -3426,7 +3426,7 @@
         "riskAndImpact": "The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.\n\n**How an attacker obtains the krbtgt secret:** It already requires far-reaching rights. Typical ways are (1) DCSync, i.e. retrieving the password hashes through AD replication with the right “Replicating Directory Changes All”, for example as a Domain Admin or through a wrongly privileged account (MITRE T1003.006, see AD-0801); (2) reading the NTDS.dit database on a domain controller or from a DC backup or VM snapshot (T1003.003, see AD-0303); (3) compromising a domain controller itself.\n\n**Impact on Tier 0:** Compromise of krbtgt is in effect compromise of the domain, in the root domain of a forest possibly of the whole forest. Forged tickets survive password resets of all other accounts and stay valid until krbtgt has been rotated twice. An old password extends the period in which a secret stolen earlier can still be used. This undermines incident response and clean-up.",
         "collectionNote": "",
         "details": [
-          "krbtgt password last set 2023-06-12 00:38:06Z (1300 days ago)."
+          "krbtgt password last set 2023-06-12 15:24:44Z (1300 days ago)."
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -4781,7 +4781,7 @@
         "riskAndImpact": "The computer account AZUREADSSOACC provides the Kerberos key for Seamless SSO in the domain. If this key is not renewed regularly, a key that was stolen once stays usable for good: an attacker can forge Kerberos tickets for Entra ID sign-ins of synchronised users with it, for privileged accounts also for administrators. The risk does not exist as long as Seamless SSO is not set up.",
         "collectionNote": "",
         "details": [
-          "AZUREADSSOACC password last set 2025-11-08 00:38:06Z (420 days ago)."
+          "AZUREADSSOACC password last set 2025-11-08 15:24:44Z (420 days ago)."
         ],
         "table": null,
         "mitreAttackTechniques": [],

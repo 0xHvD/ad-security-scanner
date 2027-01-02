@@ -180,9 +180,6 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
     public Task<SysvolReplicationStatus> GetSysvolReplicationStatusAsync(CancellationToken cancellationToken = default)
         => Task.FromResult(_data.SysvolReplication);
 
-    public Task<LdapClientDiscoveryStatus> GetLdapClientDiscoveryStatusAsync(CancellationToken cancellationToken = default)
-        => Task.FromResult(_data.LdapDiscovery);
-
     private static SimulationData LoadSimulationData(string? seedPath)
     {
         if (!string.IsNullOrWhiteSpace(seedPath))
@@ -230,7 +227,6 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
         DnsZoneSecurityStatus DnsZones,
         SmbSigningStatus SmbSigning,
         SysvolReplicationStatus SysvolReplication,
-        LdapClientDiscoveryStatus LdapDiscovery,
         DomainInfo Domain,
         List<ComputerAccountInfo> Computers,
         List<DomainTrustInfo> Trusts,
@@ -280,7 +276,6 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
                 DnsZones = DnsZones ?? defaults.DnsZones,
                 SmbSigning = SmbSigning ?? defaults.SmbSigning,
                 SysvolReplication = SysvolReplication ?? defaults.SysvolReplication,
-                LdapDiscovery = LdapDiscovery ?? defaults.LdapDiscovery,
                 Domain = Domain ?? defaults.Domain,
                 Computers = Computers ?? defaults.Computers,
                 Trusts = Trusts ?? defaults.Trusts,
@@ -308,7 +303,6 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
                 PrincipalKinds = PrincipalKinds ?? defaults.PrincipalKinds
             };
         }
-
 
         private const string DomainSid = "S-1-5-21-1004336348-1177238915-682003330";
         private const string DomainDn = "DC=lab,DC=local";
@@ -1207,18 +1201,6 @@ public sealed class SimulationActiveDirectoryAdapter : IActiveDirectoryAdapter
                     HasData: true,
                     UsesDfsr: false,
                     Detail: "Simulation: SYSVOL still uses FRS."),
-                LdapDiscovery: new LdapClientDiscoveryStatus(
-                    HasData: true,
-                    UnsignedBinds: new[]
-                    {
-                        new LdapDiscoveryIssue("legacyapp01", "Unsigned simple bind", "EventID 2886"),
-                        new LdapDiscoveryIssue("printer01", "Unsigned SASL bind", null)
-                    },
-                    MissingChannelBinding: new[]
-                    {
-                        new LdapDiscoveryIssue("middleware01", "Channel binding not enforced", "EventID 3039")
-                    },
-                    Detail: "Simulation: LDAP discovery events captured for legacy clients."),
                 Domain: new DomainInfo
                 {
                     HasData = true,

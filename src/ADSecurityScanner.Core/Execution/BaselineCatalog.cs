@@ -54,8 +54,6 @@ public static class BaselineCatalog
 
     public static IReadOnlyList<BaselineBenchmark> Benchmarks => new[] { Microsoft, Cis, CisWindows11, CisDefender };
 
-    public static BaselineBenchmark ById(string id) => Benchmarks.First(b => b.Id == id);
-
     private static BaselineBenchmark Load(string id, string resourceName)
     {
         using var stream = typeof(BaselineCatalog).Assembly.GetManifestResourceStream(resourceName);

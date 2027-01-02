@@ -62,7 +62,7 @@ public sealed class WeakKerberosEncryptionCheck : IHealthCheck
         {
             result.Outcome = CheckOutcome.Pass;
             result.Summary = "DES is disabled and all service accounts support AES.";
-            return result;
+            return result.NoPassWithout("account data", users.Count, computers.Count);
         }
 
         var details = des.Select(n => $"{n}: DES encryption types enabled")

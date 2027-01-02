@@ -34,12 +34,17 @@ public sealed class OrphanedRodcKrbtgtCheck : IHealthCheck
             BestPracticeReference = "https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/rodc/rodc-guidance"
         };
 
+        if (rodcs.Count == 0 && adapter.CollectionWarnings.Any(w => w.StartsWith(ADSecurityScanner.Core.Adapters.CollectionMessages.RodcsUnreadable, StringComparison.Ordinal)))
+        {
+            return result.NoData("read-only domain controllers");
+        }
+
         var rodcAccounts = users.Where(u => u.SamAccountName.StartsWith("krbtgt_", StringComparison.OrdinalIgnoreCase)).ToList();
         if (rodcAccounts.Count == 0)
         {
             result.Outcome = rodcs.Count == 0 ? CheckOutcome.NotApplicable : CheckOutcome.Pass;
             result.Summary = rodcs.Count == 0 ? "The domain has no read-only domain controllers and no krbtgt_<number> accounts." : "Every read-only domain controller has its krbtgt account and no other exists.";
-            return result;
+            return result.NoPassWithout("account data", users.Count);
         }
 
         var linked = rodcs.Select(r => r.KrbtgtAccount).Where(n => n.Length > 0).ToHashSet(StringComparer.OrdinalIgnoreCase);

@@ -1188,11 +1188,6 @@
   "HasData": true,
   "UsesDfsr": true
  },
- "LdapDiscovery": {
-  "HasData": true,
-  "UnsignedBinds": [],
-  "MissingChannelBinding": []
- },
  "Domain": {
   "HasData": true,
   "DomainName": "lab.local",

@@ -33,50 +33,29 @@ public sealed partial class SystemDirectoryServicesAdapter
                 var filesScanned = 0;
                 string? policiesRoot = null;
 
-                using (var searcher = new DirectorySearcher(policies)
-                       {
-                           Filter = "(objectClass=groupPolicyContainer)",
-                           SearchScope = System.DirectoryServices.SearchScope.OneLevel,
-                           PageSize = 500
-                       })
+                if (_gpoEntries.Value.Count > MaxContentGpos)
                 {
-                    foreach (var attribute in new[] { "cn", "displayName", "gPCFileSysPath", "versionNumber" })
-                    {
-                        searcher.PropertiesToLoad.Add(attribute);
-                    }
+                    Warn($"The GPO content scan stopped at {MaxContentGpos} GPOs; the remaining GPOs were not assessed.");
+                }
 
-                    using var results = searcher.FindAll();
-                    foreach (SearchResult result in results)
-                    {
-                        cancellationToken.ThrowIfCancellationRequested();
-                        if (folders.Count >= MaxContentGpos)
-                        {
-                            Warn($"The GPO content scan stopped at {MaxContentGpos} GPOs; the remaining GPOs were not assessed.");
-                            break;
-                        }
+                var entries = _gpoEntries.Value.Take(MaxContentGpos).ToList();
+                foreach (var entry in entries)
+                {
+                    pathsById[entry.Id] = (entry.Path, entry.Name);
+                }
 
-                        if (!Guid.TryParse(ReadString(result, "cn"), out var id))
-                        {
-                            continue;
-                        }
-
-                        var name = ReadString(result, "displayName") ?? id.ToString("B");
-                        var path = ReadString(result, "gPCFileSysPath") ?? string.Empty;
-                        var version = ReadProperty(result, "versionNumber") is { } v ? Convert.ToInt64(v) : 0;
-                        pathsById[id] = (path, name);
-                        if (path.Length == 0)
-                        {
-                            folders.Add(new GpoFolderInfo { Id = id, Name = name, AdVersion = version, FolderExists = false });
-                            continue;
-                        }
-
-                        policiesRoot ??= System.IO.Path.GetDirectoryName(path.TrimEnd('\\', '/')) ?? string.Empty;
-                        var scan = GpoContentScanner.ScanFolder(path, policiesRoot, id, name, version, ReadFileAcl, !_passive, cancellationToken);
-                        folders.Add(scan.Folder);
-                        items.AddRange(scan.Items);
-                        morphed.AddRange(scan.Morphed);
-                        filesScanned += scan.FilesScanned;
-                    }
+                policiesRoot = entries.Where(g => g.Path.Length > 0).Select(g => System.IO.Path.GetDirectoryName(g.Path.TrimEnd('\\', '/'))).FirstOrDefault();
+                foreach (var scan in entries
+                             .AsParallel().AsOrdered().WithCancellation(cancellationToken).WithDegreeOfParallelism(GpoFolderReader.ParallelFolders)
+                             .Select(g => g.Path.Length == 0
+                                 ? new GpoContentScanner.FolderResult(new GpoFolderInfo { Id = g.Id, Name = g.Name, AdVersion = g.Version, FolderExists = false }, Array.Empty<GpoContentItem>(), Array.Empty<string>(), 0)
+                                 : GpoContentScanner.ScanFolder(g.Path, policiesRoot ?? string.Empty, g.Id, g.Name, g.Version, ReadFileAcl, !_passive, cancellationToken))
+                             .ToList())
+                {
+                    folders.Add(scan.Folder);
+                    items.AddRange(scan.Items);
+                    morphed.AddRange(scan.Morphed);
+                    filesScanned += scan.FilesScanned;
                 }
 
                 items.AddRange(ReadSoftwarePackages(policies, pathsById, cancellationToken));

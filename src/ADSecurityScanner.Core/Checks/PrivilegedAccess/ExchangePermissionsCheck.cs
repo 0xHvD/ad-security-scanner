@@ -81,6 +81,7 @@ public sealed class ExchangePermissionsCheck : IHealthCheck
 
         return result.Conclude(failures, warnings,
             "The Exchange groups hold no control over the domain root, AdminSDHolder or the Domain Controllers OU and are not members of privileged groups.",
-            (f, w) => $"Exchange rights on Tier 0 directory objects: {f}; Exchange group memberships in privileged groups: {w}.", warningRisk: 55);
+            (f, w) => $"Exchange rights on Tier 0 directory objects: {f}; Exchange group memberships in privileged groups: {w}.", warningRisk: 55)
+            .NoPassWithout("group membership or ACL data", acls.Count, groups.Count);
     }
 }

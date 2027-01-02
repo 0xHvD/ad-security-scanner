@@ -30,6 +30,7 @@ internal static class DetailTableBuilder
 
     /// <param name="lines">The detail lines as the findings file has them.</param>
     /// <param name="accounts">The account names of the domain: a line that starts with one of them is about this account.</param>
+    /// <param name="german">Whether the column names are German; otherwise they are English.</param>
     public static (List<string> Columns, List<List<string>> Rows) TableOf(IReadOnlyList<string> lines, IReadOnlySet<string> accounts, bool german)
     {
         var settings = lines.Select(l => Setting.Match(l)).ToList();

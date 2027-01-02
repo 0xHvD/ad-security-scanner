@@ -199,7 +199,11 @@ public class PasswordRightsAndAccountCheckTests
         Assert.Contains(result.FindingDetails, d => d.Contains("Exchange Windows Permissions holds WriteDacl"));
         Assert.Contains(result.FindingDetails, d => d.Contains("Exchange Trusted Subsystem is a member of Account Operators"));
         Assert.DoesNotContain(result.FindingDetails, d => d.Contains("Exchange Servers"));
-        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new ExchangePermissionsCheck(), new Adapter { Acls = new[] { Acl("DC=x", DirectoryAclKind.DomainRoot) } })).Outcome);
+        Assert.Equal(CheckOutcome.Pass, (await RunAsync(new ExchangePermissionsCheck(), new Adapter
+        {
+            Acls = new[] { Acl("DC=x", DirectoryAclKind.DomainRoot) },
+            Groups = new[] { new PrivilegedGroupInfo { Name = "Account Operators" } }
+        })).Outcome);
     }
 
     // ---- AD-0211 ----

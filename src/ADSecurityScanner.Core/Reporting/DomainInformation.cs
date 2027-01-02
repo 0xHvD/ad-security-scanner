@@ -183,7 +183,7 @@ public sealed class DomainInformation
 
         return Make("backup", title, true, new Fact[] { new(T("Letzte Sicherung eines Domänencontrollers", "Last backup of a domain controller"), DateAge(known.Max(b => b.LastBackupTime))) },
             new Table(T("Sicherung je Domänencontroller", "Backup per domain controller"), new[] { T("Domänencontroller", "Domain controller"), T("Typ", "Type"), T("Letzte Sicherung", "Last backup") },
-                _backups!.OrderBy(b => b.Name, StringComparer.OrdinalIgnoreCase).Select(b => new[] { Name(b.Name), b.IsWritable ? "RWDC" : "RODC", b.IsKnown ? DateAge(b.LastBackupTime) : NotReadable }).ToList()));
+                _backups!.OrderBy(b => b.Name, StringComparer.OrdinalIgnoreCase).Select(b => new[] { Name(b.Name), b.IsWritable ? "RWDC" : "RODC", !b.IsKnown ? NotReadable : b.IsDomainWide ? T("nicht nach dem ", "not after ") + DateAge(b.LastBackupTime) : DateAge(b.LastBackupTime) }).ToList()));
     }
 
     // ---------------------------------------------------------------- network
@@ -192,7 +192,7 @@ public sealed class DomainInformation
         ? Missing("dns", "DNS", _dns is { HasData: true })
         : Make("dns", "DNS", true, new Fact[] { new(T("Zonen im Verzeichnis", "Zones in the directory"), Number(dns.Zones.Count)) },
             new Table(T("DNS-Zonen", "DNS zones"), new[] { "Zone", T("Nur sichere Updates", "Secure updates only"), T("Zonenübertragung eingeschränkt", "Zone transfer restricted") },
-                dns.Zones.OrderBy(z => z.ZoneName, StringComparer.OrdinalIgnoreCase).Select(z => new[] { Name(z.ZoneName), YesNo(z.SecureUpdatesOnly), YesNo(z.TransfersRestricted) }).ToList()));
+                dns.Zones.OrderBy(z => z.ZoneName, StringComparer.OrdinalIgnoreCase).Select(z => new[] { Name(z.ZoneName), (z.SecureUpdatesOnly is { } secureUpdatesOnly ? YesNo(secureUpdatesOnly) : "–"), (z.TransfersRestricted is { } transfersRestricted ? YesNo(transfersRestricted) : "–") }).ToList()));
 
     private Tab Dhcp() => Unread(DomainServicesInfo.DhcpPart) || _services!.DhcpServers.Count == 0
         ? Missing("dhcp", "DHCP", !Unread(DomainServicesInfo.DhcpPart))

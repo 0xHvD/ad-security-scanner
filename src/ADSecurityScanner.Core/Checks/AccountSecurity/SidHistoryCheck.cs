@@ -46,7 +46,7 @@ public sealed class SidHistoryCheck : IHealthCheck
         {
             result.Outcome = CheckOutcome.Pass;
             result.Summary = "No account carries sIDHistory entries of other domains.";
-            return result;
+            return result.NoPassWithout("account data", users.Count, computers.Count);
         }
 
         var details = entries

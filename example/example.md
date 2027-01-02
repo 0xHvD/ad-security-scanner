@@ -14,13 +14,13 @@ customer: "Example Ltd"
 domain: "lab.local"
 context: "lab.local"
 contextLine: "Domain: lab.local"
-date: "2 January 2027, 01:38"
+date: "2 January 2027, 16:24"
 mode: "Simulation"
 version: "ad-security-scanner v1.0.0"
 language: "en"
 simulated: true
 anonymized: false
-completedAt: "2027-01-02T00:38:06.650029+00:00"
+completedAt: "2027-01-02T15:24:45.109645+00:00"
 kind: "findings"
 ---
 
@@ -1527,7 +1527,7 @@ kind: "findings"
 - cvss: 8.0
 - affected: 1
 - details:
-  - AZUREADSSOACC password last set 2025-11-08 00:38:06Z (420 days ago).
+  - AZUREADSSOACC password last set 2025-11-08 15:24:44Z (420 days ago).
 - moreDetails: 0
 - risk: The computer account AZUREADSSOACC provides the Kerberos key for Seamless SSO in the domain. If this key is not renewed regularly, a key that was stolen once stays usable for good: an attacker can forge Kerberos tickets for Entra ID sign-ins of synchronised users with it, for privileged accounts also for administrators. The risk does not exist as long as Seamless SSO is not set up.
 - mitigation:
@@ -1571,7 +1571,7 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| AZUREADSSOACC | password last set 2025-11-08 00:38:06Z (420 days ago). |
+| AZUREADSSOACC | password last set 2025-11-08 15:24:44Z (420 days ago). |
 
 - more: 0
 
@@ -1635,7 +1635,7 @@ kind: "findings"
 - cvss: 8.0
 - affected: 1
 - details:
-  - krbtgt password last set 2023-06-12 00:38:06Z (1300 days ago).
+  - krbtgt password last set 2023-06-12 15:24:44Z (1300 days ago).
 - moreDetails: 0
 - risk:
   > The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.
@@ -1669,7 +1669,7 @@ kind: "findings"
 
 | Finding |
 | --- |
-| krbtgt password last set 2023-06-12 00:38:06Z (1300 days ago). |
+| krbtgt password last set 2023-06-12 15:24:44Z (1300 days ago). |
 
 - more: 0
 
@@ -2100,9 +2100,9 @@ kind: "findings"
 - cvss: 8.7
 - affected: 3
 - details:
-  - extern.meyer last logon: 2025-09-09 00:38:06Z
-  - q.seidel last logon: 2026-01-27 00:38:06Z
-  - p.lang last logon: 2026-06-06 00:38:06Z
+  - extern.meyer last logon: 2025-09-09 15:24:44Z
+  - q.seidel last logon: 2026-01-27 15:24:44Z
+  - p.lang last logon: 2026-06-06 15:24:44Z
 - moreDetails: 0
 - risk: Inactive accounts are no longer maintained and monitored. An attacker can take them over unnoticed, for example by password spraying, and keeps access for good. Orphaned privileged accounts can lead directly to the compromise of the forest; server and administrator accounts enable lateral movement up to Tier 0. Unmanaged identities increase the damage of a breach and endanger traceability.
 - mitigation:
@@ -2143,9 +2143,9 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| extern.meyer | last logon: 2025-09-09 00:38:06Z |
-| q.seidel | last logon: 2026-01-27 00:38:06Z |
-| p.lang | last logon: 2026-06-06 00:38:06Z |
+| extern.meyer | last logon: 2025-09-09 15:24:44Z |
+| q.seidel | last logon: 2026-01-27 15:24:44Z |
+| p.lang | last logon: 2026-06-06 15:24:44Z |
 
 - more: 0
 
@@ -4050,8 +4050,8 @@ kind: "findings"
 - cvss: 6.4
 - affected: 2
 - details:
-  - adm.weber (groups: Domain Admins; last logon 2026-12-30 00:38:06Z)
-  - e.schulz (groups: Backup Operators; last logon 2026-12-30 00:38:06Z)
+  - adm.weber (groups: Domain Admins; last logon 2026-12-30 15:24:44Z)
+  - e.schulz (groups: Backup Operators; last logon 2026-12-30 15:24:44Z)
 - moreDetails: 0
 - risk:
   > - Tier 0 impact: Permanent Tier 0 membership turns any credential compromise into forest compromise potential.
@@ -4127,8 +4127,8 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| adm.weber | groups: Domain Admins; last logon 2026-12-30 00:38:06Z |
-| e.schulz | groups: Backup Operators; last logon 2026-12-30 00:38:06Z |
+| adm.weber | groups: Domain Admins; last logon 2026-12-30 15:24:44Z |
+| e.schulz | groups: Backup Operators; last logon 2026-12-30 15:24:44Z |
 
 - more: 0
 
@@ -9419,7 +9419,7 @@ kind: "findings"
 | --- | --- |
 | Customer | Example Ltd |
 | Domain | lab.local |
-| Date | 2 January 2027, 01:38 |
+| Date | 2 January 2027, 16:24 |
 | Profile | AD Security Check |
 | Checks | 177 |
 | Mode | Simulation |

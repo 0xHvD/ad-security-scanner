@@ -35,13 +35,33 @@ public sealed class DcReplicationStatusCheck : IHealthCheck, IRequiresActiveProb
             return result;
         }
 
-        var unhealthyControllers = replicationStates.Where(dc => dc.HasReplicationErrors).ToList();
+        var unknown = replicationStates.Where(dc => !dc.IsKnown).ToList();
+        foreach (var controller in unknown)
+        {
+            result.AddFindingDetail($"{controller.Name}: {controller.Detail ?? "the replication state could not be read"}");
+        }
+
+        if (unknown.Count == replicationStates.Count)
+        {
+            result.Outcome = CheckOutcome.NotApplicable;
+            result.Summary = "The replication state could not be read from any domain controller.";
+            return result;
+        }
+
+        if (unknown.Count > 0)
+        {
+            result.Assessment = CheckAssessment.Partial;
+        }
+
+        var unhealthyControllers = replicationStates.Where(dc => dc.IsKnown && dc.HasReplicationErrors).ToList();
 
         if (unhealthyControllers.Count == 0)
         {
             result.Outcome = CheckOutcome.Pass;
             result.RiskScore = 0;
-            result.Summary = "All domain controllers report healthy replication.";
+            result.Summary = unknown.Count == 0
+                ? "All domain controllers report healthy replication."
+                : $"No replication errors on the domain controllers that could be read ({replicationStates.Count - unknown.Count} of {replicationStates.Count}).";
             return result;
         }
 
@@ -52,7 +72,7 @@ public sealed class DcReplicationStatusCheck : IHealthCheck, IRequiresActiveProb
         }
 
         // more than half of the controllers failing is an outage of the replication topology, fewer is a degraded one
-        var majority = unhealthyControllers.Count * 2 > replicationStates.Count;
+        var majority = unhealthyControllers.Count * 2 > replicationStates.Count - unknown.Count;
         result.AffectedCount = unhealthyControllers.Count;
         result.Outcome = majority ? CheckOutcome.Fail : CheckOutcome.Warning;
         result.RiskScore = majority ? 95 : 70;

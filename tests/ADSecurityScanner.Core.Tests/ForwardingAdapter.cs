@@ -36,7 +36,6 @@ internal class ForwardingAdapter : IActiveDirectoryAdapter
     public virtual Task<SmbSigningStatus> GetSmbSigningStatusAsync(CancellationToken cancellationToken = default) => _inner.GetSmbSigningStatusAsync(cancellationToken);
     public virtual Task<SysvolReplicationStatus> GetSysvolReplicationStatusAsync(CancellationToken cancellationToken = default) => _inner.GetSysvolReplicationStatusAsync(cancellationToken);
     public virtual Task<IReadOnlyCollection<DomainTrustInfo>> GetDomainTrustsAsync(CancellationToken cancellationToken = default) => _inner.GetDomainTrustsAsync(cancellationToken);
-    public virtual Task<LdapClientDiscoveryStatus> GetLdapClientDiscoveryStatusAsync(CancellationToken cancellationToken = default) => _inner.GetLdapClientDiscoveryStatusAsync(cancellationToken);
     public virtual Task<DomainInfo> GetDomainInfoAsync(CancellationToken cancellationToken = default) => _inner.GetDomainInfoAsync(cancellationToken);
     public virtual Task<IReadOnlyCollection<ComputerAccountInfo>> GetComputerAccountsAsync(CancellationToken cancellationToken = default) => _inner.GetComputerAccountsAsync(cancellationToken);
     public virtual Task<IReadOnlyCollection<PrivilegedGroupInfo>> GetPrivilegedGroupsAsync(CancellationToken cancellationToken = default) => _inner.GetPrivilegedGroupsAsync(cancellationToken);

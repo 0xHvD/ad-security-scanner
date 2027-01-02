@@ -60,20 +60,18 @@ public sealed class AssessmentEngine
 
         var notes = context.Exceptions.Review(today, _checks.Select(c => c.Definition.Id),
             BaselineCatalog.Benchmarks.SelectMany(b => b.Settings).Select(s => s.Id));
-        report.SetCollectionWarnings(adapter.CollectionWarnings.Concat(notes));
         if (context.Anonymize)
         {
             report.Anonymizer = await ADSecurityScanner.Core.Reporting.Anonymizer.BuildAsync(adapter, cancellationToken);
+            notes = notes.Concat(report.Anonymizer.Unread.Select(what => $"Not read for the anonymization: {what}. Names from there can still be in the files. Check the files before you pass them on.")).ToList();
         }
+
+        report.SetCollectionWarnings(adapter.CollectionWarnings.Concat(notes));
 
         report.MarkCompleted();
         return report;
     }
 
-    /// <summary>
-    /// Reads the domain and forest name once so that every report names the assessed domain, also when it was not given
-    /// on the command line. A failure here never stops the assessment.
-    /// </summary>
     /// <summary>An active exception turns a failed or warned check into an accepted risk: it stays visible, but leaves the posture index.</summary>
     internal static void ApplyException(CheckResult result, RiskExceptionList exceptions, DateOnly today)
     {
@@ -86,6 +84,27 @@ public sealed class AssessmentEngine
         result.Outcome = CheckOutcome.Accepted;
     }
 
+    /// <summary>A check that read a list which broke off: its findings are real, but it cannot prove that there are none.</summary>
+    private static CheckResult LimitToIncompleteData(CheckResult result)
+    {
+        if (result.Outcome == CheckOutcome.Pass)
+        {
+            result.Outcome = CheckOutcome.NotApplicable;
+            result.Assessment = CheckAssessment.NotReadable;
+            result.Summary = "The collection of the accounts or groups broke off. Nothing was found in the part that was read, but the rest is unknown.";
+        }
+        else if (result.Outcome is CheckOutcome.Fail or CheckOutcome.Warning)
+        {
+            result.Assessment = CheckAssessment.Partial;
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Reads the domain and forest name once so that every report names the assessed domain, also when it was not given
+    /// on the command line. A failure here never stops the assessment.
+    /// </summary>
     private static async Task ResolveDomainAsync(AssessmentReport report, IActiveDirectoryAdapter adapter, CancellationToken cancellationToken)
     {
         try
@@ -117,7 +136,9 @@ public sealed class AssessmentEngine
 
         try
         {
-            return await check.ExecuteAsync(context, adapter, cancellationToken);
+            var incompleteBefore = adapter.IncompleteReads;
+            var result = await check.ExecuteAsync(context, adapter, cancellationToken);
+            return adapter.IncompleteReads == incompleteBefore ? result : LimitToIncompleteData(result);
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {

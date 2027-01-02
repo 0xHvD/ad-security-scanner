@@ -198,7 +198,7 @@ public class DirectoryHygieneCheckTests
         var result = await RunAsync(new PrivilegedSidHistoryCheck(), new StubAdapter
         {
             Users = new[] { User("a", "S-1-5-21-9-9-9-1105", "S-1-5-21-9-9-9-513"), User("b") },
-            Computers = Array.Empty<ComputerAccountInfo>()
+            Computers = new[] { new ComputerAccountInfo { Name = "DC1" } }
         });
 
         Assert.Equal(CheckOutcome.Pass, result.Outcome);

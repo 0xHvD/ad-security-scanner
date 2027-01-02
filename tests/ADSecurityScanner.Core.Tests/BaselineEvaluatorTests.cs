@@ -164,7 +164,7 @@ public class BaselineEvaluatorTests
     [MemberData(nameof(Benchmarks))]
     public void The_catalog_loads_with_unique_ids_and_known_operators(string benchmarkId)
     {
-        var settings = BaselineCatalog.ById(benchmarkId).Settings;
+        var settings = BaselineCatalog.Benchmarks.First(b => b.Id == benchmarkId).Settings;
 
         Assert.NotEmpty(settings);
         Assert.Equal(settings.Count, settings.Select(s => s.Id).Distinct(StringComparer.Ordinal).Count());
@@ -179,7 +179,7 @@ public class BaselineEvaluatorTests
     [MemberData(nameof(Benchmarks))]
     public void No_two_settings_for_domain_controllers_expect_different_values_for_the_same_policy(string benchmarkId)
     {
-        var clashes = BaselineCatalog.ById(benchmarkId).Settings
+        var clashes = BaselineCatalog.Benchmarks.First(b => b.Id == benchmarkId).Settings
             .Where(s => s.Applicable)
             .GroupBy(s => (s.Group, s.Hive.ToLowerInvariant(), s.Key.ToLowerInvariant(), s.Name.ToLowerInvariant()))
             .Where(g => g.Count() > 1)
@@ -193,7 +193,7 @@ public class BaselineEvaluatorTests
     [MemberData(nameof(Benchmarks))]
     public void Settings_for_member_servers_and_workstations_do_not_apply_to_domain_controllers(string benchmarkId)
     {
-        var misplaced = BaselineCatalog.ById(benchmarkId).Settings
+        var misplaced = BaselineCatalog.Benchmarks.First(b => b.Id == benchmarkId).Settings
             .Where(s => s.Applicable && (s.Title.Contains("(Member Server)", StringComparison.OrdinalIgnoreCase) || s.Title.Contains("(Workstation)", StringComparison.OrdinalIgnoreCase) || s.Title.Contains("(MS only)", StringComparison.OrdinalIgnoreCase)))
             .Select(s => s.Id)
             .ToList();

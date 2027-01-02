@@ -56,7 +56,6 @@ public sealed record TimelineChange(
     IReadOnlyList<string> Persistent,
     IReadOnlyList<string> NewChecks)
 {
-    public int IndexChange => IndexNow - IndexBefore;
 }
 
 /// <summary>The fixed rules of the timeline (docs/TIMELINE.md).</summary>

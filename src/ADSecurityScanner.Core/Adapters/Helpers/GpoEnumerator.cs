@@ -15,10 +15,15 @@ namespace ADSecurityScanner.Core.Adapters.Helpers;
 internal sealed class GpoEnumerator
 {
     private readonly string? _domain;
+    private readonly Action<string> _warn;
+    private int _sysvolUnreadable;
+    private int _groupActionsUnreadable;
 
     /// <param name="domain">DNS name of the domain to bind to, or <c>null</c> for a serverless bind to the domain of the current user.</param>
-    public GpoEnumerator(string? domain)
+    /// <param name="warn">Takes the problems that the report must name.</param>
+    public GpoEnumerator(string? domain, Action<string> warn)
     {
+        _warn = warn;
         _domain = string.IsNullOrWhiteSpace(domain) ? null : domain;
     }
 
@@ -28,82 +33,54 @@ internal sealed class GpoEnumerator
     /// <summary>
     /// Enumerates all GPOs in the domain, correlating LDAP data with SYSVOL content.
     /// </summary>
-    public IReadOnlyCollection<GroupPolicyObject> EnumerateGroupPolicies(DirectoryEntry policiesContainer)
+    public IReadOnlyCollection<GroupPolicyObject> EnumerateGroupPolicies(string domainDn, IReadOnlyList<GpoEntry> entries)
     {
         var gpos = new List<GroupPolicyObject>();
-
-        try
+        var linkMap = BuildGpoLinkMap(domainDn);
+        foreach (var entry in entries)
         {
-            // Step 1: Build link map (GPO GUID -> list of linked OUs)
-            var linkMap = BuildGpoLinkMap(policiesContainer);
-
-            // Step 2: Enumerate GPOs from LDAP
-            using var searcher = new DirectorySearcher(policiesContainer)
+            try
             {
-                Filter = "(objectClass=groupPolicyContainer)",
-                PageSize = 1000
-            };
-
-            searcher.PropertiesToLoad.Add("cn");  // GPO GUID
-            searcher.PropertiesToLoad.Add("displayName");
-            searcher.PropertiesToLoad.Add("gPCFileSysPath");  // SYSVOL path
-            searcher.PropertiesToLoad.Add("versionNumber");
-            searcher.PropertiesToLoad.Add("gPCWQLFilter");
-            searcher.PropertiesToLoad.Add("nTSecurityDescriptor");
-
-            using var results = searcher.FindAll();
-
-            foreach (SearchResult result in results)
+                gpos.Add(ParseGpo(entry, linkMap));
+            }
+            catch (Exception ex)
             {
-                try
-                {
-                    var gpo = ParseGpo(result, linkMap);
-                    if (gpo != null)
-                    {
-                        gpos.Add(gpo);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.Error.WriteLine($"[GpoEnumerator] Failed to parse GPO: {ex.Message}");
-                }
+                _warn($"Failed to parse GPO: {ex.Message}");
             }
         }
-        catch (Exception ex)
+
+        var unreadable = gpos.Count(g => g.DirectoryPermissions.Count == 0);
+        if (unreadable > 0)
         {
-            Console.Error.WriteLine($"[GpoEnumerator] GPO enumeration failed: {ex.Message}");
+            _warn($"GPOs without readable permissions in the directory: {unreadable} of {gpos.Count}.");
+        }
+
+        if (_sysvolUnreadable > 0)
+        {
+            _warn($"GPO folders in SYSVOL whose permissions could not be read: {_sysvolUnreadable} of {gpos.Count}.");
+        }
+
+        if (_groupActionsUnreadable > 0)
+        {
+            _warn($"GPOs whose local group settings could not be read: {_groupActionsUnreadable} of {gpos.Count}.");
         }
 
         return gpos;
     }
 
-    private GroupPolicyObject? ParseGpo(SearchResult result, Dictionary<Guid, List<string>> linkMap)
+    private GroupPolicyObject ParseGpo(GpoEntry entry, Dictionary<Guid, List<string>> linkMap)
     {
-        // Extract GPO GUID
-        var cnValue = ReadString(result, "cn");
-        if (string.IsNullOrWhiteSpace(cnValue) || !Guid.TryParse(cnValue, out var gpoGuid))
-        {
-            return null;
-        }
-
-        // Extract display name
-        var displayName = ReadString(result, "displayName");
-        if (string.IsNullOrWhiteSpace(displayName))
-        {
-            displayName = $"GPO-{gpoGuid}";
-        }
-
         // Get linked targets
-        var linkedTargets = linkMap.ContainsKey(gpoGuid) ? linkMap[gpoGuid].ToArray() : Array.Empty<string>();
+        var linkedTargets = linkMap.TryGetValue(entry.Id, out var links) ? links.ToArray() : Array.Empty<string>();
 
         // Determine tier based on linked OUs
         var tier = DetermineTier(linkedTargets);
 
         // Parse directory permissions
-        var directoryPermissions = GetGpoDirectoryPermissions(result);
+        var directoryPermissions = GetGpoDirectoryPermissions(entry.SecurityDescriptor);
 
         // Parse SYSVOL permissions and local group actions
-        var sysvolPath = ReadString(result, "gPCFileSysPath");
+        var sysvolPath = entry.Path;
         var sysvolPermissions = Array.Empty<GpoPermissionEntry>();
         var localGroupActions = Array.Empty<LocalGroupPolicyAction>();
 
@@ -114,34 +91,27 @@ internal sealed class GpoEnumerator
         }
 
         return new GroupPolicyObject(
-            gpoGuid,
-            displayName,
+            entry.Id,
+            entry.Name,
             tier,
             linkedTargets,
             directoryPermissions,
             sysvolPermissions,
             localGroupActions)
         {
-            WmiFilter = ReadString(result, "gPCWQLFilter") is { Length: > 0 } wmi ? wmi : null
+            WmiFilter = entry.WmiFilter
         };
     }
 
     /// <summary>
     /// Builds a map of GPO GUID -> list of linked OU distinguished names.
     /// </summary>
-    private Dictionary<Guid, List<string>> BuildGpoLinkMap(DirectoryEntry policiesContainer)
+    private Dictionary<Guid, List<string>> BuildGpoLinkMap(string domainDn)
     {
         var linkMap = new Dictionary<Guid, List<string>>();
 
         try
         {
-            // Get the domain root from the policies container DN
-            var domainDn = ExtractDomainDn(policiesContainer.Path);
-            if (string.IsNullOrWhiteSpace(domainDn))
-            {
-                return linkMap;
-            }
-
             using var domainEntry = new DirectoryEntry(LdapPath(domainDn));
             using var searcher = new DirectorySearcher(domainEntry)
             {
@@ -179,7 +149,7 @@ internal sealed class GpoEnumerator
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[GpoEnumerator] Failed to build GPO link map: {ex.Message}");
+            _warn($"Failed to build GPO link map: {ex.Message}");
         }
 
         return linkMap;
@@ -245,19 +215,13 @@ internal sealed class GpoEnumerator
     /// <summary>
     /// Parses ACL permissions from the GPO Active Directory object.
     /// </summary>
-    private IReadOnlyCollection<GpoPermissionEntry> GetGpoDirectoryPermissions(SearchResult result)
+    private IReadOnlyCollection<GpoPermissionEntry> GetGpoDirectoryPermissions(byte[]? descriptor)
     {
         var permissions = new List<GpoPermissionEntry>();
 
         try
         {
-            if (!result.Properties.Contains("nTSecurityDescriptor") || result.Properties["nTSecurityDescriptor"].Count == 0)
-            {
-                return permissions;
-            }
-
-            var descriptor = result.Properties["nTSecurityDescriptor"][0] as byte[];
-            if (descriptor == null)
+            if (descriptor is null)
             {
                 return permissions;
             }
@@ -293,7 +257,7 @@ internal sealed class GpoEnumerator
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[GpoEnumerator] Failed to parse directory permissions: {ex.Message}");
+            _warn($"Failed to parse directory permissions: {ex.Message}");
         }
 
         return permissions;
@@ -334,7 +298,8 @@ internal sealed class GpoEnumerator
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[GpoEnumerator] Failed to parse SYSVOL permissions for {sysvolPath}: {ex.Message}");
+            _sysvolUnreadable++;
+            Console.Error.WriteLine($"[GpoEnumerator] SYSVOL permissions of {sysvolPath} not read: {ex.Message}");
         }
 
         return permissions;
@@ -361,7 +326,8 @@ internal sealed class GpoEnumerator
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[GpoEnumerator] Failed to parse local group actions from {gpoPath}: {ex.Message}");
+            _groupActionsUnreadable++;
+            Console.Error.WriteLine($"[GpoEnumerator] Local group actions of {gpoPath} not read: {ex.Message}");
             return actions;
         }
     }
@@ -482,12 +448,5 @@ internal sealed class GpoEnumerator
         return result.Properties.Contains(property) && result.Properties[property].Count > 0
             ? result.Properties[property][0]?.ToString()
             : null;
-    }
-
-    private static string? ExtractDomainDn(string ldapPath)
-    {
-        // Extract DC=... portion from LDAP path
-        var match = Regex.Match(ldapPath, @"(DC=[^/]+(?:,DC=[^/]+)*)", RegexOptions.IgnoreCase);
-        return match.Success ? match.Value : null;
     }
 }

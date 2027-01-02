@@ -38,7 +38,7 @@ public sealed class PrivilegedPasswordBaselineCheck : IHealthCheck
         };
 
         // without the Password Settings Container "no fine-grained policy" cannot be proven: that part is reported as not assessed (AD-0204)
-        var policiesReadable = !adapter.CollectionWarnings.Any(w => w.StartsWith(ADSecurityScanner.Core.Adapters.SystemDirectoryServicesAdapter.FineGrainedPoliciesUnreadable, StringComparison.Ordinal));
+        var policiesReadable = !adapter.CollectionWarnings.Any(w => w.StartsWith(ADSecurityScanner.Core.Adapters.CollectionMessages.FineGrainedPoliciesUnreadable, StringComparison.Ordinal));
         var policyLines = new List<string>();
 
         var gaps = new List<string>();

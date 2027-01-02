@@ -58,7 +58,7 @@ public sealed class GpoTamperingSurfaceCheck : IHealthCheck
             result.Outcome = CheckOutcome.Pass;
             result.RiskScore = 0;
             result.Summary = "All evaluated GPOs restrict write access to administrative principals.";
-            return result;
+            return result.NoteUnreadableGpos(gpos);
         }
 
         result.AffectedCount = flagged.Count;
@@ -82,7 +82,7 @@ public sealed class GpoTamperingSurfaceCheck : IHealthCheck
             ? $"{flagged.Count} GPO write surfaces expose Tier 0 policies."
             : $"{flagged.Count} GPO write surfaces allow non-admin modification.";
 
-        return result;
+        return result.NoteUnreadableGpos(gpos);
     }
 
     private static IEnumerable<(GroupPolicyObject gpo, string surface, GpoPermissionEntry entry)> FindUnsafeEntries(

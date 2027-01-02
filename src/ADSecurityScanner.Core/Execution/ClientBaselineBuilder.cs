@@ -33,10 +33,6 @@ public static partial class ClientBaselineBuilder
         && computer.OperatingSystem is { } os && os.StartsWith("Windows", StringComparison.OrdinalIgnoreCase) && !os.Contains("Server", StringComparison.OrdinalIgnoreCase)
         && (os.Contains("Windows 11", StringComparison.OrdinalIgnoreCase) || BuildOf(computer) >= FirstWindows11Build);
 
-    /// <summary>Windows 11 computers whose build is not one of <see cref="Windows11Builds"/> (for example 21H2): no baseline is assessed for them.</summary>
-    public static int CountUncovered(IEnumerable<ComputerAccountInfo> computers) =>
-        computers.Count(c => IsWindows11(c) && !Windows11Builds.Any(b => b.Build == BuildOf(c)));
-
     /// <summary>One report per Windows 11 build that has computers; empty when there are none.</summary>
     public static IReadOnlyList<BaselineReport> Build(BaselineBenchmark benchmark, PolicySettingsSnapshot policy, DomainInfo domain, IEnumerable<ComputerAccountInfo> computers,
         ADSecurityScanner.Core.Exceptions.RiskExceptionList? exceptions = null)

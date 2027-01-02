@@ -68,7 +68,7 @@ public sealed class StartMenuTests : IDisposable
         var (selection, output) = Run("2\n1\n");
 
         Assert.Equal(new StartSelection(true, null, null), selection);
-        Assert.Equal(new[] { "--simulate", "--language", "en" }, selection.ToArguments());
+        Assert.Equal(new[] { "--simulate", "--language", "en" }, selection!.ToArguments());
         Assert.DoesNotContain("Domain to assess", output);
     }
 

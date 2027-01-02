@@ -61,7 +61,8 @@ public sealed class BitLockerKeyCoverageCheck : IHealthCheck
             return true;
         }
 
-        var without = (await adapter.GetComputerAccountsAsync(cancellationToken))
+        var computers = await adapter.GetComputerAccountsAsync(cancellationToken);
+        var without = computers
             .Where(c => c.Enabled && !c.IsDomainController && !c.IsReplicationConflict && !withKey.Contains(c.Name))
             .Where(c => !string.IsNullOrWhiteSpace(c.OperatingSystem) && c.OperatingSystem!.StartsWith("Windows", StringComparison.OrdinalIgnoreCase) && !c.OperatingSystem.Contains("Server", StringComparison.OrdinalIgnoreCase))
             .Where(IsActive)
@@ -72,7 +73,7 @@ public sealed class BitLockerKeyCoverageCheck : IHealthCheck
         {
             result.Outcome = CheckOutcome.Pass;
             result.Summary = $"All active Windows client computers have a BitLocker recovery key in Active Directory (computers with keys: {withKey.Count}).{InactiveNote(inactive)}";
-            return result;
+            return result.NoPassWithout("computer accounts", computers.Count);
         }
 
         result.ListAllObjects(without.Select(c => c.Name));

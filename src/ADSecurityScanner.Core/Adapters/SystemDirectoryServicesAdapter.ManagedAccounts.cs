@@ -89,7 +89,7 @@ public sealed partial class SystemDirectoryServicesAdapter
                             }
                             catch (ArgumentException ex)
                             {
-                                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] msDS-GroupMSAMembership of '{dn}' skipped: {ex.Message}");
+                                Warn($"msDS-GroupMSAMembership of '{dn}' skipped: {ex.Message}");
                             }
                         }
 
@@ -152,7 +152,7 @@ public sealed partial class SystemDirectoryServicesAdapter
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Predecessor '{predecessorDn}' not readable: {ex.Message}");
+            Warn($"Predecessor '{predecessorDn}' not readable: {ex.Message}");
         }
 
         cache[predecessorDn] = groups;

@@ -36,6 +36,39 @@ internal static class CheckHelpers
         return result;
     }
 
+    /// <summary>
+    /// Takes back a pass that rests on an empty list which is never empty in a real domain. Findings from the other lists stay.
+    /// </summary>
+    public static CheckResult NoPassWithout(this CheckResult result, string what, params int[] counts) =>
+        result.Outcome == CheckOutcome.Pass && counts.Contains(0) ? result.NoData(what) : result;
+
+    /// <summary>
+    /// GPOs without a single directory permission: their security descriptor was not readable. A pass then covers only the other GPOs, or
+    /// nothing at all when no descriptor was readable.
+    /// </summary>
+    public static CheckResult NoteUnreadableGpos(this CheckResult result, IReadOnlyCollection<GroupPolicyObject> gpos)
+    {
+        var unreadable = gpos.Where(g => g.DirectoryPermissions.Count == 0).Select(g => g.Name).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList();
+        if (unreadable.Count == 0)
+        {
+            return result;
+        }
+
+        if (unreadable.Count == gpos.Count && result.Outcome == CheckOutcome.Pass)
+        {
+            return result.NoData("permissions of the Group Policy objects");
+        }
+
+        result.AddFindingDetail($"GPOs with permissions that could not be read: {unreadable.Count} of {gpos.Count} ({Preview(unreadable, 10)})");
+        result.Assessment = CheckAssessment.Partial;
+        if (result.Outcome == CheckOutcome.Pass)
+        {
+            result.Summary = $"No problem found in the GPOs with readable permissions ({gpos.Count - unreadable.Count} of {gpos.Count}).";
+        }
+
+        return result;
+    }
+
     /// <summary>Names every affected object when there are more than the <paramref name="listed"/> ones in the details.</summary>
     public static void ListAllObjects(this CheckResult result, IEnumerable<string> names, int listed = 20)
     {

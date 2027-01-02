@@ -39,6 +39,11 @@ public sealed class RodcPasswordReplicationCheck : IHealthCheck
             BestPracticeReference = "https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/rodc/rodc-guidance"
         };
 
+        if (rodcs.Count == 0 && adapter.CollectionWarnings.Any(w => w.StartsWith(ADSecurityScanner.Core.Adapters.CollectionMessages.RodcsUnreadable, StringComparison.Ordinal)))
+        {
+            return result.NoData("read-only domain controllers");
+        }
+
         if (rodcs.Count == 0)
         {
             result.Outcome = CheckOutcome.NotApplicable;

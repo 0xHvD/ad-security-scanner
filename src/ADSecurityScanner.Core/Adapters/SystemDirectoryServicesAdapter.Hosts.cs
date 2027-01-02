@@ -14,8 +14,8 @@ public sealed partial class SystemDirectoryServicesAdapter
     /// <summary>Whether the security privilege is enabled in the token of this process; set once, before the first SACL is read.</summary>
     private static readonly Lazy<bool> SecurityPrivilegeEnabled = new(() => Helpers.TokenPrivilege.TryEnable(Helpers.TokenPrivilege.Security));
 
-    /// <summary>The exception with its type and error code (for example <c>COMException 0x8007200A</c>): the message alone says too little to find the cause.</summary>
-    internal static string Describe(Exception ex) => $"{ex.GetType().Name} 0x{ex.HResult:X8}: {ex.Message}";
+    /// <inheritdoc cref="CollectionMessages.Describe"/>
+    internal static string Describe(Exception ex) => CollectionMessages.Describe(ex);
 
     private const int MaxDnsZones = 60;
     private const int MaxFederationObjects = 12;
@@ -65,7 +65,7 @@ public sealed partial class SystemDirectoryServicesAdapter
     /// <summary>Adds the AD-integrated DNS zones (with their SACL) and the AD FS key container when they exist.</summary>
     private void CollectDnsZoneAndFederationObjects(string domainNc, Action<string, DirectoryAclKind, bool, bool> add, CancellationToken cancellationToken)
     {
-        foreach (var container in new[] { $"CN=MicrosoftDNS,DC=DomainDnsZones,{domainNc}", $"CN=MicrosoftDNS,CN=System,{domainNc}" })
+        foreach (var container in DnsContainers())
         {
             try
             {
@@ -90,6 +90,7 @@ public sealed partial class SystemDirectoryServicesAdapter
 
                     if (++count > MaxDnsZones)
                     {
+                        Warn($"Only the first {MaxDnsZones} DNS zones in '{container}' were read; the permissions of the others are not assessed.");
                         break;
                     }
 
@@ -99,7 +100,7 @@ public sealed partial class SystemDirectoryServicesAdapter
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 // the partition does not exist or is not readable: no zones from this container
-                Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] DNS zones in '{container}' skipped: {Describe(ex)}");
+                WarnUnlessMissing(ex, $"DNS zones in '{container}' skipped: {Describe(ex)}");
             }
         }
 
@@ -127,7 +128,7 @@ public sealed partial class SystemDirectoryServicesAdapter
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] AD FS container skipped: {ex.Message}");
+            Warn($"AD FS container skipped: {ex.Message}");
         }
     }
 
@@ -186,13 +187,7 @@ public sealed partial class SystemDirectoryServicesAdapter
         var targets = new List<(string Host, int Port, string Role)>();
         try
         {
-            foreach (var status in await GetDomainControllerReplicationStatusAsync(cancellationToken))
-            {
-                if (!string.IsNullOrWhiteSpace(status.Name) && status.Name.Contains('.'))
-                {
-                    targets.Add((status.Name, 636, "LDAPS"));
-                }
-            }
+            targets.AddRange((await GetDomainControllerNamesAsync(cancellationToken)).Where(name => name.Contains('.')).Select(name => (name, 636, "LDAPS")));
 
             var services = await GetCertificateServicesAsync(cancellationToken);
             foreach (var authority in services.Authorities.Where(a => !string.IsNullOrWhiteSpace(a.DnsHostName)))
@@ -202,24 +197,12 @@ public sealed partial class SystemDirectoryServicesAdapter
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] TLS endpoint targets could not be determined: {ex.Message}");
+            Warn($"TLS endpoint targets could not be determined: {ex.Message}");
         }
 
-        using var gate = new SemaphoreSlim(MaxParallelProbes);
-        var probes = targets.Distinct().Select(async target =>
-        {
-            await gate.WaitAsync(cancellationToken);
-            try
-            {
-                return await TlsEndpointProbe.ProbeAsync(target.Host, target.Port, target.Role, ProbeTimeout, cancellationToken);
-            }
-            finally
-            {
-                gate.Release();
-            }
-        });
-
-        return (await Task.WhenAll(probes)).OrderBy(e => e.Role).ThenBy(e => e.Host, StringComparer.OrdinalIgnoreCase).ToList();
+        var probes = await LimitedParallel.SelectAsync(targets.Distinct().ToList(),
+            target => TlsEndpointProbe.ProbeAsync(target.Host, target.Port, target.Role, ProbeTimeout, cancellationToken), MaxParallelProbes, cancellationToken);
+        return probes.OrderBy(e => e.Role).ThenBy(e => e.Host, StringComparer.OrdinalIgnoreCase).ToList();
     }
 
     public Task<IReadOnlyCollection<CaHostInfo>> GetCaHostsAsync(CancellationToken cancellationToken = default) =>
@@ -231,8 +214,7 @@ public sealed partial class SystemDirectoryServicesAdapter
         try
         {
             var services = await GetCertificateServicesAsync(cancellationToken);
-            var controllers = (await GetDomainControllerReplicationStatusAsync(cancellationToken))
-                .Select(s => s.Name)
+            var controllers = (await GetDomainControllerNamesAsync(cancellationToken))
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
             hosts.AddRange(await LimitedParallel.SelectAsync(
@@ -243,7 +225,7 @@ public sealed partial class SystemDirectoryServicesAdapter
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            Console.Error.WriteLine($"[SystemDirectoryServicesAdapter] Failed to collect CA host configuration: {ex.Message}");
+            Warn($"Failed to collect CA host configuration: {ex.Message}");
         }
 
         return hosts;
@@ -333,7 +315,7 @@ public sealed partial class SystemDirectoryServicesAdapter
         var rows = new List<CertificateMappingStatus>();
         try
         {
-            var controllers = (await GetDomainControllerReplicationStatusAsync(cancellationToken)).Select(c => c.Name).ToList();
+            var controllers = await GetDomainControllerNamesAsync(cancellationToken);
             rows.AddRange(await LimitedParallel.SelectAsync(controllers, name => Task.Run(() => ReadCertificateMapping(name), cancellationToken), MaxParallelProbes, cancellationToken));
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
@@ -390,7 +372,7 @@ public sealed partial class SystemDirectoryServicesAdapter
         var rows = new List<NetlogonEnforcementStatus>();
         try
         {
-            var controllers = (await GetDomainControllerReplicationStatusAsync(cancellationToken)).Select(c => c.Name).ToList();
+            var controllers = await GetDomainControllerNamesAsync(cancellationToken);
             rows.AddRange(await LimitedParallel.SelectAsync(controllers, name => Task.Run(() => ReadNetlogonEnforcement(name), cancellationToken), MaxParallelProbes, cancellationToken));
         }
         catch (Exception ex) when (ex is not OperationCanceledException)

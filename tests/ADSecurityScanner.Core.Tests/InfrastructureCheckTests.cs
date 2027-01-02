@@ -19,7 +19,6 @@ public class InfrastructureCheckTests
         public IReadOnlyCollection<DomainControllerBackupStatus>? Backups { get; init; }
         public IReadOnlyCollection<ActiveDirectorySiteInfo>? Sites { get; init; }
         public LdapSecuritySettings? Ldap { get; init; }
-        public LdapClientDiscoveryStatus? Discovery { get; init; }
         public IReadOnlyCollection<GroupPolicyObject>? Gpos { get; init; }
 
         public override Task<IReadOnlyCollection<DomainControllerReplicationStatus>> GetDomainControllerReplicationStatusAsync(CancellationToken cancellationToken = default) =>
@@ -33,9 +32,6 @@ public class InfrastructureCheckTests
 
         public override Task<LdapSecuritySettings> GetLdapSecuritySettingsAsync(CancellationToken cancellationToken = default) =>
             Ldap is null ? base.GetLdapSecuritySettingsAsync(cancellationToken) : Task.FromResult(Ldap);
-
-        public override Task<LdapClientDiscoveryStatus> GetLdapClientDiscoveryStatusAsync(CancellationToken cancellationToken = default) =>
-            Discovery is null ? base.GetLdapClientDiscoveryStatusAsync(cancellationToken) : Task.FromResult(Discovery);
 
         public override Task<IReadOnlyCollection<GroupPolicyObject>> GetGroupPolicyObjectsAsync(CancellationToken cancellationToken = default) =>
             Gpos is null ? base.GetGroupPolicyObjectsAsync(cancellationToken) : Task.FromResult(Gpos);
@@ -84,12 +80,10 @@ public class InfrastructureCheckTests
 
     // ---- LDAP signing (AD-0604) ----
 
-    private static LdapClientDiscoveryStatus NoClients() => new(true, Array.Empty<LdapDiscoveryIssue>(), Array.Empty<LdapDiscoveryIssue>());
-
     [Fact]
-    public async Task Ldap_hardening_passes_when_signing_and_channel_binding_are_enforced_and_no_client_is_affected()
+    public async Task Ldap_hardening_passes_when_signing_and_channel_binding_are_enforced()
     {
-        var result = await RunAsync(new LdapSigningConfigurationCheck(), new StubAdapter { Ldap = new LdapSecuritySettings(true, true, null), Discovery = NoClients() });
+        var result = await RunAsync(new LdapSigningConfigurationCheck(), new StubAdapter { Ldap = new LdapSecuritySettings(true, true, null) });
 
         Assert.Equal(CheckOutcome.Pass, result.Outcome);
     }
@@ -99,22 +93,10 @@ public class InfrastructureCheckTests
     [InlineData(true, false, "channel binding")]
     public async Task Missing_signing_or_channel_binding_fails(bool signing, bool channelBinding, string expected)
     {
-        var result = await RunAsync(new LdapSigningConfigurationCheck(), new StubAdapter { Ldap = new LdapSecuritySettings(signing, channelBinding, null), Discovery = NoClients() });
+        var result = await RunAsync(new LdapSigningConfigurationCheck(), new StubAdapter { Ldap = new LdapSecuritySettings(signing, channelBinding, null) });
 
         Assert.Equal(CheckOutcome.Fail, result.Outcome);
         Assert.Contains(result.FindingDetails.Concat(new[] { result.Summary }), d => d.Contains(expected, StringComparison.OrdinalIgnoreCase));
-    }
-
-    [Fact]
-    public async Task Clients_that_still_bind_without_signing_fail_even_with_enforced_settings_and_are_listed()
-    {
-        var discovery = new LdapClientDiscoveryStatus(true,
-            new[] { new LdapDiscoveryIssue("10.0.0.5", "unsigned bind", "event 2889") }, Array.Empty<LdapDiscoveryIssue>());
-
-        var result = await RunAsync(new LdapSigningConfigurationCheck(), new StubAdapter { Ldap = new LdapSecuritySettings(true, true, null), Discovery = discovery });
-
-        Assert.Equal(CheckOutcome.Fail, result.Outcome);
-        Assert.Contains(result.FindingDetails, d => d.Contains("10.0.0.5"));
     }
 
     // ---- GPO write surface (AD-0901) ----

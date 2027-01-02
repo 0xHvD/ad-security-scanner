@@ -34,8 +34,6 @@ internal sealed record PlanPackage(
 
     public int Objects => Findings.Sum(f => f.DisplayedAffectedCount);
 
-    public int Gain => IndexAfter - IndexBefore;
-
     /// <summary>The highest severity among the open findings of the package.</summary>
     public CheckSeverity Severity => Findings.Max(f => f.Definition.Severity);
 }

@@ -318,7 +318,7 @@ ad-security-scanner --simulate --data-seed data/sample-seed.json
 A date can be relative to the run: `"@-30d"` is thirty days ago. `data/demo-seed.json` is a made-up company with good and weak areas; use it to see a realistic
 dashboard, because the built-in demo domain triggers nearly every check.
 
-**Without `--simulate` the seed is ignored, and on Windows the run reads the live domain.**
+Without `--simulate` the run ends with an error (exit code 2), so that a seed never starts a live run by mistake.
 
 ### `--diagnostics`
 
@@ -347,7 +347,7 @@ ad-security-scanner --help
 | `--no-report` with `--customer` or `--author` | error, exit code 2 |
 | `--history` with `--anonymize` | error, exit code 2 |
 | `--history` with `--no-report` | the findings file has the comparison, but there is no index dashboard |
-| `--data-seed` without `--simulate` | the seed is ignored, the run is live |
+| `--data-seed` without `--simulate` | error, exit code 2 |
 | `--diagnostics` with output options | the output options have no effect |
 | `--passive` with `--simulate` | works, and shows which checks a passive run skips |
 | `--exceptions`, `--tracking`, `--evidence`, `--history` | can all be used in one run |

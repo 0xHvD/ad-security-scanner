@@ -44,23 +44,23 @@ public sealed class DnsZoneSecurityCheck : IHealthCheck
         }
 
         var insecureZones = status.Zones
-            .Where(z => !z.SecureUpdatesOnly || !z.TransfersRestricted || z.HasBroadWriteAcl)
+            .Where(z => z.SecureUpdatesOnly == false || z.TransfersRestricted == false || z.HasBroadWriteAcl == true)
             .ToList();
 
         foreach (var zone in insecureZones.Take(15))
         {
             var issues = new List<string>();
-            if (!zone.SecureUpdatesOnly)
+            if (zone.SecureUpdatesOnly == false)
             {
                 issues.Add("non-secure updates");
             }
 
-            if (!zone.TransfersRestricted)
+            if (zone.TransfersRestricted == false)
             {
                 issues.Add("open zone transfers");
             }
 
-            if (zone.HasBroadWriteAcl)
+            if (zone.HasBroadWriteAcl == true)
             {
                 issues.Add("broad ACLs");
             }
@@ -78,6 +78,36 @@ public sealed class DnsZoneSecurityCheck : IHealthCheck
         if (insecureZones.Count > 15)
         {
             result.AddFindingDetail($"... {insecureZones.Count - 15} additional zones with issues");
+        }
+
+        var unknown = new List<string>();
+        if (status.Zones.Any(z => z.SecureUpdatesOnly is null))
+        {
+            unknown.Add("dynamic updates");
+        }
+
+        if (status.Zones.Any(z => z.TransfersRestricted is null))
+        {
+            unknown.Add("zone transfers");   // configured on each DNS server
+        }
+
+        if (status.Zones.Any(z => z.HasBroadWriteAcl is null))
+        {
+            unknown.Add("permissions");
+        }
+
+        if (unknown.Count > 0)
+        {
+            result.Assessment = CheckAssessment.Partial;
+            result.AddFindingDetail($"Not assessed for every zone, because the directory does not show it: {string.Join(", ", unknown)}");
+        }
+
+        if (insecureZones.Count == 0 && unknown.Count > 0)
+        {
+            result.Outcome = CheckOutcome.Pass;
+            result.RiskScore = 0;
+            result.Summary = "No weakness was found in the settings of the DNS zones that the directory shows.";
+            return result;
         }
 
         if (insecureZones.Count == 0)

@@ -204,6 +204,11 @@ public sealed class AssessmentContext
             }
         }
 
+        if (seed is not null && !simulate)
+        {
+            throw new ArgumentException("--data-seed needs --simulate: without it the run would read the live domain.");
+        }
+
         if (noReport && (customer ?? author) is not null)
         {
             throw new ArgumentException("--customer and --author stand on the dashboard and cannot be combined with --no-report.");
