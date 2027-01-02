@@ -4,6 +4,11 @@ All notable changes to the Security Scanner. The version is set in `Directory.Bu
 
 ## Unreleased
 
+### Automatic build
+
+- A GitHub Action tests every change on Windows, builds the program and starts it with simulated data. A tag with the version prepares a draft of the release with the
+  program, its checksum and a proof of origin (`gh attestation verify`).
+
 ### Attributes of the accounts as columns
 
 - The tables on the pages "User accounts" and "Computer accounts" have one column per attribute with yes or no. The key figures and filter buttons above them and the

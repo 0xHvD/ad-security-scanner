@@ -145,6 +145,8 @@ dotnet build ADSecurityScanner.slnx
 dotnet test ADSecurityScanner.slnx
 ```
 
+A [GitHub Action](.github/workflows/build.yml) tests every change on Windows, builds the program and starts it with simulated data.
+
 ```text
 src/ADSecurityScanner.Core/   checks, collectors, scoring, history, export and dashboard
 src/ADSecurityScanner/        the program
