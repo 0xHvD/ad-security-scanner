@@ -2,6 +2,15 @@
 
 All notable changes to the Security Scanner. The version is set in `Directory.Build.props`.
 
+## Unreleased
+
+### Attributes of the accounts as columns
+
+- The tables on the pages "User accounts" and "Computer accounts" have one column per attribute with yes or no. The key figures and filter buttons above them and the
+  column "Marks" are gone. A click on a column header sorts the table. The table scrolls in its panel; the names of the accounts and columns stay in view.
+- A dash means that the attribute was not checked, for example for a disabled account or a domain controller. The export has the same columns.
+- The export is a drop-down list on every page instead of one button per format.
+
 ## 1.0.0 (pre-release) — 2027-01-01
 
 ### Program for Windows

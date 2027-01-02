@@ -11,8 +11,8 @@
     "profileTitle": "AD Security Check",
     "profile": "ad",
     "language": "de",
-    "startedAt": "2027-01-01T20:11:08.880175+00:00",
-    "completedAt": "2027-01-01T20:11:09.773181+00:00",
+    "startedAt": "2027-01-02T00:38:03.52733+00:00",
+    "completedAt": "2027-01-02T00:38:04.293401+00:00",
     "simulation": true,
     "anonymized": false,
     "target": {
@@ -1522,10 +1522,10 @@
         "riskAndImpact": "Inaktive Konten werden nicht mehr gepflegt und überwacht. Ein Angreifer kann sie unbemerkt übernehmen, z. B. per Password Spraying, und behält dauerhaft Zugriff. Verwaiste privilegierte Konten können unmittelbar zur Kompromittierung der Gesamtstruktur führen, Server- und Administratorkonten ermöglichen laterale Bewegung bis nach Tier 0. Nicht verwaltete Identitäten vergrößern den Schaden bei einem Einbruch und gefährden die Nachvollziehbarkeit.",
         "collectionNote": "",
         "details": [
-          "MSOL_77c1d002 letzte Anmeldung: 2025-11-07 20:11:09Z",
-          "legacyapp letzte Anmeldung: 2026-06-15 20:11:09Z",
-          "Administrator letzte Anmeldung: 2026-06-15 20:11:09Z",
-          "bob letzte Anmeldung: 2026-09-03 20:11:09Z"
+          "MSOL_77c1d002 letzte Anmeldung: 2025-11-08 00:38:03Z",
+          "legacyapp letzte Anmeldung: 2026-06-16 00:38:03Z",
+          "Administrator letzte Anmeldung: 2026-06-16 00:38:03Z",
+          "bob letzte Anmeldung: 2026-09-04 00:38:03Z"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -2741,7 +2741,7 @@
         "riskAndImpact": "- **Auswirkung auf Tier 0:** Erhöhtes Risiko, dass jede Kompromittierung mit Zugriff auf NTDS.dit oder Replikation eine schnellere Wiederherstellung von Anmeldeinformationen privilegierter Konten ermöglicht und damit eine rasche Domänenherrschaft.\n- **Auswirkung auf Tier 1/2:** Höhere Erfolgsquote beim Knacken von Kennwörtern und bei der Wiederverwendung von Anmeldeinformationen über Systeme hinweg, was laterale Bewegung und die Ausbreitung von Ransomware ermöglicht.\n- **Geschäftliche Auswirkung:** Kürzere Zeit bis zur Wirkung beim Angreifer; höhere Wahrscheinlichkeit einer vollständigen Kompromittierung der Umgebung nach dem ersten Zugriff.",
         "collectionNote": "",
         "details": [
-          "legacyapp erlaubt umkehrbare Kennwortspeicherung (letzte Anmeldung 2026-06-15 20:11:09Z).",
+          "legacyapp erlaubt umkehrbare Kennwortspeicherung (letzte Anmeldung 2026-06-16 00:38:03Z).",
           "Die Richtlinie erlaubt die Speicherung von LM-Hashes; „Keine LAN-Manager-Hashwerte speichern“ wird nicht durchgesetzt.",
           "Die Kennwortrichtlinie der Domäne erlaubt die Speicherung von Kennwörtern mit umkehrbarer Verschlüsselung."
         ],
@@ -3701,11 +3701,11 @@
         "riskAndImpact": "- **Auswirkung auf Tier 0:** Ständige Tier-0-Mitgliedschaft macht aus jeder Kompromittierung von Anmeldeinformationen das Potenzial einer Kompromittierung der Gesamtstruktur.\n- **Auswirkung auf Tier 1:** Ständige Serveradministratorrechte sind ein häufiges Sprungbrett nach Tier 0 durch laterale Bewegung, Auslesen von Anmeldeinformationen auf Servern und Missbrauch delegierter Rechte.\n- **Geschäftliche Auswirkung:** Größerer Wirkungsradius von Ransomware, längere Verweildauer und die Unfähigkeit, einen Angreifer sicher zu vertreiben, weil Rechtewege offen bleiben.",
         "collectionNote": "",
         "details": [
-          "Administrator (Gruppen: Domain Admins, Enterprise Admins, Schema Admins; letzte Anmeldung 2026-06-15 20:11:09Z) [Kennwort läuft nie ab]",
-          "bob (Gruppen: Backup Operators; letzte Anmeldung 2026-09-03 20:11:09Z) [Kennwort läuft nie ab]",
-          "breakglass01 (Gruppen: Domain Admins; letzte Anmeldung 2026-12-12 20:11:09Z) [Kennwort läuft nie ab]",
-          "shadowadmin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-17 20:11:09Z) [Kennwort läuft nie ab]",
-          "smart.admin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-30 20:11:09Z) [Kennwort läuft nie ab]"
+          "Administrator (Gruppen: Domain Admins, Enterprise Admins, Schema Admins; letzte Anmeldung 2026-06-16 00:38:03Z) [Kennwort läuft nie ab]",
+          "bob (Gruppen: Backup Operators; letzte Anmeldung 2026-09-04 00:38:03Z) [Kennwort läuft nie ab]",
+          "breakglass01 (Gruppen: Domain Admins; letzte Anmeldung 2026-12-13 00:38:03Z) [Kennwort läuft nie ab]",
+          "shadowadmin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-18 00:38:03Z) [Kennwort läuft nie ab]",
+          "smart.admin (Gruppen: Domain Admins; letzte Anmeldung 2026-12-31 00:38:03Z) [Kennwort läuft nie ab]"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -3854,7 +3854,7 @@
       "severity": "High",
       "status": "Fail",
       "displayStatus": "fail",
-      "summary": "Das Kennwort des Kontos krbtgt wurde zuletzt am 15.07.2024 gesetzt und ist 900 Tage alt (Soll: höchstens 365 Tage).",
+      "summary": "Das Kennwort des Kontos krbtgt wurde zuletzt am 16.07.2024 gesetzt und ist 900 Tage alt (Soll: höchstens 365 Tage).",
       "description": "Prüft, dass das Kennwort des Kontos krbtgt, das jedes Kerberos-Ticket signiert, regelmäßig rotiert wird.",
       "recommendation": "Das krbtgt-Kennwort mindestens jährlich und nach jedem Verdacht auf eine Domänenkompromittierung zweimal zurücksetzen. Die reguläre Ticketlebensdauer (TGT) beträgt 10 Stunden. Im regulären Betrieb daher einen Abstand von 12 Stunden zwischen den beiden Zurücksetzungen einhalten: Alle vorhandenen Tickets sind dann abgelaufen, Sommer-/Winterzeitumstellungen und Replikationslatenzen sind ausgeschlossen. Rotation nur bei gesunder Replikation durchführen.",
       "controls": [
@@ -3870,7 +3870,7 @@
         "riskAndImpact": "Das Konto krbtgt ist das Dienstkonto des Kerberos-Schlüsselverteilungscenters (KDC). Mit seinem Schlüssel werden alle Ticket Granting Tickets (TGTs) der Domäne signiert. Wer den Schlüssel kennt, kann beliebige Tickets fälschen („Golden Ticket“): für jedes Konto, mit beliebigen Gruppenmitgliedschaften und ohne ein Kennwort zu kennen.\n\n**Wie ein Angreifer an das krbtgt-Geheimnis gelangt:** Er benötigt dafür bereits weitreichende Rechte. Typische Wege sind (1) DCSync, also der Abruf der Kennwort-Hashes über die AD-Replikation mit dem Recht „Verzeichnisänderungen replizieren (alle)“, etwa als Domänen-Admin oder über ein fehlerhaft berechtigtes Konto (MITRE T1003.006, siehe AD-0801); (2) das Auslesen der Datenbank NTDS.dit auf einem Domänencontroller oder aus einer DC-Sicherung bzw. einem VM-Snapshot (T1003.003, siehe AD-0303); (3) die Kompromittierung eines Domänencontrollers selbst.\n\n**Auswirkung auf Tier 0:** Die Kompromittierung von krbtgt ist faktisch die Kompromittierung der Domäne, in der Stammdomäne einer Gesamtstruktur ggf. der gesamten Gesamtstruktur. Gefälschte Tickets überstehen Kennwortzurücksetzungen aller anderen Konten und bleiben gültig, bis krbtgt zweimal rotiert wurde. Ein altes Kennwort verlängert den Zeitraum, in dem ein früher entwendetes Geheimnis noch nutzbar ist. Das untergräbt Vorfallsbehandlung und Bereinigung.",
         "collectionNote": "",
         "details": [
-          "Das krbtgt-Kennwort wurde zuletzt am 2024-07-15 20:11:09Z gesetzt (vor 900 Tagen)."
+          "Das krbtgt-Kennwort wurde zuletzt am 2024-07-16 00:38:03Z gesetzt (vor 900 Tagen)."
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -5341,7 +5341,7 @@
         "riskAndImpact": "Das Computerkonto AZUREADSSOACC stellt in der Domäne den Kerberos-Schlüssel für Seamless SSO bereit. Wird dieser Schlüssel nicht regelmäßig erneuert, bleibt ein einmal erbeuteter Schlüssel dauerhaft nutzbar: Ein Angreifer kann damit Kerberos-Tickets für Entra-ID-Anmeldungen synchronisierter Benutzer fälschen, bei privilegierten Konten auch für Administratoren. Das Risiko entfällt, solange Seamless SSO nicht eingerichtet ist.",
         "collectionNote": "",
         "details": [
-          "Das Kennwort von AZUREADSSOACC wurde zuletzt am 2025-11-27 20:11:09Z gesetzt (vor 400 Tagen)."
+          "Das Kennwort von AZUREADSSOACC wurde zuletzt am 2025-11-28 00:38:03Z gesetzt (vor 400 Tagen)."
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -8008,8 +8008,8 @@
         "riskAndImpact": "Computerkonten, die sich lange nicht angemeldet haben oder deren Kennwort nicht rotiert wird (Standard: alle 30 Tage), gehören meist zu stillgelegten Systemen. Als vertrauenswürdige Konten bleiben sie nutzbar: Ein Angreifer kann ihr Kennwort übernehmen oder das Konto für ressourcenbasierte Delegierung missbrauchen. Ein gestohlenes Computerkennwort bleibt dauerhaft gültig.",
         "collectionNote": "Die letzte Anmeldung stammt aus lastLogonTimestamp (Genauigkeit etwa 14 Tage). Bei Konten ohne Anmeldung gilt das Datum der Kennwortänderung als Erstellungsdatum, sodass neue Computer nicht gemeldet werden.",
         "details": [
-          "AZUREADSSOACC: keine Anmeldung seit 2025-11-27 (400 Tage)",
-          "WKS-OLD07: keine Anmeldung seit 2026-06-05 (210 Tage)",
+          "AZUREADSSOACC: keine Anmeldung seit 2025-11-28 (400 Tage)",
+          "WKS-OLD07: keine Anmeldung seit 2026-06-06 (210 Tage)",
           "SRV-OLD01: Computerkennwort vor 400 Tagen gesetzt"
         ],
         "table": null,
@@ -8873,7 +8873,7 @@
         "riskAndImpact": "Läuft ein CA-Zertifikat ab, fallen alle davon abhängigen Dienste aus, zum Beispiel Smartcard-Anmeldung, LDAPS und VPN.",
         "collectionNote": "Die Zertifikate werden aus dem Attribut cACertificate der PKI-Container in der Konfigurationspartition gelesen. Abgelaufene und innerhalb von 90 Tagen ablaufende Zertifikate führen zu einer Warnung. Die Schlüssel und Signaturen bewerten AD-1003 und AD-1002.",
         "details": [
-          "CN=LAB-ROOT-CA (Certification Authorities): läuft am 2027-02-10 ab (39 Tage)"
+          "CN=LAB-ROOT-CA (Certification Authorities): läuft am 2027-02-11 ab (39 Tage)"
         ],
         "table": null,
         "mitreAttackTechniques": [],
@@ -9535,7 +9535,7 @@
         "details": [
           "CN=LAB-CA01 (AIA): RSA-Schlüssel mit 1024 Bit",
           "CN=LAB-CA01 (NTAuthCertificates): RSA-Schlüssel mit 1024 Bit",
-          "Template CorpWebServer (Corporate Web Server): RSA-Schlüssel mit 2048 Bit, gültig bis 2031-12-31 und damit über 2030 hinaus (mindestens 3000 Bit)",
+          "Template CorpWebServer (Corporate Web Server): RSA-Schlüssel mit 2048 Bit, gültig bis 2032-01-01 und damit über 2030 hinaus (mindestens 3000 Bit)",
           "Template WorkstationAuth (Workstation Authentication): RSA-Schlüssel mit 1024 Bit",
           "CN=LAB-ROOT-CA (Certification Authorities): RSA-Schlüssel mit 2048 Bit (mindestens 3000 Bit)",
           "Template AdminAccessPolicy (Admin Access (issuance policy)): RSA-Schlüssel mit 2048 Bit (mindestens 3000 Bit)",
@@ -12583,7 +12583,7 @@
         "riskAndImpact": "Sicherheitsupdates wirken erst nach einem Neustart. Bis dahin läuft ein Domänencontroller mit den bekannten Schwachstellen weiter, obwohl das Update möglicherweise schon als installiert gilt. Bei einem Controller, der monatelang läuft, besteht außerdem das Risiko, dass er bei einem erzwungenen Neustart, zum Beispiel nach einer Störung, nicht richtig startet.",
         "collectionNote": "Microsoft nennt keine maximale Laufzeit. Die Grenzen sind aus dem Veröffentlichungszyklus abgeleitet: 45 Tage sind ein Monatszyklus und rund zehn Tage für die Installation, 100 Tage sind ein Quartal und rund zehn Tage. Server mit Hotpatching (Windows Server 2025 mit Azure Arc) planen nur alle drei Monate einen Neustart; bei ihnen ist eine Warnung bis 100 Tage zu erwarten.",
         "details": [
-          "DC02: letzter Neustart am 2026-08-12, vor 142 Tagen"
+          "DC02: letzter Neustart am 2026-08-13, vor 142 Tagen"
         ],
         "table": null,
         "mitreAttackTechniques": [
@@ -12649,7 +12649,7 @@
         "riskAndImpact": "Die Schwachstellen, die ein Update schließt, sind ab dem Veröffentlichungstag öffentlich bekannt. Ein Angreifer im Netzwerk kann sie gegen einen Domänencontroller ohne dieses Update ausnutzen und mit ihm die gesamte Domäne übernehmen.",
         "collectionNote": "Die Prüfung betrachtet den Tag der letzten Installation, nicht den Inhalt des Updates: Auch die Installation eines anderen Windows-Updates, zum Beispiel für .NET, zählt. Auf einem Controller ohne Befund kann das kumulative Update deshalb trotzdem fehlen. Im Zweifel die KB-Nummern mit dem Updateverlauf von Microsoft vergleichen.",
         "details": [
-          "DC02: letztes Update am 2026-08-11 (KB5000000), seitdem verpasste monatliche Veröffentlichungen: 4"
+          "DC02: letztes Update am 2026-08-12 (KB5000000), seitdem verpasste monatliche Veröffentlichungen: 4"
         ],
         "table": null,
         "mitreAttackTechniques": [
@@ -13385,7 +13385,7 @@
         "riskAndImpact": "- **Sicherheitsauswirkung:** Höhere Gefährdung durch das Abfangen von Anmeldeinformationen und die Manipulation von Verzeichnisabfragen, wenn LDAP nicht vertrauenswürdige Segmente durchquert.\n- **Auswirkungen auf die Tiers:** DCs gehören zu Tier 0; eine schwache TLS-Konfiguration auf DCs macht Abfangangriffe besser durchführbar.\n- **Geschäftliche Auswirkung:** Offenlegung von Daten, Kompromittierung von Identitäten und betriebliche Anfälligkeit bei Sicherheitsupgrades.",
         "collectionNote": "",
         "details": [
-          "dc01.lab.local: Zertifikat abgelaufen am 2026-12-20",
+          "dc01.lab.local: Zertifikat abgelaufen am 2026-12-21",
           "rodc01.lab.local: LDAPS auf Port 636 nicht erreichbar (Es konnte keine Verbindung hergestellt werden, da der Zielcomputer die Verbindung verweigerte.)",
           "dc01.lab.local: selbstsigniertes Zertifikat (CN=dc01.lab.local); Clients können es nicht gegen die Enterprise-CA validieren",
           "dc01.lab.local: RSA-Schlüssel mit 2048 Bit (mindestens 3000 Bit)",
@@ -16305,9 +16305,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": true,
                 "cannotBeDelegated": false,
-                "created": "2023-06-11",
-                "lastLogon": "2025-11-07",
-                "passwordLastSet": "2023-06-11",
+                "created": "2023-06-12",
+                "lastLogon": "2025-11-08",
+                "passwordLastSet": "2023-06-12",
                 "protectedUser": false,
                 "distinguishedName": "CN=MSOL_77c1d002,CN=Users,DC=lab,DC=local"
               }
@@ -16331,9 +16331,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2024-04-06",
-                "lastLogon": "2026-06-15",
-                "passwordLastSet": "2024-07-15",
+                "created": "2024-04-07",
+                "lastLogon": "2026-06-16",
+                "passwordLastSet": "2024-07-16",
                 "protectedUser": false,
                 "distinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
               },
@@ -16346,8 +16346,8 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2020-09-14",
-                "lastLogon": "2026-09-03",
+                "created": "2020-09-15",
+                "lastLogon": "2026-09-04",
                 "passwordLastSet": null,
                 "protectedUser": false,
                 "distinguishedName": "CN=bob,CN=Users,DC=lab,DC=local"
@@ -16361,9 +16361,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2023-12-28",
-                "lastLogon": "2026-12-12",
-                "passwordLastSet": "2023-09-19",
+                "created": "2023-12-29",
+                "lastLogon": "2026-12-13",
+                "passwordLastSet": "2023-09-20",
                 "protectedUser": false,
                 "distinguishedName": "CN=breakglass01,CN=Users,DC=lab,DC=local"
               },
@@ -16376,9 +16376,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2024-10-23",
-                "lastLogon": "2025-11-27",
-                "passwordLastSet": "2025-11-07",
+                "created": "2024-10-24",
+                "lastLogon": "2025-11-28",
+                "passwordLastSet": "2025-11-08",
                 "protectedUser": false,
                 "distinguishedName": "CN=former.contractor,CN=Users,DC=lab,DC=local"
               },
@@ -16391,9 +16391,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2024-07-15",
-                "lastLogon": "2026-12-29",
-                "passwordLastSet": "2026-11-02",
+                "created": "2024-07-16",
+                "lastLogon": "2026-12-30",
+                "passwordLastSet": "2026-11-03",
                 "protectedUser": false,
                 "distinguishedName": "CN=helpdesk.lead,CN=Users,DC=lab,DC=local"
               },
@@ -16406,9 +16406,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2022-01-27",
-                "lastLogon": "2026-12-17",
-                "passwordLastSet": "2026-09-23",
+                "created": "2022-01-28",
+                "lastLogon": "2026-12-18",
+                "passwordLastSet": "2026-09-24",
                 "protectedUser": false,
                 "distinguishedName": "CN=shadowadmin,CN=Users,DC=lab,DC=local"
               },
@@ -16421,9 +16421,9 @@
                 "smartCardRequired": true,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2022-08-15",
-                "lastLogon": "2026-12-30",
-                "passwordLastSet": "2025-01-31",
+                "created": "2022-08-16",
+                "lastLogon": "2026-12-31",
+                "passwordLastSet": "2025-02-01",
                 "protectedUser": false,
                 "distinguishedName": "CN=smart.admin,CN=Users,DC=lab,DC=local"
               },
@@ -16436,9 +16436,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": true,
                 "cannotBeDelegated": false,
-                "created": "2023-09-19",
-                "lastLogon": "2026-12-31",
-                "passwordLastSet": "2025-04-01",
+                "created": "2023-09-20",
+                "lastLogon": "2027-01-01",
+                "passwordLastSet": "2025-04-02",
                 "protectedUser": false,
                 "distinguishedName": "CN=svc_adfs,CN=Users,DC=lab,DC=local"
               },
@@ -16451,9 +16451,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": true,
                 "cannotBeDelegated": false,
-                "created": "2020-12-23",
-                "lastLogon": "2026-11-22",
-                "passwordLastSet": "2024-10-23",
+                "created": "2020-12-24",
+                "lastLogon": "2026-11-23",
+                "passwordLastSet": "2024-10-24",
                 "protectedUser": false,
                 "distinguishedName": "CN=svc_sql,CN=Users,DC=lab,DC=local"
               },
@@ -16466,9 +16466,9 @@
                 "smartCardRequired": true,
                 "serviceAccount": false,
                 "cannotBeDelegated": true,
-                "created": "2022-05-07",
-                "lastLogon": "2026-12-31",
-                "passwordLastSet": "2026-12-02",
+                "created": "2022-05-08",
+                "lastLogon": "2027-01-01",
+                "passwordLastSet": "2026-12-03",
                 "protectedUser": true,
                 "distinguishedName": "CN=tier0-admin,CN=Users,DC=lab,DC=local"
               }
@@ -16489,9 +16489,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2020-09-14",
-                "lastLogon": "2026-09-03",
-                "passwordLastSet": "2026-06-15",
+                "created": "2020-09-15",
+                "lastLogon": "2026-09-04",
+                "passwordLastSet": "2026-06-16",
                 "protectedUser": false,
                 "distinguishedName": "CN=bob,CN=Users,DC=lab,DC=local"
               },
@@ -16504,9 +16504,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": true,
                 "cannotBeDelegated": false,
-                "created": "2025-01-31",
-                "lastLogon": "2026-12-31",
-                "passwordLastSet": "2026-12-02",
+                "created": "2025-02-01",
+                "lastLogon": "2027-01-01",
+                "passwordLastSet": "2026-12-03",
                 "protectedUser": false,
                 "distinguishedName": "CN=svc_backup,CN=Users,DC=lab,DC=local"
               }
@@ -16539,9 +16539,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2020-06-06",
-                "lastLogon": "2026-12-27",
-                "passwordLastSet": "2026-12-12",
+                "created": "2020-06-07",
+                "lastLogon": "2026-12-28",
+                "passwordLastSet": "2026-12-13",
                 "protectedUser": false,
                 "distinguishedName": "CN=alice,CN=Users,DC=lab,DC=local"
               },
@@ -16554,9 +16554,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2025-05-11",
-                "lastLogon": "2026-12-23",
-                "passwordLastSet": "2026-11-22",
+                "created": "2025-05-12",
+                "lastLogon": "2026-12-24",
+                "passwordLastSet": "2026-11-23",
                 "protectedUser": false,
                 "distinguishedName": "CN=dns.ops,CN=Users,DC=lab,DC=local"
               },
@@ -16569,9 +16569,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2025-08-19",
-                "lastLogon": "2026-12-23",
-                "passwordLastSet": "2026-11-22",
+                "created": "2025-08-20",
+                "lastLogon": "2026-12-24",
+                "passwordLastSet": "2026-11-23",
                 "protectedUser": false,
                 "distinguishedName": "CN=net.admin1,CN=Users,DC=lab,DC=local"
               },
@@ -16584,9 +16584,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": true,
                 "cannotBeDelegated": false,
-                "created": "2025-11-27",
-                "lastLogon": "2026-12-31",
-                "passwordLastSet": "2025-01-31",
+                "created": "2025-11-28",
+                "lastLogon": "2027-01-01",
+                "passwordLastSet": "2025-02-01",
                 "protectedUser": false,
                 "distinguishedName": "CN=svc_dns,CN=Users,DC=lab,DC=local"
               }
@@ -16609,9 +16609,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2024-04-06",
-                "lastLogon": "2026-06-15",
-                "passwordLastSet": "2024-07-15",
+                "created": "2024-04-07",
+                "lastLogon": "2026-06-16",
+                "passwordLastSet": "2024-07-16",
                 "protectedUser": false,
                 "distinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
               },
@@ -16624,8 +16624,8 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2020-09-14",
-                "lastLogon": "2026-09-03",
+                "created": "2020-09-15",
+                "lastLogon": "2026-09-04",
                 "passwordLastSet": null,
                 "protectedUser": false,
                 "distinguishedName": "CN=bob,CN=Users,DC=lab,DC=local"
@@ -16639,9 +16639,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2023-12-28",
-                "lastLogon": "2026-12-12",
-                "passwordLastSet": "2023-09-19",
+                "created": "2023-12-29",
+                "lastLogon": "2026-12-13",
+                "passwordLastSet": "2023-09-20",
                 "protectedUser": false,
                 "distinguishedName": "CN=breakglass01,CN=Users,DC=lab,DC=local"
               },
@@ -16654,9 +16654,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2024-10-23",
-                "lastLogon": "2025-11-27",
-                "passwordLastSet": "2025-11-07",
+                "created": "2024-10-24",
+                "lastLogon": "2025-11-28",
+                "passwordLastSet": "2025-11-08",
                 "protectedUser": false,
                 "distinguishedName": "CN=former.contractor,CN=Users,DC=lab,DC=local"
               },
@@ -16669,9 +16669,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2024-07-15",
-                "lastLogon": "2026-12-29",
-                "passwordLastSet": "2026-11-02",
+                "created": "2024-07-16",
+                "lastLogon": "2026-12-30",
+                "passwordLastSet": "2026-11-03",
                 "protectedUser": false,
                 "distinguishedName": "CN=helpdesk.lead,CN=Users,DC=lab,DC=local"
               },
@@ -16684,9 +16684,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2022-01-27",
-                "lastLogon": "2026-12-17",
-                "passwordLastSet": "2026-09-23",
+                "created": "2022-01-28",
+                "lastLogon": "2026-12-18",
+                "passwordLastSet": "2026-09-24",
                 "protectedUser": false,
                 "distinguishedName": "CN=shadowadmin,CN=Users,DC=lab,DC=local"
               },
@@ -16699,9 +16699,9 @@
                 "smartCardRequired": true,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2022-08-15",
-                "lastLogon": "2026-12-30",
-                "passwordLastSet": "2025-01-31",
+                "created": "2022-08-16",
+                "lastLogon": "2026-12-31",
+                "passwordLastSet": "2025-02-01",
                 "protectedUser": false,
                 "distinguishedName": "CN=smart.admin,CN=Users,DC=lab,DC=local"
               },
@@ -16714,9 +16714,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": true,
                 "cannotBeDelegated": false,
-                "created": "2023-09-19",
-                "lastLogon": "2026-12-31",
-                "passwordLastSet": "2025-04-01",
+                "created": "2023-09-20",
+                "lastLogon": "2027-01-01",
+                "passwordLastSet": "2025-04-02",
                 "protectedUser": false,
                 "distinguishedName": "CN=svc_adfs,CN=Users,DC=lab,DC=local"
               },
@@ -16729,9 +16729,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": true,
                 "cannotBeDelegated": false,
-                "created": "2020-12-23",
-                "lastLogon": "2026-11-22",
-                "passwordLastSet": "2024-10-23",
+                "created": "2020-12-24",
+                "lastLogon": "2026-11-23",
+                "passwordLastSet": "2024-10-24",
                 "protectedUser": false,
                 "distinguishedName": "CN=svc_sql,CN=Users,DC=lab,DC=local"
               },
@@ -16744,9 +16744,9 @@
                 "smartCardRequired": true,
                 "serviceAccount": false,
                 "cannotBeDelegated": true,
-                "created": "2022-05-07",
-                "lastLogon": "2026-12-31",
-                "passwordLastSet": "2026-12-02",
+                "created": "2022-05-08",
+                "lastLogon": "2027-01-01",
+                "passwordLastSet": "2026-12-03",
                 "protectedUser": true,
                 "distinguishedName": "CN=tier0-admin,CN=Users,DC=lab,DC=local"
               }
@@ -16767,9 +16767,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2024-04-06",
-                "lastLogon": "2026-06-15",
-                "passwordLastSet": "2024-07-15",
+                "created": "2024-04-07",
+                "lastLogon": "2026-06-16",
+                "passwordLastSet": "2024-07-16",
                 "protectedUser": false,
                 "distinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
               }
@@ -16806,9 +16806,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": false,
                 "cannotBeDelegated": false,
-                "created": "2024-04-06",
-                "lastLogon": "2026-06-15",
-                "passwordLastSet": "2024-07-15",
+                "created": "2024-04-07",
+                "lastLogon": "2026-06-16",
+                "passwordLastSet": "2024-07-16",
                 "protectedUser": false,
                 "distinguishedName": "CN=Administrator,CN=Users,DC=lab,DC=local"
               }
@@ -16829,9 +16829,9 @@
                 "smartCardRequired": false,
                 "serviceAccount": true,
                 "cannotBeDelegated": false,
-                "created": "2021-10-19",
-                "lastLogon": "2026-11-02",
-                "passwordLastSet": "2025-08-19",
+                "created": "2021-10-20",
+                "lastLogon": "2026-11-03",
+                "passwordLastSet": "2025-08-20",
                 "protectedUser": false,
                 "distinguishedName": "CN=delegsvc,CN=Users,DC=lab,DC=local"
               }
@@ -16851,8 +16851,8 @@
             "active": true,
             "privileged": true,
             "passwordNeverExpires": true,
-            "passwordLastSet": "2025-08-19",
-            "lastLogon": "2026-11-02",
+            "passwordLastSet": "2025-08-20",
+            "lastLogon": "2026-11-03",
             "encryption": "Nicht festgelegt",
             "delegation": "Eingeschränkt",
             "servicePrincipalNames": [
@@ -16869,7 +16869,7 @@
             "reversibleEncryption": false,
             "cannotBeDelegated": false,
             "lockedOut": false,
-            "created": "2021-10-19",
+            "created": "2021-10-20",
             "distinguishedName": "CN=delegsvc,CN=Users,DC=lab,DC=local"
           },
           {
@@ -16959,8 +16959,8 @@
             "active": false,
             "privileged": false,
             "passwordNeverExpires": true,
-            "passwordLastSet": "2022-11-23",
-            "lastLogon": "2026-06-15",
+            "passwordLastSet": "2022-11-24",
+            "lastLogon": "2026-06-16",
             "encryption": "DES",
             "delegation": "Keine",
             "servicePrincipalNames": [
@@ -16973,7 +16973,7 @@
             "reversibleEncryption": true,
             "cannotBeDelegated": false,
             "lockedOut": false,
-            "created": "2021-07-11",
+            "created": "2021-07-12",
             "distinguishedName": "CN=legacyapp,CN=Users,DC=lab,DC=local"
           },
           {
@@ -16984,8 +16984,8 @@
             "active": true,
             "privileged": false,
             "passwordNeverExpires": true,
-            "passwordLastSet": "2024-07-15",
-            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2024-07-16",
+            "lastLogon": "2027-01-01",
             "encryption": "Nicht festgelegt",
             "delegation": "Keine",
             "servicePrincipalNames": [],
@@ -16996,7 +16996,7 @@
             "reversibleEncryption": false,
             "cannotBeDelegated": false,
             "lockedOut": false,
-            "created": "2023-03-03",
+            "created": "2023-03-04",
             "distinguishedName": "CN=MSOL_4f2a91c3,CN=Users,DC=lab,DC=local"
           },
           {
@@ -17007,8 +17007,8 @@
             "active": false,
             "privileged": true,
             "passwordNeverExpires": true,
-            "passwordLastSet": "2023-06-11",
-            "lastLogon": "2025-11-07",
+            "passwordLastSet": "2023-06-12",
+            "lastLogon": "2025-11-08",
             "encryption": "Nicht festgelegt",
             "delegation": "Keine",
             "servicePrincipalNames": [],
@@ -17021,7 +17021,7 @@
             "reversibleEncryption": false,
             "cannotBeDelegated": false,
             "lockedOut": false,
-            "created": "2023-06-11",
+            "created": "2023-06-12",
             "distinguishedName": "CN=MSOL_77c1d002,CN=Users,DC=lab,DC=local"
           },
           {
@@ -17032,8 +17032,8 @@
             "active": true,
             "privileged": true,
             "passwordNeverExpires": true,
-            "passwordLastSet": "2025-04-01",
-            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2025-04-02",
+            "lastLogon": "2027-01-01",
             "encryption": "Nicht festgelegt",
             "delegation": "Keine",
             "servicePrincipalNames": [
@@ -17049,7 +17049,7 @@
             "reversibleEncryption": false,
             "cannotBeDelegated": false,
             "lockedOut": false,
-            "created": "2023-09-19",
+            "created": "2023-09-20",
             "distinguishedName": "CN=svc_adfs,CN=Users,DC=lab,DC=local"
           },
           {
@@ -17060,8 +17060,8 @@
             "active": true,
             "privileged": true,
             "passwordNeverExpires": true,
-            "passwordLastSet": "2026-12-02",
-            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-03",
+            "lastLogon": "2027-01-01",
             "encryption": "Nicht festgelegt",
             "delegation": "Keine",
             "servicePrincipalNames": [],
@@ -17074,7 +17074,7 @@
             "reversibleEncryption": false,
             "cannotBeDelegated": false,
             "lockedOut": false,
-            "created": "2025-01-31",
+            "created": "2025-02-01",
             "distinguishedName": "CN=svc_backup,CN=Users,DC=lab,DC=local"
           },
           {
@@ -17085,8 +17085,8 @@
             "active": true,
             "privileged": true,
             "passwordNeverExpires": true,
-            "passwordLastSet": "2025-01-31",
-            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2025-02-01",
+            "lastLogon": "2027-01-01",
             "encryption": "Nicht festgelegt",
             "delegation": "Keine",
             "servicePrincipalNames": [],
@@ -17099,7 +17099,7 @@
             "reversibleEncryption": false,
             "cannotBeDelegated": false,
             "lockedOut": false,
-            "created": "2025-11-27",
+            "created": "2025-11-28",
             "distinguishedName": "CN=svc_dns,CN=Users,DC=lab,DC=local"
           },
           {
@@ -17110,8 +17110,8 @@
             "active": true,
             "privileged": true,
             "passwordNeverExpires": true,
-            "passwordLastSet": "2024-10-23",
-            "lastLogon": "2026-11-22",
+            "passwordLastSet": "2024-10-24",
+            "lastLogon": "2026-11-23",
             "encryption": "RC4",
             "delegation": "Uneingeschränkt",
             "servicePrincipalNames": [
@@ -17127,13 +17127,13 @@
             "reversibleEncryption": false,
             "cannotBeDelegated": false,
             "lockedOut": false,
-            "created": "2020-12-23",
+            "created": "2020-12-24",
             "distinguishedName": "CN=svc_sql,CN=Users,DC=lab,DC=local"
           }
         ]
       },
       "users": {
-        "lead": "Alle Benutzerkonten der Domäne. Ein Klick auf einen Wert zeigt die Benutzer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+        "lead": "Alle Benutzerkonten der Domäne. Ein Klick auf einen Spaltenkopf sortiert die Tabelle. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
         "complete": true,
         "note": null,
         "total": 21,
@@ -17305,9 +17305,9 @@
             "name": "Administrator",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-06-15",
-            "passwordLastSet": "2024-07-15",
-            "created": "2024-04-06",
+            "lastLogon": "2026-06-16",
+            "passwordLastSet": "2024-07-16",
+            "created": "2024-04-07",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17321,9 +17321,9 @@
             "name": "alice",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-27",
+            "lastLogon": "2026-12-28",
             "passwordLastSet": null,
-            "created": "2020-06-06",
+            "created": "2020-06-07",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17335,9 +17335,9 @@
             "name": "bob",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-09-03",
+            "lastLogon": "2026-09-04",
             "passwordLastSet": null,
-            "created": "2020-09-14",
+            "created": "2020-09-15",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17352,9 +17352,9 @@
             "name": "breakglass01",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-12",
-            "passwordLastSet": "2023-09-19",
-            "created": "2023-12-28",
+            "lastLogon": "2026-12-13",
+            "passwordLastSet": "2023-09-20",
+            "created": "2023-12-29",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17370,7 +17370,7 @@
             "operatingSystem": null,
             "lastLogon": null,
             "passwordLastSet": null,
-            "created": "2021-04-02",
+            "created": "2021-04-03",
             "location": "CN=Users",
             "flags": [
               "disabled"
@@ -17380,9 +17380,9 @@
             "name": "delegsvc",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-11-02",
-            "passwordLastSet": "2025-08-19",
-            "created": "2021-10-19",
+            "lastLogon": "2026-11-03",
+            "passwordLastSet": "2025-08-20",
+            "created": "2021-10-20",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17397,9 +17397,9 @@
             "name": "dns.ops",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-23",
-            "passwordLastSet": "2026-11-22",
-            "created": "2025-05-11",
+            "lastLogon": "2026-12-24",
+            "passwordLastSet": "2026-11-23",
+            "created": "2025-05-12",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17411,9 +17411,9 @@
             "name": "former.contractor",
             "enabled": false,
             "operatingSystem": null,
-            "lastLogon": "2025-11-27",
-            "passwordLastSet": "2025-11-07",
-            "created": "2024-10-23",
+            "lastLogon": "2025-11-28",
+            "passwordLastSet": "2025-11-08",
+            "created": "2024-10-24",
             "location": "CN=Users",
             "flags": [
               "disabled"
@@ -17423,9 +17423,9 @@
             "name": "helpdesk.lead",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-29",
-            "passwordLastSet": "2026-11-02",
-            "created": "2024-07-15",
+            "lastLogon": "2026-12-30",
+            "passwordLastSet": "2026-11-03",
+            "created": "2024-07-16",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17438,8 +17438,8 @@
             "enabled": false,
             "operatingSystem": null,
             "lastLogon": null,
-            "passwordLastSet": "2024-04-06",
-            "created": "2022-11-23",
+            "passwordLastSet": "2024-04-07",
+            "created": "2022-11-24",
             "location": "CN=Users",
             "flags": [
               "disabled"
@@ -17449,9 +17449,9 @@
             "name": "legacyapp",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-06-15",
-            "passwordLastSet": "2022-11-23",
-            "created": "2021-07-11",
+            "lastLogon": "2026-06-16",
+            "passwordLastSet": "2022-11-24",
+            "created": "2021-07-12",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17470,9 +17470,9 @@
             "name": "MSOL_4f2a91c3",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2024-07-15",
-            "created": "2023-03-03",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2024-07-16",
+            "created": "2023-03-04",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17485,9 +17485,9 @@
             "name": "MSOL_77c1d002",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2025-11-07",
-            "passwordLastSet": "2023-06-11",
-            "created": "2023-06-11",
+            "lastLogon": "2025-11-08",
+            "passwordLastSet": "2023-06-12",
+            "created": "2023-06-12",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17501,9 +17501,9 @@
             "name": "net.admin1",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-23",
-            "passwordLastSet": "2026-11-22",
-            "created": "2025-08-19",
+            "lastLogon": "2026-12-24",
+            "passwordLastSet": "2026-11-23",
+            "created": "2025-08-20",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17515,9 +17515,9 @@
             "name": "shadowadmin",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-17",
+            "lastLogon": "2026-12-18",
             "passwordLastSet": null,
-            "created": "2022-01-27",
+            "created": "2022-01-28",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17531,9 +17531,9 @@
             "name": "smart.admin",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2025-01-31",
-            "created": "2022-08-15",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2025-02-01",
+            "created": "2022-08-16",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17547,9 +17547,9 @@
             "name": "svc_adfs",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2025-04-01",
-            "created": "2023-09-19",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2025-04-02",
+            "created": "2023-09-20",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17564,9 +17564,9 @@
             "name": "svc_backup",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-02",
-            "created": "2025-01-31",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-03",
+            "created": "2025-02-01",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17579,9 +17579,9 @@
             "name": "svc_dns",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2025-01-31",
-            "created": "2025-11-27",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2025-02-01",
+            "created": "2025-11-28",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17595,9 +17595,9 @@
             "name": "svc_sql",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-11-22",
-            "passwordLastSet": "2024-10-23",
-            "created": "2020-12-23",
+            "lastLogon": "2026-11-23",
+            "passwordLastSet": "2024-10-24",
+            "created": "2020-12-24",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17614,9 +17614,9 @@
             "name": "tier0-admin",
             "enabled": true,
             "operatingSystem": null,
-            "lastLogon": "2026-12-31",
+            "lastLogon": "2027-01-01",
             "passwordLastSet": null,
-            "created": "2022-05-07",
+            "created": "2022-05-08",
             "location": "CN=Users",
             "flags": [
               "enabled",
@@ -17627,7 +17627,7 @@
         ]
       },
       "computers": {
-        "lead": "Alle Computerkonten der Domäne. Ein Klick auf einen Wert zeigt die Computer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+        "lead": "Alle Computerkonten der Domäne. Ein Klick auf einen Spaltenkopf sortiert die Tabelle. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
         "complete": true,
         "note": null,
         "total": 21,
@@ -17768,8 +17768,8 @@
             "enabled": true,
             "operatingSystem": null,
             "lastLogon": null,
-            "passwordLastSet": "2025-11-27",
-            "created": "2022-06-06",
+            "passwordLastSet": "2025-11-28",
+            "created": "2022-06-07",
             "location": "CN=Computers",
             "flags": [
               "enabled",
@@ -17782,9 +17782,9 @@
             "name": "CA01",
             "enabled": true,
             "operatingSystem": "Windows Server 2022 Standard",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-20",
-            "created": "2022-12-13",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-21",
+            "created": "2022-12-14",
             "location": "OU=Servers",
             "flags": [
               "enabled",
@@ -17796,9 +17796,9 @@
             "name": "DC01",
             "enabled": true,
             "operatingSystem": "Windows Server 2012 R2 Standard",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-22",
-            "created": "2018-10-15",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-23",
+            "created": "2018-10-16",
             "location": "OU=Domain Controllers",
             "flags": [
               "enabled",
@@ -17810,9 +17810,9 @@
             "name": "DC02",
             "enabled": true,
             "operatingSystem": "Windows Server 2019 Standard",
-            "lastLogon": "2026-11-02",
-            "passwordLastSet": "2026-09-03",
-            "created": "2019-04-23",
+            "lastLogon": "2026-11-03",
+            "passwordLastSet": "2026-09-04",
+            "created": "2019-04-24",
             "location": "OU=Domain Controllers",
             "flags": [
               "enabled",
@@ -17824,9 +17824,9 @@
             "name": "EX01",
             "enabled": true,
             "operatingSystem": "Windows Server 2022 Standard",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-20",
-            "created": "2023-06-21",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-21",
+            "created": "2023-06-22",
             "location": "OU=Servers",
             "flags": [
               "enabled",
@@ -17838,9 +17838,9 @@
             "name": "LT-W11-001",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-27",
-            "created": "2027-02-10",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-28",
+            "created": "2027-02-11",
             "location": "OU=Laptops",
             "flags": [
               "enabled",
@@ -17851,9 +17851,9 @@
             "name": "LT-W11-002",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-29",
-            "created": "2027-08-19",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-30",
+            "created": "2027-08-20",
             "location": "OU=Laptops",
             "flags": [
               "enabled",
@@ -17865,8 +17865,8 @@
             "enabled": true,
             "operatingSystem": null,
             "lastLogon": null,
-            "passwordLastSet": "2026-11-17",
-            "created": "2026-11-17",
+            "passwordLastSet": "2026-11-18",
+            "created": "2026-11-18",
             "location": "CN=Computers",
             "flags": [
               "enabled",
@@ -17879,9 +17879,9 @@
             "name": "SRV-APP01",
             "enabled": true,
             "operatingSystem": "Windows Server 2022 Standard",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-20",
-            "created": "2028-09-02",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-21",
+            "created": "2028-09-03",
             "location": "OU=Servers",
             "flags": [
               "enabled",
@@ -17892,9 +17892,9 @@
             "name": "SRV-FILE01",
             "enabled": true,
             "operatingSystem": "Windows Server 2012 R2 Standard",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-02",
-            "created": "2020-05-07",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-03",
+            "created": "2020-05-08",
             "location": "OU=Servers",
             "flags": [
               "enabled",
@@ -17907,9 +17907,9 @@
             "name": "SRV-OLD01",
             "enabled": true,
             "operatingSystem": "Windows Server 2003",
-            "lastLogon": "2026-12-12",
-            "passwordLastSet": "2025-11-27",
-            "created": "2019-10-30",
+            "lastLogon": "2026-12-13",
+            "passwordLastSet": "2025-11-28",
+            "created": "2019-10-31",
             "location": "OU=Legacy,OU=Servers",
             "flags": [
               "enabled",
@@ -17926,9 +17926,9 @@
             "name": "SRV-SYNC01",
             "enabled": true,
             "operatingSystem": "Windows Server 2022 Standard",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-20",
-            "created": "2023-12-28",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-21",
+            "created": "2023-12-29",
             "location": "OU=Servers",
             "flags": [
               "enabled",
@@ -17940,9 +17940,9 @@
             "name": "WKS-001",
             "enabled": true,
             "operatingSystem": "Windows 7 Professional",
-            "lastLogon": "2026-12-29",
-            "passwordLastSet": "2026-12-07",
-            "created": "2020-11-13",
+            "lastLogon": "2026-12-30",
+            "passwordLastSet": "2026-12-08",
+            "created": "2020-11-14",
             "location": "CN=Computers",
             "flags": [
               "enabled",
@@ -17955,9 +17955,9 @@
             "name": "WKS-001 CNF:0f1e2d3c",
             "enabled": false,
             "operatingSystem": "Windows 7 Professional",
-            "lastLogon": "2026-03-07",
+            "lastLogon": "2026-03-08",
             "passwordLastSet": null,
-            "created": "2021-11-28",
+            "created": "2021-11-29",
             "location": "CN=Computers",
             "flags": [
               "disabled"
@@ -17967,9 +17967,9 @@
             "name": "WKS-002",
             "enabled": true,
             "operatingSystem": "Windows 10 Enterprise",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-12",
-            "created": "2021-05-22",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-13",
+            "created": "2021-05-23",
             "location": "OU=Workstations",
             "flags": [
               "enabled",
@@ -17981,9 +17981,9 @@
             "name": "WKS-003",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-14",
-            "created": "2024-07-05",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-15",
+            "created": "2024-07-06",
             "location": "CN=Computers",
             "flags": [
               "enabled",
@@ -17996,9 +17996,9 @@
             "name": "WKS-OLD07",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-06-05",
-            "passwordLastSet": "2026-05-31",
-            "created": "2025-01-11",
+            "lastLogon": "2026-06-06",
+            "passwordLastSet": "2026-06-01",
+            "created": "2025-01-12",
             "location": "CN=Computers",
             "flags": [
               "enabled",
@@ -18010,9 +18010,9 @@
             "name": "WKS-W11-001",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-20",
-            "created": "2025-07-20",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-21",
+            "created": "2025-07-21",
             "location": "OU=Workstations",
             "flags": [
               "enabled",
@@ -18023,9 +18023,9 @@
             "name": "WKS-W11-002",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-23",
-            "created": "2026-01-26",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-24",
+            "created": "2026-01-27",
             "location": "OU=Workstations",
             "flags": [
               "enabled",
@@ -18036,9 +18036,9 @@
             "name": "WKS-W11-003",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-31",
-            "passwordLastSet": "2026-12-25",
-            "created": "2026-08-04",
+            "lastLogon": "2027-01-01",
+            "passwordLastSet": "2026-12-26",
+            "created": "2026-08-05",
             "location": "OU=Workstations",
             "flags": [
               "enabled",
@@ -18050,9 +18050,9 @@
             "name": "WKS-W11-004",
             "enabled": true,
             "operatingSystem": "Windows 11 Enterprise",
-            "lastLogon": "2026-12-30",
-            "passwordLastSet": "2026-12-28",
-            "created": "2028-02-25",
+            "lastLogon": "2026-12-31",
+            "passwordLastSet": "2026-12-29",
+            "created": "2028-02-26",
             "location": "OU=Workstations",
             "flags": [
               "enabled",
@@ -18347,7 +18347,7 @@
             },
             {
               "label": "Erstellt am",
-              "value": "07.07.2018 (8 Jahre)"
+              "value": "08.07.2018 (8 Jahre)"
             },
             {
               "label": "Domänenfunktionsebene",
@@ -18359,7 +18359,7 @@
             },
             {
               "label": "KRBTGT-Kennwort geändert",
-              "value": "15.07.2024 (2 Jahre)"
+              "value": "16.07.2024 (2 Jahre)"
             },
             {
               "label": "Konto RID 500",
@@ -18491,8 +18491,8 @@
                   "Nein",
                   "Nein",
                   "Nein",
-                  "11.07.2021",
-                  "20.12.2026"
+                  "12.07.2021",
+                  "21.12.2026"
                 ],
                 [
                   "legacy.nt4",
@@ -18501,8 +18501,8 @@
                   "Nein",
                   "Nein",
                   "Nein",
-                  "15.10.2018",
-                  "31.01.2025"
+                  "16.10.2018",
+                  "01.02.2025"
                 ],
                 [
                   "partner.example",
@@ -18511,8 +18511,8 @@
                   "Ja",
                   "Nein",
                   "Nein",
-                  "19.09.2023",
-                  "22.12.2026"
+                  "20.09.2023",
+                  "23.12.2026"
                 ]
               ]
             }
@@ -18552,8 +18552,8 @@
                   "HQ",
                   "Ja",
                   "PDC emulator, RID master, Infrastructure master, Schema master, Domain naming master",
-                  "07.07.2018",
-                  "31.12.2026"
+                  "08.07.2018",
+                  "01.01.2027"
                 ],
                 [
                   "DC02",
@@ -18561,8 +18561,8 @@
                   "HQ",
                   "Ja",
                   "–",
-                  "03.03.2023",
-                  "31.12.2026"
+                  "04.03.2023",
+                  "01.01.2027"
                 ]
               ]
             },
@@ -18584,8 +18584,8 @@
                   "Remote01",
                   "Nein",
                   "–",
-                  "31.01.2025",
-                  "28.09.2026"
+                  "01.02.2025",
+                  "29.09.2026"
                 ]
               ]
             },
@@ -18600,14 +18600,14 @@
               "rows": [
                 [
                   "DC01",
-                  "22.12.2026 (10 Tage)",
-                  "22.12.2026 (10 Tage)",
+                  "23.12.2026 (10 Tage)",
+                  "23.12.2026 (10 Tage)",
                   "KB5000001, KB5000002"
                 ],
                 [
                   "DC02",
-                  "12.08.2026 (142 Tage)",
-                  "11.08.2026 (143 Tage)",
+                  "13.08.2026 (142 Tage)",
+                  "12.08.2026 (143 Tage)",
                   "KB5000000"
                 ],
                 [
@@ -18628,7 +18628,7 @@
           "facts": [
             {
               "label": "Letzte Sicherung eines Domänencontrollers",
-              "value": "30.12.2026 (2 Tage)"
+              "value": "31.12.2026 (2 Tage)"
             }
           ],
           "tables": [
@@ -18643,7 +18643,7 @@
                 [
                   "DC01",
                   "RWDC",
-                  "30.12.2026 (2 Tage)"
+                  "31.12.2026 (2 Tage)"
                 ],
                 [
                   "DC02",
@@ -18709,11 +18709,11 @@
               "rows": [
                 [
                   "dc01.lab.local",
-                  "26.06.2022 (4 Jahre)"
+                  "27.06.2022 (4 Jahre)"
                 ],
                 [
                   "dc02.lab.local",
-                  "31.01.2025 (700 Tage)"
+                  "01.02.2025 (700 Tage)"
                 ]
               ]
             }
@@ -18758,14 +18758,14 @@
                 [
                   "CN=LAB-CA01",
                   "RSA 1024",
-                  "01.01.2023",
-                  "01.01.2031"
+                  "02.01.2023",
+                  "02.01.2031"
                 ],
                 [
                   "CN=LAB-ROOT-CA",
                   "RSA 2048",
-                  "01.01.2018",
-                  "10.02.2027"
+                  "02.01.2018",
+                  "11.02.2027"
                 ]
               ]
             }
@@ -18803,20 +18803,20 @@
                 [
                   "AZUREADSSOACC$",
                   "Nahtloses einmaliges Anmelden (SSO)",
-                  "06.06.2022",
-                  "27.11.2025 (400 Tage)"
+                  "07.06.2022",
+                  "28.11.2025 (400 Tage)"
                 ],
                 [
                   "MSOL_4f2a91c3",
                   "Synchronisierung",
-                  "03.03.2023",
-                  "15.07.2024 (2 Jahre)"
+                  "04.03.2023",
+                  "16.07.2024 (2 Jahre)"
                 ],
                 [
                   "MSOL_77c1d002",
                   "Synchronisierung",
-                  "11.06.2023",
-                  "11.06.2023 (3 Jahre)"
+                  "12.06.2023",
+                  "12.06.2023 (3 Jahre)"
                 ]
               ]
             }
@@ -18838,7 +18838,7 @@
               "rows": [
                 [
                   "a1b2c3d4-0000-4000-8000-1234567890ab",
-                  "03.03.2023 (3 Jahre)"
+                  "04.03.2023 (3 Jahre)"
                 ]
               ]
             }
@@ -18856,7 +18856,7 @@
             },
             {
               "label": "Erstellt am",
-              "value": "07.05.2022 (4 Jahre)"
+              "value": "08.05.2022 (4 Jahre)"
             },
             {
               "label": "Version der Organisation (objectVersion)",
@@ -18881,7 +18881,7 @@
                   "EX01",
                   "Exchange Server 2019",
                   "15.2.1748.10",
-                  "15.07.2024"
+                  "16.07.2024"
                 ]
               ]
             }
@@ -18905,7 +18905,7 @@
                 [
                   "SMS-Site-P01",
                   "P01",
-                  "19.09.2023"
+                  "20.09.2023"
                 ]
               ]
             },
@@ -18922,7 +18922,7 @@
                   "SRV-APP01.lab.local",
                   "P01",
                   "5.00.9128.1000",
-                  "19.09.2023"
+                  "20.09.2023"
                 ]
               ]
             }

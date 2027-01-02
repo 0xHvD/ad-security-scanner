@@ -366,9 +366,9 @@ internal sealed class AdDashboard : DashboardRenderer
         Column("protectedUser", "In Protected Users", "In Protected Users", "Das Konto ist Mitglied der Gruppe Protected Users.", "The account is a member of the group Protected Users.");
         Column("distinguishedName", "Distinguished Name", "Distinguished name", "Ort des Kontos im Verzeichnis.", "Place of the account in the directory.");
         labels["accSearch"] = L("Konten suchen …", "Search accounts …");
-        labels["accTotal"] = L("Konten", "Accounts");
-        labels["accEnabled"] = L("Aktiviert", "Enabled");
-        labels["accFlags"] = L("Merkmale", "Marks");
+        labels["accDelegation"] = L("Uneingeschränkte Delegierung", "Unconstrained delegation");
+        labels["accDash"] = L("– = nicht geprüft, zum Beispiel bei deaktivierten Konten", "– = not checked, for example for disabled accounts");
+        labels["accDashComputers"] = L("– = nicht geprüft, zum Beispiel bei deaktivierten Konten und Domänencontrollern", "– = not checked, for example for disabled accounts and domain controllers");
         labels["accNoMatch"] = L("Keine Konten für diese Auswahl.", "No accounts for this selection.");
         labels["accMore"] = L("Weitere anzeigen", "Show more");
         labels["accShown"] = L("{0} von {1} Konten", "{0} of {1} accounts");

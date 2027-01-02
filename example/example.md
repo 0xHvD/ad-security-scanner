@@ -14,13 +14,13 @@ customer: "Example Ltd"
 domain: "lab.local"
 context: "lab.local"
 contextLine: "Domain: lab.local"
-date: "1 January 2027, 21:11"
+date: "2 January 2027, 01:38"
 mode: "Simulation"
 version: "ad-security-scanner v1.0.0"
 language: "en"
 simulated: true
 anonymized: false
-completedAt: "2027-01-01T20:11:12.299413+00:00"
+completedAt: "2027-01-02T00:38:06.650029+00:00"
 kind: "findings"
 ---
 
@@ -1527,7 +1527,7 @@ kind: "findings"
 - cvss: 8.0
 - affected: 1
 - details:
-  - AZUREADSSOACC password last set 2025-11-07 20:11:11Z (420 days ago).
+  - AZUREADSSOACC password last set 2025-11-08 00:38:06Z (420 days ago).
 - moreDetails: 0
 - risk: The computer account AZUREADSSOACC provides the Kerberos key for Seamless SSO in the domain. If this key is not renewed regularly, a key that was stolen once stays usable for good: an attacker can forge Kerberos tickets for Entra ID sign-ins of synchronised users with it, for privileged accounts also for administrators. The risk does not exist as long as Seamless SSO is not set up.
 - mitigation:
@@ -1571,7 +1571,7 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| AZUREADSSOACC | password last set 2025-11-07 20:11:11Z (420 days ago). |
+| AZUREADSSOACC | password last set 2025-11-08 00:38:06Z (420 days ago). |
 
 - more: 0
 
@@ -1631,11 +1631,11 @@ kind: "findings"
 - label: Not met
 - severity: high
 - severityRank: 3
-- summary: The password of the krbtgt account was last set on 2023-06-11 and is 1300 days old (target: at most 365 days).
+- summary: The password of the krbtgt account was last set on 2023-06-12 and is 1300 days old (target: at most 365 days).
 - cvss: 8.0
 - affected: 1
 - details:
-  - krbtgt password last set 2023-06-11 20:11:11Z (1300 days ago).
+  - krbtgt password last set 2023-06-12 00:38:06Z (1300 days ago).
 - moreDetails: 0
 - risk:
   > The krbtgt account is the service account of the Kerberos Key Distribution Center (KDC). Its key signs all Ticket Granting Tickets (TGTs) of the domain. Whoever knows the key can forge any ticket (“Golden Ticket”): for every account, with any group memberships and without knowing a password.
@@ -1669,7 +1669,7 @@ kind: "findings"
 
 | Finding |
 | --- |
-| krbtgt password last set 2023-06-11 20:11:11Z (1300 days ago). |
+| krbtgt password last set 2023-06-12 00:38:06Z (1300 days ago). |
 
 - more: 0
 
@@ -2100,9 +2100,9 @@ kind: "findings"
 - cvss: 8.7
 - affected: 3
 - details:
-  - extern.meyer last logon: 2025-09-08 20:11:11Z
-  - q.seidel last logon: 2026-01-26 20:11:11Z
-  - p.lang last logon: 2026-06-05 20:11:11Z
+  - extern.meyer last logon: 2025-09-09 00:38:06Z
+  - q.seidel last logon: 2026-01-27 00:38:06Z
+  - p.lang last logon: 2026-06-06 00:38:06Z
 - moreDetails: 0
 - risk: Inactive accounts are no longer maintained and monitored. An attacker can take them over unnoticed, for example by password spraying, and keeps access for good. Orphaned privileged accounts can lead directly to the compromise of the forest; server and administrator accounts enable lateral movement up to Tier 0. Unmanaged identities increase the damage of a breach and endanger traceability.
 - mitigation:
@@ -2143,9 +2143,9 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| extern.meyer | last logon: 2025-09-08 20:11:11Z |
-| q.seidel | last logon: 2026-01-26 20:11:11Z |
-| p.lang | last logon: 2026-06-05 20:11:11Z |
+| extern.meyer | last logon: 2025-09-09 00:38:06Z |
+| q.seidel | last logon: 2026-01-27 00:38:06Z |
+| p.lang | last logon: 2026-06-06 00:38:06Z |
 
 - more: 0
 
@@ -2397,7 +2397,7 @@ kind: "findings"
 - cvss: 8.1
 - affected: 1
 - details:
-  - DC02: last update on 2026-08-11 (KB5000000), monthly releases missed since then: 4
+  - DC02: last update on 2026-08-12 (KB5000000), monthly releases missed since then: 4
 - moreDetails: 0
 - risk: The vulnerabilities that an update closes are public from its release day on. An attacker in the network can use them against a domain controller without the update, take it over and with it the whole domain.
 - mitigation: Install the monthly cumulative update on all domain controllers within 14 days after its release, first on one controller and then on the others. Monitor the installation centrally and restart the controllers afterwards.
@@ -2417,7 +2417,7 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| DC02 | last update on 2026-08-11 (KB5000000), monthly releases missed since then: 4 |
+| DC02 | last update on 2026-08-12 (KB5000000), monthly releases missed since then: 4 |
 
 - more: 0
 
@@ -2744,8 +2744,8 @@ kind: "findings"
 - cvss: 5.4
 - affected: 2
 - details:
-  - AZUREADSSOACC: no logon since 2025-11-07 (420 days)
-  - WKS-023: no logon since 2026-06-25 (190 days)
+  - AZUREADSSOACC: no logon since 2025-11-08 (420 days)
+  - WKS-023: no logon since 2026-06-26 (190 days)
 - moreDetails: 0
 - risk: Computer accounts that have not signed in for a long time or whose password is not rotated (default: every 30 days) usually belong to decommissioned systems. As trusted accounts they remain usable: an attacker can take over their password or abuse the account for resource-based delegation. A stolen machine password stays valid for good.
 - mitigation:
@@ -2763,8 +2763,8 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| AZUREADSSOACC | no logon since 2025-11-07 (420 days) |
-| WKS-023 | no logon since 2026-06-25 (190 days) |
+| AZUREADSSOACC | no logon since 2025-11-08 (420 days) |
+| WKS-023 | no logon since 2026-06-26 (190 days) |
 
 - more: 0
 
@@ -3048,7 +3048,7 @@ kind: "findings"
 - cvss: 5.3
 - affected: 1
 - details:
-  - DC02: last restart on 2026-08-12, 142 days ago
+  - DC02: last restart on 2026-08-13, 142 days ago
 - moreDetails: 0
 - risk: Security updates take effect only after a restart. Until then, a domain controller runs with the known vulnerabilities, although the update may already count as installed. A controller that runs for months also carries the risk that it does not start correctly when a restart is forced, for example after a failure.
 - mitigation: Set up a monthly maintenance window for the domain controllers after the Microsoft release day. Restart them one after the other, and check replication and the logon services before the next one.
@@ -3068,7 +3068,7 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| DC02 | last restart on 2026-08-12, 142 days ago |
+| DC02 | last restart on 2026-08-13, 142 days ago |
 
 - more: 0
 
@@ -4050,8 +4050,8 @@ kind: "findings"
 - cvss: 6.4
 - affected: 2
 - details:
-  - adm.weber (groups: Domain Admins; last logon 2026-12-29 20:11:11Z)
-  - e.schulz (groups: Backup Operators; last logon 2026-12-29 20:11:11Z)
+  - adm.weber (groups: Domain Admins; last logon 2026-12-30 00:38:06Z)
+  - e.schulz (groups: Backup Operators; last logon 2026-12-30 00:38:06Z)
 - moreDetails: 0
 - risk:
   > - Tier 0 impact: Permanent Tier 0 membership turns any credential compromise into forest compromise potential.
@@ -4127,8 +4127,8 @@ kind: "findings"
 
 | Object | Finding |
 | --- | --- |
-| adm.weber | groups: Domain Admins; last logon 2026-12-29 20:11:11Z |
-| e.schulz | groups: Backup Operators; last logon 2026-12-29 20:11:11Z |
+| adm.weber | groups: Domain Admins; last logon 2026-12-30 00:38:06Z |
+| e.schulz | groups: Backup Operators; last logon 2026-12-30 00:38:06Z |
 
 - more: 0
 
@@ -9419,7 +9419,7 @@ kind: "findings"
 | --- | --- |
 | Customer | Example Ltd |
 | Domain | lab.local |
-| Date | 1 January 2027, 21:11 |
+| Date | 2 January 2027, 01:38 |
 | Profile | AD Security Check |
 | Checks | 177 |
 | Mode | Simulation |
@@ -10056,10 +10056,10 @@ kind: "findings"
 | Domain name | lab.local |
 | NetBIOS name | LAB |
 | Domain SID | S-1-5-21-1004336348-1177238915-682003330 |
-| Created on | 2018-07-07 (8 years) |
+| Created on | 2018-07-08 (8 years) |
 | Domain functional level | Windows 2016 |
 | Schema version | 88 (Windows Server 2019/2022) |
-| KRBTGT password changed | 2023-06-11 (3 years) |
+| KRBTGT password changed | 2023-06-12 (3 years) |
 | Account RID 500 | Administrator |
 | Computer accounts per user (ms-DS-MachineAccountQuota) | 10 |
 
@@ -10118,7 +10118,7 @@ kind: "findings"
 
 | Target | Direction | Type | Forest transitive | SID filtering (quarantine) | Selective authentication | Created | Changed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| partner.example | Bidirectional | Active Directory | Yes | No | No | 2023-09-19 | 2026-12-12 |
+| partner.example | Bidirectional | Active Directory | Yes | No | No | 2023-09-20 | 2026-12-13 |
 
 - title: Trusts
 
@@ -10143,8 +10143,8 @@ kind: "findings"
 
 | Name | Operating system | Site | Global catalog | FSMO roles | Created | Last logon |
 | --- | --- | --- | --- | --- | --- | --- |
-| DC01 | Windows Server 2022 Standard 10.0 (20348) | HQ | Yes | PDC emulator, RID master, Infrastructure master, Schema master, Domain naming master | 2024-07-15 | 2026-12-31 |
-| DC02 | Windows Server 2022 Standard 10.0 (20348) | HQ | Yes | – | 2024-08-04 | 2026-12-31 |
+| DC01 | Windows Server 2022 Standard 10.0 (20348) | HQ | Yes | PDC emulator, RID master, Infrastructure master, Schema master, Domain naming master | 2024-07-16 | 2027-01-01 |
+| DC02 | Windows Server 2022 Standard 10.0 (20348) | HQ | Yes | – | 2024-08-05 | 2027-01-01 |
 
 - title: Writable domain controllers (RWDC)
 
@@ -10152,8 +10152,8 @@ kind: "findings"
 
 | Name | Last restart | Last update installation | KB number |
 | --- | --- | --- | --- |
-| DC01 | 2026-12-22 (10 days) | 2026-12-22 (10 days) | KB5000001, KB5000002 |
-| DC02 | 2026-08-12 (142 days) | 2026-08-11 (143 days) | KB5000000 |
+| DC01 | 2026-12-23 (10 days) | 2026-12-23 (10 days) | KB5000001, KB5000002 |
+| DC02 | 2026-08-13 (142 days) | 2026-08-12 (143 days) | KB5000000 |
 
 - title: Restart and updates
 
@@ -10167,7 +10167,7 @@ kind: "findings"
 
 | label | value |
 | --- | --- |
-| Last backup of a domain controller | 2026-12-31 (1 day) |
+| Last backup of a domain controller | 2027-01-01 (1 day) |
 
 
 ##### tables
@@ -10177,8 +10177,8 @@ kind: "findings"
 
 | Domain controller | Type | Last backup |
 | --- | --- | --- |
-| DC01 | RWDC | 2026-12-31 (1 day) |
-| DC02 | RWDC | 2026-11-17 (45 days) |
+| DC01 | RWDC | 2027-01-01 (1 day) |
+| DC02 | RWDC | 2026-11-18 (45 days) |
 
 - title: Backup per domain controller
 
@@ -10219,8 +10219,8 @@ kind: "findings"
 
 | Name | Authorized on |
 | --- | --- |
-| dc01.lab.local | 2022-06-26 (4 years) |
-| dc02.lab.local | 2025-01-31 (700 days) |
+| dc01.lab.local | 2022-06-27 (4 years) |
+| dc02.lab.local | 2025-02-01 (700 days) |
 
 - title: Authorized DHCP servers
 
@@ -10252,8 +10252,8 @@ kind: "findings"
 
 | Subject | Key | Valid from | Valid until |
 | --- | --- | --- | --- |
-| CN=LAB-CA01 | RSA 4096 | 2024-07-15 | 2030-11-01 |
-| CN=LAB-ROOT-CA | RSA 4096 | 2024-04-06 | 2034-02-13 |
+| CN=LAB-CA01 | RSA 4096 | 2024-07-16 | 2030-11-02 |
+| CN=LAB-ROOT-CA | RSA 4096 | 2024-04-07 | 2034-02-14 |
 
 - title: CA certificates in the directory
 
@@ -10279,8 +10279,8 @@ kind: "findings"
 
 | Name | Purpose | Created | Password changed |
 | --- | --- | --- | --- |
-| AZUREADSSOACC$ | Seamless single sign-on | 2024-07-15 | 2025-11-07 (420 days) |
-| MSOL_4f2a91c3 | Synchronization | 2024-07-15 | 2026-03-07 (300 days) |
+| AZUREADSSOACC$ | Seamless single sign-on | 2024-07-16 | 2025-11-08 (420 days) |
+| MSOL_4f2a91c3 | Synchronization | 2024-07-16 | 2026-03-08 (300 days) |
 
 - title: Accounts
 
@@ -10297,7 +10297,7 @@ kind: "findings"
 
 | Name | Created |
 | --- | --- |
-| a1b2c3d4-0000-4000-8000-1234567890ab | 2023-03-03 (3 years) |
+| a1b2c3d4-0000-4000-8000-1234567890ab | 2023-03-04 (3 years) |
 
 - title: Farms (key containers in the directory)
 
@@ -10312,7 +10312,7 @@ kind: "findings"
 | label | value |
 | --- | --- |
 | Organization | LAB |
-| Created on | 2022-05-07 (4 years) |
+| Created on | 2022-05-08 (4 years) |
 | Version of the organization (objectVersion) | 16763 |
 | Exchange schema (rangeUpper) | 17003 |
 
@@ -10324,7 +10324,7 @@ kind: "findings"
 
 | Name | Product | Build | Created |
 | --- | --- | --- | --- |
-| EX01 | Exchange Server 2019 | 15.2.1748.10 | 2024-07-15 |
+| EX01 | Exchange Server 2019 | 15.2.1748.10 | 2024-07-16 |
 
 - title: Server
 
@@ -10341,7 +10341,7 @@ kind: "findings"
 
 | Name | Site code | Published on |
 | --- | --- | --- |
-| SMS-Site-P01 | P01 | 2023-09-19 |
+| SMS-Site-P01 | P01 | 2023-09-20 |
 
 - title: Sites
 
@@ -10349,7 +10349,7 @@ kind: "findings"
 
 | Server | Site code | Version | Published on |
 | --- | --- | --- | --- |
-| SRV-CM01.lab.local | P01 | 5.00.9128.1000 | 2023-09-19 |
+| SRV-CM01.lab.local | P01 | 5.00.9128.1000 | 2023-09-20 |
 
 - title: Management points
 
@@ -10382,7 +10382,7 @@ kind: "findings"
 
 ### users
 
-- lead: All user accounts of the domain. A click on a value shows its users. The last logon (lastLogonTimestamp) is accurate to about 14 days.
+- lead: All user accounts of the domain. A click on a column header sorts the table. The last logon (lastLogonTimestamp) is accurate to about 14 days.
 - total: 28
 - enabled: 25
 
@@ -10416,39 +10416,39 @@ kind: "findings"
 
 | name | lastLogon | passwordLastSet | created | location | flags |
 | --- | --- | --- | --- | --- | --- |
-| adm.alice | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Admins | enabled active privileged |
-| adm.weber | 2026-12-29 | 2026-06-15 | 2024-07-15 | OU=Admins | enabled active privileged |
-| alice | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| bob | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| carol | 2026-06-15 | 2026-12-02 | 2024-07-15 | OU=Staff | disabled |
-| d.weber | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| e.schulz | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active privileged |
-| extern.meyer | 2025-09-08 | 2025-07-10 | 2024-07-15 | OU=Staff | enabled inactive passwordOld |
-| f.koch | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| g.bauer | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| h.wolf | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| i.neumann | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| j.brandt | 2026-05-06 | 2026-03-07 | 2024-07-15 | OU=Staff | disabled |
-| j.krause | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| k.vogel | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| kiosk.lobby | 2026-12-29 | 2025-11-07 | 2024-07-15 | OU=Staff | enabled active passwordNotRequired passwordOld |
-| l.frank | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| m.berger | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| MSOL_4f2a91c3 | 2026-12-31 | 2026-03-07 | 2024-07-15 | CN=Users | enabled active |
-| n.roth | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| o.winter | 2026-12-29 | 2026-12-02 | 2024-07-15 | OU=Staff | enabled active |
-| p.lang | 2026-06-05 | 2026-04-06 | 2024-07-15 | OU=Staff | enabled inactive |
-| q.seidel | 2026-01-26 | 2025-11-27 | 2024-07-15 | OU=Staff | enabled inactive passwordOld |
-| r.vogel | 2026-05-06 | 2026-03-07 | 2024-07-15 | OU=Staff | disabled |
-| scan.copier | 2026-12-29 | 2024-07-15 | 2024-07-15 | OU=Service | enabled active passwordOld noPreAuthentication |
-| svc_app | 2026-12-29 | 2026-09-23 | 2024-07-15 | OU=Staff | enabled active servicePrincipalName |
-| svc_backup | 2026-12-29 | 2023-12-28 | 2024-07-15 | OU=Service | enabled active passwordNeverExpires passwordOld servicePrincipalName privileged |
-| svc_sql | 2026-12-29 | 2022-11-23 | 2024-07-15 | OU=Service | enabled active passwordNeverExpires passwordOld servicePrincipalName |
+| adm.alice | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Admins | enabled active privileged |
+| adm.weber | 2026-12-30 | 2026-06-16 | 2024-07-16 | OU=Admins | enabled active privileged |
+| alice | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| bob | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| carol | 2026-06-16 | 2026-12-03 | 2024-07-16 | OU=Staff | disabled |
+| d.weber | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| e.schulz | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active privileged |
+| extern.meyer | 2025-09-09 | 2025-07-11 | 2024-07-16 | OU=Staff | enabled inactive passwordOld |
+| f.koch | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| g.bauer | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| h.wolf | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| i.neumann | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| j.brandt | 2026-05-07 | 2026-03-08 | 2024-07-16 | OU=Staff | disabled |
+| j.krause | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| k.vogel | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| kiosk.lobby | 2026-12-30 | 2025-11-08 | 2024-07-16 | OU=Staff | enabled active passwordNotRequired passwordOld |
+| l.frank | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| m.berger | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| MSOL_4f2a91c3 | 2027-01-01 | 2026-03-08 | 2024-07-16 | CN=Users | enabled active |
+| n.roth | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| o.winter | 2026-12-30 | 2026-12-03 | 2024-07-16 | OU=Staff | enabled active |
+| p.lang | 2026-06-06 | 2026-04-07 | 2024-07-16 | OU=Staff | enabled inactive |
+| q.seidel | 2026-01-27 | 2025-11-28 | 2024-07-16 | OU=Staff | enabled inactive passwordOld |
+| r.vogel | 2026-05-07 | 2026-03-08 | 2024-07-16 | OU=Staff | disabled |
+| scan.copier | 2026-12-30 | 2024-07-16 | 2024-07-16 | OU=Service | enabled active passwordOld noPreAuthentication |
+| svc_app | 2026-12-30 | 2026-09-24 | 2024-07-16 | OU=Staff | enabled active servicePrincipalName |
+| svc_backup | 2026-12-30 | 2023-12-29 | 2024-07-16 | OU=Service | enabled active passwordNeverExpires passwordOld servicePrincipalName privileged |
+| svc_sql | 2026-12-30 | 2022-11-24 | 2024-07-16 | OU=Service | enabled active passwordNeverExpires passwordOld servicePrincipalName |
 
 
 ### computers
 
-- lead: All computer accounts of the domain. A click on a value shows its computers. The last logon (lastLogonTimestamp) is accurate to about 14 days.
+- lead: All computer accounts of the domain. A click on a column header sorts the table. The last logon (lastLogonTimestamp) is accurate to about 14 days.
 - total: 38
 - enabled: 37
 
@@ -10478,44 +10478,44 @@ kind: "findings"
 
 | name | operatingSystem | lastLogon | passwordLastSet | created | location | flags |
 | --- | --- | --- | --- | --- | --- | --- |
-| AZUREADSSOACC |  |  | 2025-11-07 | 2024-07-15 | OU=Servers | enabled inactive neverLoggedOn passwordOld |
-| CA01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
-| DC01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Domain Controllers | enabled active domainController |
-| DC02 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Domain Controllers | enabled active domainController |
-| EX01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
-| SRV-CM01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
-| SRV-ERP01 | Windows Server 2012 R2 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active unsupportedSystem noLaps unconstrainedDelegation |
-| SRV-FILE01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
-| SRV-PRINT01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
-| SRV-SCAN01 | Windows Server 2016 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active noLaps |
-| SRV-SQL01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
-| SRV-SYNC01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
-| SRV-WEB01 | Windows Server 2022 Standard | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Servers | enabled active |
-| WKS-001 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-002 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-003 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-004 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-005 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-006 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-007 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active noLaps |
-| WKS-008 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-009 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-010 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-011 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active noLaps |
-| WKS-012 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-013 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-014 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-015 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-016 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-017 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-018 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-019 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active noLaps |
-| WKS-020 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-021 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-022 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-023 | Windows 11 Enterprise | 2026-06-25 | 2026-06-25 | 2024-07-15 | OU=Workstations | enabled inactive passwordOld |
-| WKS-024 | Windows 11 Enterprise | 2026-12-31 | 2026-12-12 | 2024-07-15 | OU=Workstations | enabled active |
-| WKS-OLD07 | Windows 10 Enterprise | 2026-02-25 | 2026-02-15 | 2024-07-15 | OU=Workstations | disabled |
+| AZUREADSSOACC |  |  | 2025-11-08 | 2024-07-16 | OU=Servers | enabled inactive neverLoggedOn passwordOld |
+| CA01 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active |
+| DC01 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Domain Controllers | enabled active domainController |
+| DC02 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Domain Controllers | enabled active domainController |
+| EX01 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active |
+| SRV-CM01 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active |
+| SRV-ERP01 | Windows Server 2012 R2 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active unsupportedSystem noLaps unconstrainedDelegation |
+| SRV-FILE01 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active |
+| SRV-PRINT01 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active |
+| SRV-SCAN01 | Windows Server 2016 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active noLaps |
+| SRV-SQL01 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active |
+| SRV-SYNC01 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active |
+| SRV-WEB01 | Windows Server 2022 Standard | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Servers | enabled active |
+| WKS-001 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-002 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-003 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-004 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-005 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-006 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-007 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active noLaps |
+| WKS-008 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-009 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-010 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-011 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active noLaps |
+| WKS-012 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-013 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-014 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-015 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-016 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-017 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-018 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-019 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active noLaps |
+| WKS-020 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-021 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-022 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-023 | Windows 11 Enterprise | 2026-06-26 | 2026-06-26 | 2024-07-16 | OU=Workstations | enabled inactive passwordOld |
+| WKS-024 | Windows 11 Enterprise | 2027-01-01 | 2026-12-13 | 2024-07-16 | OU=Workstations | enabled active |
+| WKS-OLD07 | Windows 10 Enterprise | 2026-02-26 | 2026-02-16 | 2024-07-16 | OU=Workstations | disabled |
 
 
 ### groups
@@ -10556,10 +10556,10 @@ kind: "findings"
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| adm.alice | true | true | false | false | true | false | true | 2024-07-15 | 2026-12-29 | 2026-12-02 | true | CN=adm.alice,OU=Admins,DC=lab,DC=local |
-| adm.weber | true | true | false | false | false | false | false | 2024-07-15 | 2026-12-30 | 2026-06-15 | false | CN=adm.weber,OU=Admins,DC=lab,DC=local |
-| Administrator | true | true | false |  | false | false | true | 2024-07-15 | 2026-12-12 | 2026-09-03 | false | CN=Administrator,CN=Users,DC=lab,DC=local |
-| svc_backup | true | true | true | false | false | true | false | 2024-07-15 | 2026-12-30 | 2023-12-28 | false | CN=svc_backup,OU=Admins,DC=lab,DC=local |
+| adm.alice | true | true | false | false | true | false | true | 2024-07-16 | 2026-12-30 | 2026-12-03 | true | CN=adm.alice,OU=Admins,DC=lab,DC=local |
+| adm.weber | true | true | false | false | false | false | false | 2024-07-16 | 2026-12-31 | 2026-06-16 | false | CN=adm.weber,OU=Admins,DC=lab,DC=local |
+| Administrator | true | true | false |  | false | false | true | 2024-07-16 | 2026-12-13 | 2026-09-04 | false | CN=Administrator,CN=Users,DC=lab,DC=local |
+| svc_backup | true | true | true | false | false | true | false | 2024-07-16 | 2026-12-31 | 2023-12-29 | false | CN=svc_backup,OU=Admins,DC=lab,DC=local |
 
 
 ##### 3
@@ -10571,7 +10571,7 @@ kind: "findings"
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| e.schulz | true | true | false | false | false | false | false | 2024-07-15 | 2026-12-30 | 2026-06-15 | false | CN=e.schulz,OU=Staff,DC=lab,DC=local |
+| e.schulz | true | true | false | false | false | false | false | 2024-07-16 | 2026-12-31 | 2026-06-16 | false | CN=e.schulz,OU=Staff,DC=lab,DC=local |
 
 
 ##### 4
@@ -10595,9 +10595,9 @@ kind: "findings"
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| adm.weber | true | true | false | false | false | false | false | 2024-07-15 | 2026-12-30 | 2026-06-15 | false | CN=adm.weber,OU=Admins,DC=lab,DC=local |
-| Administrator | true | true | false |  | false | false | true | 2024-07-15 | 2026-12-12 | 2026-09-03 | false | CN=Administrator,CN=Users,DC=lab,DC=local |
-| svc_backup | true | true | true | false | false | true | false | 2024-07-15 | 2026-12-30 | 2023-12-28 | false | CN=svc_backup,OU=Admins,DC=lab,DC=local |
+| adm.weber | true | true | false | false | false | false | false | 2024-07-16 | 2026-12-31 | 2026-06-16 | false | CN=adm.weber,OU=Admins,DC=lab,DC=local |
+| Administrator | true | true | false |  | false | false | true | 2024-07-16 | 2026-12-13 | 2026-09-04 | false | CN=Administrator,CN=Users,DC=lab,DC=local |
+| svc_backup | true | true | true | false | false | true | false | 2024-07-16 | 2026-12-31 | 2023-12-29 | false | CN=svc_backup,OU=Admins,DC=lab,DC=local |
 
 
 ##### 7
@@ -10609,7 +10609,7 @@ kind: "findings"
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| adm.alice | true | true | false | false | true | false | true | 2024-07-15 | 2026-12-29 | 2026-12-02 | true | CN=adm.alice,OU=Admins,DC=lab,DC=local |
+| adm.alice | true | true | false | false | true | false | true | 2024-07-16 | 2026-12-30 | 2026-12-03 | true | CN=adm.alice,OU=Admins,DC=lab,DC=local |
 
 
 ##### 8
@@ -10684,15 +10684,15 @@ kind: "findings"
 - active: true
 - privileged: false
 - passwordNeverExpires: false
-- passwordLastSet: 2026-03-07
-- lastLogon: 2026-12-31
+- passwordLastSet: 2026-03-08
+- lastLogon: 2027-01-01
 - encryption: AES
 - delegation: None
 - noPreAuthentication: false
 - reversibleEncryption: false
 - cannotBeDelegated: false
 - lockedOut: false
-- created: 2024-07-15
+- created: 2024-07-16
 - distinguishedName: CN=MSOL_4f2a91c3,CN=Users,DC=lab,DC=local
 
 ##### 3
@@ -10704,15 +10704,15 @@ kind: "findings"
 - active: true
 - privileged: false
 - passwordNeverExpires: false
-- passwordLastSet: 2024-07-15
-- lastLogon: 2026-12-29
+- passwordLastSet: 2024-07-16
+- lastLogon: 2026-12-30
 - encryption: AES
 - delegation: None
 - noPreAuthentication: true
 - reversibleEncryption: false
 - cannotBeDelegated: false
 - lockedOut: false
-- created: 2024-07-15
+- created: 2024-07-16
 - distinguishedName: CN=scan.copier,OU=Service,DC=lab,DC=local
 
 ##### 4
@@ -10724,8 +10724,8 @@ kind: "findings"
 - active: true
 - privileged: false
 - passwordNeverExpires: false
-- passwordLastSet: 2026-09-23
-- lastLogon: 2026-12-29
+- passwordLastSet: 2026-09-24
+- lastLogon: 2026-12-30
 - encryption: AES
 - delegation: None
 - servicePrincipalNames:
@@ -10734,7 +10734,7 @@ kind: "findings"
 - reversibleEncryption: false
 - cannotBeDelegated: false
 - lockedOut: false
-- created: 2024-07-15
+- created: 2024-07-16
 - distinguishedName: CN=svc_app,OU=Staff,DC=lab,DC=local
 
 ##### 5
@@ -10746,8 +10746,8 @@ kind: "findings"
 - active: true
 - privileged: true
 - passwordNeverExpires: true
-- passwordLastSet: 2023-12-28
-- lastLogon: 2026-12-29
+- passwordLastSet: 2023-12-29
+- lastLogon: 2026-12-30
 - encryption: Not set
 - delegation: None
 - servicePrincipalNames:
@@ -10759,7 +10759,7 @@ kind: "findings"
 - reversibleEncryption: false
 - cannotBeDelegated: false
 - lockedOut: false
-- created: 2024-07-15
+- created: 2024-07-16
 - distinguishedName: CN=svc_backup,OU=Service,DC=lab,DC=local
 
 ##### 6
@@ -10771,8 +10771,8 @@ kind: "findings"
 - active: true
 - privileged: false
 - passwordNeverExpires: true
-- passwordLastSet: 2022-11-23
-- lastLogon: 2026-12-29
+- passwordLastSet: 2022-11-24
+- lastLogon: 2026-12-30
 - encryption: RC4
 - delegation: None
 - servicePrincipalNames:
@@ -10781,5 +10781,5 @@ kind: "findings"
 - reversibleEncryption: false
 - cannotBeDelegated: false
 - lockedOut: false
-- created: 2024-07-15
+- created: 2024-07-16
 - distinguishedName: CN=svc_sql,OU=Service,DC=lab,DC=local

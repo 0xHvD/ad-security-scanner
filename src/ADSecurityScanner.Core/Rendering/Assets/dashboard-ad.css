@@ -1,5 +1,4 @@
 /* Start page of the ad-security-scanner: first work packages, attack paths and ranking of the audit areas. */
-.kpis.flat { margin-top: 0; border-top: 0; }
 .kpi.static { cursor: default; } .kpi.static:hover .v { color: inherit; } .kpi.static:hover .v.crit { color: var(--crit); }
 .sub-head { font: 12px/1.4 var(--sans); color: var(--muted); margin: 18px 0 8px; }
 .todo { list-style: none; margin: 0; padding: 0; }
@@ -23,8 +22,15 @@
 }
 /* user and computer accounts */
 .acc-table td.t { min-width: 130px; } .acc-table .date { font: 12px/1.6 var(--sans); white-space: nowrap; } .acc-table td.t, .acc-table td.s { overflow-wrap: anywhere; } .acc-table td.s { margin: 0; }
-.mark { display: inline-block; border: 1px solid var(--hair); border-radius: var(--r-s); padding: 1px 6px; margin: 0 4px 4px 0; font: 12px/1.5 var(--sans); color: var(--muted); }
-.mark.risk { border-color: var(--crit); color: var(--crit); }
+/* one column per attribute: the table scrolls in its panel; the column names and the account names stay in view, and the scrollbar is always on the screen */
+.attr-table td.attr { font: 12px/1.6 var(--sans); color: var(--muted-2); } .attr-table td.attr.yes { color: var(--ink); } .attr-table td.attr.bad { color: var(--crit); font-weight: 700; }
+@media screen and (min-width: 1101px) {
+  .attr-scroll { max-height: max(380px, calc(100vh - 330px)); overflow: auto; padding: 0; } .attr-scroll .empty { padding: 24px; } .attr-scroll > p { position: sticky; left: 0; padding: 0 24px 18px; }
+  .attr-scroll::-webkit-scrollbar { width: 12px; height: 12px; } .attr-scroll::-webkit-scrollbar-track { background: var(--track); border-radius: 6px; } .attr-scroll::-webkit-scrollbar-thumb { background: var(--muted-2); border: 2px solid var(--track); border-radius: 6px; }
+  .attr-table { border-collapse: separate; border-spacing: 0; } .attr-table.pg-table th, .attr-table.pg-table td { padding-right: 20px; } .attr-table td.s { min-width: 110px; } .attr-table td.t { min-width: 170px; }
+  .attr-table th { position: sticky; top: 0; z-index: 1; background: var(--panel); padding-top: 18px; } .attr-table th.attr { min-width: 92px; }
+  .attr-table th:first-child, .attr-table td:first-child { position: sticky; left: 0; background: var(--panel); } .attr-table.pg-table :is(th, td):first-child { padding-left: 24px; } .attr-table th:first-child { z-index: 2; } .attr-table tbody tr:hover td:first-child { background: var(--accent-soft); }
+}
 .acc-info { margin: 0 0 10px; font-size: 13.5px; } .acc-note { margin: 0 0 14px; color: var(--crit); font-weight: 700; }
 /* affected objects of a finding: the first column names the object */
 .drawer-body .obj-table td:first-child:not(:only-child) { min-width: 120px; }
@@ -72,7 +78,7 @@
 .pg-dialog::backdrop { background: rgba(0, 0, 0, 0.45); } .pg-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px; background: var(--side); color: #ffffff; }
 .pg-dialog h2 { margin: 0; font-size: 20px; } .pg-close:focus-visible { outline-color: var(--sun); } .pg-close { border-radius: var(--r-m); width: 36px; height: 36px; border: 0; background: none; color: #ffffff; font-size: 26px; line-height: 1; cursor: pointer; } .pg-body { padding: 18px 20px; overflow: auto; }
 .pg-dialog .pg-table td.name { min-width: 118px; } .pg-dialog .pg-table td.text { min-width: 150px; } .pg-dialog .pg-table td { padding-top: 5px; padding-bottom: 5px; line-height: 1.35; }
-.pg-members { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; } .pg-members > * { margin: 0; } .pg-members > .result-count, .pg-members > .grid-scroll { grid-column: 1 / -1; } .pg-dialog .grid-scroll { padding: 10px 14px; }
+.pg-members .xmenu-list { left: auto; right: 0; } .pg-members { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; } .pg-members > * { margin: 0; } .pg-members > .result-count, .pg-members > .grid-scroll { grid-column: 1 / -1; } .pg-dialog .grid-scroll { padding: 10px 14px; }
 .grid-scroll { overflow-x: auto; }
 @media (min-width: 1101px) and (max-width: 1600px) { .pg-dialog .pg-table th, .pg-dialog .pg-table th button { font-size: 10px; letter-spacing: 0; } .pg-dialog .pg-table td, .pg-dialog .pg-table th { padding-right: 8px; } .pg-dialog .pg-table td.name { min-width: 100px; }
   .pg-dialog .pg-table td.date, .pg-dialog .pg-table td.text, .pg-dialog .pg-table td.flag { font-size: 11px; } .pg-dialog .pg-table td.text { min-width: 130px; } }

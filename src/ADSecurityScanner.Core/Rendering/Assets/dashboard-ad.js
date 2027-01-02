@@ -13,10 +13,7 @@ ADSSDashboardModules.push(function (api) {
   /* the affected objects of a finding as shown; more: rows that are in the findings JSON only (the dashboard embeds at most 250 per finding) */
   function objectTable(f) { return f.table || { columns: [], rows: [], more: 0 }; }
   /* one export button per table of affected objects; it offers the five formats of the findings export */
-  function exportMenu(attribute) {
-    return '<details class="xmenu"><summary class="toggle" title="' + esc(L.export + ': ' + L.affectedObjects) + '">' + esc(L.export) + ' ▾</summary><div class="xmenu-list">' +
-      ADSSExport.formats.map(function (x) { return '<button type="button" ' + attribute + '="' + x + '">' + (x === 'md' ? 'Markdown' : x.toUpperCase()) + '</button>'; }).join('') + '</div></details>';
-  }
+  function exportMenu(attribute) { return api.exportMenu(attribute, L.export + ': ' + L.affectedObjects); }
   /* exports exactly the columns and rows shown, nothing else of the finding or the run (the file name carries the id) */
   function exportObjects(format, f, t) {
     var out = ADSSExport.buildTable(format, { meta: M, labels: L, exportedAt: new Date().toISOString() }, { id: f.id, title: f.title, columns: t.columns, rows: t.rows, omitted: t.more || 0 });
@@ -207,9 +204,7 @@ ADSSDashboardModules.push(function (api) {
     var state = { q: '', sort: 0, dir: 1, shown: 200 }, list = rows;
     function text(c, v) { return cellText(c.type, v); }
     el.innerHTML = '<div class="filters" role="search"><input type="search" placeholder="' + esc(L.pgSearch) + '" aria-label="' + esc(L.pgSearch) + '"></div>' +
-      '<div class="export-bar"><span class="lbl">' + esc(L.export) + '</span>' + ADSSExport.formats.map(function (x) {
-        return '<button type="button" class="toggle" data-grid-export="' + x + '">' + (x === 'md' ? 'Markdown' : x.toUpperCase()) + '</button>';
-      }).join('') + '</div><p class="result-count" aria-live="polite"></p><section class="panel grid-scroll"></section>';
+      '<div class="export-bar">' + api.exportMenu('data-grid-export') + '</div><p class="result-count" aria-live="polite"></p><section class="panel grid-scroll"></section>';
     function draw() {
       el.querySelector('.result-count').textContent = L.pgShown.replace('{0}', num(list.length)).replace('{1}', num(rows.length));
       el.querySelector('.grid-scroll').innerHTML = !list.length ? '<p class="empty">' + esc(rows.length ? L.accNoMatch : none || L.pgNone) + '</p>' :
@@ -388,102 +383,100 @@ ADSSDashboardModules.push(function (api) {
 
   function accDate(iso) { return iso && M.language === 'de' ? iso.slice(8) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4) : iso; }
 
-  /* kind: users or computers; tiles: the marks shown as key figures */
-  function viewAccounts(kind, title, tiles) {
+  /* The value of a mark for the attribute columns. Opposite marks share one column. What was not checked for an account is null and shown as a dash, never
+     as "no": most marks of a disabled account, and the marks that AccountInventory sets for some computers only. */
+  var MERGED = { disabled: 'enabled', inactive: 'active', unconstrainedDelegationDisabled: 'unconstrainedDelegation' };
+  var ALSO_DISABLED = { users: ['enabled', 'unconstrainedDelegation', 'badPrimaryGroup'], computers: ['enabled', 'unconstrainedDelegation', 'badPrimaryGroup', 'reversibleEncryption', 'sidHistory', 'domainController'] };
+  var MEMBERS_ONLY = ['passwordNotRequired', 'passwordOld', 'unsupportedSystem', 'noLaps', 'unconstrainedDelegation'];   // not for domain controllers
+  var ACTIVE_ONLY = ['unsupportedSystem', 'noLaps'];
+  function attribute(kind, key, own) {
+    var has = function (k) { return own.indexOf(k) >= 0; }, among = function (keys) { return keys.indexOf(key) >= 0; };
+    if (key === 'accessDenied') { return has(key); }
+    if (has('accessDenied') || has('disabled') && !among(ALSO_DISABLED[kind])) { return null; }
+    if (kind === 'computers' && (has('domainController') && among(MEMBERS_ONLY) || (has('inactive') || has('neverLoggedOn')) && among(ACTIVE_ONLY))) { return null; }
+    return has(key) || key === 'unconstrainedDelegation' && has('unconstrainedDelegationDisabled');
+  }
+
+  /* kind: users or computers; dash: what a dash means */
+  function viewAccounts(kind, title, dash) {
     return function (params) {
       var A = ACC && ACC[kind];
       if (!A) { api.go('overview'); return; }
       api.keepScroll();
-      var columns = A.list.columns, flagAt = columns.length - 1;
-      var flagOf = {};
+      var flagAt = A.list.columns.length - 1, flagOf = {};
       A.flags.forEach(function (f) { flagOf[f.key] = f; });
-      var state = { flags: (params.get('flags') || '').split(',').filter(function (k) { return flagOf[k]; }), q: params.get('q') || '', sort: 0, dir: 1, shown: ACC_PAGE };
-      var list = [];
-      var label = function (c) { return c === 'flags' ? L.accFlags : L['acc' + api.cap(c)]; };
+      var attributes = A.flags.filter(function (f) { return !MERGED[f.key] && (f.key !== 'accessDenied' || f.count); }).map(function (f) { return f.key; });
+      var columns = A.list.columns.slice(0, flagAt).concat(attributes);
+      var rows = A.list.rows.map(function (r) {
+        var own = r[flagAt] ? r[flagAt].split(' ') : [];
+        return r.slice(0, flagAt).concat(attributes.map(function (k) { return attribute(kind, k, own); }));
+      });
+      var state = { q: params.get('q') || '', sort: 0, dir: 1, shown: ACC_PAGE }, list = [];
+      var label = function (c) { return c === 'unconstrainedDelegation' ? L.accDelegation : flagOf[c] ? flagOf[c].label : L['acc' + api.cap(c)]; };
       var isDate = function (c) { return c === 'lastLogon' || c === 'passwordLastSet' || c === 'created'; };
       var small = function (c) { return c === 'created' || c === 'location' ? 'hide-sm' : ''; };
-      var kpi = function (name, value, key) {
-        return '<a class="kpi" href="' + esc(api.hrefWith(kind, new URLSearchParams(key ? { flags: key } : {}))) + '"><div class="k">' + esc(name) + '</div><div class="v' + (key && flagOf[key].risk && value ? ' crit' : '') + '">' + num(value) + '</div></a>';
-      };
       var main = api.main();
       main.innerHTML = api.head(M.profileTitle, title, api.metaRight()) + '<p class="lead">' + esc(A.lead) + '</p>' + (A.note ? '<p class="acc-note">' + esc(A.note) + '</p>' : '') +
-        '<section class="panel" style="margin-bottom:18px"><div class="kpis flat">' + kpi(L.accTotal, A.total) + (flagOf.enabled ? '' : '<div class="kpi static"><div class="k">' + esc(L.accEnabled) + '</div><div class="v">' + num(A.enabled) + '</div></div>') +
-        tiles.map(function (k) { return kpi(flagOf[k].label, flagOf[k].count, k); }).join('') + '</div></section>' +
-        '<div class="filters" role="search"><input type="search" id="a-q" placeholder="' + esc(L.accSearch) + '" aria-label="' + esc(L.accSearch) + '" value="' + esc(state.q) + '">' +
-        '<button type="button" class="toggle" id="a-reset">' + esc(L.resetFilters) + '</button></div>' +
-        '<div class="export-bar"><span class="lbl">' + esc(L.export) + '</span>' + ADSSExport.formats.map(function (x) {
-          return '<button type="button" class="toggle" data-acc-export="' + x + '">' + (x === 'md' ? 'Markdown' : x.toUpperCase()) + '</button>';
-        }).join('') + '</div>' +
-        '<div class="chips" style="margin-bottom:14px">' + A.flags.map(function (f) {
-          return '<button type="button" class="chip" data-flag="' + esc(f.key) + '"' + api.tip(f.label, f.text) + '>' + esc(f.label) + ' <span class="c">' + num(f.count) + '</span></button>';
-        }).join('') + '</div><div id="a-info"></div><p class="result-count" id="a-count" aria-live="polite"></p><section class="panel" id="a-list"></section>';
+        '<div class="filters" role="search"><input type="search" id="a-q" placeholder="' + esc(L.accSearch) + '" aria-label="' + esc(L.accSearch) + '" value="' + esc(state.q) + '"></div>' +
+        '<div class="export-bar">' + api.exportMenu('data-acc-export') + '</div>' +
+        '<p class="result-count"><span id="a-count" aria-live="polite"></span> · ' + esc(dash) + '</p><section class="panel grid-scroll attr-scroll" tabindex="0" role="region" aria-label="' + esc(title) + '" id="a-list"></section>';
 
-      function flagsOf(row) { return row[flagAt] ? row[flagAt].split(' ') : []; }
+      /* red: a mark that is a risk, and an account that is not active */
+      function attributeCell(key, v) {
+        var risk = key === 'active' ? v === false : v && flagOf[key].risk;
+        return '<td data-label="' + esc(label(key)) + '" class="attr' + (risk ? ' bad' : v ? ' yes' : '') + '">' + esc(cellText('flag', v)) + '</td>';
+      }
       function draw() {
         document.getElementById('a-count').textContent = L.accShown.replace('{0}', num(list.length)).replace('{1}', num(A.total));
         document.getElementById('a-list').innerHTML = !list.length ? '<p class="empty">' + esc(L.accNoMatch) + '</p>' :
-          '<table class="data-table acc-table"><thead><tr>' + columns.map(function (c, i) {
+          '<table class="data-table acc-table pg-table attr-table"><thead><tr>' + columns.map(function (c, i) {
             var on = state.sort === i;
-            return '<th class="' + small(c) + '"' + (i === flagAt ? '>' + esc(label(c)) : ' aria-sort="' + (on ? (state.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" class="link-btn" style="color:inherit" data-acc-sort="' + i + '">' +
-              esc(label(c)) + (on ? (state.dir > 0 ? ' ↑' : ' ↓') : '') + '</button>') + '</th>';
+            return '<th class="' + (i >= flagAt ? 'attr' : small(c)) + '" aria-sort="' + (on ? (state.dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" class="link-btn" style="color:inherit" data-acc-sort="' + i + '"' + (i >= flagAt ? api.tip(label(c), flagOf[c].text) : '') + '>' +
+              esc(label(c)) + (on ? (state.dir > 0 ? ' ↑' : ' ↓') : '') + '</button></th>';
           }).join('') + '</tr></thead><tbody>' + list.slice(0, state.shown).map(function (r) {
             return '<tr>' + columns.map(function (c, i) {
-              if (i === flagAt) { return '<td>' + flagsOf(r).map(function (k) { return '<span class="mark' + (flagOf[k].risk ? ' risk' : '') + '">' + esc(flagOf[k].label) + '</span>'; }).join('') + '</td>'; }
-              return '<td class="' + (i === 0 ? 't' : isDate(c) ? 'date' : 's') + ' ' + small(c) + '">' + esc((isDate(c) ? accDate(r[i]) : r[i]) || '–') + '</td>';
+              if (i >= flagAt) { return attributeCell(c, r[i]); }
+              return '<td data-label="' + esc(label(c)) + '" class="' + (i === 0 ? 't' : isDate(c) ? 'date' : 's') + ' ' + small(c) + '">' + esc((isDate(c) ? accDate(r[i]) : r[i]) || '–') + '</td>';
             }).join('') + '</tr>';
           }).join('') + '</tbody></table>' + (list.length > state.shown ? '<p style="margin-top:14px"><button type="button" class="toggle" id="a-more">' + esc(L.accMore) + ' (' + num(state.shown) + ' / ' + num(list.length) + ')</button></p>' : '');
       }
       function update(push) {
         var needle = state.q.trim().toLowerCase();
-        list = A.list.rows.filter(function (r) {
-          var own = flagsOf(r);
-          return state.flags.every(function (k) { return own.indexOf(k) >= 0; }) && (!needle || r.slice(0, flagAt).join(' ').toLowerCase().indexOf(needle) >= 0);
+        list = rows.filter(function (r) {
+          return !needle || r.slice(0, flagAt).join(' ').toLowerCase().indexOf(needle) >= 0;
         });
         if (state.sort || state.dir < 0) {
-          var date = isDate(columns[state.sort]);
+          var date = isDate(columns[state.sort]), flag = state.sort >= flagAt;
+          var rank = function (v) { return v ? 0 : v === false ? 1 : 2; };   // the accounts with the attribute first
           list.sort(function (x, y) {
             var a = x[state.sort], b = y[state.sort];
-            return (date ? (a < b ? -1 : a > b ? 1 : 0) : a.localeCompare(b, M.language)) * state.dir;
+            return (flag ? rank(a) - rank(b) : date ? (a < b ? -1 : a > b ? 1 : 0) : a.localeCompare(b, M.language)) * state.dir;
           });
         }
         state.shown = ACC_PAGE;
-        Array.prototype.forEach.call(main.querySelectorAll('[data-flag]'), function (c) { c.setAttribute('aria-pressed', String(state.flags.indexOf(c.getAttribute('data-flag')) >= 0)); });
-        document.getElementById('a-info').innerHTML = state.flags.map(function (k) {
-          var f = flagOf[k], item = f.checkId && api.getFinding(f.checkId);
-          return '<p class="acc-info"><b>' + esc(f.label) + '</b> ' + esc(f.text) + (item ? ' <button type="button" class="link-btn" data-finding="' + esc(f.checkId) + '">' + esc(f.checkId) + ' →</button>' : '') + '</p>';
-        }).join('');
-        api.setList(state.flags.map(function (k) { return flagOf[k].checkId; }).filter(function (id, i, all) { return id && api.getFinding(id) && all.indexOf(id) === i; }));
         draw();
         if (push) {
           var p = new URLSearchParams();
-          if (state.flags.length) { p.set('flags', state.flags.join(',')); }
           if (state.q) { p.set('q', state.q); }
           api.replace(kind, p);
         }
       }
       var qEl = document.getElementById('a-q'), timer;
       qEl.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { if (qEl.isConnected) { state.q = qEl.value; update(true); } }, 120); });
-      document.getElementById('a-reset').addEventListener('click', function () { state.flags = []; state.q = qEl.value = ''; state.sort = 0; state.dir = 1; update(true); });
-      Array.prototype.forEach.call(main.querySelectorAll('[data-flag]'), function (c) {
-        c.addEventListener('click', function () {
-          var k = c.getAttribute('data-flag'), i = state.flags.indexOf(k);
-          if (i >= 0) { state.flags.splice(i, 1); } else { state.flags.push(k); }
-          update(true);
-        });
-      });
       /* exports the accounts of the current selection, all pages */
       Array.prototype.forEach.call(main.querySelectorAll('[data-acc-export]'), function (b) {
         b.addEventListener('click', function () {
           var out = ADSSExport.buildTable(b.getAttribute('data-acc-export'), { meta: M, labels: L, exportedAt: new Date().toISOString() }, { id: title, title: title, columns: columns.map(label),
-            rows: list.map(function (r) { return r.slice(0, flagAt).concat(flagsOf(r).map(function (k) { return flagOf[k].label; }).join(', ')); }) });
+            rows: list.map(function (r) { return r.map(function (v, i) { return i >= flagAt ? cellText('flag', v) : v; }); }) });
           api.saveFile(api.fileBase() + '-' + title + '.' + out.ext, out.content, out.mime);
         });
       });
       document.getElementById('a-list').addEventListener('click', function (e) {
         var s = e.target.closest('[data-acc-sort]');
-        if (s) { var i = Number(s.getAttribute('data-acc-sort')); state.dir = state.sort === i ? -state.dir : 1; state.sort = i; update(false); return; }
+        if (s) { var i = Number(s.getAttribute('data-acc-sort')); state.dir = state.sort === i ? -state.dir : 1; state.sort = i; update(false); document.querySelector('#a-list [data-acc-sort="' + i + '"]').focus({ preventScroll: true }); return; }
         if (e.target.id === 'a-more') { state.shown += ACC_PAGE; draw(); }
       });
+      api.setList([]);
       update(false);
     };
   }
@@ -497,8 +490,8 @@ ADSSDashboardModules.push(function (api) {
       return (ACC ? api.navItem('users', 'users', L.navUsers, num(ACC.users.total)) + api.navItem('computers', 'computers', L.navComputers, num(ACC.computers.total)) : '') +
         (ACC && ACC.groups ? api.navItem('privileged', 'privileged', L.navPrivileged, num(allMembers(ACC.groups.groups).length)) : '') + (AD.pathCheck ? api.navItem('paths', 'paths', L.navPaths, '') : '');
     },
-    views: { domain: viewDomain, paths: viewPaths, privileged: viewPrivileged, users: viewAccounts('users', L.navUsers, ['enabled', 'disabled', 'active', 'inactive', 'accessDenied', 'lockedOut', 'passwordNeverExpires', 'sidHistory', 'badPrimaryGroup', 'passwordNotRequired', 'desEnabled', 'unconstrainedDelegation', 'unconstrainedDelegationDisabled', 'reversibleEncryption']),
-      computers: viewAccounts('computers', L.navComputers, ['enabled', 'disabled', 'active', 'inactive', 'accessDenied', 'sidHistory', 'badPrimaryGroup', 'unconstrainedDelegation', 'unconstrainedDelegationDisabled', 'reversibleEncryption']) },
+    views: { domain: viewDomain, paths: viewPaths, privileged: viewPrivileged, users: viewAccounts('users', L.navUsers, L.accDash),
+      computers: viewAccounts('computers', L.navComputers, L.accDashComputers) },
     overview: viewStart,
     areaExtra: areaPaths,
     areaEnd: areaTemplates,

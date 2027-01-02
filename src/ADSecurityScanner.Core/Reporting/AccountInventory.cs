@@ -281,11 +281,11 @@ public sealed class AccountInventory
         privilegedGroups = GroupList(anonymize),
         serviceAccounts = ServiceAccounts(anonymize),
         users = List(Users, UserMarks, UsersComplete, anonymize, T(
-            "Alle Benutzerkonten der Domäne. Ein Klick auf einen Wert zeigt die Benutzer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
-            "All user accounts of the domain. A click on a value shows its users. The last logon (lastLogonTimestamp) is accurate to about 14 days.")),
+            "Alle Benutzerkonten der Domäne. Ein Klick auf einen Spaltenkopf sortiert die Tabelle. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+            "All user accounts of the domain. A click on a column header sorts the table. The last logon (lastLogonTimestamp) is accurate to about 14 days.")),
         computers = List(Computers, ComputerMarks, ComputersComplete, anonymize, T(
-            "Alle Computerkonten der Domäne. Ein Klick auf einen Wert zeigt die Computer dazu. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
-            "All computer accounts of the domain. A click on a value shows its computers. The last logon (lastLogonTimestamp) is accurate to about 14 days."))
+            "Alle Computerkonten der Domäne. Ein Klick auf einen Spaltenkopf sortiert die Tabelle. Die letzte Anmeldung (lastLogonTimestamp) ist auf etwa 14 Tage genau.",
+            "All computer accounts of the domain. A click on a column header sorts the table. The last logon (lastLogonTimestamp) is accurate to about 14 days."))
     };
 
     private static object List(IReadOnlyList<InventoryAccount> accounts, Mark[] marks, bool complete, bool anonymize, string lead) => new

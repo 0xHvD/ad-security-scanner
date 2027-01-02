@@ -361,7 +361,7 @@ ad-security-scanner --help
 | Overview | index and grade, the first work packages, attack paths, the audit areas with their open findings |
 | Audit areas | the 13 areas with their grade and findings; the area of the certificate services also lists the active templates |
 | All findings | every check, with filter, search and export |
-| User accounts, Computer accounts | every account of the domain, with marks such as *inactive* as filters |
+| User accounts, Computer accounts | every account of the domain, with one column per attribute such as *active* or *password never expires*; a click on a column header sorts the table |
 | Privileged accounts | built-in privileged groups with all their users, and the service accounts |
 | Attack paths | interactive graph with ten ready-made queries ([`docs/ATTACK-PATHS.md`](docs/ATTACK-PATHS.md)) |
 | Action plan | open findings as work packages ([`docs/ACTION-PLAN.md`](docs/ACTION-PLAN.md)) |

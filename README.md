@@ -53,7 +53,7 @@ From the second scan of a domain on, it also writes an index dashboard that show
 - **Group Policy analysis**: links, coverage, problems, and a comparison with security baselines.
 - **Index dashboard**: from the second scan of a domain on, a document of its own shows the measured index over all scans and what is new, fixed, back again or overdue.
 - **Accepted risks and status**: record decisions and planned fixes in JSON files next to the scan.
-- **All accounts**: lists of every user and computer account, with inactive ones, passwords that may be empty and more as filters.
+- **All accounts**: lists of every user and computer account that show inactive ones, passwords that may be empty and more.
 - **Privileged and service accounts**: the built-in privileged groups with all direct and nested users, and the service accounts with their attributes.
 - **Domain information**: domain, forest, trusts, domain controllers, backup, DNS, DHCP, AD CS, Entra Connect, AD FS, Exchange, Configuration Manager, WSUS and event forwarding on one page.
 - **Certificate templates**: all active templates with purposes, enrollment rights and key size.
@@ -165,7 +165,7 @@ and whether the account was a standard user or an administrator. Remove real nam
 To add a check, implement `IHealthCheck`, register it in `Execution/CheckRegistry.cs`, assign it to an audit area in `Resources/audit-areas.json`, and
 add test scenarios and German texts. Run `dotnet test` before you open a pull request.
 
-Please report a vulnerability in the scanner itself privately (*Security* > *Report a vulnerability* on GitHub), not in a public issue.
+The scanner only reads and changes nothing in the directory. Should you still find a vulnerability in it, please report it privately (*Security* > *Report a vulnerability* on GitHub).
 
 ## License
 
